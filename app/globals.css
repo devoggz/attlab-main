@@ -49,9 +49,6 @@
    Advertising. Print. Digital. Film.
    Primary:   #0A0A0A  #2E2E2E  #C9C9C9  #FAFAF8  #FF3B30
    Secondary: #C96928  #39A020  #00A892  #2B8AD8  #A126BF
-   The background square grid mirrors the square full-stop in the
-   attlab. wordmark: --att-cell is the grid pitch, and the signal
-   square is always an exact multiple of it.
    ========================================================= */
 
 /* ---------- Golden ratio ----------
@@ -60,7 +57,7 @@
      space  → 0.382 · 0.618 · 1 · 1.618 · 2.618 · 4.236 · 6.854 rem
      type   → √φ steps (1.272) from 1rem up to 4.236rem
      split  → 1.618fr : 1fr  (61.8% : 38.2%)
-     grid   → Fibonacci pitch: 34px → 55px → 89px            */
+     (the background grid has been removed)                    */
 
 :root {
   color-scheme: light;
@@ -111,11 +108,6 @@
   --att-fs-5: 3.33rem;
   --att-fs-6: 4.236rem;
 
-  /* background grid — Fibonacci pitch (34 → 55 → 89), 5% opacity */
-  --att-cell: 34px;
-  --att-grid-line: color-mix(in srgb, var(--att-black) 5%, transparent);
-  --att-grid-line-dark: color-mix(in srgb, var(--att-paper) 5%, transparent);
-
   /* type — one family everywhere */
   --att-font-sans: "Sofia Pro", ui-sans-serif, system-ui, sans-serif;
   --att-font-mono: "Sofia Pro", ui-sans-serif, system-ui, sans-serif;
@@ -126,18 +118,6 @@
 
   --att-max: 1618px;
   --att-gutter: clamp(1rem, 0.2rem + 3.82vw, 4.236rem);
-}
-
-@media (min-width: 768px) {
-  :root {
-    --att-cell: 55px;
-  }
-}
-
-@media (min-width: 1600px) {
-  :root {
-    --att-cell: 89px;
-  }
 }
 
 /* =========================================================
@@ -186,8 +166,6 @@
   --att-paper-dim: color-mix(in srgb, var(--att-silver) 22%, var(--att-paper));
   --att-line: color-mix(in srgb, var(--att-silver) 70%, var(--att-paper));
   --att-grey: color-mix(in srgb, var(--att-ink) 72%, var(--att-paper));
-  --att-grid-line: color-mix(in srgb, #d4d4d4 3%, transparent);
-  --att-grid-line-dark: color-mix(in srgb, var(--att-paper) 5%, transparent);
 }
 
 * {
@@ -222,33 +200,6 @@ img,
 video {
   transform: translateZ(0);
   backface-visibility: hidden;
-}
-
-/* Site-wide square grid — fixed behind everything, fades toward the
-   bottom of the viewport so content always wins. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--att-grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--att-grid-line) 1px, transparent 1px);
-  background-size: var(--att-cell) var(--att-cell);
-  background-position: center top;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 5%,
-    rgb(0 0 0 / 0.55) 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 55%,
-    rgb(0 0 0 / 0.55) 100%
-  );
 }
 
 ::selection {
@@ -656,7 +607,8 @@ button:hover .att-arrow {
 }
 
 /* ---------- Interactive hero field ---------- */
-/* A client wrapper writes --mx / --my / --glow; everything else is CSS. */
+/* Wrapper only — the lit grid was removed; --mx / --my / --glow are still
+   written by AttHeroField and are free for other effects. */
 
 .att-field {
   --mx: 50%;
@@ -665,51 +617,6 @@ button:hover .att-arrow {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-}
-
-.att-field::before,
-.att-field::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-size: var(--att-cell) var(--att-cell);
-  background-position: right top;
-}
-
-/* base grid */
-.att-field::before {
-  background-image:
-    linear-gradient(to right, var(--att-grid-line-dark) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--att-grid-line-dark) 1px, transparent 1px);
-}
-
-/* cursor-lit grid */
-.att-field::after {
-  background-image:
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--att-signal) 45%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--att-signal) 45%, transparent) 1px,
-      transparent 1px
-    );
-  opacity: var(--glow);
-  transition: opacity 400ms ease;
-  -webkit-mask-image: radial-gradient(
-    circle 14rem at var(--mx) var(--my),
-    #000,
-    transparent 70%
-  );
-  mask-image: radial-gradient(
-    circle 14rem at var(--mx) var(--my),
-    #000,
-    transparent 70%
-  );
 }
 
 /* ---------- Work grid cards ---------- */
