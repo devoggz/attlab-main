@@ -18,10 +18,11 @@ export function AttStatus({ status }: { status: string }) {
     <span
       className={cn(
         "att-mono inline-flex items-center gap-1.5 border px-2 py-0.5 text-xs uppercase tracking-wide",
-        STATUS_STYLES[key] ?? "border-[var(--att-line)] text-[var(--att-black)]/60"
+        STATUS_STYLES[key] ??
+          "border-[var(--att-line)] text-[var(--att-black)]/60",
       )}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-current" />
+      <span className="h-1.5 w-1.5 rounded-none bg-current" />
       {status.replace(/_/g, " ")}
     </span>
   );

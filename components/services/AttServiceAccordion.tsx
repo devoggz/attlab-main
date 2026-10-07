@@ -84,7 +84,7 @@ export function AttServiceAccordion({ items }: { items: Expertise[] }) {
                 </span>
 
                 <span
-                  className="att-acc-toggle relative grid size-[2.618rem] place-items-center rounded-full border border-[var(--att-black)]/35"
+                  className="att-acc-toggle relative grid size-[2.618rem] place-items-center rounded-none border border-[var(--att-black)]/35"
                   aria-hidden="true"
                 >
                   <span className="absolute h-px w-3.5 bg-current" />

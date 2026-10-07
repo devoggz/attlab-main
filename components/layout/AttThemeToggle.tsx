@@ -61,7 +61,7 @@ export function AttThemeToggle() {
       onClick={toggle}
       aria-label={`Switch to ${next} mode`}
       title={`Switch to ${next} mode`}
-      className="grid size-[2.618rem] cursor-pointer place-items-center rounded-full border border-[var(--att-black)]/25 text-[var(--att-black)] transition-colors duration-200 hover:border-[var(--att-black)]"
+      className="grid size-[2.618rem] cursor-pointer place-items-center rounded-none border border-[var(--att-black)]/25 text-[var(--att-black)] transition-colors duration-200 hover:border-[var(--att-black)]"
     >
       {theme === "dark" ? (
         <Sun className="size-4" aria-hidden="true" />
