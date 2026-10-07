@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttThemeToggle } from "@/components/layout/AttThemeToggle";
@@ -7,12 +8,15 @@ export function AttHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--att-line)] bg-[var(--att-paper)]/95 backdrop-blur">
       <AttContainer className="flex h-16 items-center justify-between">
-        <Link
-          href="/"
-          className="att-mono text-base font-semibold lowercase tracking-tight"
-        >
-          attlab
-          <span className="att-signal-mark" aria-hidden="true" />
+        <Link href="/" aria-label="ATTLAB — home" className="flex items-center">
+          <Image
+            src="/images/att-logo.svg"
+            alt="ATTLAB"
+            width={110}
+            height={28}
+            priority
+            className="h-7 w-auto"
+          />
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex">

@@ -134,7 +134,7 @@ export default async function Home() {
       </AttSection>
 
       {/* CLIENTS */}
-      {clients.length > 0 && (
+      {/* {clients.length > 0 && (
         <section
           aria-label="Selected clients"
           className="overflow-hidden border-y border-[var(--att-line)] bg-[var(--att-paper)] py-6"
@@ -165,7 +165,7 @@ export default async function Home() {
             ))}
           </div>
         </section>
-      )}
+      )} */}
 
       {/* WHAT WE MAKE */}
       <AttSection id="services">

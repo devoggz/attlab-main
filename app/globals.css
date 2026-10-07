@@ -186,7 +186,7 @@
   --att-paper-dim: color-mix(in srgb, var(--att-silver) 22%, var(--att-paper));
   --att-line: color-mix(in srgb, var(--att-silver) 70%, var(--att-paper));
   --att-grey: color-mix(in srgb, var(--att-ink) 72%, var(--att-paper));
-  --att-grid-line: color-mix(in srgb, var(--att-black) 5%, transparent);
+  --att-grid-line: color-mix(in srgb, #d4d4d4 3%, transparent);
   --att-grid-line-dark: color-mix(in srgb, var(--att-paper) 5%, transparent);
 }
 
