@@ -48,12 +48,9 @@ const process = ["Think", "Make", "Produce", "Deliver"];
  * each line's dot pops in just after its last word; the supporting copy
  * follows once the headline has landed.
  */
-const HEADLINE_LINES = [
-  ["Make", "it", "Seen"],
-  ["Make", "it", "Real"],
-];
+const HEADLINE_LINES = [["Built", "to", "Move"]];
 const SUBCOPY =
-  "Advertising, branding, digital and film for organisations with something to say.";
+  "Branding, advertising, digital and film for ambitious organisations ready to move forward.";
 
 const START = 150;
 const STEP = 120;
