@@ -27,6 +27,7 @@ export type ArtTone = keyof typeof COLORS;
 export const toneForCategory: Record<string, ArtTone> = {
   Print: "black",
   Impact: "teal",
+  Branding: "green",
   Photography: "purple",
   Campaign: "orange",
   Film: "blue",

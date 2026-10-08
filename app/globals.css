@@ -1021,3 +1021,43 @@ button,
   display: inline-block;
   will-change: transform, filter;
 }
+/* =========================================================
+   PROJECT PAGES — gallery tiles + lightbox
+   Same language as the home work grid: soft zoom inside the
+   frame, siblings step back while one tile is hovered.
+   ========================================================= */
+
+.att-plate {
+  transition: opacity 360ms var(--att-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .att-gallery:has(.att-plate:hover) .att-plate:not(:hover) {
+    opacity: 0.72;
+  }
+}
+
+@keyframes att-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.att-lightbox {
+  animation: att-fade 320ms var(--att-ease) both;
+}
+
+.att-lightbox-img {
+  animation: att-fade 520ms var(--att-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att-lightbox,
+  .att-lightbox-img {
+    animation: none;
+  }
+}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Project } from "@/types/project";
 import { cn } from "@/lib/utils/cn";
 import { AttArtwork, toneForCategory } from "@/components/visuals/AttArtwork";
@@ -116,7 +117,22 @@ function AttProjectTile({
             "motion-reduce:transition-none motion-reduce:group-hover:scale-100",
           )}
         >
-          <AttArtwork tone={toneForCategory[project.category] ?? "ink"} />
+          {project.cover ? (
+            <Image
+              src={project.cover.src}
+              alt={project.cover.alt}
+              fill
+              sizes="(min-width:1024px) 40vw, 50vw"
+              className="object-cover"
+              style={
+                project.cover.position
+                  ? { objectPosition: project.cover.position }
+                  : undefined
+              }
+            />
+          ) : (
+            <AttArtwork tone={toneForCategory[project.category] ?? "ink"} />
+          )}{" "}
         </div>
       </div>
 

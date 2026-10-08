@@ -1,9 +1,6 @@
 import type { MetadataRoute } from "next";
+import { projects } from "@/lib/server/projects-data";
 
-// Static routes only — /work/[slug] entries would need a live fetch to
-// the Go backend at build time, which isn't guaranteed to be running
-// in every environment (see docs/DEVELOPMENT.md). Revisit once the
-// backend is reliably available during builds/ISR.
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://attlab.studio";
   const routes = [
@@ -17,10 +14,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/request-a-quote",
   ];
 
-  return routes.map((route) => ({
+  const work = projects.map((p) => ({
+    url: `${base}/work/${p.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const pages = routes.map((route) => ({
     url: `${base}${route}`,
     lastModified: new Date(),
-    changeFrequency: route === "" ? "weekly" : "monthly",
+    changeFrequency: (route === "" ? "weekly" : "monthly") as
+      | "weekly"
+      | "monthly",
     priority: route === "" ? 1 : 0.7,
   }));
+
+  return [...pages, ...work];
 }
