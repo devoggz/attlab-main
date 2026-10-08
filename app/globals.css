@@ -997,3 +997,27 @@ button,
     --hero-fg-muted: rgb(250 250 248 / 0.7);
   }
 }
+
+/* ── Hero intro (driven by AttHeroIntro) ───────────── */
+
+/* Hidden until the GSAP timeline reveals them. The <noscript> rule in
+   page.tsx shows them if JavaScript is off. */
+[data-hero] {
+  opacity: 0;
+}
+
+/* Word mask: each word rises from behind its own baseline. The padding and
+   negative margin leave room for ascenders/descenders without changing the
+   line height. */
+.att-hw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.08em 0 0.16em;
+  margin: -0.08em 0 -0.16em;
+}
+
+.att-hw-i {
+  display: inline-block;
+  will-change: transform, filter;
+}

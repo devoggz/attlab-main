@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
 import { AttButton } from "@/components/buttons/AttButton";
@@ -6,6 +5,7 @@ import { AttProjectCard } from "@/components/projects/AttProjectCard";
 import { AttHeroField } from "@/components/home/AttHeroField";
 import { AttServiceAccordion } from "@/components/services/AttServiceAccordion";
 import { AttScrollFx } from "@/components/motion/AttScrollFx";
+import { AttHeroIntro } from "@/components/motion/AttHeroIntro";
 import { expertise, type Expertise } from "@/lib/content/expertise";
 import { getProjects } from "@/lib/api/projects";
 
@@ -33,11 +33,6 @@ const process = ["Think", "Make", "Produce", "Deliver"];
 const HEADLINE_LINES = [["Built", "to", "Move"]];
 const SUBCOPY =
   "Branding, advertising, digital and film for ambitious organisations ready to move forward.";
-
-const START = 150;
-const STEP = 120;
-const wordCount = HEADLINE_LINES.flat().length;
-const supportDelay = START + wordCount * STEP + 300;
 
 const isService = (s: Expertise, name: string) =>
   s.title.trim().toLowerCase() === name;
@@ -95,73 +90,76 @@ export default async function Home() {
     <>
       {/* Scroll animations (GSAP) — driven by the data-fx attributes below */}
       <AttScrollFx />
+      {/* Hero intro timeline (GSAP) — driven by the data-hero attributes */}
+      <AttHeroIntro />
 
-      <section className="p-3 md:p-4" aria-label="Introduction">
+      {/* If JavaScript is off, show the hero instead of leaving it hidden */}
+      <noscript>
+        <style>{`[data-hero]{opacity:1!important}`}</style>
+      </noscript>
+
+      <section data-hero-root className="p-3 md:p-4" aria-label="Introduction">
         <AttHeroField className="att-hero flex! h-auto! min-h-[calc(100svh-7.5rem)] flex-col! items-center! justify-center! gap-(--att-sp-md) bg-transparent! py-(--att-sp-lg) text-(--hero-fg)! md:gap-(--att-sp-lg) md:py-(--att-sp-xl)">
           <div
             data-fx="hero"
             className="pointer-events-none relative -top-2 flex w-full flex-col items-center px-1 text-center md:-top-10 lg:-top-14"
           >
-            <h1 className="att-statement mx-auto w-full max-w-6xl! text-[clamp(2.5rem,11.5vw,8.5rem)]! leading-none! tracking-[-0.03em]! text-(--hero-fg)!">
-              {HEADLINE_LINES.map((line, li) => {
-                const offset = HEADLINE_LINES.slice(0, li).reduce(
-                  (sum, l) => sum + l.length,
-                  0,
-                );
-                const dotDelay = START + (offset + line.length) * STEP + 60;
-
-                return (
-                  <span key={li} className="block">
-                    {line.map((word, wi) => (
-                      <span key={`${word}-${wi}`}>
-                        <span className="att-word">
-                          <span
-                            style={
-                              {
-                                "--d": `${START + (offset + wi) * STEP}ms`,
-                              } as CSSProperties
-                            }
-                          >
-                            {word}
-                          </span>
+            <h1
+              data-hero="headline"
+              className="att-statement mx-auto w-full max-w-6xl! text-[clamp(2.5rem,11.5vw,8.5rem)]! leading-none! tracking-[-0.03em]! text-(--hero-fg)!"
+            >
+              {HEADLINE_LINES.map((line, li) => (
+                <span key={li} className="block">
+                  {line.map((word, wi) => (
+                    <span key={`${word}-${wi}`}>
+                      <span className="att-hw">
+                        <span className="att-hw-i" data-hero-word>
+                          {word}
                         </span>
-                        {wi < line.length - 1 ? " " : null}
                       </span>
-                    ))}
-                    <span
-                      className="att-dot att-dot-pop"
-                      style={{ "--d": `${dotDelay}ms` } as CSSProperties}
-                      aria-hidden="true"
-                    />
-                    <span className="sr-only">.</span>
-                  </span>
-                );
-              })}
+                      {wi < line.length - 1 ? " " : null}
+                    </span>
+                  ))}
+                  <span
+                    data-hero-dot
+                    className="att-dot inline-block"
+                    aria-hidden="true"
+                  />
+                  <span className="sr-only">.</span>
+                </span>
+              ))}
             </h1>
 
             <div
-              className="att-fade-up pointer-events-auto mt-(--att-sp-md) flex w-full max-w-136 flex-col items-center md:mt-(--att-sp-lg)"
-              style={{ "--d": `${supportDelay}ms` } as CSSProperties}
+              data-hero="sub"
+              className="pointer-events-auto mt-(--att-sp-md) flex w-full max-w-136 flex-col items-center md:mt-(--att-sp-lg)"
             >
-              <p className="att-body text-[0.95rem]! text-balance text-(--hero-fg-muted)! sm:text-[1.05rem]! md:text-[1.1rem]!">
+              <p className="att-body max-w-88 text-[0.95rem]! text-balance text-(--hero-fg-muted)! sm:max-w-none sm:text-[1.05rem]! md:text-[1.1rem]!">
                 {SUBCOPY}
               </p>
-              <div className="mt-(--att-sp-md) flex w-full max-w-136 flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:justify-center">
-                <AttButton
-                  href="/request-a-quote"
-                  arrow
-                  className="w-full justify-center sm:w-auto"
-                >
-                  Start a project
-                </AttButton>
-                <AttButton
-                  href="/work"
-                  variant="secondary"
-                  className="w-full justify-center border-(--hero-fg)! text-(--hero-fg)! sm:w-auto"
-                >
-                  View work
-                </AttButton>
-              </div>
+            </div>
+
+            {/* Buttons: side by side and compact on mobile (equal minimum
+                width so the pair looks balanced), wrapping and centered
+                only if the screen is very narrow. */}
+            <div
+              data-hero="cta"
+              className="pointer-events-auto mt-(--att-sp-md) flex flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-3"
+            >
+              <AttButton
+                href="/request-a-quote"
+                arrow
+                className="min-w-34 justify-center sm:min-w-0"
+              >
+                Start a project
+              </AttButton>
+              <AttButton
+                href="/work"
+                variant="secondary"
+                className="min-w-34 justify-center border-(--hero-fg)! text-(--hero-fg)! sm:min-w-0"
+              >
+                View work
+              </AttButton>
             </div>
           </div>
 
@@ -169,8 +167,8 @@ export default async function Home() {
               Kept in normal flow so it never overlaps the buttons on small
               screens. */}
           <div
-            className="att-hero-meta att-fade-up relative! inset-auto! flex w-full justify-center! justify-items-center! text-center! text-(--hero-fg)!"
-            style={{ "--d": `${supportDelay + 250}ms` } as CSSProperties}
+            data-hero="cue"
+            className="att-hero-meta relative! inset-auto! flex w-full justify-center! justify-items-center! text-center! text-(--hero-fg)!"
           >
             <a
               href="#work"
@@ -239,40 +237,6 @@ export default async function Home() {
           </div>
         </AttContainer>
       </AttSection>
-
-      {/* CLIENTS */}
-      {/* {clients.length > 0 && (
-        <section
-          aria-label="Selected clients"
-          className="overflow-hidden border-y border-[var(--att-line)] bg-[var(--att-paper)] py-6"
-        >
-          <AttContainer className="mb-4">
-            <p className="att-eyebrow">Selected clients</p>
-          </AttContainer>
-          <div className="att-marquee">
-            {[0, 1].map((copy) => (
-              <ul
-                key={copy}
-                className="flex shrink-0 items-center"
-                aria-hidden={copy === 1 ? "true" : undefined}
-              >
-                {clients.map((client) => (
-                  <li
-                    key={client}
-                    className="att-heading flex items-center gap-8 whitespace-nowrap pr-8 text-2xl! normal-case md:text-3xl!"
-                  >
-                    {client}
-                    <span
-                      className="size-2.5 bg-[var(--att-signal)]"
-                      aria-hidden="true"
-                    />
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </section>
-      )} */}
 
       <AttSection id="services">
         <AttContainer>
@@ -350,27 +314,53 @@ export default async function Home() {
         </AttContainer>
       </AttSection> */}
 
-      {/* CTA */}
-      <AttSection className="att-on-dark">
-        <AttContainer>
-          <div className="att-split">
-            <h2 data-fx="title" className="att-mega">
-              Let's Talk
-              <span className="att-dot" aria-hidden="true" />
-            </h2>
-            <div
-              data-fx="text"
-              className="max-w-[26.18rem] lg:justify-self-end"
-            >
-              <p className="att-body text-(--att-fs-1)!">
-                Let&apos;s make it properly.
-              </p>
-              <div className="mt-(--att-sp-md)">
-                <AttButton href="/request-a-quote" arrow>
-                  Send a brief
-                </AttButton>
-              </div>
-            </div>
+      {/* CLIENTS */}
+      {/* {clients.length > 0 && (
+        <section
+          aria-label="Selected clients"
+          className="overflow-hidden border-y border-[var(--att-line)] bg-[var(--att-paper)] py-6"
+        >
+          <AttContainer className="mb-4">
+            <p className="att-eyebrow">Selected clients</p>
+          </AttContainer>
+          <div className="att-marquee">
+            {[0, 1].map((copy) => (
+              <ul
+                key={copy}
+                className="flex shrink-0 items-center"
+                aria-hidden={copy === 1 ? "true" : undefined}
+              >
+                {clients.map((client) => (
+                  <li
+                    key={client}
+                    className="att-heading flex items-center gap-8 whitespace-nowrap pr-8 text-2xl! normal-case md:text-3xl!"
+                  >
+                    {client}
+                    <span
+                      className="size-2.5 bg-[var(--att-signal)]"
+                      aria-hidden="true"
+                    />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </section>
+      )} */}
+
+      {/* CTA — centered and light: small line, big two-tone headline, button.
+          Same data-fx animations as the sections above. */}
+      <AttSection>
+        <AttContainer className="flex flex-col items-center text-center">
+          <h2 data-fx="title" className="att-mega mt-(--att-sp-md) text-center">
+            Let&apos;s
+            <span className="att-mega-accent"> {""}Talk</span>
+            <span className="att-dot" aria-hidden="true" />
+          </h2>
+          <div data-fx="text" className="mt-(--att-sp-lg)">
+            <AttButton href="/request-a-quote" arrow>
+              Send a brief
+            </AttButton>
           </div>
         </AttContainer>
       </AttSection>
