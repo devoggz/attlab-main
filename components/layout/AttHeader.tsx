@@ -2,8 +2,7 @@ import Link from "next/link";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttLogo } from "@/components/layout/AttLogo";
 import { AttThemeToggle } from "@/components/layout/AttThemeToggle";
-import { AttButton } from "@/components/buttons/AttButton";
-import { primaryNav } from "@/components/navigation/nav-links";
+import { AttMenu } from "@/components/layout/AttMenu";
 
 export function AttHeader() {
   return (
@@ -17,27 +16,9 @@ export function AttHeader() {
           <AttLogo className="h-6 md:h-7" />
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
-          {primaryNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="att-label transition-colors hover:text-[var(--att-signal)]"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1 sm:gap-2">
           <AttThemeToggle />
-          <Link href="/login" className="att-label hidden sm:inline">
-            Login
-          </Link>
-          <AttButton href="/request-a-quote" arrow>
-            <span className="sm:hidden">Start</span>
-            <span className="hidden sm:inline">Start a project</span>
-          </AttButton>
+          <AttMenu />
         </div>
       </AttContainer>
     </header>
