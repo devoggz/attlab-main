@@ -65,6 +65,16 @@ export function AttProjectCard({
   );
 }
 
+/**
+ * Homepage bento tile. The whole card is one surface:
+ *  - it eases up ~3% on hover / keyboard focus (and lifts above neighbours)
+ *  - the artwork zooms slightly inside the frame
+ *  - title and details sit INSIDE the card on a bottom gradient, sliding up
+ *    on hover. On touch devices (no hover) they stay visible.
+ *
+ * Timing utilities use `!` so the global `a { transition-* }` rules in
+ * globals.css can't override them.
+ */
 function AttProjectTile({
   project,
   size,
@@ -72,39 +82,78 @@ function AttProjectTile({
   project: Project;
   size: "sm" | "lg";
 }) {
+  const isLg = size === "lg";
+
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="att-work-card group flex h-full flex-col gap-4"
+      className={cn(
+        "att-work-card group relative block h-full overflow-hidden bg-[var(--att-ink)]",
+        // soft scale + lift
+        "transition-transform duration-700! ease-[var(--att-ease)]!",
+        "hover:z-10 hover:scale-[1.03] focus-visible:z-10 focus-visible:scale-[1.03]",
+        "motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:focus-visible:scale-100",
+        "outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]",
+        isLg ? "aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto" : "aspect-[4/5]",
+      )}
     >
+      {/* Artwork — zooms a touch inside the frame */}
       <div
         className={cn(
-          "relative overflow-hidden bg-[var(--att-ink)]",
-          size === "sm"
-            ? "aspect-[4/5]"
-            : "aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-0 lg:flex-1",
+          "absolute inset-0",
+          "transition-transform duration-[1200ms]! ease-[var(--att-ease)]!",
+          "group-hover:scale-[1.06] group-focus-visible:scale-[1.06]",
+          "motion-reduce:transition-none motion-reduce:group-hover:scale-100",
         )}
       >
         <AttArtwork tone={toneForCategory[project.category] ?? "ink"} />
-        <span className="att-label absolute left-3 top-3 bg-[var(--att-paper)] px-2 py-1 text-[var(--att-black)]!">
-          {project.category}
-        </span>
-        <span
-          className="att-work-badge absolute right-3 top-3 grid size-10 place-items-center bg-[var(--att-signal)] text-lg text-[var(--att-black)]"
-          aria-hidden="true"
-        >
-          ↗
-        </span>
       </div>
 
-      <div className="flex min-h-[3.75rem] items-start justify-between gap-4">
+      {/* Category tag + arrow badge */}
+      <span className="att-label absolute left-3 top-3 z-10 bg-[var(--att-paper)] px-2 py-1 text-[var(--att-black)]!">
+        {project.category}
+      </span>
+      <span
+        className="att-work-badge absolute right-3 top-3 z-10 grid size-10 place-items-center bg-[var(--att-signal)] text-lg text-[var(--att-black)]"
+        aria-hidden="true"
+      >
+        ↗
+      </span>
+
+      {/* Details — inside the card, revealed on hover / focus */}
+      <div
+        className={cn(
+          "absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4",
+          "bg-linear-to-t from-black/85 via-black/45 to-transparent",
+          "px-3 pb-3 pt-20 sm:px-4 sm:pb-4",
+          // hidden at rest
+          "translate-y-3 opacity-0",
+          "transition-[opacity,translate] duration-500! ease-[var(--att-ease)]!",
+          // revealed on hover / keyboard focus
+          "group-hover:translate-y-0 group-hover:opacity-100",
+          "group-focus-visible:translate-y-0 group-focus-visible:opacity-100",
+          // touch devices have no hover: keep the details visible
+          "[@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100",
+          "motion-reduce:transition-none",
+        )}
+      >
         <div className="min-w-0">
-          <h3 className="att-heading text-base! leading-snug! decoration-[var(--att-signal)] decoration-2 underline-offset-4 group-hover:underline sm:text-lg!">
+          <h3
+            className={cn(
+              "att-heading leading-snug! text-white!",
+              isLg ? "text-base! sm:text-xl!" : "text-sm! sm:text-lg!",
+            )}
+          >
             {project.title}
           </h3>
-          <p className="att-label mt-1.5">{project.client}</p>
+          <p className="att-label mt-1 text-white/75!">{project.client}</p>
+          {isLg && (
+            <p className="att-body mt-2 hidden max-w-[30rem] text-[0.9rem]! text-white/70! sm:line-clamp-2">
+              {project.brief}
+            </p>
+          )}
         </div>
-        <p className="att-index shrink-0 pt-1">{project.year}</p>
+        <p className="att-index shrink-0 text-white/75!">{project.year}</p>
       </div>
     </Link>
   );

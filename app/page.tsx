@@ -1,9 +1,11 @@
+import type { CSSProperties } from "react";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
 import { AttButton } from "@/components/buttons/AttButton";
 import { AttProjectCard } from "@/components/projects/AttProjectCard";
 import { AttHeroField } from "@/components/home/AttHeroField";
 import { AttServiceAccordion } from "@/components/services/AttServiceAccordion";
+import { AttScrollFx } from "@/components/motion/AttScrollFx";
 import { expertise, type Expertise } from "@/lib/content/expertise";
 import { getProjects } from "@/lib/api/projects";
 
@@ -32,6 +34,27 @@ const rows = [
 ];
 
 const process = ["Think", "Make", "Produce", "Deliver"];
+
+/**
+ * Hero copy.
+ * HEADLINE_LINES: one array per line. Each line ends with the brand dot.
+ * SUBCOPY: the supporting statement under the headline.
+ *
+ * Animation timing (ms): each word starts STEP ms after the previous one;
+ * each line's dot pops in just after its last word; the supporting copy
+ * follows once the headline has landed.
+ */
+const HEADLINE_LINES = [
+  ["Make", "it", "Seen"],
+  ["Make", "it", "Real"],
+];
+const SUBCOPY =
+  "Advertising, branding, digital and film for organisations with something to say.";
+
+const START = 150;
+const STEP = 120;
+const wordCount = HEADLINE_LINES.flat().length;
+const supportDelay = START + wordCount * STEP + 300;
 
 /**
  * Services shown on the home page.
@@ -76,31 +99,79 @@ const services: Expertise[] = (() => {
 export default async function Home() {
   const { data: projects } = await getProjects();
 
-  // Featured first, then the rest — fill all six bento slots.
-  const ordered = [
-    ...projects.filter((p) => p.featured),
-    ...projects.filter((p) => !p.featured),
-  ].slice(0, bento.length);
+  // Selected work: Print projects are replaced by Branding projects.
+  // Order → featured first, then Branding, then everything else.
+  const isCategory = (category: string, name: string) =>
+    category.trim().toLowerCase() === name;
+
+  const pool = projects.filter((p) => !isCategory(p.category, "print"));
+  const rank = (p: (typeof pool)[number]) =>
+    p.featured ? 0 : isCategory(p.category, "branding") ? 1 : 2;
+  const ordered = pool
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i) // stable
+    .map(({ p }) => p)
+    .slice(0, bento.length);
 
   const clients = Array.from(new Set(projects.map((p) => p.client)));
 
   return (
     <>
-      {/* HERO — centered headline with the secondary text stacked below */}
+      {/* Scroll animations (GSAP) — driven by the data-fx attributes below */}
+      <AttScrollFx />
+
+      {/* HERO — short two-line headline, supporting copy, centered scroll cue */}
       <section className="p-3 md:p-4" aria-label="Introduction">
         <AttHeroField className="att-hero bg-transparent! text-[var(--att-black)] dark:text-[var(--att-paper)]">
-          <div className="pointer-events-none relative flex flex-col items-center text-center">
-            <h1 className="att-statement mx-auto max-w-5xl! text-balance text-[var(--att-black)]! dark:text-[var(--att-paper)]!">
-              We make advertising, print, digital and film for organisations
-              with something worth saying
-              <span className="att-dot" aria-hidden="true" />
-              <span className="sr-only">.</span>
+          {/* `-top-*` nudges the block up without touching `transform`,
+              which GSAP uses for the scroll drift on this element. */}
+          <div
+            data-fx="hero"
+            className="pointer-events-none relative -top-4 flex flex-col items-center text-center md:-top-10 lg:-top-14"
+          >
+            <h1 className="att-statement mx-auto max-w-6xl! text-[clamp(3rem,10.5vw,8.5rem)]! leading-[0.98]! tracking-[-0.03em]! text-[var(--att-black)]! dark:text-[var(--att-paper)]!">
+              {HEADLINE_LINES.map((line, li) => {
+                const offset = HEADLINE_LINES.slice(0, li).reduce(
+                  (sum, l) => sum + l.length,
+                  0,
+                );
+                const dotDelay = START + (offset + line.length) * STEP + 60;
+
+                return (
+                  <span key={li} className="block">
+                    {line.map((word, wi) => (
+                      <span key={`${word}-${wi}`}>
+                        <span className="att-word">
+                          <span
+                            style={
+                              {
+                                "--d": `${START + (offset + wi) * STEP}ms`,
+                              } as CSSProperties
+                            }
+                          >
+                            {word}
+                          </span>
+                        </span>
+                        {wi < line.length - 1 ? " " : null}
+                      </span>
+                    ))}
+                    <span
+                      className="att-dot att-dot-pop"
+                      style={{ "--d": `${dotDelay}ms` } as CSSProperties}
+                      aria-hidden="true"
+                    />
+                    <span className="sr-only">.</span>
+                  </span>
+                );
+              })}
             </h1>
 
-            <div className="pointer-events-auto mt-[var(--att-sp-lg)] flex max-w-[26.18rem] flex-col items-center">
-              <p className="att-body text-[0.95rem]! text-[var(--att-black)]/70! dark:text-[var(--att-paper)]/70!">
-                An independent creative and production studio. Make it seen.
-                Make it real.
+            <div
+              className="att-fade-up pointer-events-auto mt-[var(--att-sp-lg)] flex max-w-[34rem] flex-col items-center"
+              style={{ "--d": `${supportDelay}ms` } as CSSProperties}
+            >
+              <p className="att-body text-[1rem]! text-balance text-[var(--att-black)]/70! dark:text-[var(--att-paper)]/70! md:text-[1.1rem]!">
+                {SUBCOPY}
               </p>
               <div className="mt-[var(--att-sp-md)] flex flex-wrap justify-center gap-3">
                 <AttButton href="/request-a-quote" arrow>
@@ -113,8 +184,11 @@ export default async function Home() {
             </div>
           </div>
 
-          <p className="att-hero-meta att-label pointer-events-none relative text-[var(--att-black)]! dark:text-[var(--att-paper)]!">
-            <span>Kenya &amp; beyond</span>
+          {/* Scroll cue — centered like the rest of the hero */}
+          <p
+            className="att-hero-meta att-label att-fade-up pointer-events-none relative justify-center! justify-items-center! text-center! text-[var(--att-black)]! dark:text-[var(--att-paper)]!"
+            style={{ "--d": `${supportDelay + 250}ms` } as CSSProperties}
+          >
             <span>Scroll ↓</span>
           </p>
         </AttHeroField>
@@ -125,14 +199,19 @@ export default async function Home() {
         <AttContainer>
           <div className="att-split">
             <div>
-              <p className="att-eyebrow mb-[var(--att-sp-md)]">Selected work</p>
-              <h2 className="att-mega">
+              <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
+                Selected work
+              </p>
+              <h2 data-fx="title" className="att-mega">
                 Selected
                 <br />
                 <span className="att-mega-accent">Works</span>
               </h2>
             </div>
-            <div className="max-w-[26.18rem] lg:justify-self-end">
+            <div
+              data-fx="text"
+              className="max-w-[26.18rem] lg:justify-self-end"
+            >
               <p className="att-body text-[var(--att-black)]/70">
                 Print, photography and film for organisations that have
                 something worth saying.
@@ -152,6 +231,7 @@ export default async function Home() {
               return (
                 <div
                   key={row.from}
+                  data-fx="stagger"
                   className={`grid grid-cols-2 gap-x-4 gap-y-10 lg:gap-x-[var(--att-sp-md)] ${row.cols}`}
                 >
                   {slice.map((project, j) => {
@@ -212,14 +292,19 @@ export default async function Home() {
         <AttContainer>
           <div className="att-split">
             <div>
-              <p className="att-eyebrow mb-[var(--att-sp-md)]">What we make</p>
-              <h2 className="att-mega">
+              <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
+                What we make
+              </p>
+              <h2 data-fx="title" className="att-mega">
                 What we
                 <br />
                 <span className="att-mega-accent">make</span>
               </h2>
             </div>
-            <div className="max-w-[26.18rem] lg:justify-self-end">
+            <div
+              data-fx="text"
+              className="max-w-[26.18rem] lg:justify-self-end"
+            >
               <p className="att-body text-[var(--att-black)]/70">
                 Ideas, print, content and film — conceived and produced under
                 one roof, so the work holds together on every surface.
@@ -232,7 +317,11 @@ export default async function Home() {
             </div>
           </div>
 
-          <div className="mt-[var(--att-sp-lg)] lg:mt-[var(--att-sp-xl)]">
+          <div
+            data-fx="stagger"
+            data-fx-items=":scope > ul > li"
+            className="mt-[var(--att-sp-lg)] lg:mt-[var(--att-sp-xl)]"
+          >
             <AttServiceAccordion items={services} />
           </div>
         </AttContainer>
@@ -241,8 +330,13 @@ export default async function Home() {
       {/* HOW WE WORK */}
       <AttSection className="border-t border-[var(--att-line)]">
         <AttContainer>
-          <p className="att-eyebrow mb-[var(--att-sp-md)]">How we work</p>
-          <ol className="grid grid-cols-2 border-t border-[var(--att-black)]/15 md:grid-cols-4">
+          <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
+            How we work
+          </p>
+          <ol
+            data-fx="stagger"
+            className="grid grid-cols-2 border-t border-[var(--att-black)]/15 md:grid-cols-4"
+          >
             {process.map((step, i) => (
               <li
                 key={step}
@@ -264,11 +358,14 @@ export default async function Home() {
       <AttSection className="att-on-dark">
         <AttContainer>
           <div className="att-split">
-            <h2 className="att-mega">
+            <h2 data-fx="title" className="att-mega">
               Have a brief
               <span className="att-dot" aria-hidden="true" />
             </h2>
-            <div className="max-w-[26.18rem] lg:justify-self-end">
+            <div
+              data-fx="text"
+              className="max-w-[26.18rem] lg:justify-self-end"
+            >
               <p className="att-body text-[var(--att-fs-1)]! text-[var(--att-paper)]/70!">
                 Let&apos;s make it properly.
               </p>

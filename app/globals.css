@@ -721,3 +721,108 @@ button:hover .att-arrow {
     transform: translateX(-50%);
   }
 }
+
+/* ── Hero load animation ───────────────────────────── */
+
+/* Mask: each word rises out from behind its own baseline.
+   The bottom padding + negative margin keep descenders (g, y, p)
+   from being clipped without changing the line height. */
+.att-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.att-word > span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: att-rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0ms) forwards;
+}
+
+.att-dot-pop {
+  transform: scale(0);
+  opacity: 0;
+  animation: att-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms)
+    forwards;
+}
+
+.att-fade-up {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: att-fade-up 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0ms)
+    forwards;
+}
+
+@keyframes att-rise {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes att-pop {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes att-fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect "reduce motion": show everything immediately. */
+@media (prefers-reduced-motion: reduce) {
+  .att-word > span,
+  .att-dot-pop,
+  .att-fade-up {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+/* ── Easy-ease for interactions ─────────────────────── */
+:root {
+  --att-ease: cubic-bezier(0.22, 1, 0.36, 1); /* soft ease-out */
+  --att-dur: 400ms;
+}
+
+/* Links, buttons, the toggle, the accordion rows and the button arrow all
+   settle with the same curve, so hovers feel like one system. */
+a,
+button,
+.att-button,
+.att-arrow,
+.att-acc-row,
+.att-acc-title,
+.att-acc-toggle,
+.att-acc-panel,
+.att-acc-panel > div {
+  transition-timing-function: var(--att-ease);
+}
+
+/* Give the accordion panel a longer, softer open/close. */
+.att-acc-panel {
+  transition-duration: 600ms;
+}
+
+/* Interactive colour/background/border changes get a comfortable duration. */
+a,
+button,
+.att-button {
+  transition-duration: var(--att-dur);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a,
+  button,
+  .att-button,
+  .att-arrow,
+  .att-acc-panel {
+    transition-duration: 0.01ms !important;
+  }
+}
