@@ -211,7 +211,7 @@ export default async function Home() {
               aria-label="Scroll down to selected work"
               className="att-scroll-cue pointer-events-auto flex flex-col items-center gap-3 text-[color:var(--hero-fg)]!"
             >
-              <span className="att-label">Scroll</span>
+              <span className="att-label">EXPLORE</span>
               <span className="att-scroll-mouse" aria-hidden="true" />
             </a>
           </div>

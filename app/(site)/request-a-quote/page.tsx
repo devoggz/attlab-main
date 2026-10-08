@@ -18,7 +18,9 @@ export default function RequestAQuotePage() {
         description="Send it over. We'll figure out the production."
       />
       <AttSection>
-        <AttContainer className="max-w-3xl">
+        {/* Full-width container so the form's left edge lines up with the
+            page header; the form lays out its own sidebar + panel. */}
+        <AttContainer>
           <AttQuoteRequestForm />
         </AttContainer>
       </AttSection>
