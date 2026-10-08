@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AttContainer } from "@/components/layout/AttContainer";
+import { AttLogo } from "@/components/layout/AttLogo";
 import { AttThemeToggle } from "@/components/layout/AttThemeToggle";
 import { AttButton } from "@/components/buttons/AttButton";
 import { primaryNav } from "@/components/navigation/nav-links";
@@ -7,27 +8,13 @@ import { primaryNav } from "@/components/navigation/nav-links";
 export function AttHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--att-line)] bg-[var(--att-paper)]/95 backdrop-blur">
-      <AttContainer className="flex h-16 items-center justify-between">
-        <Link href="/" aria-label="ATTLAB — home" className="flex items-center">
-          {/* Plain <img>: SVGs aren't optimised by next/image, and this avoids
-              its aspect-ratio warning. */}
-          {/* Light mode logo */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/att-logo.svg"
-            alt="ATTLAB"
-            height={28}
-            className="block h-7 w-auto dark:hidden"
-          />
-          {/* Dark mode logo */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/att-logo-dark.svg"
-            alt=""
-            aria-hidden="true"
-            height={28}
-            className="hidden h-7 w-auto dark:block"
-          />
+      <AttContainer className="flex h-14 items-center justify-between gap-3 md:h-16">
+        <Link
+          href="/"
+          aria-label="ATTLAB — home"
+          className="flex shrink-0 items-center"
+        >
+          <AttLogo className="h-6 md:h-7" />
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex">
@@ -42,13 +29,14 @@ export function AttHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <AttThemeToggle />
-          {/* <Link href="/login" className="att-label hidden sm:inline">
+          <Link href="/login" className="att-label hidden sm:inline">
             Login
-          </Link> */}
+          </Link>
           <AttButton href="/request-a-quote" arrow>
-            Start a project
+            <span className="sm:hidden">Start</span>
+            <span className="hidden sm:inline">Start a project</span>
           </AttButton>
         </div>
       </AttContainer>

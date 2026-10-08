@@ -11,14 +11,14 @@ import { AttButton } from "@/components/buttons/AttButton";
  * ↑ ↓ Home End move between rows. Collapsed panels are `inert`, so their
  * links are skipped by Tab and hidden from assistive tech.
  *
- * Balance: header row and open panel share one golden column grid
- *   index · title (1.618fr) · tags / copy (1fr) · toggle
- * so the artwork sits under the title and the copy under the tags.
- * The artwork itself is a 1.618 : 1 rectangle.
+ * Layout: four equal columns that line up with the section's column rules.
+ *   cols 1–2  index ("01.") above the title
+ *   col 3     first half of the tags
+ *   col 4     second half of the tags
+ * The open row reveals a full-width image, then the copy and the Explore
+ * button aligned to column 3.
  *
- * Colour: every service owns a colour. It is set once per row as the CSS
- * variable `--svc`, and the title, the +/− toggle and the Explore button
- * all read from it.
+ * Colour: every service owns a colour, set once per row as `--svc`.
  */
 const SERVICE_COLORS: Record<string, string> = {
   branding: "#A126BF",
@@ -30,10 +30,43 @@ const SERVICE_COLORS: Record<string, string> = {
 
 const FALLBACK_COLOR = "var(--att-signal)";
 
+/**
+ * true  → every title always wears its service colour.
+ * false → titles stay neutral until the row is hovered or open (as in the
+ *         reference screenshot).
+ */
+const COLOR_ALL_TITLES = true;
+
+const titleColor = COLOR_ALL_TITLES
+  ? "text-[var(--svc)]!"
+  : "group-hover/head:text-[var(--svc)]! group-data-[open=true]/row:text-[var(--svc)]!";
+
 function colorFor(item: Expertise) {
   const byTitle = item.title.trim().toLowerCase();
   const byId = String(item.id).trim().toLowerCase();
   return SERVICE_COLORS[byTitle] ?? SERVICE_COLORS[byId] ?? FALLBACK_COLOR;
+}
+
+/** Split up to six tags into two columns (3 + 3, or 2 + 1, etc). */
+function tagColumns(tags: string[]) {
+  const shown = tags.slice(0, 6);
+  const half = Math.ceil(shown.length / 2);
+  return [shown.slice(0, half), shown.slice(half)];
+}
+
+function TagColumn({ tags }: { tags: string[] }) {
+  return (
+    <span className="flex flex-col gap-[var(--att-sp-2xs)]">
+      {tags.map((tag) => (
+        <span
+          key={tag}
+          className="att-label text-[0.62rem]! leading-snug! opacity-60"
+        >
+          {tag}
+        </span>
+      ))}
+    </span>
+  );
 }
 
 export function AttServiceAccordion({ items }: { items: Expertise[] }) {
@@ -63,18 +96,19 @@ export function AttServiceAccordion({ items }: { items: Expertise[] }) {
   };
 
   return (
-    <ul className="border-b border-[var(--att-black)]/15">
+    <ul>
       {items.map((item, i) => {
         const isOpen = open === item.id;
         const btnId = `${uid}-btn-${item.id}`;
         const panelId = `${uid}-panel-${item.id}`;
+        const [colA, colB] = tagColumns(item.tags);
 
         return (
           <li
             key={item.id}
             data-open={isOpen}
             style={{ "--svc": colorFor(item) } as CSSProperties}
-            className="att-acc-row group/row border-t border-[var(--att-black)]/15"
+            className="att-acc-row group/row"
           >
             <h3>
               <button
@@ -87,37 +121,26 @@ export function AttServiceAccordion({ items }: { items: Expertise[] }) {
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : item.id)}
                 onKeyDown={(e) => onKeyDown(e, i)}
-                className="group/head grid w-full cursor-pointer grid-cols-[2rem_1fr_2.618rem] items-center gap-x-4 py-[var(--att-sp-md)] text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--svc)] md:grid-cols-[3.33rem_1.618fr_1fr_2.618rem] md:gap-x-[var(--att-sp-md)] md:py-[var(--att-sp-lg)]"
+                className="group/head grid w-full cursor-pointer grid-cols-1 items-start py-[var(--att-sp-md)] text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--svc)] md:grid-cols-4"
               >
-                <span className="att-index">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-
-                <span className="att-acc-title att-mega att-mega-sm min-w-0 text-[var(--svc)]! transition-opacity duration-200 group-hover/head:opacity-80">
-                  {item.title}
-                </span>
-
-                <span className="att-acc-tags hidden grid-cols-2 gap-x-[var(--att-sp-md)] gap-y-[var(--att-sp-2xs)] md:grid">
-                  {item.tags.slice(0, 6).map((tag) => (
-                    <span key={tag} className="att-label leading-snug!">
-                      {tag}
-                    </span>
-                  ))}
-                </span>
-
-                {/* +/− toggle: service-colour border at rest; on hover, focus
-                    or when open it fills with the service colour. Every
-                    colour is !important so globals.css hover rules (the red
-                    signal fill) can't override it. */}
-                <span
-                  className="att-acc-toggle relative grid size-[2.618rem] place-items-center rounded-none border border-[var(--svc)]! bg-transparent! text-[var(--svc)]! transition-colors duration-300 group-hover/row:border-[var(--svc)]! group-hover/row:bg-[var(--svc)]! group-hover/row:text-white! group-focus-visible/head:bg-[var(--svc)]! group-focus-visible/head:text-white! group-data-[open=true]/row:bg-[var(--svc)]! group-data-[open=true]/row:text-white!"
-                  aria-hidden="true"
-                >
-                  <span className="absolute h-px w-3.5 bg-current" />
+                {/* Index above the title */}
+                <span className="block md:col-span-2">
+                  <span className="att-index block transition-colors duration-300 group-data-[open=true]/row:text-[var(--svc)]!">
+                    {String(i + 1).padStart(2, "0")}.
+                  </span>
                   <span
-                    className="absolute h-3.5 w-px bg-current transition-transform duration-300"
-                    style={{ transform: isOpen ? "scaleY(0)" : "scaleY(1)" }}
-                  />
+                    className={`att-acc-title att-mega att-mega-sm mt-1 block min-w-0 ${titleColor} transition-[opacity,color] duration-300 group-hover/head:opacity-80`}
+                  >
+                    {item.title}
+                  </span>
+                </span>
+
+                {/* Tags: two columns that sit on the 50% and 75% rules */}
+                <span className="hidden md:block md:pl-2">
+                  <TagColumn tags={colA} />
+                </span>
+                <span className="hidden md:block md:pl-2">
+                  <TagColumn tags={colB} />
                 </span>
               </button>
             </h3>
@@ -131,36 +154,43 @@ export function AttServiceAccordion({ items }: { items: Expertise[] }) {
               className="att-acc-panel"
             >
               <div>
-                <div className="pb-[var(--att-sp-lg)] md:grid md:grid-cols-[3.33rem_1.618fr_1fr_2.618rem] md:gap-x-[var(--att-sp-md)] md:pb-[var(--att-sp-xl)]">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-[var(--att-ink)] md:col-start-2 md:aspect-[1.618]">
-                    <AttArtwork tone={item.tone} />
+                <div className="pb-[var(--att-sp-lg)] md:pb-[var(--att-sp-xl)]">
+                  {/* Full-width image; eases from a slight zoom when opened */}
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[var(--att-ink)] sm:aspect-[16/9] md:aspect-[1.94]">
+                    <div className="absolute inset-0 scale-[1.07] transition-transform duration-[1400ms]! ease-[var(--att-ease)]! group-data-[open=true]/row:scale-100 motion-reduce:scale-100 motion-reduce:transition-none">
+                      <AttArtwork tone={item.tone} />
+                    </div>
                   </div>
 
-                  <div className="mt-[var(--att-sp-md)] flex flex-col justify-between gap-[var(--att-sp-md)] md:col-span-2 md:col-start-3 md:mt-0">
-                    <div className="flex flex-col gap-[var(--att-sp-md)]">
+                  {/* Copy + Explore, aligned to the third column */}
+                  <div className="mt-[var(--att-sp-md)] grid gap-[var(--att-sp-md)] md:grid-cols-4">
+                    <div className="flex flex-col gap-[var(--att-sp-md)] md:col-span-2 md:col-start-3 md:pl-2">
                       <p className="att-body max-w-[26.18rem] text-[1.05rem]">
                         {item.copy}
                       </p>
-                      <ul className="flex flex-wrap gap-[var(--att-sp-xs)]">
+
+                      {/* Tags are hidden in the row header on small screens,
+                          so list them here instead */}
+                      <ul className="flex flex-wrap gap-x-4 gap-y-1 md:hidden">
                         {item.tags.map((tag) => (
                           <li
                             key={tag}
-                            className="att-label rounded-full border border-[var(--att-black)]/20 px-3 py-1.5 normal-case! tracking-normal!"
+                            className="att-label text-[0.65rem]! opacity-60"
                           >
                             {tag}
                           </li>
                         ))}
                       </ul>
-                    </div>
 
-                    <AttButton
-                      href={item.href}
-                      variant="secondary"
-                      arrow
-                      className="self-start border-[var(--svc)]! text-[var(--svc)]! hover:border-[var(--svc)]! hover:bg-[var(--svc)]! hover:text-white!"
-                    >
-                      Explore {item.title}
-                    </AttButton>
+                      <AttButton
+                        href={item.href}
+                        variant="secondary"
+                        arrow
+                        className="self-start border-[var(--svc)]! text-[var(--svc)]! hover:border-[var(--svc)]! hover:bg-[var(--svc)]! hover:text-white!"
+                      >
+                        Explore {item.title}
+                      </AttButton>
+                    </div>
                   </div>
                 </div>
               </div>

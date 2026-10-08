@@ -895,3 +895,51 @@ button,
     opacity: 1;
   }
 }
+
+/* ── Theme-aware helpers ────────────────────────────────
+   Dark mode applies when:
+     1. <html> (or an ancestor) has class "dark" or data-theme="dark", or
+     2. nothing is set explicitly and the OS prefers dark.
+   An explicit "light" class / data-theme="light" always wins over the OS. */
+
+/* Logo swap (header, footer, anywhere AttLogo is used) */
+.att-logo-dark {
+  display: none;
+}
+.att-logo-light {
+  display: block;
+}
+
+:is(.dark, [data-theme="dark"]) .att-logo-light {
+  display: none;
+}
+:is(.dark, [data-theme="dark"]) .att-logo-dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(:is(.light, [data-theme="light"])) .att-logo-light {
+    display: none;
+  }
+  html:not(:is(.light, [data-theme="light"])) .att-logo-dark {
+    display: block;
+  }
+}
+
+/* Hero text colours: black in light mode, white in dark mode */
+.att-hero {
+  --hero-fg: #0a0a0a;
+  --hero-fg-muted: rgb(10 10 10 / 0.7);
+}
+
+:is(.dark, [data-theme="dark"]) .att-hero {
+  --hero-fg: #fafaf8;
+  --hero-fg-muted: rgb(250 250 248 / 0.7);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(:is(.light, [data-theme="light"])) .att-hero {
+    --hero-fg: #fafaf8;
+    --hero-fg-muted: rgb(250 250 248 / 0.7);
+  }
+}

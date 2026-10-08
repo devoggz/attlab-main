@@ -124,16 +124,19 @@ export default async function Home() {
       {/* Scroll animations (GSAP) — driven by the data-fx attributes below */}
       <AttScrollFx />
 
-      {/* HERO — short two-line headline, supporting copy, animated scroll cue */}
+      {/* HERO — responsive, theme-aware. Colours come from --hero-fg /
+          --hero-fg-muted (defined in globals.css): black in light mode,
+          white in dark mode. Layout is a centered column that grows with its
+          content, so nothing is clipped on small screens. */}
       <section className="p-3 md:p-4" aria-label="Introduction">
-        <AttHeroField className="att-hero bg-transparent! text-[var(--att-black)] dark:text-[var(--att-paper)]">
+        <AttHeroField className="att-hero flex! h-auto! min-h-[calc(100svh-7.5rem)] flex-col! items-center! justify-center! gap-[var(--att-sp-md)] bg-transparent! py-[var(--att-sp-lg)] text-[color:var(--hero-fg)]! md:gap-[var(--att-sp-lg)] md:py-[var(--att-sp-xl)]">
           {/* `-top-*` nudges the block up without touching `transform`,
               which GSAP uses for the scroll drift on this element. */}
           <div
             data-fx="hero"
-            className="pointer-events-none relative -top-4 flex flex-col items-center text-center md:-top-10 lg:-top-14"
+            className="pointer-events-none relative -top-2 flex w-full flex-col items-center px-1 text-center md:-top-10 lg:-top-14"
           >
-            <h1 className="att-statement mx-auto max-w-6xl! text-[clamp(3rem,10.5vw,8.5rem)]! leading-[0.98]! tracking-[-0.03em]! text-[var(--att-black)]! dark:text-[var(--att-paper)]!">
+            <h1 className="att-statement mx-auto w-full max-w-6xl! text-[clamp(2.5rem,11.5vw,8.5rem)]! leading-[1]! tracking-[-0.03em]! text-[color:var(--hero-fg)]!">
               {HEADLINE_LINES.map((line, li) => {
                 const offset = HEADLINE_LINES.slice(0, li).reduce(
                   (sum, l) => sum + l.length,
@@ -171,32 +174,42 @@ export default async function Home() {
             </h1>
 
             <div
-              className="att-fade-up pointer-events-auto mt-[var(--att-sp-lg)] flex max-w-[34rem] flex-col items-center"
+              className="att-fade-up pointer-events-auto mt-[var(--att-sp-md)] flex w-full max-w-[34rem] flex-col items-center md:mt-[var(--att-sp-lg)]"
               style={{ "--d": `${supportDelay}ms` } as CSSProperties}
             >
-              <p className="att-body text-[1rem]! text-balance text-[var(--att-black)]/70! dark:text-[var(--att-paper)]/70! md:text-[1.1rem]!">
+              <p className="att-body text-[0.95rem]! text-balance text-[color:var(--hero-fg-muted)]! sm:text-[1.05rem]! md:text-[1.1rem]!">
                 {SUBCOPY}
               </p>
-              <div className="mt-[var(--att-sp-md)] flex flex-wrap justify-center gap-3">
-                <AttButton href="/request-a-quote" arrow>
+              <div className="mt-[var(--att-sp-md)] flex w-full max-w-xs flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:justify-center">
+                <AttButton
+                  href="/request-a-quote"
+                  arrow
+                  className="w-full justify-center sm:w-auto"
+                >
                   Start a project
                 </AttButton>
-                <AttButton href="/work" variant="secondary">
+                <AttButton
+                  href="/work"
+                  variant="secondary"
+                  className="w-full justify-center border-[color:var(--hero-fg)]! text-[color:var(--hero-fg)]! sm:w-auto"
+                >
                   View work
                 </AttButton>
               </div>
             </div>
           </div>
 
-          {/* Scroll cue — centered, animated, and clickable (jumps to #work) */}
+          {/* Scroll cue — centered, animated, clickable (jumps to #work).
+              Kept in normal flow so it never overlaps the buttons on small
+              screens. */}
           <div
-            className="att-hero-meta att-fade-up relative flex justify-center! justify-items-center! text-center! text-[var(--att-black)]! dark:text-[var(--att-paper)]!"
+            className="att-hero-meta att-fade-up relative! inset-auto! flex w-full justify-center! justify-items-center! text-center! text-[color:var(--hero-fg)]!"
             style={{ "--d": `${supportDelay + 250}ms` } as CSSProperties}
           >
             <a
               href="#work"
               aria-label="Scroll down to selected work"
-              className="att-scroll-cue pointer-events-auto flex flex-col items-center gap-3"
+              className="att-scroll-cue pointer-events-auto flex flex-col items-center gap-3 text-[color:var(--hero-fg)]!"
             >
               <span className="att-label">Scroll</span>
               <span className="att-scroll-mouse" aria-hidden="true" />
@@ -298,42 +311,64 @@ export default async function Home() {
         </section>
       )} */}
 
-      {/* WHAT WE MAKE */}
+      {/* WHAT WE MAKE — four-column editorial layout with faint column rules.
+          Headline spans 3 columns; the blurb + button sit in the 4th. The
+          accordion's tag columns land on the 50% and 75% rules. */}
       <AttSection id="services">
         <AttContainer>
-          <div className="att-split">
-            <div>
-              <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
-                What we make
-              </p>
-              <h2 data-fx="title" className="att-mega">
-                What we
-                <br />
-                <span className="att-mega-accent">make</span>
-              </h2>
-            </div>
+          <div className="relative">
+            {/* Column rules: container edges + quarter lines. Delete this
+                block to drop them. Content sits above (z-10). */}
             <div
-              data-fx="text"
-              className="max-w-[26.18rem] lg:justify-self-end"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-0 grid grid-cols-2 border-r border-[var(--att-black)]/[0.08] md:grid-cols-4"
             >
-              <p className="att-body text-[var(--att-black)]/70">
-                Ideas, print, content and film — conceived and produced under
-                one roof, so the work holds together on every surface.
-              </p>
-              <div className="mt-[var(--att-sp-md)]">
-                <AttButton href="/request-a-quote" arrow>
-                  Start a project
-                </AttButton>
+              <span className="border-l border-[var(--att-black)]/[0.08]" />
+              <span className="border-l border-[var(--att-black)]/[0.08]" />
+              <span className="hidden border-l border-[var(--att-black)]/[0.08] md:block" />
+              <span className="hidden border-l border-[var(--att-black)]/[0.08] md:block" />
+            </div>
+
+            <div className="relative z-10">
+              <div className="grid gap-[var(--att-sp-md)] md:grid-cols-4 md:items-end">
+                <div className="md:col-span-3">
+                  <p
+                    data-fx="text"
+                    className="att-eyebrow mb-[var(--att-sp-md)] flex items-center gap-2"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="inline-block size-1.5 bg-[var(--att-signal)]"
+                    />
+                    What we make
+                  </p>
+                  <h2 data-fx="title" className="att-mega">
+                    What we
+                    <br />
+                    <span className="att-mega-accent">make</span>
+                  </h2>
+                </div>
+                <div data-fx="text" className="md:col-span-1 md:pl-2">
+                  <p className="att-body text-[0.9rem]! text-[var(--att-black)]/70">
+                    Ideas, print, content and film — conceived and produced
+                    under one roof, so the work holds together on every surface.
+                  </p>
+                  <div className="mt-[var(--att-sp-md)]">
+                    <AttButton href="/request-a-quote" arrow>
+                      Start a project
+                    </AttButton>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                data-fx="stagger"
+                data-fx-items=":scope > ul > li"
+                className="mt-[var(--att-sp-lg)] lg:mt-[var(--att-sp-xl)]"
+              >
+                <AttServiceAccordion items={services} />
               </div>
             </div>
-          </div>
-
-          <div
-            data-fx="stagger"
-            data-fx-items=":scope > ul > li"
-            className="mt-[var(--att-sp-lg)] lg:mt-[var(--att-sp-xl)]"
-          >
-            <AttServiceAccordion items={services} />
           </div>
         </AttContainer>
       </AttSection>
