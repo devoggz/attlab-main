@@ -7,15 +7,6 @@ type Theme = "light" | "dark";
 
 const QUERY = "(prefers-color-scheme: dark)";
 
-/**
- * Light / dark switch.
- *
- * Theme lives on <html data-theme="light|dark"> (set before paint by the
- * inline script in app/layout.tsx, and here on click). With no attribute
- * the OS preference wins — see the dark-mode block in globals.css.
- * useSyncExternalStore keeps the icon in step with both the attribute and
- * the OS setting without an effect.
- */
 function subscribe(onChange: () => void) {
   const mq = window.matchMedia(QUERY);
   mq.addEventListener("change", onChange);
@@ -61,7 +52,7 @@ export function AttThemeToggle() {
       onClick={toggle}
       aria-label={`Switch to ${next} mode`}
       title={`Switch to ${next} mode`}
-      className="grid size-[2.618rem] cursor-pointer place-items-center  text-[var(--att-black)] transition-colors duration-200 hover:border-[var(--att-black)]"
+      className="grid size-[2.618rem] cursor-pointer place-items-center  text-(--att-black) transition-colors duration-200 hover:border-(--att-black)"
     >
       {theme === "dark" ? (
         <Sun className="size-4" aria-hidden="true" />

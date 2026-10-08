@@ -11,15 +11,15 @@ import { AttFooter } from "@/components/layout/AttFooter";
 const themeScript = `try{var t=localStorage.getItem("att-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://attlab.studio"),
+  metadataBase: new URL("https://attlab.co"),
   title: {
-    default: "attlab. — Advertising. Print. Digital. Film.",
-    template: "%s — attlab.",
+    default: "Make it seen. Make it real.",
+    template: "%s — Attlab Co.",
   },
   description:
-    "ATTLAB is an independent creative and production studio working across advertising, print, digital and film. Make it seen. Make it real.",
+    "Attlab Co. is an independent creative and production studio working across advertising, branding, print, digital and film. Make it seen. Make it real.",
   openGraph: {
-    title: "attlab. — Advertising. Print. Digital. Film.",
+    title: "Attlab Co. — Ads. Brands. Print. Digital. Film.",
     description:
       "An independent creative and production studio working across advertising, print, digital and film.",
     type: "website",
@@ -37,10 +37,10 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "ATTLAB",
+  name: "Attlab Co.",
   description:
-    "Independent creative and production studio working across advertising, print, digital and film.",
-  url: "https://attlab.studio",
+    "Independent creative and production studio working across advertising, branding, print, digital and film.",
+  url: "https://attlab.co",
   areaServed: "KE",
 };
 

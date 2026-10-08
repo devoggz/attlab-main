@@ -6,14 +6,14 @@ import { AttMenu } from "@/components/layout/AttMenu";
 
 export function AttHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--att-line)] bg-[var(--att-paper)]/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-(--att-line) bg-(--att-paper)/95 backdrop-blur">
       <AttContainer className="flex h-14 items-center justify-between gap-3 md:h-16">
         <Link
           href="/"
           aria-label="ATTLAB — home"
           className="flex shrink-0 items-center"
         >
-          <AttLogo className="h-6 md:h-7" />
+          <AttLogo className="h-4 md:h-5" />
         </Link>
 
         <div className="flex items-center gap-1 sm:gap-2">
