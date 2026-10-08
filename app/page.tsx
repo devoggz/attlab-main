@@ -13,24 +13,28 @@ import { getProjects } from "@/lib/api/projects";
 export const dynamic = "force-dynamic";
 
 /**
- * Bento rhythm for the selected-work grid. Each row is its own grid at lg,
- * and the LARGE tile is always φ × the width of a small one:
- *   row 1 → 1fr · 1.618fr · 1fr
- *   row 2 → 1fr · 1fr · 1.618fr
+ * Selected-work grid, measured from the reference layout.
+ *
+ * Two rows of three, top-aligned, each row with its own column ratio:
+ *   row 1 → 149 : 256 : 202   (square · large · wide)
+ *   row 2 → 202 : 149 : 256   (wide · square · large)
+ * Card shapes: square 1:1 · wide 16:9 · large 9:8.
  * Class names are spelled out in full so Tailwind can see them.
  */
-const bento: { size: "sm" | "lg"; span: string }[] = [
-  { size: "sm", span: "" },
-  { size: "lg", span: "col-span-2 lg:col-span-1" },
-  { size: "sm", span: "" },
-  { size: "sm", span: "" },
-  { size: "sm", span: "" },
-  { size: "lg", span: "col-span-2 lg:col-span-1" },
+type Shape = "square" | "wide" | "large";
+
+const bento: { shape: Shape; span: string }[] = [
+  { shape: "square", span: "" },
+  { shape: "large", span: "col-span-2 lg:col-span-1" },
+  { shape: "wide", span: "" },
+  { shape: "wide", span: "" },
+  { shape: "square", span: "" },
+  { shape: "large", span: "col-span-2 lg:col-span-1" },
 ];
 
 const rows = [
-  { from: 0, to: 3, cols: "lg:grid-cols-[1fr_1.618fr_1fr]" },
-  { from: 3, to: 6, cols: "lg:grid-cols-[1fr_1fr_1.618fr]" },
+  { from: 0, to: 3, cols: "lg:grid-cols-[149fr_256fr_202fr]" },
+  { from: 3, to: 6, cols: "lg:grid-cols-[202fr_149fr_256fr]" },
 ];
 
 const process = ["Think", "Make", "Produce", "Deliver"];
@@ -120,7 +124,7 @@ export default async function Home() {
       {/* Scroll animations (GSAP) — driven by the data-fx attributes below */}
       <AttScrollFx />
 
-      {/* HERO — short two-line headline, supporting copy, centered scroll cue */}
+      {/* HERO — short two-line headline, supporting copy, animated scroll cue */}
       <section className="p-3 md:p-4" aria-label="Introduction">
         <AttHeroField className="att-hero bg-transparent! text-[var(--att-black)] dark:text-[var(--att-paper)]">
           {/* `-top-*` nudges the block up without touching `transform`,
@@ -184,13 +188,20 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* Scroll cue — centered like the rest of the hero */}
-          <p
-            className="att-hero-meta att-label att-fade-up pointer-events-none relative justify-center! justify-items-center! text-center! text-[var(--att-black)]! dark:text-[var(--att-paper)]!"
+          {/* Scroll cue — centered, animated, and clickable (jumps to #work) */}
+          <div
+            className="att-hero-meta att-fade-up relative flex justify-center! justify-items-center! text-center! text-[var(--att-black)]! dark:text-[var(--att-paper)]!"
             style={{ "--d": `${supportDelay + 250}ms` } as CSSProperties}
           >
-            <span>Scroll ↓</span>
-          </p>
+            <a
+              href="#work"
+              aria-label="Scroll down to selected work"
+              className="att-scroll-cue pointer-events-auto flex flex-col items-center gap-3"
+            >
+              <span className="att-label">Scroll</span>
+              <span className="att-scroll-mouse" aria-hidden="true" />
+            </a>
+          </div>
         </AttHeroField>
       </section>
 
@@ -224,7 +235,7 @@ export default async function Home() {
             </div>
           </div>
 
-          <div className="mt-[var(--att-sp-lg)] flex flex-col gap-y-10 lg:mt-[var(--att-sp-xl)] lg:gap-y-[var(--att-sp-lg)]">
+          <div className="mt-[var(--att-sp-lg)] flex flex-col gap-y-12 lg:mt-[var(--att-sp-xl)] lg:gap-y-[var(--att-sp-lg)]">
             {rows.map((row) => {
               const slice = ordered.slice(row.from, row.to);
               if (slice.length === 0) return null;
@@ -232,7 +243,7 @@ export default async function Home() {
                 <div
                   key={row.from}
                   data-fx="stagger"
-                  className={`grid grid-cols-2 gap-x-4 gap-y-10 lg:gap-x-[var(--att-sp-md)] ${row.cols}`}
+                  className={`grid grid-flow-dense grid-cols-2 items-start gap-x-4 gap-y-10 lg:gap-x-[1.75%] ${row.cols}`}
                 >
                   {slice.map((project, j) => {
                     const slot = bento[row.from + j];
@@ -241,7 +252,7 @@ export default async function Home() {
                         <AttProjectCard
                           project={project}
                           variant="tile"
-                          size={slot.size}
+                          shape={slot.shape}
                         />
                       </div>
                     );

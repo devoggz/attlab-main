@@ -826,3 +826,72 @@ button,
     transition-duration: 0.01ms !important;
   }
 }
+/* ── Hero scroll cue ───────────────────────────────── */
+
+/* Mouse outline with a wheel dot that scrolls down inside it. */
+.att-scroll-mouse {
+  position: relative;
+  display: block;
+  width: 1.5rem;
+  height: 2.5rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+}
+
+.att-scroll-mouse::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.5rem;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--att-signal);
+  animation: att-scroll-wheel 1.7s var(--att-ease, ease) infinite;
+}
+
+/* The whole cue also bobs a few pixels so it catches the eye. */
+.att-scroll-cue {
+  animation: att-scroll-bob 2.4s ease-in-out infinite;
+}
+
+.att-scroll-cue:hover .att-scroll-mouse {
+  border-color: var(--att-signal);
+}
+
+@keyframes att-scroll-wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(1rem);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1.2rem);
+    opacity: 0;
+  }
+}
+
+@keyframes att-scroll-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att-scroll-mouse::after,
+  .att-scroll-cue {
+    animation: none;
+    opacity: 1;
+  }
+}
