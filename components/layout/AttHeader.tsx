@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttThemeToggle } from "@/components/layout/AttThemeToggle";
+import { AttButton } from "@/components/buttons/AttButton";
 import { primaryNav } from "@/components/navigation/nav-links";
 
 export function AttHeader() {
@@ -9,13 +9,24 @@ export function AttHeader() {
     <header className="sticky top-0 z-40 border-b border-[var(--att-line)] bg-[var(--att-paper)]/95 backdrop-blur">
       <AttContainer className="flex h-16 items-center justify-between">
         <Link href="/" aria-label="ATTLAB — home" className="flex items-center">
-          <Image
+          {/* Plain <img>: SVGs aren't optimised by next/image, and this avoids
+              its aspect-ratio warning. */}
+          {/* Light mode logo */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             src="/images/att-logo.svg"
             alt="ATTLAB"
-            width={110}
             height={28}
-            priority
-            className="h-7 w-auto"
+            className="block h-7 w-auto dark:hidden"
+          />
+          {/* Dark mode logo */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/att-logo-dark.svg"
+            alt=""
+            aria-hidden="true"
+            height={28}
+            className="hidden h-7 w-auto dark:block"
           />
         </Link>
 
@@ -33,15 +44,12 @@ export function AttHeader() {
 
         <div className="flex items-center gap-3">
           <AttThemeToggle />
-          <Link href="/login" className="att-label hidden sm:inline">
+          {/* <Link href="/login" className="att-label hidden sm:inline">
             Login
-          </Link>
-          <Link
-            href="/request-a-quote"
-            className="att-button att-button-primary"
-          >
-            Start a project<span className="att-arrow">→</span>
-          </Link>
+          </Link> */}
+          <AttButton href="/request-a-quote" arrow>
+            Start a project
+          </AttButton>
         </div>
       </AttContainer>
     </header>

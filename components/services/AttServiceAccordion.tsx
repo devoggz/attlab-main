@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import type { Expertise } from "@/lib/content/expertise";
 import { AttArtwork } from "@/components/visuals/AttArtwork";
 import { AttButton } from "@/components/buttons/AttButton";
@@ -14,7 +15,27 @@ import { AttButton } from "@/components/buttons/AttButton";
  *   index · title (1.618fr) · tags / copy (1fr) · toggle
  * so the artwork sits under the title and the copy under the tags.
  * The artwork itself is a 1.618 : 1 rectangle.
+ *
+ * Colour: every service owns a colour. It is set once per row as the CSS
+ * variable `--svc`, and the title, the +/− toggle and the Explore button
+ * all read from it.
  */
+const SERVICE_COLORS: Record<string, string> = {
+  branding: "#A126BF",
+  advertising: "#2B8AD8",
+  digital: "#00A892",
+  film: "#CB7738",
+  print: "#61A253",
+};
+
+const FALLBACK_COLOR = "var(--att-signal)";
+
+function colorFor(item: Expertise) {
+  const byTitle = item.title.trim().toLowerCase();
+  const byId = String(item.id).trim().toLowerCase();
+  return SERVICE_COLORS[byTitle] ?? SERVICE_COLORS[byId] ?? FALLBACK_COLOR;
+}
+
 export function AttServiceAccordion({ items }: { items: Expertise[] }) {
   const [open, setOpen] = useState<string | null>(items[0]?.id ?? null);
   const uid = useId();
@@ -52,7 +73,8 @@ export function AttServiceAccordion({ items }: { items: Expertise[] }) {
           <li
             key={item.id}
             data-open={isOpen}
-            className="att-acc-row border-t border-[var(--att-black)]/15"
+            style={{ "--svc": colorFor(item) } as CSSProperties}
+            className="att-acc-row group/row border-t border-[var(--att-black)]/15"
           >
             <h3>
               <button
@@ -65,13 +87,13 @@ export function AttServiceAccordion({ items }: { items: Expertise[] }) {
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : item.id)}
                 onKeyDown={(e) => onKeyDown(e, i)}
-                className="grid w-full cursor-pointer grid-cols-[2rem_1fr_2.618rem] items-center gap-x-4 py-[var(--att-sp-md)] text-left md:grid-cols-[3.33rem_1.618fr_1fr_2.618rem] md:gap-x-[var(--att-sp-md)] md:py-[var(--att-sp-lg)]"
+                className="group/head grid w-full cursor-pointer grid-cols-[2rem_1fr_2.618rem] items-center gap-x-4 py-[var(--att-sp-md)] text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--svc)] md:grid-cols-[3.33rem_1.618fr_1fr_2.618rem] md:gap-x-[var(--att-sp-md)] md:py-[var(--att-sp-lg)]"
               >
                 <span className="att-index">
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
-                <span className="att-acc-title att-mega att-mega-sm min-w-0">
+                <span className="att-acc-title att-mega att-mega-sm min-w-0 text-[var(--svc)]! transition-opacity duration-200 group-hover/head:opacity-80">
                   {item.title}
                 </span>
 
@@ -83,8 +105,12 @@ export function AttServiceAccordion({ items }: { items: Expertise[] }) {
                   ))}
                 </span>
 
+                {/* +/− toggle: service-colour border at rest; on hover, focus
+                    or when open it fills with the service colour. Every
+                    colour is !important so globals.css hover rules (the red
+                    signal fill) can't override it. */}
                 <span
-                  className="att-acc-toggle relative grid size-[2.618rem] place-items-center rounded-none border border-[var(--att-black)]/35"
+                  className="att-acc-toggle relative grid size-[2.618rem] place-items-center rounded-none border border-[var(--svc)]! bg-transparent! text-[var(--svc)]! transition-colors duration-300 group-hover/row:border-[var(--svc)]! group-hover/row:bg-[var(--svc)]! group-hover/row:text-white! group-focus-visible/head:bg-[var(--svc)]! group-focus-visible/head:text-white! group-data-[open=true]/row:bg-[var(--svc)]! group-data-[open=true]/row:text-white!"
                   aria-hidden="true"
                 >
                   <span className="absolute h-px w-3.5 bg-current" />
@@ -131,7 +157,7 @@ export function AttServiceAccordion({ items }: { items: Expertise[] }) {
                       href={item.href}
                       variant="secondary"
                       arrow
-                      className="self-start"
+                      className="self-start border-[var(--svc)]! text-[var(--svc)]! hover:border-[var(--svc)]! hover:bg-[var(--svc)]! hover:text-white!"
                     >
                       Explore {item.title}
                     </AttButton>

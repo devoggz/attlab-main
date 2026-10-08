@@ -538,7 +538,7 @@ button:hover .att-arrow {
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 0.98;
-  text-transform: uppercase;
+  text-transform: normal;
   font-size: clamp(var(--att-fs-3), 1.1rem + 3.4vw, var(--att-fs-6));
 }
 

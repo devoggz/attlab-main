@@ -4,7 +4,7 @@ import { AttButton } from "@/components/buttons/AttButton";
 import { AttProjectCard } from "@/components/projects/AttProjectCard";
 import { AttHeroField } from "@/components/home/AttHeroField";
 import { AttServiceAccordion } from "@/components/services/AttServiceAccordion";
-import { expertise } from "@/lib/content/expertise";
+import { expertise, type Expertise } from "@/lib/content/expertise";
 import { getProjects } from "@/lib/api/projects";
 
 // Rendered per-request since Work archive data is backend-owned (M03).
@@ -33,6 +33,46 @@ const rows = [
 
 const process = ["Think", "Make", "Produce", "Deliver"];
 
+/**
+ * Services shown on the home page.
+ * - "Print" is hidden here (still lives in `expertise` for other pages).
+ * - "Branding" is inserted directly after "Advertising".
+ * Branding borrows `tone` (artwork) and the href pattern from Advertising
+ * so it stays valid against your Expertise type.
+ */
+const isService = (s: Expertise, name: string) =>
+  s.title.trim().toLowerCase() === name;
+
+const advertising = expertise.find((s) => isService(s, "advertising"));
+const template = advertising ?? expertise[0];
+
+const branding: Expertise = {
+  id: "branding",
+  title: "Branding",
+  copy: "Identities built to be recognised and remembered — from the thinking behind the brand to every surface it appears on.",
+  tags: [
+    "Brand strategy",
+    "Naming",
+    "Logo design",
+    "Visual identity",
+    "Guidelines",
+    "Rollout",
+  ],
+  tone: template.tone,
+  href: template.href.replace(/advertising/i, "branding"),
+};
+
+const services: Expertise[] = (() => {
+  const visible = expertise.filter((s) => !isService(s, "print"));
+  const adIndex = visible.findIndex((s) => isService(s, "advertising"));
+  if (adIndex === -1) return [branding, ...visible];
+  return [
+    ...visible.slice(0, adIndex + 1),
+    branding,
+    ...visible.slice(adIndex + 1),
+  ];
+})();
+
 export default async function Home() {
   const { data: projects } = await getProjects();
 
@@ -46,23 +86,23 @@ export default async function Home() {
 
   return (
     <>
-      {/* HERO */}
+      {/* HERO — centered headline with the secondary text stacked below */}
       <section className="p-3 md:p-4" aria-label="Introduction">
-        <AttHeroField className="att-on-dark att-hero">
-          <div className="att-split pointer-events-none relative">
-            <h1 className="att-statement">
+        <AttHeroField className="att-hero bg-transparent! text-[var(--att-black)] dark:text-[var(--att-paper)]">
+          <div className="pointer-events-none relative flex flex-col items-center text-center">
+            <h1 className="att-statement mx-auto max-w-5xl! text-balance text-[var(--att-black)]! dark:text-[var(--att-paper)]!">
               We make advertising, print, digital and film for organisations
               with something worth saying
               <span className="att-dot" aria-hidden="true" />
               <span className="sr-only">.</span>
             </h1>
 
-            <div className="pointer-events-auto max-w-[26.18rem] lg:justify-self-end">
-              <p className="att-body text-[0.95rem]! text-[var(--att-paper)]/70!">
+            <div className="pointer-events-auto mt-[var(--att-sp-lg)] flex max-w-[26.18rem] flex-col items-center">
+              <p className="att-body text-[0.95rem]! text-[var(--att-black)]/70! dark:text-[var(--att-paper)]/70!">
                 An independent creative and production studio. Make it seen.
                 Make it real.
               </p>
-              <div className="mt-[var(--att-sp-md)] flex flex-wrap gap-3">
+              <div className="mt-[var(--att-sp-md)] flex flex-wrap justify-center gap-3">
                 <AttButton href="/request-a-quote" arrow>
                   Start a project
                 </AttButton>
@@ -73,7 +113,7 @@ export default async function Home() {
             </div>
           </div>
 
-          <p className="att-hero-meta att-label pointer-events-none relative">
+          <p className="att-hero-meta att-label pointer-events-none relative text-[var(--att-black)]! dark:text-[var(--att-paper)]!">
             <span>Kenya &amp; beyond</span>
             <span>Scroll ↓</span>
           </p>
@@ -193,7 +233,7 @@ export default async function Home() {
           </div>
 
           <div className="mt-[var(--att-sp-lg)] lg:mt-[var(--att-sp-xl)]">
-            <AttServiceAccordion items={expertise} />
+            <AttServiceAccordion items={services} />
           </div>
         </AttContainer>
       </AttSection>
