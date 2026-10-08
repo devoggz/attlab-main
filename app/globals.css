@@ -620,13 +620,67 @@ button:hover .att-arrow {
 }
 
 /* ---------- Work grid cards ---------- */
+/* Subtle, modern interaction. On hover / keyboard focus the card eases up
+   ~2%, the artwork inside drifts in a touch further (two speeds = depth),
+   and the other cards step back. Touch screens get a press state instead
+   of a sticky hover. Transforms live on the link, not its wrapper, so they
+   never fight the scroll-reveal animation on the wrapper. */
 
-.att-work-card .att-art {
-  transition: transform 700ms var(--att-ease-out-quint);
+.att-work-card {
+  position: relative;
+  transition:
+    transform 520ms var(--att-ease-out-quint),
+    opacity 360ms ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.att-work-card:hover .att-art {
+.att-work-card .att-art,
+.att-work-card img {
+  transition: transform 900ms var(--att-ease-out-quint);
+}
+
+@media (hover: hover) {
+  .att-work-card:hover {
+    transform: scale(1.02);
+    z-index: 2;
+  }
+
+  .att-work-card:hover .att-art,
+  .att-work-card:hover img {
+    transform: scale(1.06);
+  }
+
+  /* Step the siblings back while one card is hovered (delete to disable). */
+  #work:has(.att-work-card:hover) .att-work-card:not(:hover) {
+    opacity: 0.72;
+  }
+}
+
+.att-work-card:focus-visible {
+  transform: scale(1.02);
+  z-index: 2;
+}
+
+.att-work-card:focus-visible .att-art,
+.att-work-card:focus-visible img {
   transform: scale(1.06);
+}
+
+/* Press feedback — also the touch interaction */
+.att-work-card:active {
+  transform: scale(0.99);
+  transition-duration: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att-work-card,
+  .att-work-card:hover,
+  .att-work-card:focus-visible,
+  .att-work-card:active,
+  .att-work-card .att-art,
+  .att-work-card img {
+    transform: none !important;
+  }
 }
 
 .att-work-badge {

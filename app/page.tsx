@@ -374,7 +374,7 @@ export default async function Home() {
       </AttSection>
 
       {/* HOW WE WORK */}
-      <AttSection className="border-t border-[var(--att-line)]">
+      {/* <AttSection className="border-t border-[var(--att-line)]">
         <AttContainer>
           <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
             How we work
@@ -398,7 +398,7 @@ export default async function Home() {
             ))}
           </ol>
         </AttContainer>
-      </AttSection>
+      </AttSection> */}
 
       {/* CTA */}
       <AttSection className="att-on-dark">

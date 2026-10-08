@@ -15,7 +15,8 @@ import { AttButton } from "@/components/buttons/AttButton";
  *   cols 1–2  index ("01.") above the title
  *   col 3     first half of the tags
  *   col 4     second half of the tags
- * The open row reveals a full-width image, then the copy and the Explore
+ * The open row reveals the image in columns 3–4 (third rule → right edge,
+ * the same span as the tags above it), then the copy and the Explore
  * button aligned to column 3.
  *
  * Colour: every service owns a colour, set once per row as `--svc`.
@@ -121,10 +122,10 @@ export function AttServiceAccordion({ items }: { items: Expertise[] }) {
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : item.id)}
                 onKeyDown={(e) => onKeyDown(e, i)}
-                className="group/head grid w-full cursor-pointer grid-cols-1 items-start py-[var(--att-sp-md)] text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--svc)] md:grid-cols-4"
+                className="group/head relative grid w-full cursor-pointer grid-cols-1 items-start py-[var(--att-sp-md)] text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--svc)] md:grid-cols-4"
               >
                 {/* Index above the title */}
-                <span className="block md:col-span-2">
+                <span className="block pr-12 md:col-span-2 md:pr-0">
                   <span className="att-index block transition-colors duration-300 group-data-[open=true]/row:text-[var(--svc)]!">
                     {String(i + 1).padStart(2, "0")}.
                   </span>
@@ -139,8 +140,19 @@ export function AttServiceAccordion({ items }: { items: Expertise[] }) {
                 <span className="hidden md:block md:pl-2">
                   <TagColumn tags={colA} />
                 </span>
-                <span className="hidden md:block md:pl-2">
+                <span className="hidden md:block md:pl-2 md:pr-11">
                   <TagColumn tags={colB} />
+                </span>
+
+                {/* Expand hint — a quiet "+" at the right edge. It warms to
+                    the service colour on hover and when open, and the
+                    vertical bar collapses so it reads as "−" while open. */}
+                <span
+                  aria-hidden="true"
+                  className="absolute right-0 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full border border-[var(--att-black)]/15 text-[var(--att-black)]/50 transition-colors duration-300 group-hover/head:border-[var(--svc)] group-hover/head:text-[var(--svc)] group-data-[open=true]/row:border-[var(--svc)] group-data-[open=true]/row:text-[var(--svc)] md:size-9"
+                >
+                  <span className="absolute h-px w-3 bg-current" />
+                  <span className="absolute h-3 w-px bg-current transition-transform duration-300 group-data-[open=true]/row:scale-y-0" />
                 </span>
               </button>
             </h3>
@@ -155,15 +167,25 @@ export function AttServiceAccordion({ items }: { items: Expertise[] }) {
             >
               <div>
                 <div className="pb-[var(--att-sp-lg)] md:pb-[var(--att-sp-xl)]">
-                  {/* Full-width image; eases from a slight zoom when opened */}
-                  <div className="relative aspect-[4/3] overflow-hidden bg-[var(--att-ink)] sm:aspect-[16/9] md:aspect-[1.94]">
-                    <div className="absolute inset-0 scale-[1.07] transition-transform duration-[1400ms]! ease-[var(--att-ease)]! group-data-[open=true]/row:scale-100 motion-reduce:scale-100 motion-reduce:transition-none">
-                      <AttArtwork tone={item.tone} />
+                  {/* Image: full width on small screens; from the third rule
+                      to the right edge (columns 3–4) from md up, so it lines
+                      up with the tags above and the copy below. Height follows
+                      the width via the aspect ratio. Remove `md:pl-2` to sit
+                      flush on the rule instead of in line with the text. */}
+                  <div className="md:grid md:grid-cols-4">
+                    <div className="md:col-span-2 md:col-start-3 md:pl-2">
+                      <div className="relative aspect-[4/3] overflow-hidden bg-[var(--att-ink)] sm:aspect-[16/9] md:aspect-[1.618]">
+                        {/* Eases from a slight zoom when opened */}
+                        <div className="absolute inset-0 scale-[1.07] transition-transform duration-[1400ms]! ease-[var(--att-ease)]! group-data-[open=true]/row:scale-100 motion-reduce:scale-100 motion-reduce:transition-none">
+                          <AttArtwork tone={item.tone} />
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  {/* Copy + Explore, aligned to the third column */}
-                  <div className="mt-[var(--att-sp-md)] grid gap-[var(--att-sp-md)] md:grid-cols-4">
+                  {/* Copy + Explore, aligned to the third column. Row gap only:
+                      a column gap would push column 3 off the rule. */}
+                  <div className="mt-[var(--att-sp-md)] grid gap-y-[var(--att-sp-md)] md:grid-cols-4">
                     <div className="flex flex-col gap-[var(--att-sp-md)] md:col-span-2 md:col-start-3 md:pl-2">
                       <p className="att-body max-w-[26.18rem] text-[1.05rem]">
                         {item.copy}
