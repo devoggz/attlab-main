@@ -211,7 +211,9 @@ export default async function Home() {
             </div>
           </div>
 
-          <div className="mt-(--att-sp-lg) flex flex-col gap-y-12 lg:mt-(--att-sp-xl) lg:gap-y-(--att-sp-lg)">
+          {/* .att-work-grid wraps BOTH rows, so hovering a card in either row
+              greys out every other card in the whole grid (see globals.css). */}
+          <div className="att-work-grid mt-(--att-sp-lg) flex flex-col gap-y-12 lg:mt-(--att-sp-xl) lg:gap-y-(--att-sp-lg)">
             {rows.map((row) => {
               const slice = ordered.slice(row.from, row.to);
               if (slice.length === 0) return null;

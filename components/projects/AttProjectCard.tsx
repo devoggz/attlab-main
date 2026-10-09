@@ -85,11 +85,13 @@ export function AttProjectCard({
 /**
  * Homepage tile: a clean, full-bleed image with the caption underneath.
  *   [ image ]
- *   Title                      Year
+ *   Title (black, bold)                 Year
  *   CATEGORY
- * The artwork zooms softly inside its frame on hover / keyboard focus, and
- * the title picks up the signal colour. Timing utilities use `!` so global
- * transition rules in globals.css can't override them.
+ *
+ * Focus effect: the grid wrapper (.att-work-grid in page.tsx) greys out every
+ * OTHER card while one is hovered or keyboard-focused. The rules live in
+ * globals.css and target .att-work-media and .att-work-caption.
+ * The active card's artwork also zooms softly inside its frame.
  */
 function AttProjectTile({
   project,
@@ -105,7 +107,7 @@ function AttProjectTile({
     >
       <div
         className={cn(
-          "relative w-full overflow-hidden bg-[var(--att-ink)]",
+          "att-work-media relative w-full overflow-hidden bg-[var(--att-ink)]",
           aspect[shape],
         )}
       >
@@ -132,13 +134,13 @@ function AttProjectTile({
             />
           ) : (
             <AttArtwork tone={toneForCategory[project.category] ?? "ink"} />
-          )}{" "}
+          )}
         </div>
       </div>
 
-      <div className="mt-3 flex items-start justify-between gap-4">
+      <div className="att-work-caption mt-3 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h3 className="att-heading text-[0.9rem]! font-normal! normal-case! leading-snug! tracking-normal! transition-colors duration-300! group-hover:text-[var(--att-signal)]">
+          <h3 className="att-heading text-[0.9rem]! font-bold! normal-case! leading-snug! tracking-normal! text-(--att-black)!">
             {project.title}
           </h3>
           <p className="att-label mt-1 text-[0.65rem]! opacity-60">

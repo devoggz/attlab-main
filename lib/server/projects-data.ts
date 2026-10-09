@@ -145,11 +145,18 @@ export const gruthProject: Project = {
   client: "GRUTH",
   year: 2026, // ✎ confirm
   category: "Digital",
-  title: "GRUTH — Ground Truth Verification Platform",
+  title: "GRUTH",
   brief:
+    "Build the identity and the platform for independent, on-the-ground verification of diaspora-funded projects across Kenya.",
+  // ✎ Replace with the about-company text for GRUTH.
+  about:
     "Build the identity and the platform for independent, on-the-ground verification of diaspora-funded projects across Kenya.",
   approach:
     "A brand built on one promise — real evidence, from real people, at the real location — carried from identity through wireframes and interface design into a production platform: client dashboard, inspector portal and admin console, with payments, reports and live market prices behind it.",
+  problem:
+    "Diaspora investors often fund projects from thousands of miles away, relying on updates they cannot independently verify. Without reliable evidence from the ground, every payment carries uncertainty.",
+  solution:
+    "We positioned GRUTH around one clear promise: real evidence, verified on the ground. A cohesive brand identity and intuitive digital experience bring that promise to life, connecting clients, field inspectors and administrators through a single platform for verification requests, field reports, payments and live market prices.",
   production: [
     "Brand identity",
     "Wireframes",
@@ -158,8 +165,7 @@ export const gruthProject: Project = {
   ],
   specifications: [
     { label: "PLATFORM", value: "WEB APP" },
-    { label: "STACK", value: "NEXT.JS + GO" },
-    { label: "DATABASE", value: "POSTGRESQL" },
+    { label: "STACK", value: "TYPESCRIPT + GO" },
     { label: "COVERAGE", value: "47 COUNTIES" },
     { label: "SURFACES", value: "CLIENT / INSPECTOR / ADMIN" },
   ],
@@ -168,7 +174,7 @@ export const gruthProject: Project = {
   cover: gruth("cover.jpg", "GRUTH client dashboard on desktop and mobile"),
   galleries: {
     brand: [
-      gruth("brand/01-logo.jpg", "GRUTH primary logo", {
+      gruth("brand/01-logo.png", "GRUTH primary logo", {
         span: "full",
         ratio: "21/9",
         fit: "contain",
@@ -177,6 +183,9 @@ export const gruthProject: Project = {
       gruth("brand/02-colour.jpg", "Colour palette", { caption: "Colour" }),
       gruth("brand/03-type.jpg", "Typography", { caption: "Typography" }),
       gruth("brand/04-applications.jpg", "Brand applications", {
+        caption: "Applications",
+      }),
+      gruth("brand/05-applications.jpg", "Brand applications", {
         caption: "Applications",
       }),
     ],

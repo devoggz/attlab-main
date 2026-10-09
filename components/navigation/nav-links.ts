@@ -3,7 +3,7 @@
 // new aggregator route (§3: don't create a route unless necessary).
 export const primaryNav = [
   { label: "Work", href: "/work" },
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;

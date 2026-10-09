@@ -81,7 +81,13 @@ export type Project = {
   category: ProjectCategory;
   title: string;
   brief: string;
+  /** About the company / client. Falls back to `brief` until filled in. */
+  about?: string;
   approach: string;
+  /** The design challenge. Section is hidden until this is set. */
+  problem?: string;
+  /** The solution presented. Falls back to `approach` until filled in. */
+  solution?: string;
   production: string[];
   specifications: Spec[];
   /** Legacy text plates. Use `galleries` for real imagery. */

@@ -1078,3 +1078,37 @@ button,
       rgb(255 59 48 / calc(var(--g) * 0.6)),
     0 0 0 calc(var(--r) * 0.8em) rgb(255 59 48 / calc((1 - var(--r)) * 0.5));
 }
+/* ── Selected work: focus one, grey the rest ───────────
+   Hover-capable devices only, so touch screens never get stuck greyed.
+   Both states use the shared --att-ease curve for a slow, soft settle. */
+
+.att-work-media,
+.att-work-caption {
+  transition:
+    filter 900ms var(--att-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity 900ms var(--att-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Any card hovered or keyboard-focused → every OTHER card's image */
+  .att-work-grid:has(.att-work-card:is(:hover, :focus-visible))
+    .att-work-card:not(:is(:hover, :focus-visible))
+    .att-work-media {
+    filter: grayscale(1) contrast(0.92);
+    opacity: 0.5;
+  }
+
+  /* …and their captions step back too */
+  .att-work-grid:has(.att-work-card:is(:hover, :focus-visible))
+    .att-work-card:not(:is(:hover, :focus-visible))
+    .att-work-caption {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att-work-media,
+  .att-work-caption {
+    transition-duration: 0.01ms;
+  }
+}

@@ -88,8 +88,9 @@ export default async function ProjectDetailPage({ params }: Props) {
               className="max-w-[26.18rem] lg:justify-self-end"
             >
               <p className="att-label mb-3">{project.client}</p>
+              <p className="att-eyebrow mb-[var(--att-sp-sm)]">About</p>
               <p className="att-body text-[var(--att-black)]/70!">
-                {project.brief}
+                {project.about ?? project.brief}
               </p>
             </div>
           </div>
@@ -121,22 +122,41 @@ export default async function ProjectDetailPage({ params }: Props) {
         </AttContainer>
       </AttSection>
 
-      {/* APPROACH + SPEC */}
+      {/* PROBLEM + SOLUTION + PRODUCTION */}
       <AttSection>
         <AttContainer>
           <div className="att-split lg:items-start!">
             <div>
-              {project.approach && (
+              {project.problem && (
                 <div data-fx="text">
-                  <p className="att-eyebrow mb-[var(--att-sp-md)]">Approach</p>
+                  <p className="att-eyebrow mb-[var(--att-sp-md)]">Problem</p>
                   <p className="att-body max-w-[38rem] text-[var(--att-fs-1)]! text-[var(--att-black)]/80!">
-                    {project.approach}
+                    {project.problem}
                   </p>
                 </div>
               )}
 
+              {(project.solution ?? project.approach) && (
+                <div
+                  data-fx="text"
+                  className={
+                    project.problem ? "mt-[var(--att-sp-lg)]" : undefined
+                  }
+                >
+                  <p className="att-eyebrow mb-[var(--att-sp-md)]">Solution</p>
+                  <p className="att-body max-w-[38rem] text-[var(--att-fs-1)]! text-[var(--att-black)]/80!">
+                    {project.solution ?? project.approach}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            <div
+              data-fx="text"
+              className="max-w-[26.18rem] lg:justify-self-end lg:w-full"
+            >
               {project.production.length > 0 && (
-                <div data-fx="text" className="mt-[var(--att-sp-lg)]">
+                <>
                   <p className="att-eyebrow mb-[var(--att-sp-sm)]">
                     Production
                   </p>
@@ -150,28 +170,8 @@ export default async function ProjectDetailPage({ params }: Props) {
                       </li>
                     ))}
                   </ul>
-                </div>
+                </>
               )}
-            </div>
-
-            <div
-              data-fx="text"
-              className="max-w-[26.18rem] lg:justify-self-end lg:w-full"
-            >
-              <p className="att-eyebrow mb-[var(--att-sp-sm)]">Details</p>
-              <dl className="border-t border-[var(--att-line)]">
-                {project.specifications.map((spec) => (
-                  <div
-                    key={spec.label}
-                    className="flex items-baseline justify-between gap-6 border-b border-[var(--att-line)] py-3"
-                  >
-                    <dt className="att-label">{spec.label}</dt>
-                    <dd className="att-mono text-right uppercase">
-                      {spec.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
 
               {project.links && project.links.length > 0 && (
                 <div className="mt-[var(--att-sp-md)] flex flex-wrap gap-2">

@@ -33,10 +33,10 @@ export function AttFooter() {
                 className="hidden h-7 w-auto dark:block"
               />
             </Link>
-            <p className="att-body mt-(--att-sp-sm) text-(--att-black)/70">
+            {/* <p className="att-body mt-(--att-sp-sm) text-(--att-black)/70">
               An independent creative and production studio. Make it seen. Make
               it real.
-            </p>
+            </p> */}
           </div>
 
           <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-3">

@@ -1,68 +1,218 @@
 import type { Metadata } from "next";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
-import { AttPageHeader } from "@/components/typography/AttPageHeader";
+import { AttColumnRules } from "@/components/layout/AttColumnRules";
 import { AttButton } from "@/components/buttons/AttButton";
+import { AttScrollFx } from "@/components/motion/AttScrollFx";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "ATTLAB is an independent creative and production studio working across advertising, print, digital and film.",
+    "Attlab is an independent visual communication studio working at the intersection of strategy, design, and technology.",
 };
+
+const principles = [
+  {
+    lead: "Clarity over clutter.",
+    text: "Make the message impossible to miss.",
+  },
+  {
+    lead: "Purpose over decoration.",
+    text: "Every creative decision should earn its place.",
+  },
+  {
+    lead: "Systems over one-offs.",
+    text: "Build communication that works today and stays useful tomorrow.",
+  },
+  {
+    lead: "Execution matters.",
+    text: "A good idea is only as good as its delivery.",
+  },
+];
 
 export default function AboutPage() {
   return (
     <>
-      <AttPageHeader eyebrow="ABOUT" title="We like making things." />
+      {/* Remove this line if <AttScrollFx /> already lives in your root layout */}
+      <AttScrollFx />
 
+      {/* INTRO */}
       <AttSection>
         <AttContainer>
-          <div className="att-body max-w-2xl space-y-5 text-lg">
-            <p>Ideas are only useful when they become real.</p>
-            <p>
-              We work across advertising, print, digital and film — an
-              independent creative and production studio, not a printing
-              company, not a template agency.
+          <AttColumnRules>
+            <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
+              About Attlab
             </p>
-            <p>
-              Sometimes that&apos;s a campaign. Sometimes a publication.
-              Sometimes a documentary. The brief decides the medium, not the
-              other way round.
-            </p>
-            <p className="att-mono text-[var(--att-signal)]">
-              We think. We make. We produce. We deliver.
-            </p>
-          </div>
-        </AttContainer>
-      </AttSection>
+            <h1 data-fx="title" className="att-mega">
+              Built to
+              <br />
+              <span className="att-mega-accent">move</span>
+              <span className="att-dot" aria-hidden="true" />
+              <span className="sr-only">.</span>
+            </h1>
 
-      <AttSection className="border-t border-[var(--att-line)] bg-[var(--att-paper-dim)]">
-        <AttContainer>
-          <p className="att-eyebrow mb-4">HOW WE WORK</p>
-          <div className="flex flex-wrap gap-x-2 gap-y-2">
-            {["Think", "Make", "Produce", "Deliver"].map((step, i, arr) => (
-              <div key={step} className="flex items-center gap-2">
-                <span className="att-mono border border-[var(--att-black)] px-3 py-1.5 text-sm uppercase tracking-wide">
-                  {step}
-                </span>
-                {i < arr.length - 1 && (
-                  <span className="att-mono text-[var(--att-signal)]">→</span>
-                )}
+            <div className="mt-(--att-sp-lg) grid gap-(--att-sp-md) md:grid-cols-4 lg:mt-(--att-sp-xl)">
+              <div
+                data-fx="text"
+                className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:col-start-3 md:pl-2"
+              >
+                <p className="att-body text-[1.15rem]! leading-snug! md:text-[1.3rem]!">
+                  Attlab is an independent visual communication studio working
+                  at the intersection of strategy, design, and technology.
+                </p>
+                <p className="att-body text-(--att-black)/70">
+                  We help organisations turn complex ideas into clear
+                  communication, build brands with a distinct point of view, and
+                  create experiences that connect with the people who matter.
+                </p>
               </div>
-            ))}
-          </div>
+            </div>
+          </AttColumnRules>
         </AttContainer>
       </AttSection>
 
-      <AttSection className="border-t border-[var(--att-line)]">
+      {/* BELIEF */}
+      <AttSection className="border-t border-(--att-line)">
         <AttContainer>
-          <h2 className="att-heading max-w-xl">Have a brief?</h2>
-          <p className="att-body mt-4 max-w-md text-[var(--att-black)]/70">
-            Let&apos;s make it properly.
+          <AttColumnRules>
+            <div className="grid gap-(--att-sp-lg) md:grid-cols-4">
+              <div className="md:col-span-2">
+                <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
+                  What we believe
+                </p>
+                <h2
+                  data-fx="title"
+                  className="att-heading text-[clamp(1.6rem,3.4vw,2.9rem)]! leading-[1.08]!"
+                >
+                  How you communicate shapes how you are understood.
+                </h2>
+              </div>
+
+              <div
+                data-fx="text"
+                className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2"
+              >
+                <p className="att-body text-(--att-black)/70">
+                  Our work spans advertising, branding, print, film,
+                  photography, and digital experiences. Different disciplines,
+                  one underlying belief.
+                </p>
+                <p className="att-body text-(--att-black)/70">
+                  We approach every project with curiosity, commercial
+                  awareness, and an obsession with the details. No unnecessary
+                  complexity. No design for design’s sake. Just thoughtful work
+                  built around what needs to be said, who needs to hear it, and
+                  what needs to happen next.
+                </p>
+                <p className="att-body text-(--att-black)/70">
+                  We work as a visual communication partner, bringing the right
+                  thinking and creative capabilities together to move projects
+                  from idea to execution.
+                </p>
+              </div>
+            </div>
+          </AttColumnRules>
+        </AttContainer>
+      </AttSection>
+
+      {/* CREED */}
+      <AttSection className="border-t border-(--att-line)">
+        <AttContainer>
+          <h2 data-fx="title" className="att-mega att-mega-sm">
+            Less noise.
+            <br />
+            More meaning.
+            <br />
+            <span className="att-mega-accent">Better work.</span>
+          </h2>
+        </AttContainer>
+      </AttSection>
+
+      {/* HOW WE THINK */}
+      <AttSection className="border-t border-(--att-line)">
+        <AttContainer>
+          <h2 data-fx="title" className="att-mega">
+            How we
+            <br />
+            <span className="att-mega-accent">think</span>
+          </h2>
+
+          <ol
+            data-fx="stagger"
+            className="mt-(--att-sp-lg) grid grid-cols-1 border-t border-(--att-black)/15 sm:grid-cols-2 md:grid-cols-4 lg:mt-(--att-sp-xl)"
+          >
+            {principles.map((p, i) => (
+              <li
+                key={p.lead}
+                className="group border-b border-(--att-black)/15 py-(--att-sp-md) pr-(--att-sp-sm) md:border-b-0 md:py-(--att-sp-lg)"
+              >
+                <span className="att-index block">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="att-heading mt-(--att-sp-sm) text-[length:var(--att-fs-3)]! uppercase transition-colors duration-300 group-hover:text-(--att-signal)">
+                  {p.lead}
+                </h3>
+                <p className="att-body mt-(--att-sp-xs) max-w-[18rem] text-(--att-black)/70">
+                  {p.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </AttContainer>
+      </AttSection>
+
+      {/* WHO WE WORK WITH */}
+      <AttSection className="border-t border-(--att-line)">
+        <AttContainer>
+          <AttColumnRules>
+            <div className="grid gap-(--att-sp-lg) md:grid-cols-4">
+              <div className="md:col-span-2">
+                <h2 data-fx="title" className="att-mega">
+                  Who we
+                  <br />
+                  <span className="att-mega-accent">work with</span>
+                </h2>
+              </div>
+
+              <div
+                data-fx="text"
+                className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2"
+              >
+                <p className="att-body text-[1.05rem]!">
+                  From ambitious startups to established organisations, we
+                  partner with teams that have something worth saying and the
+                  ambition to say it well.
+                </p>
+                <p className="att-body text-(--att-black)/70">
+                  We bring strategic thinking, creative craft, and practical
+                  execution to businesses across industries, helping them show
+                  up with greater clarity, consistency, and confidence.
+                </p>
+                <div className="mt-(--att-sp-xs)">
+                  <AttButton href="/work" variant="secondary" arrow>
+                    See our work
+                  </AttButton>
+                </div>
+              </div>
+            </div>
+          </AttColumnRules>
+        </AttContainer>
+      </AttSection>
+
+      {/* CTA */}
+      <AttSection>
+        <AttContainer className="flex flex-col items-center text-center">
+          <p data-fx="text" className="att-label">
+            Attlab. Built to move.
           </p>
-          <div className="mt-6">
+          <h2 data-fx="title" className="att-mega mt-(--att-sp-md) text-center">
+            Let&apos;s
+            <span className="att-mega-accent"> Talk</span>
+            <span className="att-dot" aria-hidden="true" />
+          </h2>
+          <div data-fx="text" className="mt-(--att-sp-lg)">
             <AttButton href="/request-a-quote" arrow>
-              Send a brief
+              Start a project
             </AttButton>
           </div>
         </AttContainer>
