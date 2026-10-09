@@ -68,13 +68,13 @@ const autoSpan = (i: number): PlateSpan => RHYTHM[i % RHYTHM.length];
 
 const TABS: { id: GalleryId; label: string }[] = [
   { id: "brand", label: "Brand design" },
+  { id: "report", label: "Report design" },
   { id: "wireframes", label: "Wireframes" },
   { id: "ui", label: "UX / UI" },
   { id: "web", label: "Website" },
   { id: "photography", label: "Photography" },
   { id: "film", label: "Film" },
 ];
-
 const frame =
   "relative block w-full overflow-hidden bg-[var(--att-paper-dim)] outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]";
 

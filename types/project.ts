@@ -60,6 +60,7 @@ export type ProjectVideo = {
 /** One gallery per discipline. Only galleries with entries are shown. */
 export type ProjectGalleries = {
   brand?: ProjectImage[];
+  report?: ProjectImage[]; // ← new
   wireframes?: ProjectImage[];
   ui?: ProjectImage[];
   web?: ProjectImage[];

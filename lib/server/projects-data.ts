@@ -34,59 +34,101 @@ export const flipflopiProject: Project = {
   projectNumber: "ATT / 042", // ✎ your numbering
   client: "The Flipflopi Project",
   year: 2023, // ✎ confirm
-  category: "Branding",
+  category: "Impact",
   title: "The Flipflopi Project",
   // ✎ Replace with your own brief / approach from the Behance write-up.
   brief:
-    "Give a plastic-recycling movement from Lamu, Kenya an identity that carries its message from the shoreline to the world stage.",
+    "Tell the story of a plastic-recycling movement from Lamu, Kenya — in a report built to be read, and in photography and film made on the water.",
   approach:
-    "A visual system built from the project's own material — recycled plastic, hand-built dhows and the colours of the Swahili coast — designed to stay recognisable on a sail, a shopfront and a screen.",
-  production: ["Brand identity", "Visual system", "Brand guidelines"],
+    "One story told three ways: a report that gives the programme's impact a clear, editorial voice, photography that stays close to the people and the boats, and film that carries the movement beyond the page.",
+  production: ["Report design", "Photography", "Videography"],
   specifications: [
     { label: "LOCATION", value: "LAMU, KENYA" },
     { label: "SECTOR", value: "ENVIRONMENT" },
-    { label: "DISCIPLINE", value: "BRAND DESIGN" },
+    { label: "DELIVERABLES", value: "REPORT / PHOTO / FILM" },
   ],
   gallery: [],
   featured: true,
   cover: flipflopi("cover.jpg", "The Flipflopi dhow under sail"),
   galleries: {
-    brand: [
-      flipflopi("brand/01-logo.jpg", "Flipflopi primary logo", {
+    // 5 tiles → rows: full · half+half · wide+narrow (no gaps)
+    report: [
+      flipflopi("report/01-cover.jpg", "Report cover", {
         span: "full",
-        ratio: "21/9",
-        fit: "contain",
-        caption: "Primary mark",
+        caption: "Cover",
       }),
-      flipflopi("brand/02-colour.jpg", "Colour palette", { caption: "Colour" }),
-      flipflopi("brand/03-type.jpg", "Typography", { caption: "Typography" }),
-      flipflopi("brand/04-applications.jpg", "Brand applications", {
-        caption: "Applications",
+      flipflopi("report/02-contents.jpg", "Contents and introduction spread", {
+        span: "half",
+        caption: "Contents & introduction",
+      }),
+      flipflopi("report/03-impact-data.jpg", "Impact data spread", {
+        span: "half",
+        caption: "Impact in numbers",
+      }),
+      flipflopi("report/04-story-spread.jpg", "Photo story spread", {
+        span: "wide",
+        caption: "Photo story",
+      }),
+      flipflopi("report/05-single-page.jpg", "Single report page", {
+        span: "narrow",
+        caption: "Page detail",
       }),
     ],
 
-    // ── Uncomment a gallery when you have the files. Only galleries with
-    //    entries appear as tabs on the project page. ──────────────────────
+    // 8 tiles → the automatic rhythm fills every row exactly
+    photography: [
+      flipflopi("photography/01-dhow-under-sail.jpg", "The dhow under sail", {
+        caption: "Under sail", // ✎
+      }),
+      flipflopi("photography/02-lamu-waterfront.jpg", "Lamu waterfront", {
+        caption: "Lamu waterfront", // ✎
+      }),
+      flipflopi("photography/03-workshop.jpg", "Boat-building workshop", {
+        caption: "The workshop", // ✎
+      }),
+      flipflopi("photography/04-recycling.jpg", "Sorting recycled plastic", {
+        caption: "Sorting plastic", // ✎
+      }),
+      flipflopi("photography/05-crew.jpg", "The crew on board", {
+        caption: "The crew", // ✎
+      }),
+      flipflopi("photography/06-community.jpg", "Community on the shore", {
+        caption: "Community", // ✎
+      }),
+      flipflopi("photography/07-detail.jpg", "Detail of recycled flip-flops", {
+        caption: "Detail", // ✎
+      }),
+      flipflopi("photography/08-cleanup.jpg", "Beach clean-up", {
+        caption: "Clean-up", // ✎
+      }),
+    ],
 
-    // web: [
-    //   flipflopi("web/01-home.jpg", "Home page", { span: "full", ratio: "16/9" }),
-    //   flipflopi("web/02-mobile.jpg", "Mobile layout", { span: "half" }),
-    // ],
-
-    // photography: [
-    //   flipflopi("photography/01-lamu.jpg", "Lamu waterfront"),
-    //   flipflopi("photography/02-workshop.jpg", "Boat-building workshop"),
-    // ],
-
-    // film: [
-    //   {
-    //     title: "Plastic: A Second Life",
-    //     poster: "/images/work/the-flipflopi-project/film/01-poster.jpg",
-    //     embedUrl: "https://player.vimeo.com/video/000000000", // or src: "/videos/work/the-flipflopi-project/01-film.mp4"
-    //     duration: "02:14",
-    //     span: "full",
-    //   },
-    // ],
+    // Posters only until you add an embedUrl (Vimeo/YouTube) or src (mp4).
+    film: [
+      {
+        title: "Main film", // ✎
+        poster: "/images/work/the-flipflopi-project/film/01-main-film.jpg",
+        // embedUrl: "https://player.vimeo.com/video/000000000",
+        // src: "/videos/work/the-flipflopi-project/01-main-film.mp4",
+        duration: "02:30", // ✎
+        span: "full",
+      },
+      {
+        title: "Behind the scenes", // ✎
+        poster:
+          "/images/work/the-flipflopi-project/film/02-behind-the-scenes.jpg",
+        // embedUrl: "https://player.vimeo.com/video/000000000",
+        duration: "01:10", // ✎
+        span: "half",
+      },
+      {
+        title: "Short cut", // ✎
+        poster: "/images/work/the-flipflopi-project/film/03-short-cut.jpg",
+        // embedUrl: "https://player.vimeo.com/video/000000000",
+        duration: "00:45", // ✎
+        span: "half",
+      },
+    ],
   },
   links: [
     // {

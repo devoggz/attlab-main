@@ -6,12 +6,12 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(useGSAP);
 
 /**
- * Hero intro: ONE timeline, strictly sequenced.
+ * Hero intro: ONE timeline, sequenced with a light overlap.
  *   1. headline  words rise out of a mask, un-blurring and un-skewing,
  *                while the whole block settles from a slight zoom
  *   2. dot       pops in with a soft overshoot
  *   3. sub       fades up and sharpens          (starts after the dot lands)
- *   4. cta       buttons rise in one by one     (starts after the sub lands)
+ *   4. cta       buttons rise in one by one     (starts just as the sub settles)
  *   5. cue       scroll cue fades in last
  *
  * It finds elements by data attributes inside [data-hero-root], so the page
@@ -87,30 +87,32 @@ export function AttHeroIntro() {
           { scale: 1, opacity: 1, duration: 1, ease: "back.out(2.2)" },
           ">-0.55",
         )
-        // 3 · Sub — only after the headline has finished
+        // 3 · Sub — right after the dot lands
+        //     (was duration 1.4, offset ">+0.1")
         .to(
           sub,
           {
             y: 0,
             opacity: 1,
             filter: "blur(0px)",
-            duration: 1.4,
+            duration: 1.2,
             ease: "power3.out",
           },
-          ">+0.1",
+          ">+0.05",
         )
-        // 4 · CTA — only after the sub has finished
+        // 4 · CTA — starts just as the sub settles
+        //     (was duration 1.2, stagger 0.16, offset ">+0.05")
         .to(
           ctas,
           {
             y: 0,
             opacity: 1,
             scale: 1,
-            duration: 1.2,
-            stagger: 0.16,
+            duration: 1.05,
+            stagger: 0.13,
             ease: "power3.out",
           },
-          ">+0.05",
+          ">-0.1",
         )
         // 5 · Scroll cue — last
         .to(cue, { y: 0, opacity: 1, duration: 1, ease: "power2.out" }, ">-0.3")
