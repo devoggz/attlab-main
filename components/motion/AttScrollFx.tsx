@@ -12,34 +12,6 @@ gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 // (and visibly jump) every time that happens.
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-/**
- * Scroll motion for the whole page. Render once; it renders nothing itself.
- * It finds elements by data attribute, so the page stays a server component:
- *
- *   data-fx="title"    → lines rise out of a mask (SplitText)
- *   data-fx="text"     → soft fade-up
- *   data-fx="stagger"  → children fade up one after another
- *                        (optional data-fx-items="<selector>" picks the children)
- *
- * Section hand-offs (found by selector, no markup changes needed):
- *
- *   hero  →  #work  →  #services
- *
- * Each section is pinned in place once the user has scrolled to its end,
- * while the next section slides up over it. The one underneath scales down
- * and fades slowly into the background; the one arriving scales up from
- * slightly smaller to full size as its top corners square off. Everything is
- * scrubbed to the scrollbar, so it reverses cleanly when scrolling back up.
- *
- * Motion is subtle and plays once:
- *  - Reveals never reverse or replay, so content doesn't flicker in and out.
- *  - Small travel distances and a soft ease (power3.out).
- *  - Inline transforms are cleared once a reveal finishes.
- *  - `scroll-behavior: smooth` is paused while ScrollTrigger re-measures.
- *
- * Users who prefer reduced motion get no animation at all.
- */
-
 const EASE = "power3.out";
 
 // Reveal once when the element reaches the trigger line, never reverse.
@@ -49,11 +21,6 @@ const reveal = (el: Element, start: string) => ({
   once: true,
 });
 
-/**
- * Distance from the top of the document, from layout offsets only. Unlike
- * getBoundingClientRect this ignores transforms, so the scaled sections can't
- * skew the pin positions while they are being measured.
- */
 function docTop(el: HTMLElement) {
   let top = 0;
   let node: HTMLElement | null = el;
@@ -127,11 +94,11 @@ export function AttScrollFx() {
         if (items.length === 0) return;
 
         gsap.from(items, {
-          y: 24,
+          y: 16,
           autoAlpha: 0,
-          duration: 1.2,
+          duration: 1.3,
           ease: EASE,
-          stagger: 0.09,
+          stagger: 0.08,
           force3D: true,
           clearProps: "transform,opacity,visibility",
           scrollTrigger: reveal(el, "top 86%"),
@@ -201,7 +168,7 @@ export function AttScrollFx() {
         ).fromTo(
           under,
           { opacity: 1 },
-          { opacity: 0, ease: "power1.in", immediateRender: false },
+          { opacity: 0, ease: "power2.in", immediateRender: false },
           0,
         );
 

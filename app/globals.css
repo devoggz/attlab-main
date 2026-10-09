@@ -620,66 +620,43 @@ button:hover .att-arrow {
 }
 
 /* ---------- Work grid cards ---------- */
-/* Subtle, modern interaction. On hover / keyboard focus the card eases up
-   ~2%, the artwork inside drifts in a touch further (two speeds = depth),
-   and the other cards step back. Touch screens get a press state instead
-   of a sticky hover. Transforms live on the link, not its wrapper, so they
-   never fight the scroll-reveal animation on the wrapper. */
+/* One quiet interaction: the artwork drifts in a few percent, slowly.
+   No card lift and no sibling dimming here — the desktop-only focus effect
+   further down handles that, so the two never stack. */
 
 .att-work-card {
   position: relative;
-  transition:
-    transform 520ms var(--att-ease-out-quint),
-    opacity 360ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
 .att-work-card .att-art,
 .att-work-card img {
-  transition: transform 900ms var(--att-ease-out-quint);
+  transition: transform 1400ms var(--att-ease-out-expo);
 }
 
-@media (hover: hover) {
-  .att-work-card:hover {
-    transform: scale(1.02);
-    z-index: 2;
-  }
-
+@media (hover: hover) and (pointer: fine) {
   .att-work-card:hover .att-art,
   .att-work-card:hover img {
-    transform: scale(1.06);
+    transform: scale(1.04);
   }
-
-  /* Step the siblings back while one card is hovered (delete to disable). */
-  #work:has(.att-work-card:hover) .att-work-card:not(:hover) {
-    opacity: 0.72;
-  }
-}
-
-.att-work-card:focus-visible {
-  transform: scale(1.02);
-  z-index: 2;
 }
 
 .att-work-card:focus-visible .att-art,
 .att-work-card:focus-visible img {
-  transform: scale(1.06);
+  transform: scale(1.04);
 }
 
-/* Press feedback — also the touch interaction */
+/* Touch: a light press state instead of a sticky hover */
 .att-work-card:active {
-  transform: scale(0.99);
-  transition-duration: 160ms;
+  opacity: 0.9;
+  transition: opacity 160ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .att-work-card,
-  .att-work-card:hover,
-  .att-work-card:focus-visible,
-  .att-work-card:active,
   .att-work-card .att-art,
   .att-work-card img {
     transform: none !important;
+    transition: none;
   }
 }
 
@@ -1079,36 +1056,45 @@ button,
     0 0 0 calc(var(--r) * 0.8em) rgb(255 59 48 / calc((1 - var(--r)) * 0.5));
 }
 /* ── Selected work: focus one, grey the rest ───────────
-   Hover-capable devices only, so touch screens never get stuck greyed.
-   Both states use the shared --att-ease curve for a slow, soft settle. */
+   DESKTOP ONLY — wide screens with a real mouse. Everything, including the
+   transition itself, lives inside this query, so phones, tablets and touch
+   screens never evaluate it and keep the plain grid.
 
-.att-work-media,
-.att-work-caption {
-  transition:
-    filter 900ms var(--att-ease, cubic-bezier(0.22, 1, 0.36, 1)),
-    opacity 900ms var(--att-ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
+   Load cost: pure CSS, no JS, no extra requests. Nothing is promoted to its
+   own GPU layer at rest; `will-change` is only set while the pointer is over
+   the grid, so the fade has no effect on first paint or scrolling. */
 
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .att-work-media,
+  .att-work-caption {
+    transition:
+      filter 1000ms var(--att-ease-out-quint),
+      opacity 1000ms var(--att-ease-out-quint);
+  }
+
+  .att-work-grid:hover .att-work-media {
+    will-change: filter, opacity;
+  }
+
   /* Any card hovered or keyboard-focused → every OTHER card's image */
   .att-work-grid:has(.att-work-card:is(:hover, :focus-visible))
     .att-work-card:not(:is(:hover, :focus-visible))
     .att-work-media {
-    filter: grayscale(1) contrast(0.92);
-    opacity: 0.5;
+    filter: grayscale(1);
+    opacity: 0.55;
   }
 
   /* …and their captions step back too */
   .att-work-grid:has(.att-work-card:is(:hover, :focus-visible))
     .att-work-card:not(:is(:hover, :focus-visible))
     .att-work-caption {
-    opacity: 0.35;
+    opacity: 0.4;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .att-work-media,
   .att-work-caption {
-    transition-duration: 0.01ms;
+    transition: none;
   }
 }

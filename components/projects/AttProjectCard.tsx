@@ -93,6 +93,18 @@ export function AttProjectCard({
  * globals.css and target .att-work-media and .att-work-caption.
  * The active card's artwork also zooms softly inside its frame.
  */
+/**
+ * Homepage tile: a clean, full-bleed image with the caption underneath.
+ *   [ image ]
+ *   Title (black, bold)                 Year
+ *   CATEGORY
+ *
+ * Focus effect (desktop only): the grid wrapper (.att-work-grid in page.tsx)
+ * greys out every OTHER card while one is hovered or keyboard-focused. The
+ * rules live in globals.css and target .att-work-media and .att-work-caption.
+ * The active card's artwork also zooms softly inside its frame — that zoom is
+ * handled in CSS too, so the markup carries no motion classes.
+ */
 function AttProjectTile({
   project,
   shape,
@@ -111,14 +123,7 @@ function AttProjectTile({
           aspect[shape],
         )}
       >
-        <div
-          className={cn(
-            "absolute inset-0",
-            "transition-transform duration-[1200ms]! ease-[var(--att-ease)]!",
-            "group-hover:scale-[1.05] group-focus-visible:scale-[1.05]",
-            "motion-reduce:transition-none motion-reduce:group-hover:scale-100",
-          )}
-        >
+        <div className="absolute inset-0">
           {project.cover ? (
             <Image
               src={project.cover.src}
