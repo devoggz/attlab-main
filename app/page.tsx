@@ -8,6 +8,7 @@ import { AttScrollFx } from "@/components/motion/AttScrollFx";
 import { AttHeroIntro } from "@/components/motion/AttHeroIntro";
 import { expertise, type Expertise } from "@/lib/content/expertise";
 import { getProjects } from "@/lib/api/projects";
+import { AttHeroBuild } from "@/components/motion/AttHeroBuild"; // ← new
 
 // Rendered per-request since Work archive data is backend-owned (M03).
 export const dynamic = "force-dynamic";
@@ -100,6 +101,7 @@ export default async function Home() {
 
       <section data-hero-root className="p-3 md:p-4" aria-label="Introduction">
         <AttHeroField className="att-hero flex! h-auto! min-h-[calc(100svh-7.5rem)] flex-col! items-center! justify-center! gap-(--att-sp-md) bg-transparent! py-(--att-sp-lg) text-(--hero-fg)! md:gap-(--att-sp-lg) md:py-(--att-sp-xl)">
+          <AttHeroBuild />
           <div
             data-fx="hero"
             className="pointer-events-none relative -top-2 flex w-full flex-col items-center px-1 text-center md:-top-10 lg:-top-14"
