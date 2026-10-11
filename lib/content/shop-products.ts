@@ -2,6 +2,11 @@
  * Shop catalogue — the single source of truth for /shop and /shop/[slug].
  * Edit copy, features and images here; no page component needs to change.
  *
+ * Products with a `detail` get the editorial page and configurator. Their
+ * content and configurator schema live in ./shop-product-details.ts and are
+ * merged in below, keyed by slug. Products without one (custom-apparel and
+ * event-conference-kits) keep the original simple product page.
+ *
  * Not related to the staff pricing `Product` in types/admin.ts / seed.ts —
  * that one holds internal unit costs; this one is the public catalogue.
  *
@@ -9,10 +14,12 @@
  * /public/images/shop/<slug>/cover.jpg, currently a flat illustration.
  * To use real photography, overwrite that file (keep the name, 4:3 landscape,
  * about 1600 × 1200) and update the alt text below. No code changes needed.
+ * Products without an `image` show a flat tone until one is added.
  *
  * Prices: none are confirmed, so every product is enquiry-based.
  */
 import type { ShopProduct, ShopProductImage } from "@/types/shop";
+import { shopProductDetails } from "@/lib/content/shop-product-details";
 
 const REQUEST_A_QUOTE = "Request a quote";
 
@@ -21,15 +28,15 @@ const shopImage = (slug: string, alt: string): ShopProductImage => ({
   alt,
 });
 
-export const shopProducts: ShopProduct[] = [
+const baseProducts: ShopProduct[] = [
   {
     id: "shop-001",
     slug: "corporate-gift-sets",
-    name: "Signature Gift Box",
+    name: "Corporate Gift Sets",
     shortDescription:
       "Considered gifting for clients and leadership, boxed in packaging made for your brand.",
     description:
-      "A considered gift for the people who matter most to your business. A premium notebook, a metal pen, drinkware and desk pieces, arranged and presented in packaging made for your brand — for clients, executives and your own team.",
+      "Curated gift sets designed for client appreciation, executive gifting, employee recognition and meaningful corporate occasions. Each set brings together considered products, cohesive branding and presentation worthy of the occasion.",
     category: "Gifting",
     features: [
       "Premium notebook",
@@ -70,11 +77,11 @@ export const shopProducts: ShopProduct[] = [
   {
     id: "shop-003",
     slug: "corporate-stationery",
-    name: "Identity Stationery Suite",
+    name: "Corporate Stationery",
     shortDescription:
       "Business cards, letterheads, envelopes and folders, produced as one coordinated set.",
     description:
-      "Every first impression, produced as one coordinated set. Premium business cards, letterheads, envelopes, presentation folders and branded notepads that carry your identity consistently across every desk and every meeting.",
+      "A coordinated collection of printed business materials that brings consistency to everyday communication, client presentations and professional correspondence.",
     category: "Stationery",
     features: [
       "Premium business cards",
@@ -93,11 +100,11 @@ export const shopProducts: ShopProduct[] = [
   {
     id: "shop-004",
     slug: "employee-welcome-kits",
-    name: "The First Day Kit",
+    name: "Employee Welcome Kits",
     shortDescription:
       "A welcome that sets the tone — branded essentials, boxed for a new colleague.",
     description:
-      "The first day sets the tone. A branded onboarding kit with a notebook, pen, apparel and drinkware, introduced by a welcome card and presented in custom packaging.",
+      "Thoughtfully assembled welcome kits that introduce employees to an organisation through useful branded products and considered presentation.",
     category: "Onboarding",
     features: [
       "Notebook",
@@ -117,11 +124,11 @@ export const shopProducts: ShopProduct[] = [
   {
     id: "shop-005",
     slug: "hospitality-print-collection",
-    name: "Guest Print Collection",
+    name: "Hospitality Kit",
     shortDescription:
       "Menus, welcome cards and room directories for hotels, restaurants, cafés and lodges.",
     description:
-      "Print that shapes the guest experience, from the first welcome to the last course. Menus, guest welcome cards, room directories, table cards and branded packaging for hotels, restaurants, cafés and lodges.",
+      "Coordinated print materials for hotels, lodges, restaurants and cafés, designed to bring consistency to guest communication and the hospitality experience.",
     category: "Hospitality",
     features: [
       "Menus",
@@ -161,7 +168,46 @@ export const shopProducts: ShopProduct[] = [
     ),
     tone: "blue",
   },
+  {
+    id: "shop-007",
+    slug: "digital-business-cards",
+    name: "Digital Business Cards",
+    shortDescription:
+      "NFC and QR digital cards that make introductions easier to share, for individuals and teams.",
+    description:
+      "Digital business cards that make professional introductions easier to share, maintain and scale. Combine a supported NFC-enabled physical product with a digital profile, QR code or shareable link where available.",
+    category: "Digital",
+    features: [
+      "NFC-enabled card or accessory",
+      "QR-based digital profile",
+      "Team rollout",
+    ],
+    priceLabel: REQUEST_A_QUOTE,
+    tone: "blue",
+  },
+  {
+    id: "shop-008",
+    slug: "kenya-landscape-prints",
+    name: "Kenya Landscape Prints",
+    shortDescription:
+      "Curated Kenyan landscape photography, presented as premium panoramic prints.",
+    description:
+      "A curated collection of landscape photography from across Kenya, presented as premium panoramic prints for homes, offices, hospitality spaces and thoughtful gifts.",
+    category: "Prints",
+    features: [
+      "Panoramic prints",
+      "Framed or unframed",
+      "Collection of Kenyan landscapes",
+    ],
+    priceLabel: REQUEST_A_QUOTE,
+    tone: "green",
+  },
 ];
+
+export const shopProducts: ShopProduct[] = baseProducts.map((product) => {
+  const detail = shopProductDetails[product.slug];
+  return detail ? { ...product, detail } : product;
+});
 
 export function getShopProductBySlug(slug: string): ShopProduct | undefined {
   return shopProducts.find((p) => p.slug === slug);

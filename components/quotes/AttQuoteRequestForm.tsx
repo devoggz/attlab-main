@@ -127,12 +127,17 @@ function StepHeader({
 
 export function AttQuoteRequestForm({
   initialValues,
+  initialWhatAreWeMaking,
 }: {
   /** Optional prefill, e.g. the product a visitor enquired about from /shop. */
   initialValues?: Partial<QuoteRequestDetails>;
+  /** Optional preselected "What are we making?" option, e.g. from a Shop enquiry. */
+  initialWhatAreWeMaking?: string;
 } = {}) {
   const [step, setStep] = useState(1);
-  const [whatAreWeMaking, setWhatAreWeMaking] = useState<string>("");
+  const [whatAreWeMaking, setWhatAreWeMaking] = useState<string>(
+    initialWhatAreWeMaking ?? "",
+  );
   const [whatError, setWhatError] = useState<string | undefined>();
   const [files, setFiles] = useState<File[]>([]);
   const [submitting, setSubmitting] = useState(false);
