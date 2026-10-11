@@ -72,6 +72,53 @@ export type GalleryId = keyof ProjectGalleries;
 
 export type ProjectLink = { label: string; href: string };
 
+/**
+ * A project's story, written as chapters. Each chapter becomes an entry in
+ * the case-study sidebar; chapters with `groups` expand to show those groups
+ * as sub-items, so people can jump straight to e.g. "Typography".
+ *
+ * Every field is optional — a block renders only what it is given, in this
+ * order: heading · body · quote · metrics · facts · insights · points · tools ·
+ * images / videos · link.
+ */
+export type ProjectBlock = {
+  heading?: string;
+  /** One string per paragraph. */
+  body?: string[];
+  /** A single pull quote. */
+  quote?: string;
+  /** Large numbers with a label, e.g. 47 / 47 · Kenyan counties. */
+  metrics?: Spec[];
+  /** Small label / value rows. */
+  facts?: Spec[];
+  /** Numbered insight cards. */
+  insights?: string[];
+  /** Numbered list — steps in a flow, or decisions. */
+  points?: string[];
+  /** Tools grouped by what they do. */
+  tools?: { label: string; items: string[] }[];
+  images?: ProjectImage[];
+  videos?: ProjectVideo[];
+  /** A call-to-action link, e.g. the live site. Hidden until it has an href. */
+  link?: ProjectLink;
+};
+
+/** A sub-section of a chapter — shown as a sidebar sub-item. */
+export type ProjectGroup = ProjectBlock & {
+  /** Anchor, unique within its chapter, e.g. "primary-mark". */
+  id: string;
+  /** Sidebar sub-item and block title, e.g. "Primary mark". */
+  label: string;
+};
+
+export type ProjectChapter = ProjectBlock & {
+  /** Anchor, unique within the project, e.g. "brand". */
+  id: string;
+  /** Sidebar title, e.g. "Brand Identity". */
+  label: string;
+  groups?: ProjectGroup[];
+};
+
 export type Project = {
   id: string;
   slug: string;
@@ -96,5 +143,7 @@ export type Project = {
   /** Hero image on the project page and tile image on the home / work grids. */
   cover?: ProjectImage;
   galleries?: ProjectGalleries;
+  /** Chapter-based case study with a sidebar. Takes over from problem / solution / galleries when set. */
+  chapters?: ProjectChapter[];
   links?: ProjectLink[];
 };

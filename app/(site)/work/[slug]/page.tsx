@@ -10,6 +10,11 @@ import { AttArtwork, toneForCategory } from "@/components/visuals/AttArtwork";
 import { AttProjectGallery } from "@/components/projects/AttProjectGallery";
 import { AttProjectPlates } from "@/components/projects/AttProjectPlates";
 import { AttRelatedProjects } from "@/components/projects/AttRelatedProjects";
+import {
+  AttProjectLayout,
+  type AttProjectSection,
+} from "@/components/projects/AttProjectLayout";
+import { AttProjectChapter } from "@/components/projects/AttProjectBlock";
 import { getProject } from "@/lib/api/projects";
 
 export const dynamic = "force-dynamic";
@@ -36,6 +41,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const outlineButton =
   "att-button att-button-secondary gap-0! px-5! py-2.5! text-[0.78rem]! leading-none! md:px-6! md:py-3!";
 
+/** A text section: small label, then the copy set large. */
+function Statement({ label, text }: { label: string; text: string }) {
+  return (
+    <div>
+      <h2 data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
+        {label}
+      </h2>
+      <p
+        data-fx="text"
+        className="att-body max-w-[38rem] text-[clamp(1.2rem,2.2vw,1.7rem)]! leading-snug! text-[var(--att-black)]/85!"
+      >
+        {text}
+      </p>
+    </div>
+  );
+}
+
 export default async function ProjectDetailPage({ params }: Props) {
   const { slug } = await params;
   const result = await getProject(slug);
@@ -48,13 +70,76 @@ export default async function ProjectDetailPage({ params }: Props) {
     (g) => g && g.length > 0,
   );
 
+  const about = project.about ?? project.brief;
+  const solution = project.solution ?? project.approach;
+
+  /* Sections for the sidebar layout.
+     - Projects with `chapters` get the full case study: every chapter is a
+       sidebar entry and chapters with groups expand into sub-items.
+     - Everything else keeps the simple Problem → Solution → Gallery flow. */
+  const sections: AttProjectSection[] = [];
+
+  if (project.chapters && project.chapters.length > 0) {
+    for (const chapter of project.chapters) {
+      sections.push({
+        id: chapter.id,
+        label: chapter.label,
+        summary: chapter.heading,
+        children: chapter.groups?.map((group) => ({
+          id: `${chapter.id}-${group.id}`,
+          label: group.label,
+        })),
+        content: <AttProjectChapter chapter={chapter} />,
+      });
+    }
+  } else {
+    if (project.problem) {
+      sections.push({
+        id: "problem",
+        label: "Problem",
+        summary: project.problem,
+        content: <Statement label="Problem" text={project.problem} />,
+      });
+    }
+
+    if (solution) {
+      sections.push({
+        id: "solution",
+        label: "Solution",
+        summary: solution,
+        content: <Statement label="Solution" text={solution} />,
+      });
+    }
+
+    if (hasGalleries && galleries) {
+      sections.push({
+        id: "gallery",
+        label: "Gallery",
+        content: <AttProjectGallery galleries={galleries} />,
+      });
+    } else if (project.gallery.length > 0) {
+      sections.push({
+        id: "gallery",
+        label: "Gallery",
+        content: (
+          <>
+            <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
+              Gallery
+            </p>
+            <AttProjectPlates plates={project.gallery} />
+          </>
+        ),
+      });
+    }
+  }
+
   return (
     <>
       {/* Scroll reveals — same motion as the home page */}
       <AttScrollFx />
 
-      {/* HEADER */}
-      <AttSection className="pb-0!">
+      {/* HERO */}
+      <AttSection>
         <AttContainer>
           <div
             data-fx="text"
@@ -75,86 +160,35 @@ export default async function ProjectDetailPage({ params }: Props) {
             <p className="att-index">{project.projectNumber}</p>
           </div>
 
-          <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
-            {project.category} / {project.year}
-          </p>
-
-          <div className="att-split">
-            <h1 data-fx="title" className="att-mega">
+          {/* Centred title + meta line */}
+          <div className="mx-auto flex max-w-[64rem] flex-col items-center text-center">
+            <h1 data-fx="title" className="att-mega text-balance">
               {project.title}
             </h1>
-            <div
+            <p
               data-fx="text"
-              className="max-w-[26.18rem] lg:justify-self-end"
+              className="att-label mt-[var(--att-sp-md)] flex flex-wrap items-center justify-center gap-x-2"
             >
-              <p className="att-label mb-3">{project.client}</p>
+              <span>{project.client}</span>
+              <span aria-hidden="true" className="opacity-40">
+                •
+              </span>
+              <span>{project.category}</span>
+              <span aria-hidden="true" className="opacity-40">
+                •
+              </span>
+              <span>{project.year}</span>
+            </p>
+          </div>
+
+          {/* Two-column description: About · Production */}
+          <div className="mx-auto mt-[var(--att-sp-lg)] grid max-w-3xl gap-[var(--att-sp-lg)] text-left md:grid-cols-2 md:gap-12">
+            <div data-fx="text">
               <p className="att-eyebrow mb-[var(--att-sp-sm)]">About</p>
-              <p className="att-body text-[var(--att-black)]/70!">
-                {project.about ?? project.brief}
-              </p>
-            </div>
-          </div>
-
-          {/* COVER */}
-          <div
-            data-fx="text"
-            className="relative mt-[var(--att-sp-lg)] aspect-[4/3] w-full overflow-hidden bg-[var(--att-ink)] sm:aspect-[16/9] lg:mt-[var(--att-sp-xl)] lg:aspect-[2/1]"
-          >
-            {project.cover ? (
-              <Image
-                src={project.cover.src}
-                alt={project.cover.alt}
-                fill
-                priority
-                quality={85}
-                sizes="(min-width:1618px) 1500px, 92vw"
-                className="object-cover"
-                style={
-                  project.cover.position
-                    ? { objectPosition: project.cover.position }
-                    : undefined
-                }
-              />
-            ) : (
-              <AttArtwork tone={toneForCategory[project.category] ?? "ink"} />
-            )}
-          </div>
-        </AttContainer>
-      </AttSection>
-
-      {/* PROBLEM + SOLUTION + PRODUCTION */}
-      <AttSection>
-        <AttContainer>
-          <div className="att-split lg:items-start!">
-            <div>
-              {project.problem && (
-                <div data-fx="text">
-                  <p className="att-eyebrow mb-[var(--att-sp-md)]">Problem</p>
-                  <p className="att-body max-w-[38rem] text-[var(--att-fs-1)]! text-[var(--att-black)]/80!">
-                    {project.problem}
-                  </p>
-                </div>
-              )}
-
-              {(project.solution ?? project.approach) && (
-                <div
-                  data-fx="text"
-                  className={
-                    project.problem ? "mt-[var(--att-sp-lg)]" : undefined
-                  }
-                >
-                  <p className="att-eyebrow mb-[var(--att-sp-md)]">Solution</p>
-                  <p className="att-body max-w-[38rem] text-[var(--att-fs-1)]! text-[var(--att-black)]/80!">
-                    {project.solution ?? project.approach}
-                  </p>
-                </div>
-              )}
+              <p className="att-body text-[var(--att-black)]/70!">{about}</p>
             </div>
 
-            <div
-              data-fx="text"
-              className="max-w-[26.18rem] lg:justify-self-end lg:w-full"
-            >
+            <div data-fx="text">
               {project.production.length > 0 && (
                 <>
                   <p className="att-eyebrow mb-[var(--att-sp-sm)]">
@@ -190,28 +224,38 @@ export default async function ProjectDetailPage({ params }: Props) {
               )}
             </div>
           </div>
+
+          {/* COVER */}
+          <div
+            data-fx="text"
+            className="relative mt-[var(--att-sp-lg)] aspect-[4/3] w-full overflow-hidden bg-[var(--att-ink)] sm:aspect-[16/9] lg:mt-[var(--att-sp-xl)] lg:aspect-[2/1]"
+          >
+            {project.cover ? (
+              <Image
+                src={project.cover.src}
+                alt={project.cover.alt}
+                fill
+                priority
+                quality={85}
+                sizes="(min-width:1618px) 1500px, 92vw"
+                className="object-cover"
+                style={
+                  project.cover.position
+                    ? { objectPosition: project.cover.position }
+                    : undefined
+                }
+              />
+            ) : (
+              <AttArtwork tone={toneForCategory[project.category] ?? "ink"} />
+            )}
+          </div>
         </AttContainer>
       </AttSection>
 
-      {/* GALLERY */}
-      {hasGalleries && galleries ? (
-        <AttSection className="border-t border-[var(--att-line)]">
-          <AttContainer>
-            <AttProjectGallery galleries={galleries} />
-          </AttContainer>
-        </AttSection>
-      ) : (
-        project.gallery.length > 0 && (
-          <AttSection className="border-t border-[var(--att-line)]">
-            <AttContainer>
-              <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
-                Gallery
-              </p>
-              <AttProjectPlates plates={project.gallery} />
-            </AttContainer>
-          </AttSection>
-        )
-      )}
+      <div className="h-px bg-[var(--att-line)]" />
+
+      {/* BODY — sticky section sidebar + sections */}
+      <AttProjectLayout sections={sections} />
 
       {/* RELATED */}
       <AttSection className="border-t border-[var(--att-line)]">
