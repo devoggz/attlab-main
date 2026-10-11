@@ -120,7 +120,7 @@ function ImagePlate({
           />
         </div>
       </button>
-      <Caption text={image.caption} n={n} />
+      {image.caption && <Caption text={image.caption} n={n} />}
     </figure>
   );
 }

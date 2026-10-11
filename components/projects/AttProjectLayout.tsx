@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { cn } from "@/lib/utils/cn";
 
@@ -38,15 +44,19 @@ const pad = (n: number) => String(n).padStart(2, "0");
  */
 export function AttProjectLayout({
   sections,
+  sidebarFooter,
 }: {
   sections: AttProjectSection[];
+  /** Pinned to the bottom-left of the desktop sidebar (e.g. production details). */
+  sidebarFooter?: ReactNode;
 }) {
   const [activeId, setActiveId] = useState(sections[0]?.id ?? "");
   const frame = useRef<number | null>(null);
 
   /* Document-ordered list of every anchor: chapter, then its sub-sections. */
   const anchors = useCallback(
-    () => sections.flatMap((s) => [s.id, ...(s.children?.map((c) => c.id) ?? [])]),
+    () =>
+      sections.flatMap((s) => [s.id, ...(s.children?.map((c) => c.id) ?? [])]),
     [sections],
   );
 
@@ -87,7 +97,9 @@ export function AttProjectLayout({
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     // Anchors carry scroll-margin, so scrollIntoView lands clear of the header.
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     setActiveId(id);
@@ -163,8 +175,11 @@ export function AttProjectLayout({
         <div className="md:grid md:grid-cols-[17rem_minmax(0,1fr)] md:gap-14 lg:gap-20">
           {/* Desktop sidebar */}
           <aside className="hidden md:block">
-            <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-10 pt-(--att-sp-lg) [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <nav aria-label="Project sections" className="flex flex-col gap-1">
+            <div className="sticky top-24 flex h-[calc(100vh-7rem)] flex-col pb-4 pt-(--att-sp-sm)">
+              <nav
+                aria-label="Project sections"
+                className="flex min-h-0 flex-col gap-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
                 {sections.map((section, i) => {
                   const on = activeChapter.id === section.id;
                   const hasChildren = (section.children?.length ?? 0) > 0;
@@ -244,7 +259,7 @@ export function AttProjectLayout({
                                     onClick={() => scrollTo(child.id)}
                                     aria-current={childOn ? "true" : undefined}
                                     className={cn(
-                                      "group/sub flex w-full items-center gap-3 py-1.5 pl-[3.25rem] pr-5 text-left outline-offset-2 focus-visible:outline-2 focus-visible:outline-(--att-signal)",
+                                      "group/sub flex w-full items-center gap-3 py-1 pl-[3.25rem] pr-5 text-left outline-offset-2 focus-visible:outline-2 focus-visible:outline-(--att-signal)",
                                     )}
                                   >
                                     <span
@@ -279,6 +294,12 @@ export function AttProjectLayout({
                   );
                 })}
               </nav>
+
+              {sidebarFooter && (
+                <div className="mt-auto shrink-0 border-t border-(--att-line) pt-4">
+                  {sidebarFooter}
+                </div>
+              )}
             </div>
           </aside>
 
@@ -291,14 +312,14 @@ export function AttProjectLayout({
                   key={section.id}
                   id={section.id}
                   className={cn(
-                    "scroll-mt-[9.5rem] pb-(--att-sp-xl) pt-(--att-sp-lg) md:scroll-mt-24",
+                    "scroll-mt-[9.5rem] pb-(--att-sp-lg) pt-(--att-sp-lg) md:scroll-mt-24",
                     next && "border-b border-(--att-line)",
                   )}
                 >
                   {section.content}
 
                   {next && (
-                    <div className="mt-(--att-sp-xl) flex justify-end">
+                    <div className="mt-(--att-sp-lg) flex justify-end">
                       <button
                         type="button"
                         onClick={() => scrollTo(next.id)}

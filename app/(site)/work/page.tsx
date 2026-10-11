@@ -8,6 +8,7 @@ import { AttScrollFx } from "@/components/motion/AttScrollFx";
 import { AttProjectCard } from "@/components/projects/AttProjectCard";
 import { AttCategoryFilter } from "@/components/projects/AttCategoryFilter";
 import { getProjects } from "@/lib/api/projects";
+import { interleaveProjects } from "@/lib/utils/interleave-projects";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -19,35 +20,6 @@ export const metadata: Metadata = {
 // archive can change without a rebuild.
 export const dynamic = "force-dynamic";
 
-type Shape = "square" | "wide" | "large";
-
-/**
- * Same editorial rhythm as the home page's Selected Works grid: rows of
- * three, with the tile shapes and column widths alternating row to row.
- * The pattern repeats for as many projects as the archive holds.
- */
-const bento: { shape: Shape; span: string }[] = [
-  { shape: "square", span: "" },
-  { shape: "large", span: "col-span-2 lg:col-span-1" },
-  { shape: "wide", span: "" },
-  { shape: "wide", span: "" },
-  { shape: "square", span: "" },
-  { shape: "large", span: "col-span-2 lg:col-span-1" },
-];
-
-const rowCols = [
-  "lg:grid-cols-[149fr_256fr_202fr]",
-  "lg:grid-cols-[202fr_149fr_256fr]",
-];
-
-function chunk<T>(items: T[], size: number): T[][] {
-  const rows: T[][] = [];
-  for (let i = 0; i < items.length; i += size) {
-    rows.push(items.slice(i, i + size));
-  }
-  return rows;
-}
-
 export default async function WorkPage({
   searchParams,
 }: {
@@ -58,12 +30,13 @@ export default async function WorkPage({
   // One call for the whole archive: gives the chip counts, and filtering
   // locally keeps the same category rule as the API.
   const { data: all, categories } = await getProjects();
-  const projects = category ? all.filter((p) => p.category === category) : all;
+  // Design work and photography / film are intermixed, not grouped.
+  const projects = interleaveProjects(
+    category ? all.filter((p) => p.category === category) : all,
+  );
   const counts = Object.fromEntries(
     categories.map((c) => [c, all.filter((p) => p.category === c).length]),
   );
-
-  const rows = chunk(projects, 3);
 
   return (
     <>
@@ -133,34 +106,19 @@ export default async function WorkPage({
               </Link>
             </div>
           ) : (
-            /* .att-work-grid wraps every row, so hovering a card greys out
-               every other card in the grid (desktop only, see globals.css). */
-            <div className="att-work-grid mt-(--att-sp-lg) flex flex-col gap-y-12 lg:mt-(--att-sp-xl) lg:gap-y-(--att-sp-lg)">
-              {rows.map((row, r) => (
-                <div
-                  key={row[0].id}
-                  data-fx="stagger"
-                  className={`grid grid-flow-dense grid-cols-2 items-start gap-x-4 gap-y-10 lg:gap-x-[1.75%] ${
-                    row.length === 3
-                      ? rowCols[r % rowCols.length]
-                      : "lg:grid-cols-3"
-                  }`}
-                >
-                  {row.map((project, j) => {
-                    const slot = bento[(r * 3 + j) % bento.length];
-                    return (
-                      <div key={project.id} className={slot.span}>
-                        <AttProjectCard
-                          project={project}
-                          variant="tile"
-                          shape={slot.shape}
-                        />
-                      </div>
-                    );
-                  })}
-                </div>
-              ))}
-            </div>
+            /* One even grid: same frame for every project, tight gaps. Hovering
+               a card greys out the others (.att-work-grid, see globals.css). */
+            <div className="att-work-grid mt-(--att-sp-lg) grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:mt-(--att-sp-xl) lg:grid-cols-3 lg:gap-x-6 lg:gap-y-14">
+            {projects.map((project) => (
+              <div key={project.id} data-fx="text">
+                <AttProjectCard
+                  project={project}
+                  variant="tile"
+                  shape="standard"
+                />
+              </div>
+            ))}
+          </div>
           )}
         </AttContainer>
       </AttSection>

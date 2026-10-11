@@ -919,14 +919,14 @@ button,
 }
 
 /* Once scrolling starts the cue's square steps aside — the red square on the
-   top edge of Selected Works (.att-work-handle) takes over at the same spot. */
+   top edge of the first section after the hero (.att-work-handle) takes over at the same spot. */
 .att-scroll-cue.is-latched .att-scroll-square {
   animation: none;
   opacity: 0;
 }
 
 /* Hidden until AttScrollFx drives it (so it never shows with reduced motion
-   or without JS). Sits on the work section's top edge, centred. */
+   or without JS). Sits on the first section's top edge, centred. */
 .att-work-handle {
   position: absolute;
   left: 50%;

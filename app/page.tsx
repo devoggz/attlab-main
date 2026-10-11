@@ -8,26 +8,14 @@ import { AttScrollFx } from "@/components/motion/AttScrollFx";
 import { AttHeroIntro } from "@/components/motion/AttHeroIntro";
 import { expertise, type Expertise } from "@/lib/content/expertise";
 import { getProjects } from "@/lib/api/projects";
+import { interleaveProjects } from "@/lib/utils/interleave-projects";
 import { AttHeroBuild } from "@/components/motion/AttHeroBuild"; // ← new
 
 // Rendered per-request since Work archive data is backend-owned (M03).
 export const dynamic = "force-dynamic";
 
-type Shape = "square" | "wide" | "large";
-
-const bento: { shape: Shape; span: string }[] = [
-  { shape: "square", span: "" },
-  { shape: "large", span: "col-span-2 lg:col-span-1" },
-  { shape: "wide", span: "" },
-  { shape: "wide", span: "" },
-  { shape: "square", span: "" },
-  { shape: "large", span: "col-span-2 lg:col-span-1" },
-];
-
-const rows = [
-  { from: 0, to: 3, cols: "lg:grid-cols-[149fr_256fr_202fr]" },
-  { from: 3, to: 6, cols: "lg:grid-cols-[202fr_149fr_256fr]" },
-];
+// How many projects the homepage shows (2 rows of 3).
+const HOME_COUNT = 6;
 
 const process = ["Think", "Make", "Produce", "Deliver"];
 
@@ -79,11 +67,14 @@ export default async function Home() {
   const pool = projects.filter((p) => !isCategory(p.category, "print"));
   const rank = (p: (typeof pool)[number]) =>
     p.featured ? 0 : isCategory(p.category, "branding") ? 1 : 2;
-  const ordered = pool
-    .map((p, i) => ({ p, i }))
-    .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i) // stable
-    .map(({ p }) => p)
-    .slice(0, bento.length);
+  // Pick the top projects by rank, then intermix design with photography / film.
+  const ordered = interleaveProjects(
+    pool
+      .map((p, i) => ({ p, i }))
+      .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i) // stable
+      .map(({ p }) => p)
+      .slice(0, HOME_COUNT),
+  );
 
   const clients = Array.from(new Set(projects.map((p) => p.client)));
 
@@ -165,7 +156,7 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* Scroll cue — centered, animated, clickable (jumps to #work).
+          {/* Scroll cue — centered, animated, clickable (jumps to #services).
               Kept in normal flow so it never overlaps the buttons on small
               screens. */}
           <div
@@ -173,8 +164,8 @@ export default async function Home() {
             className="att-hero-meta relative! inset-auto! flex w-full justify-center! justify-items-center! text-center! text-(--hero-fg)!"
           >
             <a
-              href="#work"
-              aria-label="Scroll down to selected work"
+              href="#services"
+              aria-label="Scroll down to what we make"
               className="att-scroll-cue pointer-events-auto flex flex-col items-center gap-3 text-(--hero-fg)!"
             >
               <span className="att-label">EXPLORE</span>
@@ -186,68 +177,11 @@ export default async function Home() {
         </AttHeroField>
       </section>
 
-      {/* SELECTED WORK */}
-      <AttSection id="work">
+      {/* WHAT WE MAKE — first after the hero */}
+      <AttSection id="services">
         {/* The red square handle — positioned and animated by AttScrollFx so
             the hero's scroll cue appears to pull this section up. */}
-        <span data-work-handle className="att-work-handle" aria-hidden="true" />
-        <AttContainer>
-          <div className="att-split">
-            <div>
-              <h2 data-fx="title" className="att-mega">
-                Selected
-                <br />
-                <span className="att-mega-accent">Works</span>
-              </h2>
-            </div>
-            <div
-              data-fx="text"
-              className="max-w-[26.18rem] lg:justify-self-end"
-            >
-              <p className="att-body text-(--att-black)/70">
-                Print, photography and film for organisations that have
-                something worth saying.
-              </p>
-              <div className="mt-(--att-sp-md)">
-                <AttButton href="/work" arrow>
-                  View all projects
-                </AttButton>
-              </div>
-            </div>
-          </div>
-
-          {/* .att-work-grid wraps BOTH rows, so hovering a card in either row
-              greys out every other card in the whole grid (see globals.css). */}
-          <div className="att-work-grid mt-(--att-sp-lg) flex flex-col gap-y-12 lg:mt-(--att-sp-xl) lg:gap-y-(--att-sp-lg)">
-            {rows.map((row) => {
-              const slice = ordered.slice(row.from, row.to);
-              if (slice.length === 0) return null;
-              return (
-                <div
-                  key={row.from}
-                  data-fx="stagger"
-                  className={`grid grid-flow-dense grid-cols-2 items-start gap-x-4 gap-y-10 lg:gap-x-[1.75%] ${row.cols}`}
-                >
-                  {slice.map((project, j) => {
-                    const slot = bento[row.from + j];
-                    return (
-                      <div key={project.id} className={slot.span}>
-                        <AttProjectCard
-                          project={project}
-                          variant="tile"
-                          shape={slot.shape}
-                        />
-                      </div>
-                    );
-                  })}
-                </div>
-              );
-            })}
-          </div>
-        </AttContainer>
-      </AttSection>
-
-      <AttSection id="services">
+        <span data-handle className="att-work-handle" aria-hidden="true" />
         <AttContainer>
           <div className="relative">
             {/* Column rules: container edges + quarter lines. Delete this
@@ -292,6 +226,49 @@ export default async function Home() {
                 <AttServiceAccordion items={services} />
               </div>
             </div>
+          </div>
+        </AttContainer>
+      </AttSection>
+
+      {/* SELECTED WORK — follows What we make */}
+      <AttSection id="work">
+        <AttContainer>
+          <div className="att-split">
+            <div>
+              <h2 data-fx="title" className="att-mega">
+                Selected
+                <br />
+                <span className="att-mega-accent">Works</span>
+              </h2>
+            </div>
+            <div
+              data-fx="text"
+              className="max-w-[26.18rem] lg:justify-self-end"
+            >
+              <p className="att-body text-(--att-black)/70">
+                Print, photography and film for organisations that have
+                something worth saying.
+              </p>
+              <div className="mt-(--att-sp-md)">
+                <AttButton href="/work" arrow>
+                  View all projects
+                </AttButton>
+              </div>
+            </div>
+          </div>
+
+          {/* One even grid: same frame for every project, tight gaps. Hovering a
+              card greys out the others (.att-work-grid, see globals.css). */}
+          <div className="att-work-grid mt-(--att-sp-lg) grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:mt-(--att-sp-xl) lg:grid-cols-3 lg:gap-x-6 lg:gap-y-14">
+            {ordered.map((project) => (
+              <div key={project.id} data-fx="text">
+                <AttProjectCard
+                  project={project}
+                  variant="tile"
+                  shape="standard"
+                />
+              </div>
+            ))}
           </div>
         </AttContainer>
       </AttSection>

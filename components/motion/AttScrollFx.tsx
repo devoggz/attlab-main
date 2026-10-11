@@ -109,8 +109,9 @@ export function AttScrollFx() {
       const hero = document.querySelector<HTMLElement>(
         "section[aria-label='Introduction']",
       );
-      const work = document.querySelector<HTMLElement>("#work");
-      const services = document.querySelector<HTMLElement>("#services");
+      // Page order: hero → What we make (#services) → Selected work (#work).
+      const first = document.querySelector<HTMLElement>("#services");
+      const second = document.querySelector<HTMLElement>("#work");
 
       const headerH = () =>
         document.querySelector<HTMLElement>("header")?.offsetHeight ?? 0;
@@ -199,30 +200,30 @@ export function AttScrollFx() {
         opts.extend?.(tl);
       };
 
-      // Hero → Selected work. The hero is pinned from the very top.
-      if (hero && work) {
+      // Hero → What we make. The hero is pinned from the very top.
+      if (hero && first) {
         gsap.set(hero, { transformOrigin: "50% 40%", willChange: "transform" });
 
         // The red square: the hero's scroll cue hands it to the top edge of
-        // Selected Works, which then appears to be pulled up by it.
+        // What we make, which then appears to be pulled up by it.
         const cue = hero.querySelector<HTMLElement>(".att-scroll-cue");
         const track = hero.querySelector<HTMLElement>(".att-scroll-track");
-        const handle = work.querySelector<HTMLElement>("[data-work-handle]");
+        const handle = first.querySelector<HTMLElement>("[data-handle]");
 
         // Where the cue's square lands (bottom of its track), measured from the
-        // work section's top edge. Layout-based, so it ignores transforms and
+        // first section's top edge. Layout-based, so it ignores transforms and
         // is re-measured on every refresh. Divided by the start scale because
         // the section is drawn slightly smaller at the start of the hand-off.
         const handleStartY = () => {
           if (!track || !handle) return 0;
           const landing =
             docTop(track) + track.offsetHeight - handle.offsetHeight;
-          return (landing - docTop(work)) / OVERLAY.overScale;
+          return (landing - docTop(first)) / OVERLAY.overScale;
         };
 
         overlay({
           under: hero,
-          over: work,
+          over: first,
           start: () => docTop(hero) - headerH(),
           distance: () => hero.offsetHeight,
           underOrigin: "50% 40%",
@@ -267,13 +268,13 @@ export function AttScrollFx() {
         });
       }
 
-      // Selected work → What we make. Work scrolls normally, then pins once
-      // its bottom edge reaches the bottom of the screen.
-      if (work && services) {
+      // What we make → Selected work. What we make scrolls normally, then pins
+      // once its bottom edge reaches the bottom of the screen.
+      if (first && second) {
         overlay({
-          under: work,
-          over: services,
-          start: () => docTop(work) + work.offsetHeight - window.innerHeight,
+          under: first,
+          over: second,
+          start: () => docTop(first) + first.offsetHeight - window.innerHeight,
           distance: () => window.innerHeight,
           underOrigin: "50% 100%",
         });

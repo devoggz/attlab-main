@@ -181,48 +181,45 @@ export default async function ProjectDetailPage({ params }: Props) {
             </p>
           </div>
 
-          {/* Two-column description: About · Production */}
-          <div className="mx-auto mt-[var(--att-sp-lg)] grid max-w-3xl gap-[var(--att-sp-lg)] text-left md:grid-cols-2 md:gap-12">
+          {/* About · links. Production lives in the sidebar on desktop and
+              shows here on phones, where there is no sidebar. */}
+          <div className="mx-auto mt-[var(--att-sp-lg)] flex max-w-xl flex-col gap-[var(--att-sp-md)] text-left">
             <div data-fx="text">
               <p className="att-eyebrow mb-[var(--att-sp-sm)]">About</p>
               <p className="att-body text-[var(--att-black)]/70!">{about}</p>
             </div>
 
-            <div data-fx="text">
-              {project.production.length > 0 && (
-                <>
-                  <p className="att-eyebrow mb-[var(--att-sp-sm)]">
-                    Production
-                  </p>
-                  <ul className="flex flex-wrap gap-2">
-                    {project.production.map((item) => (
-                      <li
-                        key={item}
-                        className="att-mono border border-[var(--att-line)] px-3 py-1.5 text-xs uppercase tracking-wide"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-
-              {project.links && project.links.length > 0 && (
-                <div className="mt-[var(--att-sp-md)] flex flex-wrap gap-2">
-                  {project.links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={outlineButton}
+            {project.production.length > 0 && (
+              <div data-fx="text" className="md:hidden">
+                <p className="att-eyebrow mb-[var(--att-sp-sm)]">Production</p>
+                <ul className="flex flex-wrap gap-2">
+                  {project.production.map((item) => (
+                    <li
+                      key={item}
+                      className="att-mono border border-[var(--att-line)] px-3 py-1.5 text-xs uppercase tracking-wide"
                     >
-                      {link.label} ↗
-                    </a>
+                      {item}
+                    </li>
                   ))}
-                </div>
-              )}
-            </div>
+                </ul>
+              </div>
+            )}
+
+            {project.links && project.links.length > 0 && (
+              <div data-fx="text" className="flex flex-wrap gap-2">
+                {project.links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={outlineButton}
+                  >
+                    {link.label} ↗
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* COVER */}
@@ -255,7 +252,26 @@ export default async function ProjectDetailPage({ params }: Props) {
       <div className="h-px bg-[var(--att-line)]" />
 
       {/* BODY — sticky section sidebar + sections */}
-      <AttProjectLayout sections={sections} />
+      <AttProjectLayout
+        sections={sections}
+        sidebarFooter={
+          project.production.length > 0 ? (
+            <div>
+              <p className="att-eyebrow mb-3">Production</p>
+              <ul className="flex flex-wrap gap-1.5">
+                {project.production.map((item) => (
+                  <li
+                    key={item}
+                    className="att-mono border border-[var(--att-line)] px-2 py-1 text-[0.65rem] uppercase tracking-wide"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null
+        }
+      />
 
       {/* RELATED */}
       <AttSection className="border-t border-[var(--att-line)]">

@@ -1,8 +1,5 @@
 import { AttPlateGrid } from "@/components/projects/AttPlateGrid";
-import type {
-  ProjectBlock,
-  ProjectChapter,
-} from "@/types/project";
+import type { ProjectBlock, ProjectChapter } from "@/types/project";
 import { cn } from "@/lib/utils/cn";
 
 const outlineButton =
@@ -34,40 +31,56 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
     link,
   } = block;
 
-  return (
-    <div className="flex flex-col gap-[var(--att-sp-lg)]">
-      {(heading || (body && body.length > 0)) && (
-        <div className="max-w-[40rem]">
-          {heading && (
-            <p
-              data-fx="text"
-              className={cn(
-                "att-heading leading-[1.1]!",
-                isChapter
-                  ? "text-[clamp(1.6rem,3.2vw,2.7rem)]!"
-                  : "text-[clamp(1.25rem,2.2vw,1.8rem)]!",
-              )}
-            >
-              {heading}
-            </p>
-          )}
-          {body?.map((paragraph, i) => (
-            <p
-              key={i}
-              data-fx="text"
-              className={cn(
-                "att-body text-[var(--att-black)]/75!",
-                i === 0 && heading && "mt-[var(--att-sp-md)]",
-                i > 0 && "mt-[var(--att-sp-sm)]",
-                isChapter ? "text-[1.05rem]!" : "text-[1rem]!",
-              )}
-            >
-              {paragraph}
-            </p>
-          ))}
-        </div>
-      )}
+  /* Sticky intro: when a block has a short intro and a run of images, the intro
+     pins beside them on wide screens, so the reader keeps the context while the
+     images scroll past — and the intro no longer adds its own height. */
+  const mediaCount = (images?.length ?? 0) + (videos?.length ?? 0);
+  const introLength =
+    (heading?.length ?? 0) + (body?.reduce((n, p) => n + p.length, 0) ?? 0);
+  const pinned =
+    (heading || (body && body.length > 0)) &&
+    mediaCount >= 2 &&
+    introLength <= 560;
 
+  const intro = (heading || (body && body.length > 0)) && (
+    <div className={pinned ? undefined : "max-w-[40rem]"}>
+      {heading && (
+        <p
+          data-fx="text"
+          className={cn(
+            "att-heading leading-[1.1]!",
+            isChapter
+              ? "text-[clamp(1.6rem,3.2vw,2.7rem)]!"
+              : "text-[clamp(1.25rem,2.2vw,1.8rem)]!",
+            pinned &&
+              (isChapter
+                ? "min-[1400px]:text-[1.75rem]!"
+                : "min-[1400px]:text-[1.35rem]!"),
+          )}
+        >
+          {heading}
+        </p>
+      )}
+      {body?.map((paragraph, i) => (
+        <p
+          key={i}
+          data-fx="text"
+          className={cn(
+            "att-body text-[var(--att-black)]/75!",
+            i === 0 && heading && "mt-[var(--att-sp-md)]",
+            i > 0 && "mt-[var(--att-sp-sm)]",
+            isChapter ? "text-[1.05rem]!" : "text-[1rem]!",
+            pinned && "min-[1400px]:text-[0.95rem]!",
+          )}
+        >
+          {paragraph}
+        </p>
+      ))}
+    </div>
+  );
+
+  const rest = (
+    <>
       {quote && (
         <blockquote
           data-fx="text"
@@ -121,10 +134,7 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
           </p>
           <ol data-fx="stagger" className="grid gap-4 sm:grid-cols-2">
             {insights.map((text, i) => (
-              <li
-                key={i}
-                className="border border-[var(--att-line)] p-5"
-              >
+              <li key={i} className="border border-[var(--att-line)] p-5">
                 <span className="att-index block">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -189,6 +199,24 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
           </a>
         </div>
       )}
+    </>
+  );
+
+  if (!pinned) {
+    return (
+      <div className="flex flex-col gap-[var(--att-sp-lg)]">
+        {intro}
+        {rest}
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-[var(--att-sp-lg)] min-[1400px]:grid min-[1400px]:grid-cols-[16rem_minmax(0,1fr)] min-[1400px]:items-start min-[1400px]:gap-12">
+      <div className="max-w-[40rem] min-[1400px]:sticky min-[1400px]:top-28 min-[1400px]:max-w-none">
+        {intro}
+      </div>
+      <div className="flex min-w-0 flex-col gap-[var(--att-sp-lg)]">{rest}</div>
     </div>
   );
 }
@@ -211,7 +239,7 @@ export function AttProjectChapter({ chapter }: { chapter: ProjectChapter }) {
           id={`${chapter.id}-${group.id}`}
           className={cn(
             ANCHOR_OFFSET,
-            "mt-[var(--att-sp-xl)] border-t border-[var(--att-line)] pt-[var(--att-sp-lg)]",
+            "mt-[var(--att-sp-lg)] border-t border-[var(--att-line)] pt-[var(--att-sp-lg)]",
           )}
         >
           <h3 data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">

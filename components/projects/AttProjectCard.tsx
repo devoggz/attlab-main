@@ -4,7 +4,7 @@ import type { Project } from "@/types/project";
 import { cn } from "@/lib/utils/cn";
 import { AttArtwork, toneForCategory } from "@/components/visuals/AttArtwork";
 
-type Shape = "square" | "wide" | "large";
+type Shape = "square" | "wide" | "large" | "standard";
 
 type Props = {
   project: Project;
@@ -15,7 +15,7 @@ type Props = {
    * "tile" — image-led card for the homepage bento grid.
    */
   variant?: "row" | "tile";
-  /** Tile only. Image shape: square 1:1 · wide 16:9 · large 9:8. */
+  /** Tile only. Image shape: square 1:1 · wide 16:9 · large 9:8 · standard 4:3. */
   shape?: Shape;
   /** Tile only. Legacy: "lg" maps to the large shape, "sm" to square. */
   size?: "sm" | "lg";
@@ -25,6 +25,7 @@ const aspect: Record<Shape, string> = {
   square: "aspect-square",
   wide: "aspect-[16/9]",
   large: "aspect-[9/8]",
+  standard: "aspect-[4/3]",
 };
 
 export function AttProjectCard({
