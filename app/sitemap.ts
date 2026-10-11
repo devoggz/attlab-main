@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/lib/server/projects-data";
+import { shopProducts } from "@/lib/content/shop-products";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://attlab.studio";
@@ -9,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/visual-lab",
     "/impact",
     "/work",
+    "/shop",
     "/about",
     "/contact",
     "/request-a-quote",
@@ -16,6 +18,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const work = projects.map((p) => ({
     url: `${base}/work/${p.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const shop = shopProducts.map((p) => ({
+    url: `${base}/shop/${p.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.6,
@@ -30,5 +39,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1 : 0.7,
   }));
 
-  return [...pages, ...work];
+  return [...pages, ...work, ...shop];
 }

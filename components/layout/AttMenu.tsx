@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttButton } from "@/components/buttons/AttButton";
 import { primaryNav } from "@/components/navigation/nav-links";
+import { ChevronRightCircleIcon } from "lucide-react";
 
 export function AttMenu() {
   const pathname = usePathname();
@@ -85,11 +86,12 @@ export function AttMenu() {
                     href={item.href}
                     className="group flex items-baseline justify-between gap-4 py-3 text-(--att-black) transition-colors duration-200 hover:text-(--att-signal) md:py-4"
                   >
-                    <span className="text-[clamp(1.618rem,4vw,2.618rem)] leading-tight tracking-[-0.02em]">
+                    <span className="text-[clamp(1.618rem,4vw,2.618rem)] font-bold leading-tight tracking-[-0.02em]">
                       {item.label}
                     </span>
                     <span className="att-label text-(--att-grey)">
-                      {String(i + 1).padStart(2, "0")}
+                      <ChevronRightCircleIcon />
+                      {/* {String(i + 1).padStart(2, "0")} */}
                     </span>
                   </Link>
                 </li>

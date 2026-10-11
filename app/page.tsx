@@ -178,7 +178,9 @@ export default async function Home() {
               className="att-scroll-cue pointer-events-auto flex flex-col items-center gap-3 text-(--hero-fg)!"
             >
               <span className="att-label">EXPLORE</span>
-              <span className="att-scroll-mouse" aria-hidden="true" />
+              <span className="att-scroll-track" aria-hidden="true">
+                <span className="att-scroll-square" />
+              </span>
             </a>
           </div>
         </AttHeroField>
@@ -186,6 +188,9 @@ export default async function Home() {
 
       {/* SELECTED WORK */}
       <AttSection id="work">
+        {/* The red square handle — positioned and animated by AttScrollFx so
+            the hero's scroll cue appears to pull this section up. */}
+        <span data-work-handle className="att-work-handle" aria-hidden="true" />
         <AttContainer>
           <div className="att-split">
             <div>
@@ -352,20 +357,89 @@ export default async function Home() {
         </section>
       )} */}
 
-      {/* CTA — centered and light: small line, big two-tone headline, button.
-          Same data-fx animations as the sections above. */}
-      <AttSection>
-        <AttContainer className="flex flex-col items-center text-center">
-          <h2 data-fx="title" className="att-mega mt-(--att-sp-md) text-center">
-            Let&apos;s
-            <span className="att-mega-accent"> {""}Talk</span>
-            <span className="att-dot" aria-hidden="true" />
-          </h2>
-          <div data-fx="text" className="mt-(--att-sp-lg)">
-            <AttButton href="/request-a-quote" arrow>
-              Send a brief
-            </AttButton>
+      {/* CTA — golden split (same 61.8 : 38.2 as the hero): headline, line and
+          actions on the left, studio details on the right, and the four-step
+          process underneath. Same data-fx animations as the sections above. */}
+      <AttSection className="border-t border-[var(--att-line)]">
+        <AttContainer>
+          <div className="att-split lg:items-start!">
+            <div>
+              <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
+                Start a project
+              </p>
+              <h2 data-fx="title" className="att-mega">
+                Let&apos;s
+                <span className="att-mega-accent"> Talk</span>
+                <span className="att-dot" aria-hidden="true" />
+              </h2>
+              <p
+                data-fx="text"
+                className="att-body mt-[var(--att-sp-md)] max-w-md text-[var(--att-fs-1)]! text-[var(--att-black)]/70!"
+              >
+                Send it over. We&apos;ll figure out the production.
+              </p>
+              <div
+                data-fx="text"
+                className="mt-[var(--att-sp-lg)] flex flex-wrap gap-3"
+              >
+                <AttButton href="/request-a-quote" arrow>
+                  Send a brief
+                </AttButton>
+                <AttButton href="/contact" variant="secondary">
+                  Contact
+                </AttButton>
+              </div>
+            </div>
+
+            <dl
+              data-fx="stagger"
+              className="w-full max-w-[26.18rem] divide-y divide-[var(--att-line)] border-y border-[var(--att-line)] lg:justify-self-end"
+            >
+              <div className="flex items-baseline justify-between gap-6 py-3">
+                <dt className="att-label">Base</dt>
+                <dd className="att-mono text-xs uppercase tracking-wide">
+                  Nairobi, Kenya
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-6 py-3">
+                <dt className="att-label">Email</dt>
+                <dd className="att-mono text-xs uppercase tracking-wide">
+                  <a
+                    href="mailto:hello@attlab.studio"
+                    className="transition-colors hover:text-[var(--att-signal)]"
+                  >
+                    hello@attlab.studio
+                  </a>
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-6 py-3">
+                <dt className="att-label">Hours</dt>
+                <dd className="att-mono text-xs uppercase tracking-wide">
+                  Mon–Fri, 08:00–18:00 EAT
+                </dd>
+              </div>
+            </dl>
           </div>
+
+          <ol
+            data-fx="stagger"
+            aria-label="How we work"
+            className="mt-[var(--att-sp-xl)] grid grid-cols-2 border-t border-[var(--att-black)]/15 md:grid-cols-4"
+          >
+            {process.map((step, i) => (
+              <li
+                key={step}
+                className="group border-b border-[var(--att-black)]/15 py-[var(--att-sp-md)] pr-[var(--att-sp-sm)] md:border-b-0"
+              >
+                <span className="att-index block">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="att-heading mt-[var(--att-sp-sm)] block text-[var(--att-fs-3)]! uppercase transition-colors duration-200 group-hover:text-[var(--att-signal)]">
+                  {step}
+                </span>
+              </li>
+            ))}
+          </ol>
         </AttContainer>
       </AttSection>
     </>

@@ -126,6 +126,10 @@ export function AttScrollFx() {
         start: () => number;
         distance: () => number;
         underOrigin: string;
+        /** Called with the hand-off's scroll progress (0 → 1). */
+        onProgress?: (progress: number) => void;
+        /** Add extra tweens to the same scrubbed timeline (0 → 1). */
+        extend?: (tl: gsap.core.Timeline) => void;
       }) => {
         const { under, over, start, distance, underOrigin } = opts;
 
@@ -148,6 +152,9 @@ export function AttScrollFx() {
             anticipatePin: 1,
             scrub: OVERLAY.scrub,
             invalidateOnRefresh: true,
+            onUpdate: opts.onProgress
+              ? (self) => opts.onProgress?.(self.progress)
+              : undefined,
           },
         });
 
@@ -188,17 +195,75 @@ export function AttScrollFx() {
           },
           0,
         );
+
+        opts.extend?.(tl);
       };
 
       // Hero → Selected work. The hero is pinned from the very top.
       if (hero && work) {
         gsap.set(hero, { transformOrigin: "50% 40%", willChange: "transform" });
+
+        // The red square: the hero's scroll cue hands it to the top edge of
+        // Selected Works, which then appears to be pulled up by it.
+        const cue = hero.querySelector<HTMLElement>(".att-scroll-cue");
+        const track = hero.querySelector<HTMLElement>(".att-scroll-track");
+        const handle = work.querySelector<HTMLElement>("[data-work-handle]");
+
+        // Where the cue's square lands (bottom of its track), measured from the
+        // work section's top edge. Layout-based, so it ignores transforms and
+        // is re-measured on every refresh. Divided by the start scale because
+        // the section is drawn slightly smaller at the start of the hand-off.
+        const handleStartY = () => {
+          if (!track || !handle) return 0;
+          const landing =
+            docTop(track) + track.offsetHeight - handle.offsetHeight;
+          return (landing - docTop(work)) / OVERLAY.overScale;
+        };
+
         overlay({
           under: hero,
           over: work,
           start: () => docTop(hero) - headerH(),
           distance: () => hero.offsetHeight,
           underOrigin: "50% 40%",
+          // The moment scrolling begins, the cue's own square steps aside
+          // (CSS: .is-latched) and the handle takes over at the same spot.
+          onProgress: (p) => cue?.classList.toggle("is-latched", p > 0.002),
+          extend:
+            handle && track
+              ? (tl) => {
+                  // Lands and latches on: quick, small pop.
+                  tl.fromTo(
+                    handle,
+                    { opacity: 0, scale: 0.3 },
+                    {
+                      opacity: 1,
+                      scale: 1,
+                      duration: 0.06,
+                      ease: "power2.out",
+                    },
+                    0,
+                  )
+                    // Rides up with the edge, settling onto it as it pulls.
+                    .fromTo(
+                      handle,
+                      { y: handleStartY },
+                      { y: -4, duration: 0.7, ease: "power2.inOut" },
+                      0,
+                    )
+                    // Releases as the section docks under the header.
+                    .to(
+                      handle,
+                      {
+                        opacity: 0,
+                        scale: 0,
+                        duration: 0.14,
+                        ease: "power2.in",
+                      },
+                      0.84,
+                    );
+                }
+              : undefined,
         });
       }
 
@@ -215,7 +280,10 @@ export function AttScrollFx() {
       }
     });
 
-    return () => mm.revert();
+    return () => {
+      mm.revert();
+      document.querySelector(".att-scroll-cue")?.classList.remove("is-latched");
+    };
   }, []);
 
   // `html { scroll-behavior: smooth }` makes ScrollTrigger's own scroll

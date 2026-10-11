@@ -859,69 +859,89 @@ button,
 }
 /* ── Hero scroll cue ───────────────────────────────── */
 
-/* Mouse outline with a wheel dot that scrolls down inside it. */
-.att-scroll-mouse {
+/* The ATTLAB red square travelling down a fine track — the brand's square
+   full-stop as a "keep scrolling" cue. Transform + opacity only, so it stays
+   on the compositor and costs nothing on load. */
+.att-scroll-track {
+  --cue-square: 0.5rem;
+  --cue-track: 3rem;
   position: relative;
   display: block;
-  width: 1.5rem;
-  height: 2.5rem;
-  border: 1.5px solid currentColor;
-  border-radius: 999px;
+  width: var(--cue-square);
+  height: var(--cue-track);
 }
 
-.att-scroll-mouse::after {
+/* The track itself: a hairline that follows the text colour (light or dark). */
+.att-scroll-track::before {
   content: "";
   position: absolute;
   left: 50%;
-  top: 0.5rem;
-  width: 4px;
-  height: 4px;
-  margin-left: -2px;
-  border-radius: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: color-mix(in srgb, currentColor 26%, transparent);
+  transition: background-color var(--att-dur, 300ms) ease;
+}
+
+.att-scroll-square {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cue-square);
+  height: var(--cue-square);
   background: var(--att-signal);
-  animation: att-scroll-wheel 1.7s var(--att-ease, ease) infinite;
+  opacity: 0;
+  animation: att-scroll-square 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
-/* The whole cue also bobs a few pixels so it catches the eye. */
-.att-scroll-cue {
-  animation: att-scroll-bob 2.4s ease-in-out infinite;
+.att-scroll-cue:hover .att-scroll-track::before,
+.att-scroll-cue:focus-visible .att-scroll-track::before {
+  background: color-mix(in srgb, var(--att-signal) 70%, transparent);
 }
 
-.att-scroll-cue:hover .att-scroll-mouse {
-  border-color: var(--att-signal);
-}
-
-@keyframes att-scroll-wheel {
+@keyframes att-scroll-square {
   0% {
     transform: translateY(0);
     opacity: 0;
   }
-  25% {
+  18% {
     opacity: 1;
   }
-  75% {
-    transform: translateY(1rem);
+  72% {
+    transform: translateY(calc(var(--cue-track) - var(--cue-square)));
     opacity: 1;
   }
   100% {
-    transform: translateY(1.2rem);
+    transform: translateY(calc(var(--cue-track) - var(--cue-square)));
     opacity: 0;
   }
 }
 
-@keyframes att-scroll-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(6px);
-  }
+/* Once scrolling starts the cue's square steps aside — the red square on the
+   top edge of Selected Works (.att-work-handle) takes over at the same spot. */
+.att-scroll-cue.is-latched .att-scroll-square {
+  animation: none;
+  opacity: 0;
+}
+
+/* Hidden until AttScrollFx drives it (so it never shows with reduced motion
+   or without JS). Sits on the work section's top edge, centred. */
+.att-work-handle {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 3;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: -0.25rem;
+  background: var(--att-signal);
+  opacity: 0;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .att-scroll-mouse::after,
-  .att-scroll-cue {
+  .att-scroll-square {
     animation: none;
     opacity: 1;
   }

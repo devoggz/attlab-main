@@ -125,7 +125,12 @@ function StepHeader({
   );
 }
 
-export function AttQuoteRequestForm() {
+export function AttQuoteRequestForm({
+  initialValues,
+}: {
+  /** Optional prefill, e.g. the product a visitor enquired about from /shop. */
+  initialValues?: Partial<QuoteRequestDetails>;
+} = {}) {
   const [step, setStep] = useState(1);
   const [whatAreWeMaking, setWhatAreWeMaking] = useState<string>("");
   const [whatError, setWhatError] = useState<string | undefined>();
@@ -148,6 +153,7 @@ export function AttQuoteRequestForm() {
   } = useForm<QuoteRequestDetails>({
     resolver: zodResolver(quoteRequestDetailsSchema),
     mode: "onBlur",
+    defaultValues: initialValues,
   });
 
   // On step change: bring the panel into view and move focus to its heading
