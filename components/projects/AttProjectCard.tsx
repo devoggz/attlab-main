@@ -4,7 +4,7 @@ import type { Project } from "@/types/project";
 import { cn } from "@/lib/utils/cn";
 import { AttArtwork, toneForCategory } from "@/components/visuals/AttArtwork";
 
-type Shape = "square" | "wide" | "large" | "standard";
+type Shape = "square" | "wide" | "large" | "standard" | "fill";
 
 type Props = {
   project: Project;
@@ -26,6 +26,8 @@ const aspect: Record<Shape, string> = {
   wide: "aspect-[16/9]",
   large: "aspect-[9/8]",
   standard: "aspect-[4/3]",
+  // Bento: 4:3 on phones / tablets; from `lg` it stretches to fill its grid cell.
+  fill: "aspect-[4/3] lg:aspect-auto lg:min-h-0 lg:flex-1",
 };
 
 export function AttProjectCard({
@@ -116,7 +118,10 @@ function AttProjectTile({
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="att-work-card group block outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]"
+      className={cn(
+        "att-work-card group block outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]",
+        shape === "fill" && "lg:flex lg:h-full lg:flex-col",
+      )}
     >
       <div
         className={cn(
@@ -130,7 +135,7 @@ function AttProjectTile({
               src={project.cover.src}
               alt={project.cover.alt}
               fill
-              sizes="(min-width:1024px) 40vw, 50vw"
+              sizes="(min-width:1024px) 40vw, (min-width:640px) 50vw, 100vw"
               className="object-cover"
               style={
                 project.cover.position

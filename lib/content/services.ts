@@ -51,7 +51,13 @@ export const printLabGroups: ServiceGroup[] = [
   {
     id: "branded-materials",
     title: "Branded materials",
-    items: ["Packaging", "Labels", "Stickers", "Promotional materials", "Merchandise"],
+    items: [
+      "Packaging",
+      "Labels",
+      "Stickers",
+      "Promotional materials",
+      "Merchandise",
+    ],
   },
 ];
 
@@ -67,25 +73,49 @@ export const visualLabGroups: VisualLabGroup[] = [
     id: "people",
     title: "People",
     description: "The faces behind the organisation.",
-    items: ["Executive portraits", "Team photography", "Organisational photography", "Professional headshots"],
+    items: [
+      "Executive portraits",
+      "Team photography",
+      "Organisational photography",
+      "Professional headshots",
+    ],
   },
   {
     id: "places",
     title: "Places",
     description: "The rooms where the work happens.",
-    items: ["Conferences", "Workshops", "Launches", "Corporate events", "Organisational environments"],
+    items: [
+      "Conferences",
+      "Workshops",
+      "Launches",
+      "Corporate events",
+      "Organisational environments",
+    ],
   },
   {
     id: "stories",
     title: "Stories",
     description: "The evidence behind the impact.",
-    items: ["Documentary photography", "Interviews", "Beneficiary stories", "Impact stories", "Field documentation"],
+    items: [
+      "Documentary photography",
+      "Interviews",
+      "Beneficiary stories",
+      "Impact stories",
+      "Field documentation",
+    ],
   },
   {
     id: "content",
     title: "Content",
     description: "Made for screens, built to travel.",
-    items: ["Corporate films", "Campaign photography", "Social content", "Product photography", "Short-form video", "Documentary video"],
+    items: [
+      "Corporate films",
+      "Campaign photography",
+      "Social content",
+      "Product photography",
+      "Short-form video",
+      "Documentary video",
+    ],
   },
 ];
 
@@ -128,14 +158,20 @@ export const capabilities: Capability[] = [
   },
   {
     id: "digital",
-    title: "Digital",
+    title: "Digital Media",
     copy: "Campaign content and social work built for how people actually scroll.",
     href: "/visual-lab",
   },
+  // {
+  //   id: "film",
+  //   title: "Film",
+  //   copy: "Documentary, corporate film, event coverage — stories people remember.",
+  //   href: "/visual-lab",
+  // },
   {
-    id: "film",
-    title: "Film",
-    copy: "Documentary, corporate film, event coverage — stories people remember.",
-    href: "/visual-lab",
+    id: "digital-operations",
+    title: "Automated Systems",
+    copy: "We connect the tools, workflows and digital experiences behind a business, reducing repetitive work and helping teams operate with greater clarity. Better systems. Less friction.",
+    href: "/services/digital-operations",
   },
 ];

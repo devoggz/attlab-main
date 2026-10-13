@@ -44,6 +44,16 @@ const extras: Record<string, { tags: string[]; tone: ArtTone }> = {
       "Short-form video",
     ],
   },
+  "digital-operations": {
+    tone: "ink",
+    tags: [
+      "AI & Workflow Automation",
+      "CRM & Client Operations",
+      "Systems Integration",
+      "Internal Tools & Dashboards",
+      "Ongoing Systems Support",
+    ],
+  },
   film: {
     tone: "purple",
     tags: [

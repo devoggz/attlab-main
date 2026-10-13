@@ -6,7 +6,7 @@ import { AttMenu } from "@/components/layout/AttMenu";
 
 export function AttHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-(--att-line) bg-(--att-paper)/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-(--att-line) bg-(--att-paper)">
       <AttContainer className="flex h-14 items-center justify-between gap-3 md:h-16">
         <Link
           href="/"

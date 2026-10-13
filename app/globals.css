@@ -1016,7 +1016,6 @@ button,
 
 .att-hw-i {
   display: inline-block;
-  will-change: transform, filter;
 }
 /* =========================================================
    PROJECT PAGES — gallery tiles + lightbox
@@ -1075,7 +1074,7 @@ button,
       rgb(255 59 48 / calc(var(--g) * 0.6)),
     0 0 0 calc(var(--r) * 0.8em) rgb(255 59 48 / calc((1 - var(--r)) * 0.5));
 }
-/* ── Selected work: focus one, grey the rest ───────────
+/* ── Selected work: focus one, soften the rest ───────────
    DESKTOP ONLY — wide screens with a real mouse. Everything, including the
    transition itself, lives inside this query, so phones, tablets and touch
    screens never evaluate it and keep the plain grid.
@@ -1087,20 +1086,17 @@ button,
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .att-work-media,
   .att-work-caption {
-    transition:
-      filter 1000ms var(--att-ease-out-quint),
-      opacity 1000ms var(--att-ease-out-quint);
+    transition: opacity 1000ms var(--att-ease-out-quint);
   }
 
   .att-work-grid:hover .att-work-media {
-    will-change: filter, opacity;
+    will-change: opacity;
   }
 
   /* Any card hovered or keyboard-focused → every OTHER card's image */
   .att-work-grid:has(.att-work-card:is(:hover, :focus-visible))
     .att-work-card:not(:is(:hover, :focus-visible))
     .att-work-media {
-    filter: grayscale(1);
     opacity: 0.55;
   }
 

@@ -2,6 +2,7 @@ import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
 import { AttButton } from "@/components/buttons/AttButton";
 import { AttProjectCard } from "@/components/projects/AttProjectCard";
+import { bentoSlot } from "@/lib/utils/bento";
 import { AttHeroField } from "@/components/home/AttHeroField";
 import { AttServiceAccordion } from "@/components/services/AttServiceAccordion";
 import { AttScrollFx } from "@/components/motion/AttScrollFx";
@@ -9,7 +10,6 @@ import { AttHeroIntro } from "@/components/motion/AttHeroIntro";
 import { expertise, type Expertise } from "@/lib/content/expertise";
 import { getProjects } from "@/lib/api/projects";
 import { interleaveProjects } from "@/lib/utils/interleave-projects";
-import { AttHeroBuild } from "@/components/motion/AttHeroBuild"; // ← new
 
 // Rendered per-request since Work archive data is backend-owned (M03).
 export const dynamic = "force-dynamic";
@@ -92,7 +92,6 @@ export default async function Home() {
 
       <section data-hero-root className="p-3 md:p-4" aria-label="Introduction">
         <AttHeroField className="att-hero flex! h-auto! min-h-[calc(100svh-7.5rem)] flex-col! items-center! justify-center! gap-(--att-sp-md) bg-transparent! py-(--att-sp-lg) text-(--hero-fg)! md:gap-(--att-sp-lg) md:py-(--att-sp-xl)">
-          <AttHeroBuild />
           <div
             data-fx="hero"
             className="pointer-events-none relative -top-2 flex w-full flex-col items-center px-1 text-center md:-top-10 lg:-top-14"
@@ -179,15 +178,13 @@ export default async function Home() {
 
       {/* WHAT WE MAKE — first after the hero */}
       <AttSection id="services">
-        {/* The red square handle — positioned and animated by AttScrollFx so
-            the hero's scroll cue appears to pull this section up. */}
-        <span data-handle className="att-work-handle" aria-hidden="true" />
         <AttContainer>
           <div className="relative">
             {/* Column rules: container edges + quarter lines. Delete this
                 block to drop them. Content sits above (z-10). */}
             <div
               aria-hidden="true"
+              data-fx="rules"
               className="pointer-events-none absolute inset-0 z-0 grid grid-cols-2 border-r border-(--att-black)/8 md:grid-cols-4"
             >
               <span className="border-l border-(--att-black)/8" />
@@ -257,15 +254,19 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* One even grid: same frame for every project, tight gaps. Hovering a
-              card greys out the others (.att-work-grid, see globals.css). */}
-          <div className="att-work-grid mt-(--att-sp-lg) grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:mt-(--att-sp-xl) lg:grid-cols-3 lg:gap-x-6 lg:gap-y-14">
-            {ordered.map((project) => (
-              <div key={project.id} data-fx="text">
+          {/* Bento grid: tiles of different sizes that interlock with no gaps. Hovering a
+              card softly fades the others (.att-work-grid, see globals.css). */}
+          <div className="att-work-grid mt-(--att-sp-lg) grid grid-flow-dense grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:mt-(--att-sp-xl) lg:auto-rows-[clamp(13rem,19vw,20rem)] lg:grid-cols-12 lg:gap-6">
+            {ordered.map((project, i) => (
+              <div
+                key={project.id}
+                data-fx="text"
+                className={`min-w-0 sm:max-lg:[&:nth-child(odd):last-child]:col-span-2 ${bentoSlot(i, ordered.length)}`}
+              >
                 <AttProjectCard
                   project={project}
                   variant="tile"
-                  shape="standard"
+                  shape="fill"
                 />
               </div>
             ))}

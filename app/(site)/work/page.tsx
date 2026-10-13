@@ -6,6 +6,7 @@ import { AttColumnRules } from "@/components/layout/AttColumnRules";
 import { AttButton } from "@/components/buttons/AttButton";
 import { AttScrollFx } from "@/components/motion/AttScrollFx";
 import { AttProjectCard } from "@/components/projects/AttProjectCard";
+import { bentoSlot } from "@/lib/utils/bento";
 import { AttCategoryFilter } from "@/components/projects/AttCategoryFilter";
 import { getProjects } from "@/lib/api/projects";
 import { interleaveProjects } from "@/lib/utils/interleave-projects";
@@ -106,15 +107,19 @@ export default async function WorkPage({
               </Link>
             </div>
           ) : (
-            /* One even grid: same frame for every project, tight gaps. Hovering
-               a card greys out the others (.att-work-grid, see globals.css). */
-            <div className="att-work-grid mt-(--att-sp-lg) grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:mt-(--att-sp-xl) lg:grid-cols-3 lg:gap-x-6 lg:gap-y-14">
-            {projects.map((project) => (
-              <div key={project.id} data-fx="text">
+            /* Bento grid: tiles of different sizes that interlock with no gaps. Hovering
+               a card softly fades the others (.att-work-grid, see globals.css). */
+            <div className="att-work-grid mt-(--att-sp-lg) grid grid-flow-dense grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:mt-(--att-sp-xl) lg:auto-rows-[clamp(13rem,19vw,20rem)] lg:grid-cols-12 lg:gap-6">
+            {projects.map((project, i) => (
+              <div
+                key={project.id}
+                data-fx="text"
+                className={`min-w-0 sm:max-lg:[&:nth-child(odd):last-child]:col-span-2 ${bentoSlot(i, projects.length)}`}
+              >
                 <AttProjectCard
                   project={project}
                   variant="tile"
-                  shape="standard"
+                  shape="fill"
                 />
               </div>
             ))}

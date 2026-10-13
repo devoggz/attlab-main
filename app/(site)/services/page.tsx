@@ -15,7 +15,17 @@ export const metadata: Metadata = {
 /**
  * Each service keeps the colour it has on the home page accordion.
  */
-const services = [
+type Service = {
+  title: string;
+  color: string;
+  intro: string;
+  copy: string;
+  tags: string[];
+  /** Optional: a dedicated page for this service. */
+  href?: string;
+};
+
+const services: Service[] = [
   {
     title: "Advertising & Campaigns",
     color: "#2B8AD8",
@@ -79,6 +89,20 @@ const services = [
       "Digital brand experiences",
       "Interactive communication",
     ],
+  },
+  {
+    title: "Digital Operations",
+    color: "var(--att-signal)",
+    intro: "Better systems. Less friction.",
+    copy: "We connect the tools, workflows and digital experiences behind a business, reducing repetitive work and helping teams operate with greater clarity.",
+    tags: [
+      "AI & Workflow Automation",
+      "CRM & Client Operations",
+      "Systems Integration",
+      "Internal Tools & Dashboards",
+      "Ongoing Systems Support",
+    ],
+    href: "/services/digital-operations",
   },
 ];
 
@@ -162,6 +186,17 @@ export default function ServicesPage() {
                         </li>
                       ))}
                     </ul>
+
+                    {s.href && (
+                      <AttButton
+                        href={s.href}
+                        variant="secondary"
+                        arrow
+                        className="self-start border-(--svc)! text-(--svc)! hover:border-(--svc)! hover:bg-(--svc)! hover:text-white!"
+                      >
+                        Explore {s.title}
+                      </AttButton>
+                    )}
                   </div>
                 </li>
               ))}
