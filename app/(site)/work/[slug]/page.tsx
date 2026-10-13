@@ -73,10 +73,6 @@ export default async function ProjectDetailPage({ params }: Props) {
   const about = project.about ?? project.brief;
   const solution = project.solution ?? project.approach;
 
-  /* Sections for the sidebar layout.
-     - Projects with `chapters` get the full case study: every chapter is a
-       sidebar entry and chapters with groups expand into sub-items.
-     - Everything else keeps the simple Problem → Solution → Gallery flow. */
   const sections: AttProjectSection[] = [];
 
   if (project.chapters && project.chapters.length > 0) {

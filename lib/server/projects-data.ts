@@ -452,12 +452,12 @@ export const gruthProject: Project = {
               span: "full",
               caption: "Stationery",
             }),
-            gruth("brand/applications/02-social.jpg", "GRUTH social media", {
+            gruth("brand/applications/06-cards.jpg", "GRUTH social media", {
               span: "half",
               caption: "Social",
             }),
             gruth(
-              "brand/applications/03-signage.jpg",
+              "brand/applications/07-notebooks.jpg",
               "GRUTH inspector identity",
               {
                 span: "half",
