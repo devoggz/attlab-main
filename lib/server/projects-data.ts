@@ -384,22 +384,22 @@ export const gruthProject: Project = {
           id: "logo",
           label: "Logo",
           images: [
-            gruth("brand/logo/01-horizontal.jpg", "GRUTH horizontal logo", {
+            gruth("brand/logo/01-horizontal.png", "GRUTH horizontal logo", {
               span: "half",
               fit: "contain",
               caption: "Horizontal",
             }),
-            gruth("brand/logo/02-stacked.jpg", "GRUTH stacked logo", {
+            gruth("brand/logo/02-stacked.png", "GRUTH stacked logo", {
               span: "half",
               fit: "contain",
               caption: "Stacked",
             }),
-            gruth("brand/logo/03-icon.jpg", "GRUTH icon and favicon", {
+            gruth("brand/logo/03-icon.png", "GRUTH icon and favicon", {
               span: "half",
               fit: "contain",
               caption: "Icon",
             }),
-            gruth("brand/logo/04-reversed.jpg", "GRUTH logo reversed on dark", {
+            gruth("brand/logo/04-reversed.png", "GRUTH logo reversed on dark", {
               span: "half",
               fit: "contain",
               caption: "Reversed",
