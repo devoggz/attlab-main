@@ -9,7 +9,7 @@ import { shopProducts } from "@/lib/content/shop-products";
 export const metadata: Metadata = {
   title: "Shop",
   description:
-    "Premium print and branded merchandise from ATTLAB — gift sets, apparel, stationery, welcome kits, hospitality print and event kits, quoted to your brief.",
+    "Curated products for corporate and personal brands — apparel, welcome kits, hospitality print, delegate kits, digital cards and landscape prints, specified and produced by ATTLAB.",
 };
 
 export default function ShopPage() {
@@ -18,7 +18,7 @@ export default function ShopPage() {
       <AttPageHeader
         eyebrow="SHOP"
         title="Shop"
-        // description="Six collections, produced by ATTLAB and quoted to your brief."
+        description="We supply curated products for corporate and personal brands: considered pieces, specified to your identity and produced as one coherent system. Every colour, finish and material is chosen to carry your brand with the same discipline as your logo, so it is felt in the hand and not only seen on a screen."
       />
 
       <AttSection>

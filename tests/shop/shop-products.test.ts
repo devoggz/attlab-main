@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  allShopProducts,
   getShopProductBySlug,
   shopProducts,
 } from "@/lib/content/shop-products";
@@ -7,8 +8,6 @@ import { MAX_CONFIG_CHARS } from "@/lib/shop/configurator";
 import { WHAT_ARE_WE_MAKING_OPTIONS } from "@/types/quote-request";
 
 const REQUIRED_SLUGS = [
-  "corporate-gift-sets",
-  "corporate-stationery",
   "employee-welcome-kits",
   "hospitality-print-collection",
   "digital-business-cards",
@@ -28,14 +27,54 @@ describe("shop catalogue", () => {
     expect(getShopProductBySlug("nope")).toBeUndefined();
   });
 
+  it("keeps gift sets and stationery out of the Shop for now", () => {
+    for (const slug of ["corporate-gift-sets", "corporate-stationery"]) {
+      expect(getShopProductBySlug(slug)).toBeUndefined();
+      expect(shopProducts.map((p) => p.slug)).not.toContain(slug);
+      // Still in the catalogue, ready to switch back on.
+      expect(allShopProducts.find((p) => p.slug === slug)?.hidden).toBe(true);
+    }
+  });
+
   it("has unique ids and slugs", () => {
     expect(new Set(shopProducts.map((p) => p.id)).size).toBe(shopProducts.length);
     expect(new Set(shopProducts.map((p) => p.slug)).size).toBe(shopProducts.length);
   });
 });
 
+describe("kits", () => {
+  const withKit = shopProducts.filter((p) => p.kit);
+
+  it("gives every shown kit product at least three pieces", () => {
+    expect(withKit.length).toBeGreaterThan(0);
+    for (const p of withKit) expect(p.kit?.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it.each(withKit.map((p) => [p.slug, p] as const))(
+    "%s has unique pieces with numbered mockups in its own folder",
+    (slug, product) => {
+      const kit = product.kit ?? [];
+      expect(new Set(kit.map((i) => i.id)).size).toBe(kit.length);
+      kit.forEach((item, i) => {
+        const n = String(i + 1).padStart(2, "0");
+        expect(item.image.src).toBe(
+          `/images/shop/${slug}/kit/${n}-${item.id}.jpg`,
+        );
+        expect(item.description.length).toBeGreaterThan(20);
+      });
+      expect(product.image?.src).toBe(`/images/shop/${slug}/cover.jpg`);
+    },
+  );
+
+  it("never shows a price, currency or lead-time claim in kit copy", () => {
+    const text = JSON.stringify(withKit.map((p) => p.kit));
+    expect(text).not.toMatch(/[$€£]|\b(KES|KSh|USD)\b|\bdiscount\b|\bin stock\b/i);
+    expect(text).not.toMatch(/\b\d+\s*(working\s*)?(days?|weeks?)\b/i);
+  });
+});
+
 describe("product detail schemas", () => {
-  const configurable = shopProducts.filter((p) => p.detail);
+  const configurable = allShopProducts.filter((p) => p.detail);
 
   it.each(configurable.map((p) => [p.slug, p] as const))(
     "%s has a consistent configurator schema",

@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { getShopProductBySlug } from "@/lib/content/shop-products";
+import {
+  allShopProducts,
+  getShopProductBySlug,
+} from "@/lib/content/shop-products";
 import {
   buildEnquiryHref,
   emptyValues,
@@ -13,7 +16,8 @@ import {
 } from "@/lib/shop/configurator";
 
 function product(slug: string) {
-  const p = getShopProductBySlug(slug);
+  // allShopProducts, so products switched off with `hidden` stay covered.
+  const p = allShopProducts.find((x) => x.slug === slug);
   if (!p || !isConfigurable(p)) throw new Error(`${slug} is not configurable`);
   return p;
 }

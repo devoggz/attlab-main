@@ -770,16 +770,24 @@ const placeholderPhoto = (
   n: number,
   theme: string,
   tone: "orange" | "green" | "teal" | "blue" | "purple",
-) => ({
-  id: `KLP-${String(n).padStart(3, "0")}`,
-  title: theme,
-  location: "To be confirmed",
-  description: "Placeholder entry — photograph, location and description to be added.",
-  tone,
-  formats: ["To be confirmed"],
-  licensing: "To be confirmed",
-  placeholder: true,
-});
+) => {
+  const id = `KLP-${String(n).padStart(3, "0")}`;
+  return {
+    id,
+    title: theme,
+    location: "To be confirmed",
+    description: "Placeholder entry — photograph, location and description to be added.",
+    // Placeholder file: /public/images/shop/kenya-landscape-prints/photographs/ (1800 × 1200)
+    image: {
+      src: `/images/shop/kenya-landscape-prints/photographs/${id}.jpg`,
+      alt: `${theme} — placeholder`,
+    },
+    tone,
+    formats: ["To be confirmed"],
+    licensing: "To be confirmed",
+    placeholder: true,
+  };
+};
 
 const landscapeCollection: ShopCollection = {
   fieldId: "photograph",

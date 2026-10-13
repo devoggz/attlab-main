@@ -1,6 +1,5 @@
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
-import { AttColumnRules } from "@/components/layout/AttColumnRules";
 import { AttButton } from "@/components/buttons/AttButton";
 import { AttProjectCard } from "@/components/projects/AttProjectCard";
 import { AttHeroField } from "@/components/home/AttHeroField";
@@ -64,7 +63,7 @@ export default async function Home() {
         <AttHeroField className="att-hero flex! h-auto! min-h-[calc(100svh-7.5rem)] flex-col! items-center! justify-center! gap-(--att-sp-md) bg-transparent! py-(--att-sp-lg) text-(--hero-fg)! md:gap-(--att-sp-lg) md:py-(--att-sp-xl)">
           <div
             data-fx="hero"
-            className="pointer-events-none relative -top-2 flex w-full flex-col items-center px-1 text-center md:-top-10 lg:-top-14"
+            className="pointer-events-none relative -top-2 flex w-full flex-col items-center px-1 text-center md:-top-4 lg:-top-6"
           >
             <h1
               data-hero="headline"
@@ -168,12 +167,13 @@ export default async function Home() {
             <div data-rv className="min-w-0">
               <p
                 data-scrub-text
-                className="att-heading max-w-[40rem] text-(length:--att-fs-2)! leading-[1.3]! font-medium! tracking-tight! text-(--att-black)!">
-                Attlab is an independent visual communication studio working at
-                the intersection of strategy, design, and technology.{" "}
-                We help organisations turn complex ideas into clear
-                  communication, build brands with a distinct point of view, and
-                  create experiences that connect with the people who matter.
+                className="att-heading max-w-160 text-(length:--att-fs-2)! leading-[1.3]! font-medium! tracking-tight! text-(--att-black)!"
+              >
+                We are a Nairobi-based visual communication studio working at
+                the intersection of strategy, design, and technology. We help
+                you turn ideas into clear communication, build brands with a
+                distinct point of view, and create experiences that connect with
+                the people who matter.
               </p>
               <div className="mt-(--att-sp-lg) border-t border-(--att-line) pt-(--att-sp-md)">
                 <AttButton href="/about" arrow>
@@ -203,9 +203,6 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* Bento: 2 columns × 2 rows on the golden ratio. Row one leads with the
-              wide tile (1.618 : 1), row two mirrors it (1 : 1.618). Hovering a
-              card scales it up and the rest down (.att-work-grid, globals.css). */}
           <div className="att-work-grid mt-(--att-sp-lg) flex flex-col gap-y-10 lg:mt-(--att-sp-xl) lg:gap-y-6">
             {[ordered.slice(0, 2), ordered.slice(2, 4)].map((row, r) => (
               <div

@@ -127,6 +127,23 @@ export type ShopProductDetail = {
   seo?: { title?: string; description?: string };
 };
 
+/** How a kit item is offered: in the standard kit, as an add-on, or by quote. */
+export type ShopKitItemStatus = "included" | "optional" | "quoted";
+
+/**
+ * One piece of a kit, shown on the product page with its own mockup.
+ * Mockups live in /public/images/shop/<slug>/kit/NN-<id>.jpg (1200 × 900).
+ */
+export type ShopKitItem = {
+  /** Unique within the product — also the file name stem. */
+  id: string;
+  name: string;
+  /** One or two sentences: what the piece is and why it is in the set. */
+  description: string;
+  status: ShopKitItemStatus;
+  image: ShopProductImage;
+};
+
 export type ShopProduct = {
   /** Stable identifier — never reused, even if the slug changes. */
   id: string;
@@ -150,6 +167,13 @@ export type ShopProduct = {
   image?: ShopProductImage;
   /** Placeholder surface colour used while `image` is missing. */
   tone: ArtTone;
+  /** The pieces that make up the kit, each with its own mockup. */
+  kit?: ShopKitItem[];
+  /**
+   * Removed from the Shop for now. The content stays in the catalogue so it
+   * can be switched back on by deleting this flag.
+   */
+  hidden?: boolean;
   /** Editorial content + configurator. Absent on legacy products. */
   detail?: ShopProductDetail;
 };

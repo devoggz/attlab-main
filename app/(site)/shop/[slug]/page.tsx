@@ -16,13 +16,16 @@ import { AttProductBreakdown } from "@/components/shop/AttProductBreakdown";
 import { AttPhotographGrid } from "@/components/shop/AttPhotographGrid";
 import { AttProductConfigurator } from "@/components/shop/AttProductConfigurator";
 import { AttOrderSummary } from "@/components/shop/AttOrderSummary";
-import { AttEnquiryPanel } from "@/components/shop/AttEnquiryPanel";
 import { isConfigurable } from "@/lib/shop/configurator";
 import {
   getShopProductBySlug,
   shopProducts,
 } from "@/lib/content/shop-products";
-import type { ConfigurableShopProduct, ShopProduct } from "@/types/shop";
+import type {
+  ConfigurableShopProduct,
+  ShopProduct,
+  ShopProductImage,
+} from "@/types/shop";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -66,8 +69,154 @@ export default async function ProductPage({ params }: Props) {
 }
 
 /* ------------------------------------------------------------------ *
+ * Shared pieces — both views use the same hero, the same kit chapter and
+ * the same closing call to action, so every product page reads alike.
+ * ------------------------------------------------------------------ */
+
+/** Back link, centred title, one lead line, one paragraph, one action. */
+function ProductHero({
+  product,
+  headline,
+  cta,
+  ctaHref,
+  gallery,
+}: {
+  product: ShopProduct;
+  headline: string;
+  cta: string;
+  ctaHref: string;
+  gallery?: ShopProductImage[];
+}) {
+  return (
+    <AttSection>
+      <AttContainer>
+        <div
+          data-fx="text"
+          className="mb-[var(--att-sp-lg)] flex items-center justify-between gap-4"
+        >
+          <Link
+            href="/shop"
+            className="att-label group inline-flex items-center gap-2 transition-colors hover:text-[var(--att-signal)]!"
+          >
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:-translate-x-1"
+            >
+              ←
+            </span>
+            All products
+          </Link>
+          <p className="att-index">{product.category}</p>
+        </div>
+
+        <div className="mx-auto flex max-w-[56rem] flex-col items-center text-center">
+          <h1 data-fx="title" className="att-mega text-balance">
+            {product.name}
+          </h1>
+          <p
+            data-fx="text"
+            className="att-body mt-[var(--att-sp-md)] max-w-[40rem] text-[clamp(1.2rem,2.2vw,1.7rem)]! leading-snug! text-balance text-[var(--att-black)]/85!"
+          >
+            {headline}
+          </p>
+          <p
+            data-fx="text"
+            className="att-body mt-[var(--att-sp-sm)] max-w-[34rem] text-[0.95rem]! text-balance text-[var(--att-black)]/65!"
+          >
+            {product.description}
+          </p>
+          <div
+            data-fx="text"
+            className="mt-[var(--att-sp-md)] flex flex-wrap items-center justify-center gap-x-5 gap-y-3"
+          >
+            <AttButton href={ctaHref} arrow>
+              {cta}
+            </AttButton>
+            <p className="att-label">{product.priceLabel}</p>
+          </div>
+        </div>
+
+        {/* COVER */}
+        <div
+          data-fx="text"
+          className="relative mt-[var(--att-sp-lg)] aspect-[4/3] w-full overflow-hidden bg-[var(--att-ink)] sm:aspect-[16/9] lg:mt-[var(--att-sp-xl)] lg:aspect-[2/1]"
+        >
+          {product.image ? (
+            <Image
+              src={product.image.src}
+              alt={product.image.alt}
+              fill
+              priority
+              quality={85}
+              sizes="(min-width:1618px) 1500px, 92vw"
+              className="object-cover"
+              style={
+                product.image.position
+                  ? { objectPosition: product.image.position }
+                  : undefined
+              }
+            />
+          ) : (
+            <AttArtwork tone={product.tone} />
+          )}
+        </div>
+
+        {gallery && gallery.length > 0 && (
+          <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {gallery.map((img) => (
+              <li
+                key={img.src}
+                className="relative aspect-[4/3] overflow-hidden bg-[var(--att-ink)]"
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw"
+                  className="object-cover"
+                  style={
+                    img.position ? { objectPosition: img.position } : undefined
+                  }
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+      </AttContainer>
+    </AttSection>
+  );
+}
+
+function ClosingCta() {
+  return (
+    <AttSection className="att-on-dark">
+      <AttContainer>
+        <div className="att-split">
+          <h2 data-fx="title" className="att-mega">
+            Need something that isn&apos;t listed
+            <span className="att-dot" aria-hidden="true" />
+          </h2>
+          <div data-fx="text" className="max-w-[26.18rem] lg:justify-self-end">
+            <p className="att-body text-[var(--att-fs-1)]! text-[var(--att-paper)]/70!">
+              Send us the brief. We&apos;ll figure out the production.
+            </p>
+            <div className="mt-[var(--att-sp-md)]">
+              <AttButton href="/request-a-quote" arrow>
+                Start a project
+              </AttButton>
+            </div>
+          </div>
+        </div>
+      </AttContainer>
+    </AttSection>
+  );
+}
+
+/* ------------------------------------------------------------------ *
  * Editorial page + configurator. Same anatomy as /work/[slug]: centred
- * title, About block, cover, then a sticky-sidebar body.
+ * title, cover, then a sticky-sidebar body of two chapters —
+ *   01 The kit      every piece, with its own mockup
+ *   02 Configure    compact options, then the summary and enquiry
  * ------------------------------------------------------------------ */
 
 function ConfigurableProductView({
@@ -80,10 +229,11 @@ function ConfigurableProductView({
   const sections: AttProjectSection[] = [
     {
       id: "breakdown",
-      label: "Breakdown",
-      summary: "What you receive, what is optional and what is quoted.",
+      label: product.kit ? "The kit" : "Details",
+      summary: "What you receive, and what is quoted separately.",
       content: (
         <AttProductBreakdown
+          kit={product.kit}
           groups={detail.breakdown}
           supplierNotice={detail.supplierNotice}
         />
@@ -102,20 +252,14 @@ function ConfigurableProductView({
     {
       id: "configure",
       label: "Configure",
-      summary: "Choose options for this product.",
-      content: <AttProductConfigurator />,
-    },
-    {
-      id: "summary",
-      label: "Summary",
-      summary: "Your selections, as you make them.",
-      content: <AttOrderSummary />,
-    },
-    {
-      id: "enquiry",
-      label: "Enquiry",
-      summary: "Send it as a quote request.",
-      content: <AttEnquiryPanel />,
+      summary: "Choose options, then send them as a quote request.",
+      children: [{ id: "summary", label: "Summary" }],
+      content: (
+        <>
+          <AttProductConfigurator />
+          <AttOrderSummary />
+        </>
+      ),
     },
   ];
 
@@ -123,111 +267,16 @@ function ConfigurableProductView({
     <>
       <AttScrollFx />
 
-      {/* HERO */}
-      <AttSection>
-        <AttContainer>
-          <div
-            data-fx="text"
-            className="mb-[var(--att-sp-lg)] flex items-center justify-between gap-4"
-          >
-            <Link
-              href="/shop"
-              className="att-label group inline-flex items-center gap-2 transition-colors hover:text-[var(--att-signal)]!"
-            >
-              <span
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:-translate-x-1"
-              >
-                ←
-              </span>
-              All products
-            </Link>
-            <p className="att-index">{product.category}</p>
-          </div>
-
-          <div className="mx-auto flex max-w-[64rem] flex-col items-center text-center">
-            <h1 data-fx="title" className="att-mega text-balance">
-              {product.name}
-            </h1>
-            <p
-              data-fx="text"
-              className="att-body mt-[var(--att-sp-md)] max-w-[44rem] text-[clamp(1.2rem,2.2vw,1.7rem)]! leading-snug! text-balance text-[var(--att-black)]/85!"
-            >
-              {detail.headline}
-            </p>
-          </div>
-
-          <div className="mx-auto mt-[var(--att-sp-lg)] flex max-w-xl flex-col gap-[var(--att-sp-md)] text-left">
-            <div data-fx="text">
-              <p className="att-eyebrow mb-[var(--att-sp-sm)]">About</p>
-              <p className="att-body text-[var(--att-black)]/70!">
-                {product.description}
-              </p>
-            </div>
-
-            <div data-fx="text" className="flex flex-wrap items-center gap-3">
-              <AttButton href="#configure" arrow>
-                {detail.cta}
-              </AttButton>
-              <AttButton href="/shop" variant="secondary">
-                View all products
-              </AttButton>
-              <p className="att-label w-full sm:w-auto">{product.priceLabel}</p>
-            </div>
-          </div>
-
-          {/* COVER */}
-          <div
-            data-fx="text"
-            className="relative mt-[var(--att-sp-lg)] aspect-[4/3] w-full overflow-hidden bg-[var(--att-ink)] sm:aspect-[16/9] lg:mt-[var(--att-sp-xl)] lg:aspect-[2/1]"
-          >
-            {product.image ? (
-              <Image
-                src={product.image.src}
-                alt={product.image.alt}
-                fill
-                priority
-                quality={85}
-                sizes="(min-width:1618px) 1500px, 92vw"
-                className="object-cover"
-                style={
-                  product.image.position
-                    ? { objectPosition: product.image.position }
-                    : undefined
-                }
-              />
-            ) : (
-              <AttArtwork tone={product.tone} />
-            )}
-          </div>
-
-          {detail.gallery && detail.gallery.length > 0 && (
-            <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {detail.gallery.map((img) => (
-                <li
-                  key={img.src}
-                  className="relative aspect-[4/3] overflow-hidden bg-[var(--att-ink)]"
-                >
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw"
-                    className="object-cover"
-                    style={
-                      img.position ? { objectPosition: img.position } : undefined
-                    }
-                  />
-                </li>
-              ))}
-            </ul>
-          )}
-        </AttContainer>
-      </AttSection>
+      <ProductHero
+        product={product}
+        headline={detail.headline}
+        cta={detail.cta}
+        ctaHref="#configure"
+        gallery={detail.gallery}
+      />
 
       <div className="h-px bg-[var(--att-line)]" />
 
-      {/* BODY — breakdown → configure → summary → enquiry */}
       <AttConfiguratorProvider product={product}>
         <AttProjectLayout
           sections={sections}
@@ -242,116 +291,64 @@ function ConfigurableProductView({
         />
       </AttConfiguratorProvider>
 
-      {/* CTA */}
-      <AttSection className="att-on-dark">
-        <AttContainer>
-          <div className="att-split">
-            <h2 data-fx="title" className="att-mega">
-              Need something that isn&apos;t listed
-              <span className="att-dot" aria-hidden="true" />
-            </h2>
-            <div
-              data-fx="text"
-              className="max-w-[26.18rem] lg:justify-self-end"
-            >
-              <p className="att-body text-[var(--att-fs-1)]! text-[var(--att-paper)]/70!">
-                Send us the brief. We&apos;ll figure out the production.
-              </p>
-              <div className="mt-[var(--att-sp-md)]">
-                <AttButton href="/request-a-quote" arrow>
-                  Start a project
-                </AttButton>
-              </div>
-            </div>
-          </div>
-        </AttContainer>
-      </AttSection>
+      <ClosingCta />
     </>
   );
 }
 
 /* ------------------------------------------------------------------ *
- * Original product page — unchanged, for products without `detail`.
+ * Products without a configurator: the same hero and kit chapter, with
+ * the quote request as the single action.
  * ------------------------------------------------------------------ */
 
 function SimpleProductView({ product }: { product: ShopProduct }) {
+  const quoteHref = `/request-a-quote?product=${product.slug}`;
+
   return (
-    <AttSection>
-      <AttContainer>
-        <Link
-          href="/shop"
-          className="att-label group mb-[var(--att-sp-lg)] inline-flex items-center gap-2 transition-colors hover:text-[var(--att-signal)]!"
-        >
-          <span
-            aria-hidden="true"
-            className="transition-transform duration-300 group-hover:-translate-x-1"
-          >
-            ←
-          </span>
-          All products
-        </Link>
+    <>
+      <AttScrollFx />
 
-        <div className="att-split lg:items-start!">
-          <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--att-ink)]">
-            {product.image ? (
-              <Image
-                src={product.image.src}
-                alt={product.image.alt}
-                fill
-                priority
-                sizes="(min-width:1024px) 60vw, 100vw"
-                className="object-cover"
-                style={
-                  product.image.position
-                    ? { objectPosition: product.image.position }
-                    : undefined
-                }
-              />
-            ) : (
-              <AttArtwork tone={product.tone} />
-            )}
-          </div>
+      <ProductHero
+        product={product}
+        headline={product.shortDescription}
+        cta="Request a quote"
+        ctaHref={quoteHref}
+      />
 
-          <div className="max-w-[26.18rem] lg:justify-self-end">
-            <p className="att-eyebrow mb-[var(--att-sp-md)]">
-              {product.category}
-            </p>
-            <h1 className="att-mega">{product.name}</h1>
-            <p className="att-body mt-[var(--att-sp-md)] text-[var(--att-black)]/70!">
-              {product.description}
-            </p>
+      <div className="h-px bg-[var(--att-line)]" />
 
-            <p className="att-eyebrow mb-[var(--att-sp-sm)] mt-[var(--att-sp-lg)]">
-              Includes
-            </p>
-            <ul className="flex flex-wrap gap-2">
-              {product.features.map((feature) => (
-                <li
-                  key={feature}
-                  className="att-mono border border-[var(--att-line)] px-3 py-1.5 text-xs uppercase tracking-wide"
-                >
-                  {feature}
-                </li>
-              ))}
-            </ul>
-
-            <p className="att-label mt-[var(--att-sp-lg)]">
-              {product.priceLabel}
-            </p>
-            <div className="mt-[var(--att-sp-sm)] flex flex-wrap gap-3">
-              <AttButton
-                href={`/request-a-quote?product=${product.slug}`}
-                arrow
-              >
-                Request a quote
-              </AttButton>
-              <AttButton href="/shop" variant="secondary">
-                Back to shop
-              </AttButton>
+      <AttSection>
+        <AttContainer>
+          {product.kit ? (
+            <AttProductBreakdown kit={product.kit} groups={[]} />
+          ) : (
+            <div>
+              <p className="att-eyebrow mb-[var(--att-sp-sm)]">Includes</p>
+              <ul className="flex flex-wrap gap-2">
+                {product.features.map((feature) => (
+                  <li
+                    key={feature}
+                    className="att-mono rounded-full border border-[var(--att-line)] px-3 py-1.5 text-[0.7rem] uppercase tracking-wide"
+                  >
+                    {feature}
+                  </li>
+                ))}
+              </ul>
             </div>
+          )}
+
+          <div className="mt-[var(--att-sp-lg)] flex flex-wrap items-center gap-3 border-t border-[var(--att-line)] pt-[var(--att-sp-md)]">
+            <AttButton href={quoteHref} arrow>
+              Request a quote
+            </AttButton>
+            <AttButton href="/shop" variant="secondary">
+              Back to shop
+            </AttButton>
           </div>
-        </div>
-      </AttContainer>
-    </AttSection>
+        </AttContainer>
+      </AttSection>
+
+      <ClosingCta />
+    </>
   );
 }

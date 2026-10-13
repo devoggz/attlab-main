@@ -49,7 +49,7 @@ export function AttProjectCard({
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="group flex flex-col justify-between border-t border-[var(--att-line)] pt-6 transition-colors"
+      className="group flex flex-col justify-between border-t border-(--att-line) pt-6 transition-colors"
     >
       <div>
         <p className="att-index mb-4">
@@ -57,27 +57,25 @@ export function AttProjectCard({
             ? String(index).padStart(2, "0")
             : project.projectNumber}
         </p>
-        <h3 className="att-heading text-xl group-hover:text-[var(--att-signal)]">
+        <h3 className="att-heading text-xl group-hover:text-(--att-signal)">
           {project.title}
         </h3>
         <p className="att-label mt-2">
           {project.client} · {project.category} · {project.year}
         </p>
-        <p className="att-body mt-4 text-[var(--att-black)]/70">
-          {project.brief}
-        </p>
+        <p className="att-body mt-4 text-(--att-black)/70">{project.brief}</p>
       </div>
 
-      <div className="mt-6 flex items-center justify-between border-t border-[var(--att-line)] pt-4">
+      <div className="mt-6 flex items-center justify-between border-t border-(--att-line) pt-4">
         <div className="flex flex-wrap gap-x-4 gap-y-1">
           {project.specifications.slice(0, 2).map((spec) => (
             <p key={spec.label} className="att-spec">
               <span>{spec.label}</span>
-              <span className="text-[var(--att-black)]">{spec.value}</span>
+              <span className="text-(--att-black)">{spec.value}</span>
             </p>
           ))}
         </div>
-        <span className="att-label inline-flex items-center gap-1.5 group-hover:text-[var(--att-signal)]">
+        <span className="att-label inline-flex items-center gap-1.5 group-hover:text-(--att-signal)">
           View <span className="att-arrow">→</span>
         </span>
       </div>
@@ -85,29 +83,6 @@ export function AttProjectCard({
   );
 }
 
-/**
- * Homepage tile: a clean, full-bleed image with the caption underneath.
- *   [ image ]
- *   Title (black, bold)                 Year
- *   CATEGORY
- *
- * Focus effect: the grid wrapper (.att-work-grid in page.tsx) greys out every
- * OTHER card while one is hovered or keyboard-focused. The rules live in
- * globals.css and target .att-work-media and .att-work-caption.
- * The active card's artwork also zooms softly inside its frame.
- */
-/**
- * Homepage tile: a clean, full-bleed image with the caption underneath.
- *   [ image ]
- *   Title (black, bold)                 Year
- *   CATEGORY
- *
- * Focus effect (desktop only): the grid wrapper (.att-work-grid in page.tsx)
- * greys out every OTHER card while one is hovered or keyboard-focused. The
- * rules live in globals.css and target .att-work-media and .att-work-caption.
- * The active card's artwork also zooms softly inside its frame — that zoom is
- * handled in CSS too, so the markup carries no motion classes.
- */
 function AttProjectTile({
   project,
   shape,
@@ -119,13 +94,13 @@ function AttProjectTile({
     <Link
       href={`/work/${project.slug}`}
       className={cn(
-        "att-work-card group block outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]",
+        "att-work-card group block outline-offset-4 focus-visible:outline-2  focus-visible:outline-(--att-signal)",
         shape === "fill" && "lg:flex lg:min-h-0 lg:flex-1 lg:flex-col",
       )}
     >
       <div
         className={cn(
-          "att-work-media relative w-full overflow-hidden bg-[var(--att-ink)]",
+          "att-work-media relative w-full rounded-sm overflow-hidden bg-(--att-ink)",
           aspect[shape],
         )}
       >
