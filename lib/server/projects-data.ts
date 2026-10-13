@@ -220,14 +220,22 @@ export const gruthProject: Project = {
         "Funding from abroad means trusting updates nobody can verify. Without proof from site, every payment carries doubt.",
       ],
       images: [
-        gruth("challenge/01-the-gap.jpg", "The distance between investor and site", {
-          span: "half",
-          caption: "Funding from a distance",
-        }),
-        gruth("challenge/02-on-the-ground.jpg", "A site that cannot be seen from abroad", {
-          span: "half",
-          caption: "No independent view",
-        }),
+        gruth(
+          "challenge/01-the-gap.jpg",
+          "The distance between investor and site",
+          {
+            span: "half",
+            caption: "Funding from a distance",
+          },
+        ),
+        gruth(
+          "challenge/02-on-the-ground.jpg",
+          "A site that cannot be seen from abroad",
+          {
+            span: "half",
+            caption: "No independent view",
+          },
+        ),
       ],
     },
 
@@ -279,10 +287,14 @@ export const gruthProject: Project = {
           quote:
             "From trust built on obligation (family, contractors, group chats) to trust built on evidence.",
           images: [
-            gruth("strategy/approach/01-approach.jpg", "Strategy: from obligation to evidence", {
-              span: "full",
-              caption: "From obligation to evidence",
-            }),
+            gruth(
+              "strategy/approach/01-approach.jpg",
+              "Strategy: from obligation to evidence",
+              {
+                span: "full",
+                caption: "From obligation to evidence",
+              },
+            ),
           ],
         },
       ],
@@ -304,34 +316,38 @@ export const gruthProject: Project = {
             "An eye above, anchored by a location pin: an observer at a verifiable coordinate. Ground truth.",
           ],
           images: [
-            gruth("brand/primary-mark/01-primary-mark.jpg", "GRUTH primary mark", {
-              span: "full",
-              ratio: "16/9",
-              fit: "contain",
-              caption: "Primary mark",
-            }),
+            gruth(
+              "brand/primary-mark/01-primary-mark.png",
+              "GRUTH primary mark",
+              {
+                span: "full",
+                ratio: "16/9",
+                fit: "contain",
+                caption: "Primary mark",
+              },
+            ),
           ],
         },
         {
           id: "logo",
           label: "Logo",
           images: [
-            gruth("brand/logo/01-horizontal.jpg", "GRUTH horizontal logo", {
+            gruth("brand/logo/01-horizontal.png", "GRUTH horizontal logo", {
               span: "half",
               fit: "contain",
               caption: "Horizontal",
             }),
-            gruth("brand/logo/02-stacked.jpg", "GRUTH stacked logo", {
+            gruth("brand/logo/02-stacked.png", "GRUTH stacked logo", {
               span: "half",
               fit: "contain",
               caption: "Stacked",
             }),
-            gruth("brand/logo/03-icon.jpg", "GRUTH icon and favicon", {
+            gruth("brand/logo/03-icon.png", "GRUTH icon and favicon", {
               span: "half",
               fit: "contain",
               caption: "Icon",
             }),
-            gruth("brand/logo/04-reversed.jpg", "GRUTH logo reversed on dark", {
+            gruth("brand/logo/04-reversed.png", "GRUTH logo reversed on dark", {
               span: "half",
               fit: "contain",
               caption: "Reversed",
@@ -388,18 +404,30 @@ export const gruthProject: Project = {
               span: "half",
               caption: "Social",
             }),
-            gruth("brand/applications/03-signage.jpg", "GRUTH inspector identity", {
-              span: "half",
-              caption: "Inspector identity",
-            }),
-            gruth("brand/applications/04-merchandise.jpg", "GRUTH merchandise", {
-              span: "wide",
-              caption: "Merchandise",
-            }),
-            gruth("brand/applications/05-digital.jpg", "GRUTH digital applications", {
-              span: "narrow",
-              caption: "Digital",
-            }),
+            gruth(
+              "brand/applications/03-signage.jpg",
+              "GRUTH inspector identity",
+              {
+                span: "half",
+                caption: "Inspector identity",
+              },
+            ),
+            gruth(
+              "brand/applications/04-merchandise.jpg",
+              "GRUTH merchandise",
+              {
+                span: "wide",
+                caption: "Merchandise",
+              },
+            ),
+            gruth(
+              "brand/applications/05-digital.jpg",
+              "GRUTH digital applications",
+              {
+                span: "narrow",
+                caption: "Digital",
+              },
+            ),
           ],
         },
       ],
@@ -410,9 +438,7 @@ export const gruthProject: Project = {
       id: "product-design",
       label: "Product Design",
       heading: "One product, three surfaces.",
-      body: [
-        "Wireframes, flows, dashboards, website and the live build.",
-      ],
+      body: ["Wireframes, flows, dashboards, website and the live build."],
       groups: [
         {
           id: "wireframes",
@@ -426,10 +452,14 @@ export const gruthProject: Project = {
               span: "half",
               caption: "Client",
             }),
-            gruth("platform/wireframes/03-inspector.jpg", "Inspector wireframes", {
-              span: "half",
-              caption: "Inspector",
-            }),
+            gruth(
+              "platform/wireframes/03-inspector.jpg",
+              "Inspector wireframes",
+              {
+                span: "half",
+                caption: "Inspector",
+              },
+            ),
           ],
         },
         {
@@ -443,24 +473,36 @@ export const gruthProject: Project = {
             "Weekly: supplier prices tracked across 47 counties, anomalies flagged, verified prices published.",
           ],
           images: [
-            gruth("platform/request-flows/01-request-flow.jpg", "Verification request flow", {
-              span: "full",
-              caption: "Request to report",
-            }),
+            gruth(
+              "platform/request-flows/01-request-flow.jpg",
+              "Verification request flow",
+              {
+                span: "full",
+                caption: "Request to report",
+              },
+            ),
           ],
         },
         {
           id: "dashboards",
           label: "Dashboards",
           images: [
-            gruth("platform/dashboards/01-client.jpg", "Client dashboard design", {
-              span: "full",
-              caption: "Client dashboard",
-            }),
-            gruth("platform/dashboards/02-inspector.jpg", "Inspector portal design", {
-              span: "half",
-              caption: "Inspector portal",
-            }),
+            gruth(
+              "platform/dashboards/01-client.jpg",
+              "Client dashboard design",
+              {
+                span: "full",
+                caption: "Client dashboard",
+              },
+            ),
+            gruth(
+              "platform/dashboards/02-inspector.jpg",
+              "Inspector portal design",
+              {
+                span: "half",
+                caption: "Inspector portal",
+              },
+            ),
             gruth("platform/dashboards/03-admin.jpg", "Admin console design", {
               span: "half",
               caption: "Admin console",
@@ -471,19 +513,31 @@ export const gruthProject: Project = {
           id: "marketing-page",
           label: "Website",
           images: [
-            gruth("platform/marketing-page/01-landing.jpg", "GRUTH landing page design", {
-              span: "full",
-              caption: "Landing page",
-            }),
-            gruth("platform/marketing-page/02-sections.jpg", "Marketing page sections", {
-              span: "half",
-              caption: "Sections",
-            }),
-            gruth("platform/marketing-page/03-mobile.jpg", "Marketing page on mobile", {
-              span: "half",
-              ratio: "4/3",
-              caption: "Mobile",
-            }),
+            gruth(
+              "platform/marketing-page/01-landing.jpg",
+              "GRUTH landing page design",
+              {
+                span: "full",
+                caption: "Landing page",
+              },
+            ),
+            gruth(
+              "platform/marketing-page/02-sections.jpg",
+              "Marketing page sections",
+              {
+                span: "half",
+                caption: "Sections",
+              },
+            ),
+            gruth(
+              "platform/marketing-page/03-mobile.jpg",
+              "Marketing page on mobile",
+              {
+                span: "half",
+                ratio: "4/3",
+                caption: "Mobile",
+              },
+            ),
           ],
         },
         {
@@ -491,10 +545,14 @@ export const gruthProject: Project = {
           label: "Live build",
           heading: "The product, live.",
           images: [
-            gruth("platform/live-preview/01-live-site.jpg", "GRUTH live website", {
-              span: "full",
-              caption: "The live product",
-            }),
+            gruth(
+              "platform/live-preview/01-live-site.jpg",
+              "GRUTH live website",
+              {
+                span: "full",
+                caption: "The live product",
+              },
+            ),
           ],
           // ✎ Add the live site URL to show the "Visit live site" button.
           link: { label: "Visit live site", href: "" },
