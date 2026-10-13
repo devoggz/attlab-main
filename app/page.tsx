@@ -1,13 +1,12 @@
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
+import { AttColumnRules } from "@/components/layout/AttColumnRules";
 import { AttButton } from "@/components/buttons/AttButton";
 import { AttProjectCard } from "@/components/projects/AttProjectCard";
 import { bentoSlot } from "@/lib/utils/bento";
 import { AttHeroField } from "@/components/home/AttHeroField";
-import { AttServiceAccordion } from "@/components/services/AttServiceAccordion";
 import { AttScrollFx } from "@/components/motion/AttScrollFx";
 import { AttHeroIntro } from "@/components/motion/AttHeroIntro";
-import { expertise, type Expertise } from "@/lib/content/expertise";
 import { getProjects } from "@/lib/api/projects";
 import { interleaveProjects } from "@/lib/utils/interleave-projects";
 
@@ -17,44 +16,9 @@ export const dynamic = "force-dynamic";
 // How many projects the homepage shows (2 rows of 3).
 const HOME_COUNT = 6;
 
-const process = ["Think", "Make", "Produce", "Deliver"];
-
 const HEADLINE_LINES = [["Built", "to", "Move"]];
 const SUBCOPY =
   "Branding, advertising, digital and film for ambitious organisations ready to move forward.";
-
-const isService = (s: Expertise, name: string) =>
-  s.title.trim().toLowerCase() === name;
-
-const advertising = expertise.find((s) => isService(s, "advertising"));
-const template = advertising ?? expertise[0];
-
-const branding: Expertise = {
-  id: "branding",
-  title: "Branding",
-  copy: "Identities built to be recognised and remembered — from the thinking behind the brand to every surface it appears on.",
-  tags: [
-    "Brand strategy",
-    "Naming",
-    "Logo design",
-    "Visual identity",
-    "Guidelines",
-    "Rollout",
-  ],
-  tone: template.tone,
-  href: template.href.replace(/advertising/i, "branding"),
-};
-
-const services: Expertise[] = (() => {
-  const visible = expertise.filter((s) => !isService(s, "print"));
-  const adIndex = visible.findIndex((s) => isService(s, "advertising"));
-  if (adIndex === -1) return [branding, ...visible];
-  return [
-    ...visible.slice(0, adIndex + 1),
-    branding,
-    ...visible.slice(adIndex + 1),
-  ];
-})();
 
 export default async function Home() {
   const { data: projects } = await getProjects();
@@ -155,7 +119,7 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* Scroll cue — centered, animated, clickable (jumps to #services).
+          {/* Scroll cue — centered, animated, clickable (jumps to #about).
               Kept in normal flow so it never overlaps the buttons on small
               screens. */}
           <div
@@ -163,8 +127,8 @@ export default async function Home() {
             className="att-hero-meta relative! inset-auto! flex w-full justify-center! justify-items-center! text-center! text-(--hero-fg)!"
           >
             <a
-              href="#services"
-              aria-label="Scroll down to what we make"
+              href="#about"
+              aria-label="Scroll down to about us"
               className="att-scroll-cue pointer-events-auto flex flex-col items-center gap-3 text-(--hero-fg)!"
             >
               <span className="att-label">EXPLORE</span>
@@ -176,64 +140,49 @@ export default async function Home() {
         </AttHeroField>
       </section>
 
-      {/* WHAT WE MAKE — first after the hero */}
-      <AttSection id="services">
+      {/* ABOUT US — short intro, links through to /about */}
+      {/* <AttSection id="about">
         <AttContainer>
-          <div className="relative">
-            {/* Column rules: container edges + quarter lines. Delete this
-                block to drop them. Content sits above (z-10). */}
-            <div
-              aria-hidden="true"
-              data-fx="rules"
-              className="pointer-events-none absolute inset-0 z-0 grid grid-cols-2 border-r border-(--att-black)/8 md:grid-cols-4"
-            >
-              <span className="border-l border-(--att-black)/8" />
-              <span className="border-l border-(--att-black)/8" />
-              <span className="hidden border-l border-(--att-black)/8 md:block" />
-              <span className="hidden border-l border-(--att-black)/8 md:block" />
-            </div>
-
-            <div className="relative z-10">
-              <div className="grid gap-(--att-sp-md) md:grid-cols-4 md:items-end">
-                <div className="md:col-span-3">
-                  <h2 data-fx="title" className="att-mega">
-                    What we
-                    <br />
-                    <span className="att-mega-accent">make</span>
-                  </h2>
-                </div>
-                <div data-fx="text" className="md:col-span-1 md:pl-2">
-                  <p className="att-body text-[0.9rem]! text-(--att-black)/70">
-                    Ideas, print, content and film — conceived and produced
-                    under one roof, so the work holds together on every surface.
-                  </p>
-                  <div className="mt-(--att-sp-md)">
-                    <AttButton href="/request-a-quote" arrow>
-                      Start a project
-                    </AttButton>
-                  </div>
-                </div>
+          <AttColumnRules>
+            <div className="grid gap-(--att-sp-md) md:grid-cols-4 md:items-end">
+              <div className="md:col-span-2">
+                <h2 data-fx="title" className="att-mega">
+                  About
+                  <br />
+                  <span className="att-mega-accent">us</span>
+                </h2>
               </div>
-
               <div
-                data-fx="stagger"
-                data-fx-items=":scope > ul > li"
-                className="mt-(--att-sp-lg) lg:mt-(--att-sp-xl)"
+                data-fx="text"
+                className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2"
               >
-                <AttServiceAccordion items={services} />
+                <p className="att-body text-[1.05rem]! leading-snug!">
+                  Attlab is an independent visual communication studio working
+                  at the intersection of strategy, design, and technology.
+                </p>
+                <p className="att-body text-(--att-black)/70">
+                  We help organisations turn complex ideas into clear
+                  communication, build brands with a distinct point of view, and
+                  create experiences that connect with the people who matter.
+                </p>
+                <div>
+                  <AttButton href="/about" arrow>
+                    More about us
+                  </AttButton>
+                </div>
               </div>
             </div>
-          </div>
+          </AttColumnRules>
         </AttContainer>
-      </AttSection>
+      </AttSection> */}
 
-      {/* SELECTED WORK — follows What we make */}
+      {/* SELECTED WORK — follows About */}
       <AttSection id="work">
         <AttContainer>
           <div className="att-split">
             <div>
               <h2 data-fx="title" className="att-mega">
-                Selected
+                Featured
                 <br />
                 <span className="att-mega-accent">Works</span>
               </h2>
@@ -242,10 +191,10 @@ export default async function Home() {
               data-fx="text"
               className="max-w-[26.18rem] lg:justify-self-end"
             >
-              <p className="att-body text-(--att-black)/70">
+              {/* <p className="att-body text-(--att-black)/70">
                 Print, photography and film for organisations that have
                 something worth saying.
-              </p>
+              </p> */}
               <div className="mt-(--att-sp-md)">
                 <AttButton href="/work" arrow>
                   View all projects
@@ -263,11 +212,7 @@ export default async function Home() {
                 data-fx="text"
                 className={`min-w-0 sm:max-lg:[&:nth-child(odd):last-child]:col-span-2 ${bentoSlot(i, ordered.length)}`}
               >
-                <AttProjectCard
-                  project={project}
-                  variant="tile"
-                  shape="fill"
-                />
+                <AttProjectCard project={project} variant="tile" shape="fill" />
               </div>
             ))}
           </div>
@@ -335,89 +280,34 @@ export default async function Home() {
         </section>
       )} */}
 
-      {/* CTA — golden split (same 61.8 : 38.2 as the hero): headline, line and
-          actions on the left, studio details on the right, and the four-step
-          process underneath. Same data-fx animations as the sections above. */}
+      {/* CTA — centred: eyebrow, headline, line and actions. */}
       <AttSection className="border-t border-[var(--att-line)]">
-        <AttContainer>
-          <div className="att-split lg:items-start!">
-            <div>
-              <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
-                Start a project
-              </p>
-              <h2 data-fx="title" className="att-mega">
-                Let&apos;s
-                <span className="att-mega-accent"> Talk</span>
-                <span className="att-dot" aria-hidden="true" />
-              </h2>
-              <p
-                data-fx="text"
-                className="att-body mt-[var(--att-sp-md)] max-w-md text-[var(--att-fs-1)]! text-[var(--att-black)]/70!"
-              >
-                Send it over. We&apos;ll figure out the production.
-              </p>
-              <div
-                data-fx="text"
-                className="mt-[var(--att-sp-lg)] flex flex-wrap gap-3"
-              >
-                <AttButton href="/request-a-quote" arrow>
-                  Send a brief
-                </AttButton>
-                <AttButton href="/contact" variant="secondary">
-                  Contact
-                </AttButton>
-              </div>
-            </div>
-
-            <dl
-              data-fx="stagger"
-              className="w-full max-w-[26.18rem] divide-y divide-[var(--att-line)] border-y border-[var(--att-line)] lg:justify-self-end"
-            >
-              <div className="flex items-baseline justify-between gap-6 py-3">
-                <dt className="att-label">Base</dt>
-                <dd className="att-mono text-xs uppercase tracking-wide">
-                  Nairobi, Kenya
-                </dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-6 py-3">
-                <dt className="att-label">Email</dt>
-                <dd className="att-mono text-xs uppercase tracking-wide">
-                  <a
-                    href="mailto:hello@attlab.studio"
-                    className="transition-colors hover:text-[var(--att-signal)]"
-                  >
-                    hello@attlab.studio
-                  </a>
-                </dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-6 py-3">
-                <dt className="att-label">Hours</dt>
-                <dd className="att-mono text-xs uppercase tracking-wide">
-                  Mon–Fri, 08:00–18:00 EAT
-                </dd>
-              </div>
-            </dl>
-          </div>
-
-          <ol
-            data-fx="stagger"
-            aria-label="How we work"
-            className="mt-[var(--att-sp-xl)] grid grid-cols-2 border-t border-[var(--att-black)]/15 md:grid-cols-4"
+        <AttContainer className="flex flex-col items-center text-center">
+          <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
+            Start a project
+          </p>
+          <h2 data-fx="title" className="att-mega text-center">
+            Let&apos;s
+            <span className="att-mega-accent"> Talk</span>
+            <span className="att-dot" aria-hidden="true" />
+          </h2>
+          <p
+            data-fx="text"
+            className="att-body mt-[var(--att-sp-md)] max-w-md text-[var(--att-fs-1)]! text-[var(--att-black)]/70!"
           >
-            {process.map((step, i) => (
-              <li
-                key={step}
-                className="group border-b border-[var(--att-black)]/15 py-[var(--att-sp-md)] pr-[var(--att-sp-sm)] md:border-b-0"
-              >
-                <span className="att-index block">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="att-heading mt-[var(--att-sp-sm)] block text-[var(--att-fs-3)]! uppercase transition-colors duration-200 group-hover:text-[var(--att-signal)]">
-                  {step}
-                </span>
-              </li>
-            ))}
-          </ol>
+            Send it over. We&apos;ll figure out the production.
+          </p>
+          <div
+            data-fx="text"
+            className="mt-[var(--att-sp-lg)] flex flex-wrap justify-center gap-3"
+          >
+            <AttButton href="/request-a-quote" arrow>
+              Send a brief
+            </AttButton>
+            <AttButton href="/contact" variant="secondary">
+              Contact
+            </AttButton>
+          </div>
         </AttContainer>
       </AttSection>
     </>

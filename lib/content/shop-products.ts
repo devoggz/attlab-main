@@ -1,23 +1,3 @@
-/**
- * Shop catalogue — the single source of truth for /shop and /shop/[slug].
- * Edit copy, features and images here; no page component needs to change.
- *
- * Products with a `detail` get the editorial page and configurator. Their
- * content and configurator schema live in ./shop-product-details.ts and are
- * merged in below, keyed by slug. Products without one (custom-apparel and
- * event-conference-kits) keep the original simple product page.
- *
- * Not related to the staff pricing `Product` in types/admin.ts / seed.ts —
- * that one holds internal unit costs; this one is the public catalogue.
- *
- * Images (temporary placeholders): each product points at
- * /public/images/shop/<slug>/cover.jpg, currently a flat illustration.
- * To use real photography, overwrite that file (keep the name, 4:3 landscape,
- * about 1600 × 1200) and update the alt text below. No code changes needed.
- * Products without an `image` show a flat tone until one is added.
- *
- * Prices: none are confirmed, so every product is enquiry-based.
- */
 import type { ShopProduct, ShopProductImage } from "@/types/shop";
 import { shopProductDetails } from "@/lib/content/shop-product-details";
 
@@ -68,10 +48,7 @@ const baseProducts: ShopProduct[] = [
       "Customised team pieces",
     ],
     priceLabel: REQUEST_A_QUOTE,
-    image: shopImage(
-      "custom-apparel",
-      "A white and a black branded T-shirt",
-    ),
+    image: shopImage("custom-apparel", "A white and a black branded T-shirt"),
     tone: "orange",
   },
   {

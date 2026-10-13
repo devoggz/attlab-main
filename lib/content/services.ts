@@ -162,12 +162,12 @@ export const capabilities: Capability[] = [
     copy: "Campaign content and social work built for how people actually scroll.",
     href: "/visual-lab",
   },
-  // {
-  //   id: "film",
-  //   title: "Film",
-  //   copy: "Documentary, corporate film, event coverage — stories people remember.",
-  //   href: "/visual-lab",
-  // },
+  {
+    id: "film",
+    title: "Film",
+    copy: "Documentary, corporate film, event coverage — stories people remember.",
+    href: "/visual-lab",
+  },
   {
     id: "digital-operations",
     title: "Automated Systems",
