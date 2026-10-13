@@ -3,10 +3,10 @@ import { AttSection } from "@/components/layout/AttSection";
 import { AttColumnRules } from "@/components/layout/AttColumnRules";
 import { AttButton } from "@/components/buttons/AttButton";
 import { AttProjectCard } from "@/components/projects/AttProjectCard";
-import { bentoSlot } from "@/lib/utils/bento";
 import { AttHeroField } from "@/components/home/AttHeroField";
 import { AttScrollFx } from "@/components/motion/AttScrollFx";
 import { AttHeroIntro } from "@/components/motion/AttHeroIntro";
+import { AttHomeStack } from "@/components/motion/AttHomeStack";
 import { getProjects } from "@/lib/api/projects";
 import { interleaveProjects } from "@/lib/utils/interleave-projects";
 
@@ -14,7 +14,7 @@ import { interleaveProjects } from "@/lib/utils/interleave-projects";
 export const dynamic = "force-dynamic";
 
 // How many projects the homepage shows (2 rows of 3).
-const HOME_COUNT = 6;
+const HOME_COUNT = 4;
 
 const HEADLINE_LINES = [["Built", "to", "Move"]];
 const SUBCOPY =
@@ -48,6 +48,8 @@ export default async function Home() {
       <AttScrollFx />
       {/* Hero intro timeline (GSAP) — driven by the data-hero attributes */}
       <AttHeroIntro />
+      {/* Stacking scroll: sections replace each other (GSAP, scrubbed) */}
+      <AttHomeStack />
 
       {/* If JavaScript is off, show the hero instead of leaving it hidden */}
       <noscript>
@@ -56,7 +58,7 @@ export default async function Home() {
 
       <section
         data-hero-root
-        className="relative h-100svh min-h-100svh p-3 md:p-4"
+        className="sticky top-0 z-0 h-100svh min-h-100svh p-3 md:p-4"
         aria-label="Introduction"
       >
         <AttHeroField className="att-hero flex! h-auto! min-h-[calc(100svh-7.5rem)] flex-col! items-center! justify-center! gap-(--att-sp-md) bg-transparent! py-(--att-sp-lg) text-(--hero-fg)! md:gap-(--att-sp-lg) md:py-(--att-sp-xl)">
@@ -144,31 +146,36 @@ export default async function Home() {
         </AttHeroField>
       </section>
 
-      {/* ABOUT US — short intro, links through to /about */}
-      <AttSection id="about">
+      {/* WHO WE ARE — small eyebrow left, large statement right */}
+      <AttSection
+        id="about"
+        data-stack="about"
+        className="relative z-10 bg-(--att-paper)"
+      >
         <AttContainer>
-          <div className="grid gap-(--att-sp-md) md:grid-cols-4 md:items-end">
-            <div className="md:col-span-2">
-              <h2 data-fx="title" className="att-mega">
-                About
-                <br />
-                <span className="att-mega-accent">us</span>
+          <div className="grid gap-(--att-sp-lg) lg:grid-cols-[1fr_2.618fr] lg:gap-(--att-sp-xl)">
+            <div className="flex flex-row items-end justify-between lg:flex-col lg:items-start lg:justify-between">
+              <h2 data-rv className="att-eyebrow">
+                Who we are
               </h2>
+              <span
+                data-rv
+                aria-hidden="true"
+                className="block size-(--att-sp-xl) bg-(--att-signal) lg:mt-(--att-sp-2xl)"
+              />
             </div>
-            <div
-              data-fx="text"
-              className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2"
-            >
-              <p className="att-body text-[1.05rem]! leading-snug!">
+
+            <div data-rv className="min-w-0">
+              <p
+                data-scrub-text
+                className="att-heading max-w-[40rem] text-(length:--att-fs-2)! leading-[1.3]! font-medium! tracking-tight! text-(--att-black)!">
                 Attlab is an independent visual communication studio working at
-                the intersection of strategy, design, and technology.
-              </p>
-              <p className="att-body text-(--att-black)/70">
+                the intersection of strategy, design, and technology.{" "}
                 We help organisations turn complex ideas into clear
-                communication, build brands with a distinct point of view, and
-                create experiences that connect with the people who matter.
+                  communication, build brands with a distinct point of view, and
+                  create experiences that connect with the people who matter.
               </p>
-              <div>
+              <div className="mt-(--att-sp-lg) border-t border-(--att-line) pt-(--att-sp-md)">
                 <AttButton href="/about" arrow>
                   More about us
                 </AttButton>
@@ -179,42 +186,49 @@ export default async function Home() {
       </AttSection>
 
       {/* SELECTED WORK — follows About */}
-      <AttSection id="work">
+      <AttSection
+        id="work"
+        data-stack="work"
+        className="relative z-10 bg-(--att-paper)"
+      >
         <AttContainer>
-          <div className="att-split">
-            <div>
-              <h2 data-fx="title" className="att-mega">
-                Featured
-                <br />
-                <span className="att-mega-accent">Works</span>
-              </h2>
-            </div>
-            <div
-              data-fx="text"
-              className="max-w-[26.18rem] lg:justify-self-end"
-            >
-              {/* <p className="att-body text-(--att-black)/70">
-                Print, photography and film for organisations that have
-                something worth saying.
-              </p> */}
-              <div className="mt-(--att-sp-md)">
-                <AttButton href="/work" arrow>
-                  View all projects
-                </AttButton>
-              </div>
+          <div className="flex items-end justify-between gap-(--att-sp-md)">
+            <h2 data-rv className="att-eyebrow">
+              Featured works
+            </h2>
+            <div data-rv>
+              <AttButton href="/work" arrow>
+                View all projects
+              </AttButton>
             </div>
           </div>
 
-          {/* Bento grid: tiles of different sizes that interlock with no gaps. Hovering a
-              card softly fades the others (.att-work-grid, see globals.css). */}
-          <div className="att-work-grid mt-(--att-sp-lg) grid grid-flow-dense grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:mt-(--att-sp-xl) lg:auto-rows-[clamp(13rem,19vw,20rem)] lg:grid-cols-12 lg:gap-6">
-            {ordered.map((project, i) => (
+          {/* Bento: 2 columns × 2 rows on the golden ratio. Row one leads with the
+              wide tile (1.618 : 1), row two mirrors it (1 : 1.618). Hovering a
+              card scales it up and the rest down (.att-work-grid, globals.css). */}
+          <div className="att-work-grid mt-(--att-sp-lg) flex flex-col gap-y-10 lg:mt-(--att-sp-xl) lg:gap-y-6">
+            {[ordered.slice(0, 2), ordered.slice(2, 4)].map((row, r) => (
               <div
-                key={project.id}
-                data-fx="text"
-                className={`min-w-0 sm:max-lg:[&:nth-child(odd):last-child]:col-span-2 ${bentoSlot(i, ordered.length)}`}
+                key={r}
+                className={`grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:h-[clamp(19rem,30vw,32rem)] lg:gap-6 ${
+                  r === 0
+                    ? "lg:grid-cols-[1.618fr_1fr]"
+                    : "lg:grid-cols-[1fr_1.618fr]"
+                }`}
               >
-                <AttProjectCard project={project} variant="tile" shape="fill" />
+                {row.map((project) => (
+                  <div
+                    key={project.id}
+                    data-rv
+                    className="min-w-0 lg:flex lg:h-full lg:flex-col"
+                  >
+                    <AttProjectCard
+                      project={project}
+                      variant="tile"
+                      shape="fill"
+                    />
+                  </div>
+                ))}
               </div>
             ))}
           </div>
@@ -256,9 +270,9 @@ export default async function Home() {
       )} */}
 
       {/* CTA — centred: eyebrow, headline, line and actions. */}
-      <AttSection className="">
+      <AttSection data-stack="cta" className="relative z-10 bg-(--att-paper)">
         <AttContainer className="flex flex-col items-center text-center">
-          <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
+          <p data-rv className="att-eyebrow mb-(--att-sp-md)">
             Start a project
           </p>
           <h2 data-fx="title" className="att-mega text-center">
@@ -267,13 +281,13 @@ export default async function Home() {
             <span className="att-dot" aria-hidden="true" />
           </h2>
           <p
-            data-fx="text"
+            data-rv
             className="att-body mt-(--att-sp-md) max-w-md text-(--att-black)/70!"
           >
             Send it over. We&apos;ll figure out the production.
           </p>
           <div
-            data-fx="text"
+            data-rv
             className="mt-(--att-sp-lg) flex flex-wrap justify-center gap-3"
           >
             <AttButton href="/request-a-quote" arrow>

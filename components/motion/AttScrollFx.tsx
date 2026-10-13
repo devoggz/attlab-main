@@ -29,11 +29,7 @@ const CLEAR = "transform,opacity,visibility";
  * Everything plays once and never reverses. Only transform and opacity are
  * animated, so scrolling stays on the compositor.
  *
- * On the home page it also gives the hero a quiet exit: as you scroll, the hero
- * drifts up slightly and fades, tied directly to the scroll position. There is
- * no pinning and no scaling of whole sections (that earlier approach re-rastered
- * tall sections every frame and shifted whenever the accordion changed the page
- * height).
+ * The home page hero exit and section stacking live in AttHomeStack.
  *
  * Smooth scrolling itself is native: `html { scroll-behavior: smooth }` in
  * globals.css handles anchor links such as the hero's EXPLORE cue.
@@ -135,40 +131,6 @@ export function AttScrollFx() {
           },
         );
       });
-
-      // ── Hero exit (home only) ────────────────────────────────────────
-      const heroRoot = document.querySelector<HTMLElement>("[data-hero-root]");
-      const field = heroRoot?.firstElementChild as HTMLElement | null;
-
-      if (heroRoot && field) {
-        const headerH = () =>
-          document.querySelector<HTMLElement>("header")?.offsetHeight ?? 0;
-
-        // Scrubbed to the scroll position, with a touch of smoothing.
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: heroRoot,
-            start: () => `top ${headerH()}px`,
-            end: () => `bottom ${headerH()}px`,
-            scrub: 0.5,
-            invalidateOnRefresh: true,
-            // The compositor hint only lives while the hero is on screen.
-            onToggle: (self) => {
-              field.style.willChange = self.isActive
-                ? "transform, opacity"
-                : "auto";
-            },
-          },
-        });
-
-        tl.fromTo(field, { y: 0 }, { y: -56 }, 0).fromTo(
-          field,
-          { opacity: 1 },
-          { opacity: 0, ease: "power1.in" },
-          0,
-        );
-      }
     });
 
     return () => mm.revert();

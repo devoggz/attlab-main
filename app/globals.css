@@ -864,7 +864,7 @@ button,
    on the compositor and costs nothing on load. */
 .att-scroll-track {
   --cue-square: 0.5rem;
-  --cue-track: 3rem;
+  --cue-track: 6rem;
   position: relative;
   display: block;
   width: var(--cue-square);
@@ -1084,33 +1084,30 @@ button,
    the grid, so the fade has no effect on first paint or scrolling. */
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .att-work-media,
-  .att-work-caption {
-    transition: opacity 1000ms var(--att-ease-out-quint);
+  .att-work-card {
+    transition: transform 900ms var(--att-ease-out-quint);
   }
 
-  .att-work-grid:hover .att-work-media {
-    will-change: opacity;
+  .att-work-grid:hover .att-work-card {
+    will-change: transform;
   }
 
-  /* Any card hovered or keyboard-focused → every OTHER card's image */
+  /* Hovered or keyboard-focused card scales up subtly… */
+  .att-work-card:is(:hover, :focus-visible) {
+    transform: scale(1.025);
+    z-index: 1;
+  }
+
+  /* …and every other card steps back slightly. No dimming. */
   .att-work-grid:has(.att-work-card:is(:hover, :focus-visible))
-    .att-work-card:not(:is(:hover, :focus-visible))
-    .att-work-media {
-    opacity: 0.55;
-  }
-
-  /* …and their captions step back too */
-  .att-work-grid:has(.att-work-card:is(:hover, :focus-visible))
-    .att-work-card:not(:is(:hover, :focus-visible))
-    .att-work-caption {
-    opacity: 0.4;
+    .att-work-card:not(:is(:hover, :focus-visible)) {
+    transform: scale(0.975);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .att-work-media,
-  .att-work-caption {
+  .att-work-card {
     transition: none;
+    transform: none !important;
   }
 }

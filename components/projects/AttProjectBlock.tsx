@@ -1,5 +1,8 @@
 import { AttPlateGrid } from "@/components/projects/AttPlateGrid";
-import type { ProjectBlock, ProjectChapter } from "@/types/project";
+import type {
+  ProjectBlock,
+  ProjectChapter,
+} from "@/types/project";
 import { cn } from "@/lib/utils/cn";
 
 const outlineButton =
@@ -43,19 +46,19 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
     introLength <= 560;
 
   const intro = (heading || (body && body.length > 0)) && (
-    <div className={pinned ? undefined : "max-w-[40rem]"}>
+    <div className={pinned ? undefined : "max-w-[34rem]"}>
       {heading && (
         <p
           data-fx="text"
           className={cn(
             "att-heading leading-[1.1]!",
             isChapter
-              ? "text-[clamp(1.6rem,3.2vw,2.7rem)]!"
-              : "text-[clamp(1.25rem,2.2vw,1.8rem)]!",
+              ? "text-[clamp(var(--att-fs-2),1.1rem+1.4vw,var(--att-fs-4))]!"
+              : "text-[clamp(var(--att-fs-1),1rem+0.8vw,var(--att-fs-2))]!",
             pinned &&
               (isChapter
-                ? "min-[1400px]:text-[1.75rem]!"
-                : "min-[1400px]:text-[1.35rem]!"),
+                ? "min-[1400px]:text-(length:--att-fs-2)!"
+                : "min-[1400px]:text-(length:--att-fs-1)!"),
           )}
         >
           {heading}
@@ -69,8 +72,8 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
             "att-body text-[var(--att-black)]/75!",
             i === 0 && heading && "mt-[var(--att-sp-md)]",
             i > 0 && "mt-[var(--att-sp-sm)]",
-            isChapter ? "text-[1.05rem]!" : "text-[1rem]!",
-            pinned && "min-[1400px]:text-[0.95rem]!",
+            "text-(length:--att-fs-0)!",
+            pinned && "min-[1400px]:text-[0.9rem]!",
           )}
         >
           {paragraph}
@@ -84,9 +87,9 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
       {quote && (
         <blockquote
           data-fx="text"
-          className="max-w-[40rem] border-l-2 border-[var(--att-signal)] pl-6"
+          className="max-w-[34rem] border-l-2 border-[var(--att-signal)] pl-(--att-sp-md)"
         >
-          <p className="att-body text-[clamp(1.05rem,1.6vw,1.3rem)]! leading-snug! text-[var(--att-black)]/85!">
+          <p className="att-body text-(length:--att-fs-1)! leading-snug! text-[var(--att-black)]/85!">
             {quote}
           </p>
         </blockquote>
@@ -95,12 +98,12 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
       {metrics && metrics.length > 0 && (
         <dl
           data-fx="stagger"
-          className="grid grid-cols-1 gap-x-6 gap-y-8 border-y border-[var(--att-line)] py-[var(--att-sp-md)] sm:grid-cols-3"
+          className="grid grid-cols-1 gap-x-6 gap-y-8 border-y border-[var(--att-line)] py-(--att-sp-md) sm:grid-cols-3"
         >
           {metrics.map((m) => (
             <div key={m.label} className="flex flex-col-reverse gap-2">
               <dt className="att-label">{m.label}</dt>
-              <dd className="att-heading text-[clamp(1.5rem,2.6vw,2.2rem)]!">
+              <dd className="att-heading text-[clamp(var(--att-fs-1),1rem+1vw,var(--att-fs-3))]!">
                 {m.value}
               </dd>
             </div>
@@ -111,15 +114,15 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
       {facts && facts.length > 0 && (
         <dl
           data-fx="stagger"
-          className="max-w-[40rem] divide-y divide-[var(--att-line)] border-y border-[var(--att-line)]"
+          className="max-w-[34rem] divide-y divide-[var(--att-line)] border-y border-[var(--att-line)]"
         >
           {facts.map((f) => (
             <div
               key={f.label}
-              className="flex items-baseline justify-between gap-6 py-3"
+              className="flex items-baseline justify-between gap-6 py-2.5"
             >
               <dt className="att-label">{f.label}</dt>
-              <dd className="att-mono text-right text-xs uppercase tracking-wide">
+              <dd className="att-mono text-right text-[0.7rem] uppercase tracking-wide">
                 {f.value}
               </dd>
             </div>
@@ -132,13 +135,16 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
           <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-sm)]">
             What we learned
           </p>
-          <ol data-fx="stagger" className="grid gap-4 sm:grid-cols-2">
+          <ol data-fx="stagger" className="grid gap-(--att-sp-sm) sm:grid-cols-2">
             {insights.map((text, i) => (
-              <li key={i} className="border border-[var(--att-line)] p-5">
+              <li
+                key={i}
+                className="border border-[var(--att-line)] p-(--att-sp-md)"
+              >
                 <span className="att-index block">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <p className="att-body mt-3 text-[0.95rem]! leading-relaxed! text-[var(--att-black)]/80!">
+                <p className="att-body mt-3 text-[0.9rem]! text-[var(--att-black)]/75!">
                   {text}
                 </p>
               </li>
@@ -153,11 +159,11 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
           className="divide-y divide-[var(--att-line)] border-y border-[var(--att-line)]"
         >
           {points.map((text, i) => (
-            <li key={i} className="flex gap-5 py-4">
+            <li key={i} className="flex gap-(--att-sp-md) py-(--att-sp-sm)">
               <span className="att-index shrink-0 pt-0.5">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <p className="att-body max-w-[40rem] text-[0.95rem]! leading-relaxed! text-[var(--att-black)]/80!">
+              <p className="att-body max-w-[34rem] text-[0.9rem]! text-[var(--att-black)]/75!">
                 {text}
               </p>
             </li>
@@ -166,7 +172,7 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
       )}
 
       {tools && tools.length > 0 && (
-        <div data-fx="stagger" className="grid gap-6 sm:grid-cols-2">
+        <div data-fx="stagger" className="grid gap-(--att-sp-md) sm:grid-cols-2">
           {tools.map((group) => (
             <div key={group.label}>
               <p className="att-eyebrow mb-[var(--att-sp-sm)]">{group.label}</p>
@@ -174,7 +180,7 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="att-mono border border-[var(--att-line)] px-3 py-1.5 text-xs uppercase tracking-wide"
+                    className="att-mono border border-[var(--att-line)] px-2.5 py-1 text-[0.68rem] uppercase tracking-wide"
                   >
                     {item}
                   </li>
@@ -212,8 +218,8 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
   }
 
   return (
-    <div className="flex flex-col gap-[var(--att-sp-lg)] min-[1400px]:grid min-[1400px]:grid-cols-[16rem_minmax(0,1fr)] min-[1400px]:items-start min-[1400px]:gap-12">
-      <div className="max-w-[40rem] min-[1400px]:sticky min-[1400px]:top-28 min-[1400px]:max-w-none">
+    <div className="flex flex-col gap-[var(--att-sp-lg)] min-[1400px]:grid min-[1400px]:grid-cols-[16.18rem_minmax(0,1fr)] min-[1400px]:items-start min-[1400px]:gap-(--att-sp-lg)">
+      <div className="max-w-[34rem] min-[1400px]:sticky min-[1400px]:top-28 min-[1400px]:max-w-none">
         {intro}
       </div>
       <div className="flex min-w-0 flex-col gap-[var(--att-sp-lg)]">{rest}</div>
@@ -239,7 +245,7 @@ export function AttProjectChapter({ chapter }: { chapter: ProjectChapter }) {
           id={`${chapter.id}-${group.id}`}
           className={cn(
             ANCHOR_OFFSET,
-            "mt-[var(--att-sp-lg)] border-t border-[var(--att-line)] pt-[var(--att-sp-lg)]",
+            "mt-(--att-sp-xl) border-t border-[var(--att-line)] pt-(--att-sp-lg)",
           )}
         >
           <h3 data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">

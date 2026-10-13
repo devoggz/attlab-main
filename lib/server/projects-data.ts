@@ -162,22 +162,23 @@ export const gruthProject: Project = {
   year: 2026, // ✎ confirm
   category: "Digital",
   title: "GRUTH",
+  // Shown under the title on the project page.
+  meta: ["Identity", "Product Design", "Engineering", "2026"],
   brief:
-    "Build the identity and the platform for independent, on-the-ground verification of diaspora-funded projects across Kenya.",
-  // ✎ Replace with the about-company text for GRUTH.
+    "Identity and product for independent, on-the-ground verification of diaspora-funded projects in Kenya.",
   about:
-    "Build the identity and the platform for independent, on-the-ground verification of diaspora-funded projects across Kenya.",
+    "Vetted inspectors. Timestamped evidence. One secure dashboard, built for the Kenyan diaspora.",
   approach:
-    "A brand built on one promise — real evidence, from real people, at the real location — carried from identity through wireframes and interface design into a production platform: client dashboard, inspector portal and admin console, with payments, reports and live market prices behind it.",
+    "One promise — real evidence, from real people, at the real location — carried from identity to a live product.",
   problem:
-    "Diaspora investors often fund projects from thousands of miles away, relying on updates they cannot independently verify. Without reliable evidence from the ground, every payment carries uncertainty.",
+    "Diaspora investors fund from afar on updates they can't verify. Every payment carries doubt.",
   solution:
-    "We positioned GRUTH around one clear promise: real evidence, verified on the ground. A cohesive brand identity and intuitive digital experience bring that promise to life, connecting clients, field inspectors and administrators through a single platform for verification requests, field reports, payments and live market prices.",
+    "A sharp identity and a clear product that connect clients, inspectors and admins around one thing: verified evidence.",
   production: [
     "Brand identity",
     "Wireframes",
     "UX / UI design",
-    "Web platform development",
+    "Web development",
   ],
   specifications: gruthSpecs,
   gallery: [],
@@ -189,25 +190,10 @@ export const gruthProject: Project = {
     {
       id: "overview",
       label: "Overview",
-      heading:
-        "Real evidence, from real people, at the real location — built for the diaspora.",
+      heading: "Real evidence. Real people. Real location.",
       body: [
-        "Kenyans abroad send billions home every year for construction, land, and family investments. Most of it moves on trust — WhatsApp voice notes and photos from people with a stake in the outcome.",
-        "GRUTH replaces that with a structured, inspector-led verification platform delivering timestamped evidence to a secure client dashboard, across all 47 Kenyan counties.",
-      ],
-      metrics: [
-        { label: "Kenyan counties covered", value: "47 / 47" },
-        { label: "Verification service categories", value: "7" },
-        { label: "Primary diaspora markets", value: "UK, US, AU, CA" },
-      ],
-      facts: [
-        { label: "INDUSTRY", value: "PropTech / Diaspora verification" },
-        { label: "REGION", value: "Kenya · UK, US, Australia, Canada" },
-        {
-          label: "SERVICES",
-          value: "Brand identity / Product design / Full-stack engineering",
-        },
-        { label: "YEAR", value: "2026" },
+        "Kenyans abroad send billions home each year for construction, land and family projects, mostly on trust, voice notes and forwarded photos.",
+        "GRUTH swaps that for inspector-led verification: timestamped evidence, delivered to a secure dashboard, across all 47 counties.",
       ],
       images: [
         gruth("overview/01-overview.jpg", "GRUTH platform overview", {
@@ -216,7 +202,7 @@ export const gruthProject: Project = {
         }),
         gruth("overview/02-journey.jpg", "From request to report", {
           span: "half",
-          caption: "From request to report",
+          caption: "Request to report",
         }),
         gruth("overview/03-devices.jpg", "GRUTH across desktop and mobile", {
           span: "half",
@@ -225,31 +211,23 @@ export const gruthProject: Project = {
       ],
     },
 
-    /* ── 02 The Challenge ────────────────────────────────────────── */
+    /* ── 02 Challenge ────────────────────────────────────────────── */
     {
       id: "challenge",
-      label: "The Challenge",
-      heading: "No independent eyes on the ground",
+      label: "Challenge",
+      heading: "No eyes on the ground.",
       body: [
-        "Diaspora investors often fund projects from thousands of miles away, relying on updates they cannot independently verify. Without reliable evidence from the ground, every payment carries uncertainty.",
+        "Funding from abroad means trusting updates nobody can verify. Without proof from site, every payment carries doubt.",
       ],
       images: [
-        gruth(
-          "challenge/01-the-gap.jpg",
-          "The distance between investor and site",
-          {
-            span: "half",
-            caption: "Funding from a distance",
-          },
-        ),
-        gruth(
-          "challenge/02-on-the-ground.jpg",
-          "A site that cannot be seen from abroad",
-          {
-            span: "half",
-            caption: "No independent view of the site",
-          },
-        ),
+        gruth("challenge/01-the-gap.jpg", "The distance between investor and site", {
+          span: "half",
+          caption: "Funding from a distance",
+        }),
+        gruth("challenge/02-on-the-ground.jpg", "A site that cannot be seen from abroad", {
+          span: "half",
+          caption: "No independent view",
+        }),
       ],
     },
 
@@ -257,15 +235,15 @@ export const gruthProject: Project = {
     {
       id: "discovery",
       label: "Discovery",
-      heading: "Real evidence, verified on the ground",
+      heading: "Evidence, verified.",
       body: [
-        "We positioned GRUTH around one clear promise: real evidence, verified on the ground. A cohesive brand identity and intuitive digital experience bring that promise to life, connecting clients, field inspectors and administrators through a single platform for verification requests, field reports, payments and live market prices.",
+        "One clear promise across identity and product, connecting clients, inspectors and admins.",
       ],
       insights: [
-        "The highest-anxiety moment in the entire client journey was not the payment — it was the silence after it. Clients wired money and then waited with no confirmation that anything had moved.",
-        "Existing 'verification' left no documentation trail. A voice note or a forwarded photo is not evidence — it has no timestamp, no GPS, no independent author.",
-        "Clients check project status at odd hours due to the timezone gap between the UK or US and Kenya. Communication timing matters as much as the content of the communication.",
-        "Seven distinct verification categories emerged from real demand: construction, land and property, weddings, funerals, business and investment, material price intelligence, and custom engagements.",
+        "The anxiety wasn't the payment. It was the silence after.",
+        "Voice notes and forwarded photos carry no timestamp, no GPS, no independent author.",
+        "Clients check in across UK, US and Kenya time zones. Timing matters as much as content.",
+        "Demand shaped seven service categories: construction, land, weddings, funerals, business, material prices, custom.",
       ],
       images: [
         gruth("discovery/01-research.jpg", "Research and discovery workshop", {
@@ -278,7 +256,7 @@ export const gruthProject: Project = {
         }),
         gruth("discovery/03-categories.jpg", "Seven verification categories", {
           span: "half",
-          caption: "Seven verification categories",
+          caption: "Seven categories",
         }),
       ],
     },
@@ -287,119 +265,73 @@ export const gruthProject: Project = {
     {
       id: "strategy",
       label: "Strategy",
-      heading: "From obligation to evidence",
+      heading: "From obligation to evidence.",
       body: [
-        "The platform needed to feel credible to a 58-year-old professional in Manchester and be operationally straightforward for an inspector on the ground in Kisumu.",
+        "Credible to a 58-year-old professional in Manchester. Simple for an inspector in Kisumu.",
       ],
       groups: [
         {
           id: "approach",
           label: "Approach",
           body: [
-            "A brand built on one promise — real evidence, from real people, at the real location — carried from identity through wireframes and interface design into a production platform: client dashboard, inspector portal and admin console, with payments, reports and live market prices behind it.",
+            "One promise, carried from identity to wireframes, UI and a live product: client dashboard, inspector portal, admin console.",
           ],
           quote:
-            "From: trust mediated by obligation — family, contractors, group chats. To: trust mediated by evidence — vetted inspectors, structured field reports, timestamped photos and video, delivered to a secure dashboard before any funds change hands.",
+            "From trust built on obligation (family, contractors, group chats) to trust built on evidence.",
           images: [
-            gruth(
-              "strategy/approach/01-approach.jpg",
-              "Strategy: from obligation to evidence",
-              {
-                span: "full",
-                caption: "From obligation to evidence",
-              },
-            ),
-          ],
-        },
-        {
-          id: "tech-and-tools",
-          label: "Tech & tools",
-          heading: "The stack behind the verification pipeline",
-          body: [
-            "A dual-payment-rail, county-aware backend built for real-time field reporting.",
-          ],
-          facts: gruthSpecs,
-          tools: [
-            {
-              label: "Frontend",
-              items: ["Next.js 15", "TypeScript", "Vercel"],
-            },
-            { label: "Backend", items: ["Go API", "JWT (HS256)"] },
-            { label: "Data", items: ["PostgreSQL on Neon", "Prisma v5"] },
-            { label: "Payments", items: ["Paystack", "Card + M-Pesa"] },
-            {
-              label: "Platform services",
-              items: [
-                "Upstash Redis",
-                "UploadThing v7",
-                "Cloudinary",
-                "Web Push (VAPID)",
-                "Resend",
-              ],
-            },
-          ],
-          images: [
-            gruth(
-              "strategy/tech-and-tools/01-architecture.jpg",
-              "System architecture",
-              {
-                span: "full",
-                caption: "System architecture",
-              },
-            ),
+            gruth("strategy/approach/01-approach.jpg", "Strategy: from obligation to evidence", {
+              span: "full",
+              caption: "From obligation to evidence",
+            }),
           ],
         },
       ],
     },
 
-    /* ── 05 Brand Identity ───────────────────────────────────────── */
+    /* ── 05 Identity ─────────────────────────────────────────────── */
     {
       id: "brand",
-      label: "Brand Identity",
-      heading: "Holding two audiences at once",
+      label: "Identity",
+      heading: "Two audiences, one mark.",
       body: [
-        "The brand had to hold two audiences simultaneously: a diaspora client who is financially capable and time-pressured, and a Kenyan-based professional ecosystem of lawyers, financial advisors, and inspectors.",
+        "A time-pressured diaspora client and a Kenyan network of lawyers, advisors and inspectors. One brand that holds both.",
       ],
       groups: [
         {
           id: "primary-mark",
           label: "Primary mark",
           body: [
-            "The mark — an eye gazing downward from elevation, anchored by a location pin — encodes the exact function of the platform: an observer at a verifiable coordinate. Ground truth.",
+            "An eye above, anchored by a location pin: an observer at a verifiable coordinate. Ground truth.",
           ],
           images: [
-            gruth(
-              "brand/primary-mark/01-primary-mark.png",
-              "GRUTH primary mark",
-              {
-                span: "full",
-                ratio: "16/9",
-                fit: "contain",
-                caption: "Primary mark",
-              },
-            ),
+            gruth("brand/primary-mark/01-primary-mark.jpg", "GRUTH primary mark", {
+              span: "full",
+              ratio: "16/9",
+              fit: "contain",
+              caption: "Primary mark",
+            }),
           ],
         },
         {
           id: "logo",
           label: "Logo",
           images: [
-            gruth("brand/logo/01-horizontal.png", "GRUTH horizontal logo", {
+            gruth("brand/logo/01-horizontal.jpg", "GRUTH horizontal logo", {
               span: "half",
               fit: "contain",
               caption: "Horizontal",
             }),
-            gruth("brand/logo/02-stacked.png", "GRUTH stacked logo", {
+            gruth("brand/logo/02-stacked.jpg", "GRUTH stacked logo", {
               span: "half",
               fit: "contain",
               caption: "Stacked",
             }),
-            gruth("brand/logo/03-icon.png", "GRUTH icon and favicon", {
+            gruth("brand/logo/03-icon.jpg", "GRUTH icon and favicon", {
               span: "half",
               fit: "contain",
               caption: "Icon",
             }),
-            gruth("brand/logo/04-reversed.png", "GRUTH logo reversed on dark", {
+            gruth("brand/logo/04-reversed.jpg", "GRUTH logo reversed on dark", {
               span: "half",
               fit: "contain",
               caption: "Reversed",
@@ -421,7 +353,7 @@ export const gruthProject: Project = {
             }),
             gruth("brand/colour/03-contrast.jpg", "Colour contrast pairings", {
               span: "half",
-              caption: "Contrast pairings",
+              caption: "Contrast",
             }),
           ],
         },
@@ -452,46 +384,34 @@ export const gruthProject: Project = {
               span: "full",
               caption: "Stationery",
             }),
-            gruth("brand/applications/06-cards.jpg", "GRUTH social media", {
+            gruth("brand/applications/02-social.jpg", "GRUTH social media", {
               span: "half",
               caption: "Social",
             }),
-            gruth(
-              "brand/applications/07-notebooks.jpg",
-              "GRUTH inspector identity",
-              {
-                span: "half",
-                caption: "Inspector identity",
-              },
-            ),
-            gruth(
-              "brand/applications/04-merchandise.jpg",
-              "GRUTH merchandise",
-              {
-                span: "wide",
-                caption: "Merchandise",
-              },
-            ),
-            gruth(
-              "brand/applications/05-digital.jpg",
-              "GRUTH digital applications",
-              {
-                span: "narrow",
-                caption: "Digital",
-              },
-            ),
+            gruth("brand/applications/03-signage.jpg", "GRUTH inspector identity", {
+              span: "half",
+              caption: "Inspector identity",
+            }),
+            gruth("brand/applications/04-merchandise.jpg", "GRUTH merchandise", {
+              span: "wide",
+              caption: "Merchandise",
+            }),
+            gruth("brand/applications/05-digital.jpg", "GRUTH digital applications", {
+              span: "narrow",
+              caption: "Digital",
+            }),
           ],
         },
       ],
     },
 
-    /* ── 06 Platform Design ──────────────────────────────────────── */
+    /* ── 06 Product Design ───────────────────────────────────────── */
     {
-      id: "platform",
-      label: "Platform Design",
-      heading: "One platform for clients, inspectors and administrators",
+      id: "product-design",
+      label: "Product Design",
+      heading: "One product, three surfaces.",
       body: [
-        "Wireframes, flows, dashboards and the marketing site — and the live build.",
+        "Wireframes, flows, dashboards, website and the live build.",
       ],
       groups: [
         {
@@ -500,65 +420,47 @@ export const gruthProject: Project = {
           images: [
             gruth("platform/wireframes/01-overview.jpg", "Wireframe overview", {
               span: "full",
-              caption: "Wireframe overview",
+              caption: "Overview",
             }),
             gruth("platform/wireframes/02-client.jpg", "Client wireframes", {
               span: "half",
               caption: "Client",
             }),
-            gruth(
-              "platform/wireframes/03-inspector.jpg",
-              "Inspector wireframes",
-              {
-                span: "half",
-                caption: "Inspector",
-              },
-            ),
+            gruth("platform/wireframes/03-inspector.jpg", "Inspector wireframes", {
+              span: "half",
+              caption: "Inspector",
+            }),
           ],
         },
         {
           id: "request-flows",
-          label: "Request flows",
-          body: [
-            "Four automated stages carry a request from submission to a client's dashboard.",
-          ],
+          label: "User flows",
+          body: ["Four automated stages, request to report."],
           points: [
-            "Verification request submitted with service type, county, and urgency → price calculated server-side with county remoteness surcharge applied (KES 2,500 for Nairobi; up to KES 10,000 for Turkana, Wajir, Mandera) → Paystack payment page issued",
-            "Payment confirmed via signed Paystack webhook → inspector assigned by county and availability → client notified via web push and in-dashboard alert",
-            "Inspector completes field visit → structured report submitted through the inspector portal with timestamped photos, video, quality ratings, and safety compliance notes → report delivered to client dashboard; push notification sent at a timezone-appropriate hour",
-            "Every Monday, the market intelligence pipeline scrapes verified Kenyan supplier sources for construction material prices across all 47 counties — cement, steel bars, sand, timber, plywood, tiles, paint, hardware — anomalies flagged, admin-verified prices published to client dashboards for contractor quote reference",
+            "Request: service, county and urgency in, price calculated server-side, then checkout.",
+            "Payment confirmed by signed webhook, inspector assigned by county and availability, client alerted.",
+            "Site visit: structured report with timestamped media, quality ratings and safety notes, delivered to the dashboard.",
+            "Weekly: supplier prices tracked across 47 counties, anomalies flagged, verified prices published.",
           ],
           images: [
-            gruth(
-              "platform/request-flows/01-request-flow.jpg",
-              "Verification request flow",
-              {
-                span: "full",
-                caption: "Request flow — from brief to published report",
-              },
-            ),
+            gruth("platform/request-flows/01-request-flow.jpg", "Verification request flow", {
+              span: "full",
+              caption: "Request to report",
+            }),
           ],
         },
         {
           id: "dashboards",
-          label: "Dashboard designs",
+          label: "Dashboards",
           images: [
-            gruth(
-              "platform/dashboards/01-client.jpg",
-              "Client dashboard design",
-              {
-                span: "full",
-                caption: "Client dashboard",
-              },
-            ),
-            gruth(
-              "platform/dashboards/02-inspector.jpg",
-              "Inspector portal design",
-              {
-                span: "half",
-                caption: "Inspector portal",
-              },
-            ),
+            gruth("platform/dashboards/01-client.jpg", "Client dashboard design", {
+              span: "full",
+              caption: "Client dashboard",
+            }),
+            gruth("platform/dashboards/02-inspector.jpg", "Inspector portal design", {
+              span: "half",
+              caption: "Inspector portal",
+            }),
             gruth("platform/dashboards/03-admin.jpg", "Admin console design", {
               span: "half",
               caption: "Admin console",
@@ -567,62 +469,32 @@ export const gruthProject: Project = {
         },
         {
           id: "marketing-page",
-          label: "Marketing page",
+          label: "Website",
           images: [
-            gruth(
-              "platform/marketing-page/01-landing.jpg",
-              "GRUTH landing page design",
-              {
-                span: "full",
-                caption: "Landing page",
-              },
-            ),
-            gruth(
-              "platform/marketing-page/02-sections.jpg",
-              "Marketing page sections",
-              {
-                span: "half",
-                caption: "Page sections",
-              },
-            ),
-            gruth(
-              "platform/marketing-page/03-mobile.jpg",
-              "Marketing page on mobile",
-              {
-                span: "half",
-                ratio: "4/3",
-                caption: "Mobile",
-              },
-            ),
-          ],
-        },
-        {
-          id: "tech-decisions",
-          label: "Tech decisions",
-          points: [
-            "All pricing is calculated server-side, with a county remoteness surcharge applied.",
-            "Dual payment rails: Paystack (card + M-Pesa) for Kenya, confirmed by a signed webhook before an inspector is assigned.",
-            "Auth uses JWT (HS256), shared across the Next.js and Go services.",
-            "Rate limiting via Upstash Redis on all sensitive endpoints.",
-            "Web Push (VAPID) delivers real-time dashboard alerts, timed for the client's timezone.",
-            "PostgreSQL on Neon via Prisma v5, with 16 core models.",
-            "File storage via UploadThing v7 and Cloudinary; transactional email via Resend.",
+            gruth("platform/marketing-page/01-landing.jpg", "GRUTH landing page design", {
+              span: "full",
+              caption: "Landing page",
+            }),
+            gruth("platform/marketing-page/02-sections.jpg", "Marketing page sections", {
+              span: "half",
+              caption: "Sections",
+            }),
+            gruth("platform/marketing-page/03-mobile.jpg", "Marketing page on mobile", {
+              span: "half",
+              ratio: "4/3",
+              caption: "Mobile",
+            }),
           ],
         },
         {
           id: "live-preview",
-          label: "Live preview",
-          heading: "The platform, live",
-          body: ["Explore the developed platform."],
+          label: "Live build",
+          heading: "The product, live.",
           images: [
-            gruth(
-              "platform/live-preview/01-live-site.jpg",
-              "GRUTH live website",
-              {
-                span: "full",
-                caption: "The live platform",
-              },
-            ),
+            gruth("platform/live-preview/01-live-site.jpg", "GRUTH live website", {
+              span: "full",
+              caption: "The live product",
+            }),
           ],
           // ✎ Add the live site URL to show the "Visit live site" button.
           link: { label: "Visit live site", href: "" },

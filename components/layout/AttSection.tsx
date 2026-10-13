@@ -4,13 +4,10 @@ export function AttSection({
   className,
   children,
   id,
-}: {
-  className?: string;
-  children: React.ReactNode;
-  id?: string;
-}) {
+  ...rest
+}: React.ComponentPropsWithoutRef<"section">) {
   return (
-    <section id={id} className={cn("att-section", className)}>
+    <section id={id} className={cn("att-section", className)} {...rest}>
       {children}
     </section>
   );

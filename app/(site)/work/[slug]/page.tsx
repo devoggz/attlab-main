@@ -15,7 +15,8 @@ import {
   type AttProjectSection,
 } from "@/components/projects/AttProjectLayout";
 import { AttProjectChapter } from "@/components/projects/AttProjectBlock";
-import { getProject } from "@/lib/api/projects";
+import { AttProjectPager } from "@/components/projects/AttProjectPager";
+import { getProject, getProjects } from "@/lib/api/projects";
 
 export const dynamic = "force-dynamic";
 
@@ -65,6 +66,14 @@ export default async function ProjectDetailPage({ params }: Props) {
   if (!result) notFound();
 
   const { data: project, related } = result;
+
+  // Previous / next in archive order, wrapping at both ends.
+  const { data: all } = await getProjects();
+  const at = all.findIndex((p) => p.slug === project.slug);
+  const prevProject =
+    at !== -1 && all.length > 1 ? all[(at - 1 + all.length) % all.length] : null;
+  const nextProject =
+    at !== -1 && all.length > 1 ? all[(at + 1) % all.length] : null;
   const galleries = project.galleries;
   const hasGalleries = Object.values(galleries ?? {}).some(
     (g) => g && g.length > 0,
@@ -153,7 +162,27 @@ export default async function ProjectDetailPage({ params }: Props) {
               </span>
               All work
             </Link>
-            <p className="att-index">{project.projectNumber}</p>
+            <div className="flex items-center gap-4">
+              {prevProject && (
+                <Link
+                  href={`/work/${prevProject.slug}`}
+                  aria-label={`Previous project: ${prevProject.title}`}
+                  className="att-label transition-colors hover:text-(--att-signal)!"
+                >
+                  ←
+                </Link>
+              )}
+              <p className="att-index">{project.projectNumber}</p>
+              {nextProject && (
+                <Link
+                  href={`/work/${nextProject.slug}`}
+                  aria-label={`Next project: ${nextProject.title}`}
+                  className="att-label transition-colors hover:text-(--att-signal)!"
+                >
+                  →
+                </Link>
+              )}
+            </div>
           </div>
 
           {/* Centred title + meta line */}
@@ -165,15 +194,20 @@ export default async function ProjectDetailPage({ params }: Props) {
               data-fx="text"
               className="att-label mt-(--att-sp-md) flex flex-wrap items-center justify-center gap-x-2"
             >
-              <span>{project.client}</span>
-              <span aria-hidden="true" className="opacity-40">
-                •
-              </span>
-              <span>{project.category}</span>
-              <span aria-hidden="true" className="opacity-40">
-                •
-              </span>
-              <span>{project.year}</span>
+              {(project.meta ?? [
+                project.client,
+                project.category,
+                String(project.year),
+              ]).map((item, i) => (
+                <span key={`${item}-${i}`} className="inline-flex gap-x-2">
+                  {i > 0 && (
+                    <span aria-hidden="true" className="opacity-40">
+                      •
+                    </span>
+                  )}
+                  <span>{item}</span>
+                </span>
+              ))}
             </p>
           </div>
 
@@ -187,12 +221,14 @@ export default async function ProjectDetailPage({ params }: Props) {
 
             {project.production.length > 0 && (
               <div data-fx="text" className="md:hidden">
-                <p className="att-eyebrow mb-(--att-sp-sm)">Production</p>
-                <ul className="flex flex-wrap gap-2">
+                <p className="att-label mb-2 text-[0.7rem]! normal-case! tracking-normal! text-(--att-black)/50!">
+                  Production
+                </p>
+                <ul className="flex flex-wrap justify-center gap-1">
                   {project.production.map((item) => (
                     <li
                       key={item}
-                      className="att-mono border border-(--att-line) px-3 py-1.5 text-xs uppercase tracking-wide"
+                      className="rounded-full border border-(--att-line) px-2.5 py-0.5 text-[0.7rem] leading-snug normal-case tracking-normal text-(--att-black)/70"
                     >
                       {item}
                     </li>
@@ -253,12 +289,14 @@ export default async function ProjectDetailPage({ params }: Props) {
         sidebarFooter={
           project.production.length > 0 ? (
             <div>
-              <p className="att-eyebrow mb-3">Production</p>
-              <ul className="flex flex-wrap gap-1.5">
+              <p className="att-label mb-2 text-[0.7rem]! normal-case! tracking-normal! text-(--att-black)/50!">
+                Production
+              </p>
+              <ul className="flex flex-wrap gap-1">
                 {project.production.map((item) => (
                   <li
                     key={item}
-                    className="att-mono border border-(--att-line) px-2 py-1 text-[0.65rem] uppercase tracking-wide"
+                    className="rounded-full border border-(--att-line) px-2.5 py-0.5 text-[0.7rem] leading-snug normal-case tracking-normal text-(--att-black)/70"
                   >
                     {item}
                   </li>
@@ -268,6 +306,13 @@ export default async function ProjectDetailPage({ params }: Props) {
           ) : null
         }
       />
+
+      {/* PREVIOUS / NEXT */}
+      <div className="border-t border-(--att-line)">
+        <AttContainer>
+          <AttProjectPager prev={prevProject} next={nextProject} />
+        </AttContainer>
+      </div>
 
       {/* RELATED */}
       <AttSection className="border-t border-(--att-line)">

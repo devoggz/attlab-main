@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AttContainer } from "@/components/layout/AttContainer";
+import { AttLogo } from "@/components/layout/AttLogo";
 import { primaryNav } from "@/components/navigation/nav-links";
 
 export function AttFooter() {
@@ -8,40 +9,21 @@ export function AttFooter() {
   return (
     <footer className="border-t border-(--att-line) bg-(--att-paper)">
       <AttContainer className="py-(--att-sp-lg)">
-        <div className="flex flex-col gap-(--att-sp-lg) md:flex-row md:items-start md:justify-between">
-          <div className="max-w-[26.18rem]">
-            <Link
-              href="/"
-              aria-label="ATTLAB — home"
-              className="inline-flex items-center"
-            >
-              {/* Light mode logo */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/att-logo.svg"
-                alt="ATTLAB"
-                height={28}
-                className="block h-7 w-auto dark:hidden"
-              />
-              {/* Dark mode logo */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/att-logo-dark.svg"
-                alt=""
-                aria-hidden="true"
-                height={28}
-                className="hidden h-7 w-auto dark:block"
-              />
-            </Link>
-            {/* <p className="att-body mt-(--att-sp-sm) text-(--att-black)/70">
-              An independent creative and production studio. Make it seen. Make
-              it real.
-            </p> */}
-          </div>
+        {/* Logo left · navigation centred · copyright right.
+            Equal outer columns keep the nav truly centred on desktop;
+            everything stacks on phones. */}
+        <div className="grid items-center gap-(--att-sp-md) md:grid-cols-[1fr_auto_1fr]">
+          <Link
+            href="/"
+            aria-label="ATTLAB — home"
+            className="inline-flex items-center justify-self-start"
+          >
+            <AttLogo className="h-7" />
+          </Link>
 
           <nav
             aria-label="Footer"
-            className="flex flex-wrap justify-evenly gap-x-7 gap-y-3"
+            className="flex flex-wrap justify-start gap-x-7 gap-y-3 md:justify-center"
           >
             {primaryNav.map((item) => (
               <Link
@@ -52,16 +34,12 @@ export function AttFooter() {
                 {item.label}
               </Link>
             ))}
-            <p className="att-label">
-              © {year} Attlab Co. All rights reserved.
-            </p>
           </nav>
-        </div>
 
-        {/* <div className="mt-(--att-sp-lg) flex flex-col gap-2 border-t border-(--att-black)/15 pt-(--att-sp-sm) md:flex-row md:justify-between">
-          <p className="att-label ">MAKE IT SEEN. MAKE IT REAL.</p>
-          <p className="att-label">© {year} Attlab Co. All rights reserved.</p>
-        </div> */}
+          <p className="att-label md:justify-self-end md:text-right">
+            © {year} Attlab Co. All rights reserved.
+          </p>
+        </div>
       </AttContainer>
     </footer>
   );

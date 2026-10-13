@@ -135,6 +135,8 @@ export type Project = {
   problem?: string;
   /** The solution presented. Falls back to `approach` until filled in. */
   solution?: string;
+  /** Line under the title, e.g. ["Identity", "Product Design", "2026"]. Falls back to client · category · year. */
+  meta?: string[];
   production: string[];
   specifications: Spec[];
   /** Legacy text plates. Use `galleries` for real imagery. */

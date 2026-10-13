@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { cn } from "@/lib/utils/cn";
 
@@ -55,8 +49,7 @@ export function AttProjectLayout({
 
   /* Document-ordered list of every anchor: chapter, then its sub-sections. */
   const anchors = useCallback(
-    () =>
-      sections.flatMap((s) => [s.id, ...(s.children?.map((c) => c.id) ?? [])]),
+    () => sections.flatMap((s) => [s.id, ...(s.children?.map((c) => c.id) ?? [])]),
     [sections],
   );
 
@@ -97,9 +90,7 @@ export function AttProjectLayout({
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Anchors carry scroll-margin, so scrollIntoView lands clear of the header.
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     setActiveId(id);
@@ -172,13 +163,15 @@ export function AttProjectLayout({
       </div>
 
       <AttContainer>
-        <div className="md:grid md:grid-cols-[17rem_minmax(0,1fr)] md:gap-14 lg:gap-20">
-          {/* Desktop sidebar */}
+        <div className="md:grid md:grid-cols-[16.18rem_minmax(0,1fr)] md:gap-(--att-sp-lg) lg:gap-(--att-sp-xl)">
+          {/* Desktop sidebar — quiet type on the φ scale: titles 1rem, indices
+              and sub-items 0.786rem. The active chapter is marked by a signal
+              rule and its sub-sections; no boxes, no repeated copy. */}
           <aside className="hidden md:block">
-            <div className="sticky top-24 flex h-[calc(100vh-7rem)] flex-col pb-4 pt-(--att-sp-sm)">
+            <div className="sticky top-24 flex h-[calc(100vh-7rem)] flex-col pb-4 pt-(--att-sp-md)">
               <nav
                 aria-label="Project sections"
-                className="flex min-h-0 flex-col gap-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className="flex min-h-0 flex-col overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
                 {sections.map((section, i) => {
                   const on = activeChapter.id === section.id;
@@ -190,65 +183,45 @@ export function AttProjectLayout({
                         onClick={() => scrollTo(section.id)}
                         aria-current={on ? "true" : undefined}
                         className={cn(
-                          "group w-full border px-5 text-left outline-offset-4 transition-[background-color,border-color] duration-500 focus-visible:outline-2 focus-visible:outline-(--att-signal)",
+                          "group flex w-full items-baseline gap-3 border-l-2 py-2 pl-4 pr-2 text-left outline-offset-2 transition-[border-color] duration-500 focus-visible:outline-2 focus-visible:outline-(--att-signal)",
                           EASE,
                           on
-                            ? "border-(--att-line) bg-(--att-paper-dim) py-5"
-                            : "border-transparent py-3 hover:bg-(--att-paper-dim)/60",
+                            ? "border-(--att-signal)"
+                            : "border-(--att-line)",
                         )}
                       >
-                        <span className="flex items-baseline gap-3">
-                          <span className="att-index">{pad(i + 1)}</span>
-                          <span
-                            className={cn(
-                              "att-heading text-[0.95rem] transition-colors duration-300",
-                              on
-                                ? "text-(--att-black)"
-                                : "text-(--att-black)/60 group-hover:text-(--att-black)",
-                            )}
-                          >
-                            {section.label}
-                          </span>
-                          {on && (
-                            <span
-                              aria-hidden="true"
-                              className="ml-auto size-1.5 self-center bg-(--att-signal)"
-                            />
+                        <span
+                          className={cn(
+                            "att-index text-(length:--att-fs-s)! transition-colors duration-300",
+                            on && "text-(--att-signal)!",
                           )}
+                        >
+                          {pad(i + 1)}
                         </span>
-
-                        {section.summary && (
-                          <span
-                            className={cn(
-                              "grid transition-[grid-template-rows,opacity] duration-500",
-                              EASE,
-                              on
-                                ? "grid-rows-[1fr] opacity-100"
-                                : "grid-rows-[0fr] opacity-0",
-                            )}
-                          >
-                            <span className="overflow-hidden">
-                              <span className="mt-3 line-clamp-3 block text-xs leading-relaxed text-(--att-black)/60">
-                                {section.summary}
-                              </span>
-                            </span>
-                          </span>
-                        )}
+                        <span
+                          className={cn(
+                            "att-heading text-(length:--att-fs-0)! leading-snug! transition-colors duration-300",
+                            on
+                              ? "text-(--att-black)"
+                              : "text-(--att-black)/55 group-hover:text-(--att-black)",
+                          )}
+                        >
+                          {section.label}
+                        </span>
                       </button>
 
                       {/* Sub-sections of the active chapter */}
                       {hasChildren && (
                         <div
                           className={cn(
-                            "grid transition-[grid-template-rows,opacity] duration-500",
+                            "grid border-l-2 transition-[grid-template-rows,opacity,border-color] duration-500",
                             EASE,
                             on
-                              ? "grid-rows-[1fr] opacity-100"
-                              : "grid-rows-[0fr] opacity-0",
+                              ? "grid-rows-[1fr] border-(--att-signal) opacity-100"
+                              : "grid-rows-[0fr] border-(--att-line) opacity-0",
                           )}
                         >
                           <ul className="overflow-hidden" aria-hidden={!on}>
-                            <li className="pt-2" />
                             {section.children!.map((child) => {
                               const childOn = activeId === child.id;
                               return (
@@ -258,26 +231,14 @@ export function AttProjectLayout({
                                     tabIndex={on ? 0 : -1}
                                     onClick={() => scrollTo(child.id)}
                                     aria-current={childOn ? "true" : undefined}
-                                    className={cn(
-                                      "group/sub flex w-full items-center gap-3 py-1 pl-[3.25rem] pr-5 text-left outline-offset-2 focus-visible:outline-2 focus-visible:outline-(--att-signal)",
-                                    )}
+                                    className="group/sub flex w-full items-center py-1 pl-[2.9rem] pr-2 text-left outline-offset-2 focus-visible:outline-2 focus-visible:outline-(--att-signal)"
                                   >
                                     <span
-                                      aria-hidden="true"
                                       className={cn(
-                                        "h-px bg-current transition-[width,color] duration-500",
-                                        EASE,
-                                        childOn
-                                          ? "w-4 text-(--att-signal)"
-                                          : "w-2 text-(--att-black)/30 group-hover/sub:w-3 group-hover/sub:text-(--att-black)",
-                                      )}
-                                    />
-                                    <span
-                                      className={cn(
-                                        "text-[0.8rem] transition-colors duration-300",
+                                        "text-(length:--att-fs-s) transition-colors duration-300",
                                         childOn
                                           ? "text-(--att-black)"
-                                          : "text-(--att-black)/55 group-hover/sub:text-(--att-black)",
+                                          : "text-(--att-black)/50 group-hover/sub:text-(--att-black)",
                                       )}
                                     >
                                       {child.label}
@@ -286,7 +247,7 @@ export function AttProjectLayout({
                                 </li>
                               );
                             })}
-                            <li className="pb-2" />
+                            <li aria-hidden="true" className="h-2" />
                           </ul>
                         </div>
                       )}
@@ -296,9 +257,7 @@ export function AttProjectLayout({
               </nav>
 
               {sidebarFooter && (
-                <div className="mt-auto shrink-0 border-t border-(--att-line) pt-4">
-                  {sidebarFooter}
-                </div>
+                <div className="mt-auto shrink-0 pt-4">{sidebarFooter}</div>
               )}
             </div>
           </aside>
@@ -312,14 +271,14 @@ export function AttProjectLayout({
                   key={section.id}
                   id={section.id}
                   className={cn(
-                    "scroll-mt-[9.5rem] pb-(--att-sp-lg) pt-(--att-sp-lg) md:scroll-mt-24",
+                    "scroll-mt-[9.5rem] pb-(--att-sp-xl) pt-(--att-sp-xl) md:scroll-mt-24",
                     next && "border-b border-(--att-line)",
                   )}
                 >
                   {section.content}
 
                   {next && (
-                    <div className="mt-(--att-sp-lg) flex justify-end">
+                    <div className="mt-(--att-sp-xl) flex justify-end">
                       <button
                         type="button"
                         onClick={() => scrollTo(next.id)}

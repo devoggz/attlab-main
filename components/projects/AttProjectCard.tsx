@@ -120,7 +120,7 @@ function AttProjectTile({
       href={`/work/${project.slug}`}
       className={cn(
         "att-work-card group block outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]",
-        shape === "fill" && "lg:flex lg:h-full lg:flex-col",
+        shape === "fill" && "lg:flex lg:min-h-0 lg:flex-1 lg:flex-col",
       )}
     >
       <div
