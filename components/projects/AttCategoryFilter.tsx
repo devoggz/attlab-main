@@ -2,10 +2,11 @@ import Link from "next/link";
 import { cn } from "@/lib/utils/cn";
 
 const chip =
-  "att-mono inline-flex items-center gap-2 px-3 py-1.5 text-xs uppercase tracking-wide transition-colors duration-200";
-const chipActive = " bg-[var(--att-black)] text-[var(--att-paper)]";
+  "att-mono inline-flex items-center gap-2 px-3 py-1.5 text-xs  rounded-full tracking-wide transition-colors duration-200";
+const chipActive =
+  " bg-[var(--att-black)] rounded-full text-[var(--att-paper)]";
 const chipIdle =
-  " text-[var(--att-black)]/70 hover:border-[var(--att-black)] hover:text-[var(--att-black)]";
+  " text-[var(--att-black)]/70 hover:border-[var(--att-black)] border border-(--att-line) rounded-full hover:text-[var(--att-black)]";
 
 /**
  * Category chips for the work archive. Server-rendered links, so filtering
@@ -39,7 +40,6 @@ export function AttCategoryFilter({
         className={cn(chip, !active ? chipActive : chipIdle)}
       >
         All
-        {count(total)}
       </Link>
       {categories.map((category) => (
         <Link
