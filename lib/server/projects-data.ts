@@ -369,7 +369,7 @@ export const gruthProject: Project = {
           ],
           images: [
             gruth(
-              "brand/primary-mark/01-primary-mark.jpg",
+              "brand/primary-mark/01-primary-mark.png",
               "GRUTH primary mark",
               {
                 span: "full",
