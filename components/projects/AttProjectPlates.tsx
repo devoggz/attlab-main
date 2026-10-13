@@ -14,8 +14,8 @@ export function AttProjectPlates({ plates }: { plates: Plate[] }) {
     >
       {plates.map((plate, i) => (
         <figure key={plate.caption}>
-          <div className="flex aspect-[4/3] items-end bg-[var(--att-paper-dim)] p-5">
-            <p className="att-mono text-[var(--att-signal)]">{plate.spec}</p>
+          <div className="flex aspect-4/3 items-end bg-(--att-paper-dim) p-5">
+            <p className="att-mono text-(--att-signal)">{plate.spec}</p>
           </div>
           <figcaption className="mt-3 flex items-start justify-between gap-4">
             <p className="min-w-0 text-[0.9rem] leading-snug">

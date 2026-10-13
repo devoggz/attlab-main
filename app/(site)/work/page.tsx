@@ -47,30 +47,25 @@ export default async function WorkPage({
       {/* INTRO */}
       <AttSection>
         <AttContainer>
-          <AttColumnRules>
-            <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
-              Work
-            </p>
-            <h1 data-fx="title" className="att-mega">
+          {/* <AttColumnRules> */}
+          <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
+            Work
+          </p>
+          {/* <h1 data-fx="title" className="att-mega">
               Recently
               <br />
               <span className="att-mega-accent">made</span>
               <span className="att-dot" aria-hidden="true" />
               <span className="sr-only">.</span>
-            </h1>
+            </h1> */}
 
-            <div className="mt-(--att-sp-lg) grid gap-(--att-sp-md) md:grid-cols-4 lg:mt-(--att-sp-xl)">
+          {/* <div className="mt-(--att-sp-lg) grid gap-(--att-sp-md) md:grid-cols-4 lg:mt-(--att-sp-xl)">
               <div
                 data-fx="text"
                 className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:col-start-3 md:pl-2"
-              >
-                <p className="att-body text-[1.05rem]! text-(--att-black)/80">
-                  Print, photography, film and impact production for corporates,
-                  NGOs and institutions.
-                </p>
-              </div>
-            </div>
-          </AttColumnRules>
+              ></div>
+            </div> */}
+          {/* </AttColumnRules> */}
         </AttContainer>
       </AttSection>
 
@@ -79,7 +74,7 @@ export default async function WorkPage({
         <AttContainer>
           <div
             data-fx="text"
-            className="flex flex-col gap-4 border-y border-(--att-line) py-4 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between"
           >
             <AttCategoryFilter
               categories={categories}
@@ -110,20 +105,20 @@ export default async function WorkPage({
             /* Bento grid: tiles of different sizes that interlock with no gaps. Hovering
                a card softly fades the others (.att-work-grid, see globals.css). */
             <div className="att-work-grid mt-(--att-sp-lg) grid grid-flow-dense grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:mt-(--att-sp-xl) lg:auto-rows-[clamp(13rem,19vw,20rem)] lg:grid-cols-12 lg:gap-6">
-            {projects.map((project, i) => (
-              <div
-                key={project.id}
-                data-fx="text"
-                className={`min-w-0 sm:max-lg:[&:nth-child(odd):last-child]:col-span-2 ${bentoSlot(i, projects.length)}`}
-              >
-                <AttProjectCard
-                  project={project}
-                  variant="tile"
-                  shape="fill"
-                />
-              </div>
-            ))}
-          </div>
+              {projects.map((project, i) => (
+                <div
+                  key={project.id}
+                  data-fx="text"
+                  className={`min-w-0 sm:max-lg:[&:nth-child(odd):last-child]:col-span-2 ${bentoSlot(i, projects.length)}`}
+                >
+                  <AttProjectCard
+                    project={project}
+                    variant="tile"
+                    shape="fill"
+                  />
+                </div>
+              ))}
+            </div>
           )}
         </AttContainer>
       </AttSection>
@@ -131,33 +126,31 @@ export default async function WorkPage({
       {/* CTA */}
       <AttSection className="border-t border-(--att-line)">
         <AttContainer>
-          <AttColumnRules>
-            <div className="grid gap-(--att-sp-lg) md:grid-cols-4">
-              <div className="md:col-span-2">
-                <h2 data-fx="title" className="att-mega">
-                  Have something
-                  <br />
-                  <span className="att-mega-accent">in mind</span>
-                  <span className="att-dot" aria-hidden="true" />
-                  <span className="sr-only">?</span>
-                </h2>
-              </div>
+          <div className="grid gap-(--att-sp-lg) md:grid-cols-4">
+            <div className="md:col-span-2">
+              <h2 data-fx="title" className="att-mega">
+                Have something
+                <br />
+                <span className="att-mega-accent">in mind</span>
+                <span className="att-dot" aria-hidden="true" />
+                <span className="sr-only">?</span>
+              </h2>
+            </div>
 
-              <div
-                data-fx="text"
-                className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2"
-              >
-                <p className="att-body text-[1.05rem]!">
-                  Send us the brief. We&apos;ll figure out the production.
-                </p>
-                <div className="mt-(--att-sp-xs)">
-                  <AttButton href="/request-a-quote" arrow>
-                    Start a project
-                  </AttButton>
-                </div>
+            <div
+              data-fx="text"
+              className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2"
+            >
+              <p className="att-body text-[1.05rem]!">
+                Send us the brief. We&apos;ll figure out the production.
+              </p>
+              <div className="mt-(--att-sp-xs)">
+                <AttButton href="/request-a-quote" arrow>
+                  Start a project
+                </AttButton>
               </div>
             </div>
-          </AttColumnRules>
+          </div>
         </AttContainer>
       </AttSection>
     </>

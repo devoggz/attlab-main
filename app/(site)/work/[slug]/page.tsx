@@ -45,12 +45,12 @@ const outlineButton =
 function Statement({ label, text }: { label: string; text: string }) {
   return (
     <div>
-      <h2 data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
+      <h2 data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
         {label}
       </h2>
       <p
         data-fx="text"
-        className="att-body max-w-[38rem] text-[clamp(1.2rem,2.2vw,1.7rem)]! leading-snug! text-[var(--att-black)]/85!"
+        className="att-body max-w-152 text-[clamp(1.2rem,2.2vw,1.7rem)]! leading-snug! text-(--att-black)/85!"
       >
         {text}
       </p>
@@ -123,7 +123,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         label: "Gallery",
         content: (
           <>
-            <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
+            <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
               Gallery
             </p>
             <AttProjectPlates plates={project.gallery} />
@@ -143,11 +143,11 @@ export default async function ProjectDetailPage({ params }: Props) {
         <AttContainer>
           <div
             data-fx="text"
-            className="mb-[var(--att-sp-lg)] flex items-center justify-between gap-4"
+            className="mb-(--att-sp-lg) flex items-center justify-between gap-4"
           >
             <Link
               href="/work"
-              className="att-label group inline-flex items-center gap-2 transition-colors hover:text-[var(--att-signal)]!"
+              className="att-label group inline-flex items-center gap-2 transition-colors hover:text-(--att-signal)!"
             >
               <span
                 aria-hidden="true"
@@ -161,13 +161,13 @@ export default async function ProjectDetailPage({ params }: Props) {
           </div>
 
           {/* Centred title + meta line */}
-          <div className="mx-auto flex max-w-[64rem] flex-col items-center text-center">
+          <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
             <h1 data-fx="title" className="att-mega text-balance">
               {project.title}
             </h1>
             <p
               data-fx="text"
-              className="att-label mt-[var(--att-sp-md)] flex flex-wrap items-center justify-center gap-x-2"
+              className="att-label mt-(--att-sp-md) flex flex-wrap items-center justify-center gap-x-2"
             >
               <span>{project.client}</span>
               <span aria-hidden="true" className="opacity-40">
@@ -183,20 +183,20 @@ export default async function ProjectDetailPage({ params }: Props) {
 
           {/* About · links. Production lives in the sidebar on desktop and
               shows here on phones, where there is no sidebar. */}
-          <div className="mx-auto mt-[var(--att-sp-lg)] flex max-w-xl flex-col gap-[var(--att-sp-md)] text-left">
+          <div className="mx-auto mt-(--att-sp-lg) flex max-w-xl flex-col gap-(--att-sp-md) text-center">
             <div data-fx="text">
-              <p className="att-eyebrow mb-[var(--att-sp-sm)]">About</p>
-              <p className="att-body text-[var(--att-black)]/70!">{about}</p>
+              <p className="att-eyebrow mb-(--att-sp-sm)">Overview</p>
+              <p className="att-body text-(--att-black)/70!">{about}</p>
             </div>
 
             {project.production.length > 0 && (
               <div data-fx="text" className="md:hidden">
-                <p className="att-eyebrow mb-[var(--att-sp-sm)]">Production</p>
+                <p className="att-eyebrow mb-(--att-sp-sm)">Production</p>
                 <ul className="flex flex-wrap gap-2">
                   {project.production.map((item) => (
                     <li
                       key={item}
-                      className="att-mono border border-[var(--att-line)] px-3 py-1.5 text-xs uppercase tracking-wide"
+                      className="att-mono border border-(--att-line) px-3 py-1.5 text-xs uppercase tracking-wide"
                     >
                       {item}
                     </li>
@@ -225,7 +225,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           {/* COVER */}
           <div
             data-fx="text"
-            className="relative mt-[var(--att-sp-lg)] aspect-[4/3] w-full overflow-hidden bg-[var(--att-ink)] sm:aspect-[16/9] lg:mt-[var(--att-sp-xl)] lg:aspect-[2/1]"
+            className="relative mt-(--att-sp-lg) aspect-4/3 w-full overflow-hidden bg-(--att-ink) sm:aspect-video lg:mt-(--att-sp-xl) lg:aspect-2/1"
           >
             {project.cover ? (
               <Image
@@ -249,7 +249,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         </AttContainer>
       </AttSection>
 
-      <div className="h-px bg-[var(--att-line)]" />
+      <div className="h-px bg-(--att-line)" />
 
       {/* BODY — sticky section sidebar + sections */}
       <AttProjectLayout
@@ -262,7 +262,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 {project.production.map((item) => (
                   <li
                     key={item}
-                    className="att-mono border border-[var(--att-line)] px-2 py-1 text-[0.65rem] uppercase tracking-wide"
+                    className="att-mono border border-(--att-line) px-2 py-1 text-[0.65rem] uppercase tracking-wide"
                   >
                     {item}
                   </li>
@@ -274,7 +274,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       />
 
       {/* RELATED */}
-      <AttSection className="border-t border-[var(--att-line)]">
+      <AttSection className="border-t border-(--att-line)">
         <AttContainer>
           <AttRelatedProjects projects={related} />
         </AttContainer>
@@ -292,10 +292,10 @@ export default async function ProjectDetailPage({ params }: Props) {
               data-fx="text"
               className="max-w-[26.18rem] lg:justify-self-end"
             >
-              <p className="att-body text-[var(--att-fs-1)]! text-[var(--att-paper)]/70!">
+              <p className="att-body text-(--att-fs-1)!">
                 Send us the brief. We&apos;ll figure out the production.
               </p>
-              <div className="mt-[var(--att-sp-md)]">
+              <div className="mt-(--att-sp-md)">
                 <AttButton href="/request-a-quote" arrow>
                   Start a project
                 </AttButton>

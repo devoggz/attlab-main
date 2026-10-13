@@ -81,9 +81,9 @@ export function AttLightbox({ items, index, onClose, onIndexChange }: Props) {
       role="dialog"
       aria-modal="true"
       aria-label="Image viewer"
-      className="att-lightbox fixed inset-0 z-50 flex flex-col bg-[var(--att-paper)]/95 backdrop-blur-md"
+      className="att-lightbox fixed inset-0 z-50 flex flex-col bg-(--att-paper)/95 backdrop-blur-md"
     >
-      <div className="flex items-center justify-between px-[var(--att-gutter)] py-4">
+      <div className="flex items-center justify-between px-(--att-gutter) py-4">
         <p className="att-index">
           {String(index + 1).padStart(2, "0")} /{" "}
           {String(items.length).padStart(2, "0")}
@@ -95,7 +95,7 @@ export function AttLightbox({ items, index, onClose, onIndexChange }: Props) {
 
       {/* Stage — clicking the empty space closes, like most viewers. */}
       <div
-        className="relative min-h-0 flex-1 px-[var(--att-gutter)]"
+        className="relative min-h-0 flex-1 px-(--att-gutter)"
         onClick={onClose}
       >
         <div className="relative size-full">
@@ -111,8 +111,8 @@ export function AttLightbox({ items, index, onClose, onIndexChange }: Props) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-6 px-[var(--att-gutter)] py-4">
-        <p className="att-body min-w-0 text-[0.9rem]! text-[var(--att-black)]/70!">
+      <div className="flex items-center justify-between gap-6 px-(--att-gutter) py-4">
+        <p className="att-body min-w-0 text-[0.9rem]! text-(--att-black)/70!">
           {item.caption ?? ""}
         </p>
         {many && (

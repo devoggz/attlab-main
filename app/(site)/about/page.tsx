@@ -39,35 +39,33 @@ export default function AboutPage() {
       {/* INTRO */}
       <AttSection>
         <AttContainer>
-          <AttColumnRules>
-            <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
-              About Attlab
-            </p>
-            <h1 data-fx="title" className="att-mega">
-              Built to
-              <br />
-              <span className="att-mega-accent">move</span>
-              <span className="att-dot" aria-hidden="true" />
-              <span className="sr-only">.</span>
-            </h1>
+          <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
+            About Attlab
+          </p>
+          <h1 data-fx="title" className="att-mega">
+            Built to
+            <br />
+            <span className="att-mega-accent">move</span>
+            <span className="att-dot" aria-hidden="true" />
+            <span className="sr-only">.</span>
+          </h1>
 
-            <div className="mt-(--att-sp-lg) grid gap-(--att-sp-md) md:grid-cols-4 lg:mt-(--att-sp-xl)">
-              <div
-                data-fx="text"
-                className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:col-start-3 md:pl-2"
-              >
-                <p className="att-body text-[1.15rem]! leading-snug! md:text-[1.3rem]!">
-                  Attlab is an independent visual communication studio working
-                  at the intersection of strategy, design, and technology.
-                </p>
-                <p className="att-body text-(--att-black)/70">
-                  We help organisations turn complex ideas into clear
-                  communication, build brands with a distinct point of view, and
-                  create experiences that connect with the people who matter.
-                </p>
-              </div>
+          <div className="mt-(--att-sp-lg) grid gap-(--att-sp-md) md:grid-cols-4 lg:mt-(--att-sp-xl)">
+            <div
+              data-fx="text"
+              className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:col-start-3 md:pl-2"
+            >
+              <p className="att-body text-[1.15rem]! leading-snug! md:text-[1.3rem]!">
+                Attlab is an independent visual communication studio working at
+                the intersection of strategy, design, and technology.
+              </p>
+              <p className="att-body text-(--att-black)/70">
+                We help organisations turn complex ideas into clear
+                communication, build brands with a distinct point of view, and
+                create experiences that connect with the people who matter.
+              </p>
             </div>
-          </AttColumnRules>
+          </div>
         </AttContainer>
       </AttSection>
 
@@ -149,7 +147,7 @@ export default function AboutPage() {
                 <span className="att-index block">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="att-heading mt-(--att-sp-sm) text-[length:var(--att-fs-3)]! uppercase transition-colors duration-300 group-hover:text-(--att-signal)">
+                <h3 className="att-heading mt-(--att-sp-sm) text-length:var(--att-fs-3)! uppercase transition-colors duration-300 group-hover:text-(--att-signal)">
                   {p.lead}
                 </h3>
                 <p className="att-body mt-(--att-sp-xs) max-w-[18rem] text-(--att-black)/70">

@@ -281,9 +281,9 @@ export default async function Home() {
       )} */}
 
       {/* CTA — centred: eyebrow, headline, line and actions. */}
-      <AttSection className="border-t border-[var(--att-line)]">
+      <AttSection className="">
         <AttContainer className="flex flex-col items-center text-center">
-          <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
+          <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
             Start a project
           </p>
           <h2 data-fx="title" className="att-mega text-center">
@@ -293,13 +293,13 @@ export default async function Home() {
           </h2>
           <p
             data-fx="text"
-            className="att-body mt-[var(--att-sp-md)] max-w-md text-[var(--att-fs-1)]! text-[var(--att-black)]/70!"
+            className="att-body mt-(--att-sp-md) max-w-md text-(--att-black)/70!"
           >
             Send it over. We&apos;ll figure out the production.
           </p>
           <div
             data-fx="text"
-            className="mt-[var(--att-sp-lg)] flex flex-wrap justify-center gap-3"
+            className="mt-(--att-sp-lg) flex flex-wrap justify-center gap-3"
           >
             <AttButton href="/request-a-quote" arrow>
               Send a brief

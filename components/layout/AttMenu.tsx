@@ -86,7 +86,7 @@ export function AttMenu() {
                     href={item.href}
                     className="group flex items-baseline justify-between gap-4 py-3 text-(--att-black) transition-colors duration-200 hover:text-(--att-signal) md:py-4"
                   >
-                    <span className="text-[clamp(1.618rem,4vw,2.618rem)] font-medium leading-tight tracking-[-0.02em]">
+                    <span className="text-[clamp(1.618rem,4vw,2.618rem)] font-light leading-tight tracking-[-0.02em]">
                       {item.label}
                     </span>
                     <span className="att-label text-(--att-grey)">

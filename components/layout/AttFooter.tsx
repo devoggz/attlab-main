@@ -39,7 +39,10 @@ export function AttFooter() {
             </p> */}
           </div>
 
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-3">
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap justify-evenly gap-x-7 gap-y-3"
+          >
             {primaryNav.map((item) => (
               <Link
                 key={item.href}
@@ -49,19 +52,16 @@ export function AttFooter() {
                 {item.label}
               </Link>
             ))}
-            <Link
-              href="/request-a-quote"
-              className="att-label transition-colors hover:text-(--att-signal)"
-            >
-              Start a project
-            </Link>
+            <p className="att-label">
+              © {year} Attlab Co. All rights reserved.
+            </p>
           </nav>
         </div>
 
-        <div className="mt-(--att-sp-lg) flex flex-col gap-2 border-t border-(--att-black)/15 pt-(--att-sp-sm) md:flex-row md:justify-between">
+        {/* <div className="mt-(--att-sp-lg) flex flex-col gap-2 border-t border-(--att-black)/15 pt-(--att-sp-sm) md:flex-row md:justify-between">
           <p className="att-label ">MAKE IT SEEN. MAKE IT REAL.</p>
           <p className="att-label">© {year} Attlab Co. All rights reserved.</p>
-        </div>
+        </div> */}
       </AttContainer>
     </footer>
   );

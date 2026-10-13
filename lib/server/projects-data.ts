@@ -681,7 +681,10 @@ export const kovaLogisticsProject: Project = {
   ],
   gallery: [],
   featured: true,
-  cover: kova("cover.jpg", "KOVA Logistics brand identity across stationery, vehicles and containers"),
+  cover: kova(
+    "cover.jpg",
+    "KOVA Logistics brand identity across stationery, vehicles and containers",
+  ),
 
   chapters: [
     /* ── 01 Overview ─────────────────────────────────────────────── */
@@ -732,14 +735,22 @@ export const kovaLogisticsProject: Project = {
         "A freight business moves through many touchpoints — documents, screens, trucks, containers. The brand needed to be recognisable and adaptable across air, sea and road, and hold together wherever it appeared.",
       ],
       images: [
-        kova("challenge/01-the-challenge.jpg", "One identity across several transport modes", {
-          span: "half",
-          caption: "Many modes, one brand",
-        }),
-        kova("challenge/02-touchpoints.jpg", "Brand touchpoints from paperwork to vehicles", {
-          span: "half",
-          caption: "From paperwork to vehicles",
-        }),
+        kova(
+          "challenge/01-the-challenge.jpg",
+          "One identity across several transport modes",
+          {
+            span: "half",
+            caption: "Many modes, one brand",
+          },
+        ),
+        kova(
+          "challenge/02-touchpoints.jpg",
+          "Brand touchpoints from paperwork to vehicles",
+          {
+            span: "half",
+            caption: "From paperwork to vehicles",
+          },
+        ),
       ],
     },
 
@@ -753,18 +764,26 @@ export const kovaLogisticsProject: Project = {
         "The identity also had to feel credible and contemporary — confident enough for corporate clients, clear enough to read at a glance on a vehicle or container.",
       ],
       images: [
-        kova("discovery/01-discovery.jpg", "Discovery: movement, direction and connection", {
-          span: "full",
-          caption: "Movement, direction, connection",
-        }),
+        kova(
+          "discovery/01-discovery.jpg",
+          "Discovery: movement, direction and connection",
+          {
+            span: "full",
+            caption: "Movement, direction, connection",
+          },
+        ),
         kova("discovery/02-references.jpg", "Visual references and mood", {
           span: "half",
           caption: "References and mood",
         }),
-        kova("discovery/03-sketches.jpg", "Early sketches of the K-inspired mark", {
-          span: "half",
-          caption: "Early mark sketches",
-        }),
+        kova(
+          "discovery/03-sketches.jpg",
+          "Early sketches of the K-inspired mark",
+          {
+            span: "half",
+            caption: "Early mark sketches",
+          },
+        ),
       ],
     },
 
@@ -786,10 +805,14 @@ export const kovaLogisticsProject: Project = {
           quote:
             "From: a logistics brand that looks like every other. To: one geometric mark, one disciplined palette, one voice — recognisable on a letterhead, a screen and a container.",
           images: [
-            kova("strategy/approach/01-approach.jpg", "Strategy: a visual language designed to move", {
-              span: "full",
-              caption: "A visual language designed to move",
-            }),
+            kova(
+              "strategy/approach/01-approach.jpg",
+              "Strategy: a visual language designed to move",
+              {
+                span: "full",
+                caption: "A visual language designed to move",
+              },
+            ),
           ],
         },
         {
@@ -802,10 +825,14 @@ export const kovaLogisticsProject: Project = {
             "Consistency — one system, adapted rather than reinvented for each transport mode.",
           ],
           images: [
-            kova("strategy/design-principles/01-principles.jpg", "KOVA design principles", {
-              span: "full",
-              caption: "Design principles",
-            }),
+            kova(
+              "strategy/design-principles/01-principles.jpg",
+              "KOVA design principles",
+              {
+                span: "full",
+                caption: "Design principles",
+              },
+            ),
           ],
         },
       ],
@@ -827,12 +854,16 @@ export const kovaLogisticsProject: Project = {
             "The K is built from angular forms, with a directional arrow element that pushes the mark forward.",
           ],
           images: [
-            kova("brand/primary-mark/01-primary-mark.jpg", "KOVA primary mark", {
-              span: "full",
-              ratio: "16/9",
-              fit: "contain",
-              caption: "Primary mark",
-            }),
+            kova(
+              "brand/primary-mark/01-primary-mark.jpg",
+              "KOVA primary mark",
+              {
+                span: "full",
+                ratio: "16/9",
+                fit: "contain",
+                caption: "Primary mark",
+              },
+            ),
           ],
         },
         {
@@ -918,22 +949,38 @@ export const kovaLogisticsProject: Project = {
               span: "full",
               caption: "Stationery",
             }),
-            kova("brand/applications/02-business-cards.jpg", "KOVA business cards", {
-              span: "half",
-              caption: "Business cards",
-            }),
-            kova("brand/applications/03-digital-icons.jpg", "KOVA digital iconography", {
-              span: "half",
-              caption: "Digital iconography",
-            }),
-            kova("brand/applications/04-freight-vehicles.jpg", "KOVA freight vehicles", {
-              span: "wide",
-              caption: "Freight vehicles",
-            }),
-            kova("brand/applications/05-shipping-containers.jpg", "KOVA shipping containers", {
-              span: "narrow",
-              caption: "Shipping containers",
-            }),
+            kova(
+              "brand/applications/02-business-cards.jpg",
+              "KOVA business cards",
+              {
+                span: "half",
+                caption: "Business cards",
+              },
+            ),
+            kova(
+              "brand/applications/03-digital-icons.jpg",
+              "KOVA digital iconography",
+              {
+                span: "half",
+                caption: "Digital iconography",
+              },
+            ),
+            kova(
+              "brand/applications/04-freight-vehicles.jpg",
+              "KOVA freight vehicles",
+              {
+                span: "wide",
+                caption: "Freight vehicles",
+              },
+            ),
+            kova(
+              "brand/applications/05-shipping-containers.jpg",
+              "KOVA shipping containers",
+              {
+                span: "narrow",
+                caption: "Shipping containers",
+              },
+            ),
           ],
         },
       ],
@@ -960,10 +1007,14 @@ export const kovaLogisticsProject: Project = {
               span: "half",
               caption: "Customer",
             }),
-            kova("platform/wireframes/03-operations.jpg", "Operations wireframes", {
-              span: "half",
-              caption: "Operations",
-            }),
+            kova(
+              "platform/wireframes/03-operations.jpg",
+              "Operations wireframes",
+              {
+                span: "half",
+                caption: "Operations",
+              },
+            ),
           ],
         },
         {
@@ -979,24 +1030,36 @@ export const kovaLogisticsProject: Project = {
             "Delivery confirmed — documents and proof of delivery available to download",
           ],
           images: [
-            kova("platform/shipment-flow/01-shipment-flow.jpg", "Shipment flow", {
-              span: "full",
-              caption: "Shipment flow — from booking to delivery",
-            }),
+            kova(
+              "platform/shipment-flow/01-shipment-flow.jpg",
+              "Shipment flow",
+              {
+                span: "full",
+                caption: "Shipment flow — from booking to delivery",
+              },
+            ),
           ],
         },
         {
           id: "dashboards",
           label: "Dashboard designs",
           images: [
-            kova("platform/dashboards/01-customer.jpg", "Customer dashboard design", {
-              span: "full",
-              caption: "Customer dashboard",
-            }),
-            kova("platform/dashboards/02-operations.jpg", "Operations console design", {
-              span: "half",
-              caption: "Operations console",
-            }),
+            kova(
+              "platform/dashboards/01-customer.jpg",
+              "Customer dashboard design",
+              {
+                span: "full",
+                caption: "Customer dashboard",
+              },
+            ),
+            kova(
+              "platform/dashboards/02-operations.jpg",
+              "Operations console design",
+              {
+                span: "half",
+                caption: "Operations console",
+              },
+            ),
             kova("platform/dashboards/03-fleet.jpg", "Fleet tracking design", {
               span: "half",
               caption: "Fleet tracking",
@@ -1007,19 +1070,31 @@ export const kovaLogisticsProject: Project = {
           id: "marketing-page",
           label: "Marketing page",
           images: [
-            kova("platform/marketing-page/01-landing.jpg", "KOVA landing page design", {
-              span: "full",
-              caption: "Landing page",
-            }),
-            kova("platform/marketing-page/02-sections.jpg", "Marketing page sections", {
-              span: "half",
-              caption: "Page sections",
-            }),
-            kova("platform/marketing-page/03-mobile.jpg", "Marketing page on mobile", {
-              span: "half",
-              ratio: "4/3",
-              caption: "Mobile",
-            }),
+            kova(
+              "platform/marketing-page/01-landing.jpg",
+              "KOVA landing page design",
+              {
+                span: "full",
+                caption: "Landing page",
+              },
+            ),
+            kova(
+              "platform/marketing-page/02-sections.jpg",
+              "Marketing page sections",
+              {
+                span: "half",
+                caption: "Page sections",
+              },
+            ),
+            kova(
+              "platform/marketing-page/03-mobile.jpg",
+              "Marketing page on mobile",
+              {
+                span: "half",
+                ratio: "4/3",
+                caption: "Mobile",
+              },
+            ),
           ],
         },
       ],
@@ -1089,18 +1164,54 @@ export const siatProject: Project = {
       label: "Photography",
       // No captions — a clean grid. 12 tiles → rows: 2 · 3 · 2 · 2 · 2 · 1
       images: [
-        siat("photography/01-landscape.jpg", "SIAT 2019 photograph 01", { span: "half", ratio: "3/2" }),
-        siat("photography/02-landscape.jpg", "SIAT 2019 photograph 02", { span: "half", ratio: "3/2" }),
-        siat("photography/03-portrait.jpg", "SIAT 2019 photograph 03", { span: "narrow", ratio: "4/5" }),
-        siat("photography/04-portrait.jpg", "SIAT 2019 photograph 04", { span: "narrow", ratio: "4/5" }),
-        siat("photography/05-portrait.jpg", "SIAT 2019 photograph 05", { span: "narrow", ratio: "4/5" }),
-        siat("photography/06-landscape.jpg", "SIAT 2019 photograph 06", { span: "wide", ratio: "3/2" }),
-        siat("photography/07-portrait.jpg", "SIAT 2019 photograph 07", { span: "narrow", ratio: "4/5" }),
-        siat("photography/08-portrait.jpg", "SIAT 2019 photograph 08", { span: "narrow", ratio: "4/5" }),
-        siat("photography/09-landscape.jpg", "SIAT 2019 photograph 09", { span: "wide", ratio: "3/2" }),
-        siat("photography/10-landscape.jpg", "SIAT 2019 photograph 10", { span: "half", ratio: "3/2" }),
-        siat("photography/11-landscape.jpg", "SIAT 2019 photograph 11", { span: "half", ratio: "3/2" }),
-        siat("photography/12-landscape.jpg", "SIAT 2019 photograph 12", { span: "full", ratio: "16/9" }),
+        siat("photography/01-landscape.jpg", "SIAT 2019 photograph 01", {
+          span: "half",
+          ratio: "3/2",
+        }),
+        siat("photography/02-landscape.jpg", "SIAT 2019 photograph 02", {
+          span: "half",
+          ratio: "3/2",
+        }),
+        siat("photography/03-portrait.jpg", "SIAT 2019 photograph 03", {
+          span: "narrow",
+          ratio: "4/5",
+        }),
+        siat("photography/04-portrait.jpg", "SIAT 2019 photograph 04", {
+          span: "narrow",
+          ratio: "4/5",
+        }),
+        siat("photography/05-portrait.jpg", "SIAT 2019 photograph 05", {
+          span: "narrow",
+          ratio: "4/5",
+        }),
+        siat("photography/06-landscape.jpg", "SIAT 2019 photograph 06", {
+          span: "wide",
+          ratio: "3/2",
+        }),
+        siat("photography/07-portrait.jpg", "SIAT 2019 photograph 07", {
+          span: "narrow",
+          ratio: "4/5",
+        }),
+        siat("photography/08-portrait.jpg", "SIAT 2019 photograph 08", {
+          span: "narrow",
+          ratio: "4/5",
+        }),
+        siat("photography/09-landscape.jpg", "SIAT 2019 photograph 09", {
+          span: "wide",
+          ratio: "3/2",
+        }),
+        siat("photography/10-landscape.jpg", "SIAT 2019 photograph 10", {
+          span: "half",
+          ratio: "3/2",
+        }),
+        siat("photography/11-landscape.jpg", "SIAT 2019 photograph 11", {
+          span: "half",
+          ratio: "3/2",
+        }),
+        siat("photography/12-landscape.jpg", "SIAT 2019 photograph 12", {
+          span: "full",
+          ratio: "16/9",
+        }),
       ],
     },
 
@@ -1147,10 +1258,8 @@ export const africaReProject: Project = {
   category: "Photography",
   title: "Africa Re Examined Through Lens and Pen",
   // ✎ Replace with your own brief / about text.
-  brief:
-    "Photography and film for Africa Re Examined Through Lens and Pen.",
-  about:
-    "Photography and film for Africa Re Examined Through Lens and Pen.",
+  brief: "Photography and film for Africa Re Examined Through Lens and Pen.",
+  about: "Photography and film for Africa Re Examined Through Lens and Pen.",
   approach:
     "A photographic record and a film, presented as a clean gallery and a single piece to watch.",
   production: ["Photography", "Videography"],
@@ -1177,9 +1286,13 @@ export const africaReProject: Project = {
         { label: "SERVICES", value: "Photography / Videography" },
       ],
       images: [
-        africaRe("overview/01-overview.jpg", "Africa Re Examined Through Lens and Pen overview", {
-          span: "full",
-        }),
+        africaRe(
+          "overview/01-overview.jpg",
+          "Africa Re Examined Through Lens and Pen overview",
+          {
+            span: "full",
+          },
+        ),
       ],
     },
 
@@ -1189,18 +1302,66 @@ export const africaReProject: Project = {
       label: "Photography",
       // No captions — a clean grid. 12 tiles → rows: 2 · 3 · 2 · 2 · 2 · 1
       images: [
-        africaRe("photography/01-landscape.jpg", "Africa Re Examined photograph 01", { span: "half", ratio: "3/2" }),
-        africaRe("photography/02-landscape.jpg", "Africa Re Examined photograph 02", { span: "half", ratio: "3/2" }),
-        africaRe("photography/03-portrait.jpg", "Africa Re Examined photograph 03", { span: "narrow", ratio: "4/5" }),
-        africaRe("photography/04-portrait.jpg", "Africa Re Examined photograph 04", { span: "narrow", ratio: "4/5" }),
-        africaRe("photography/05-portrait.jpg", "Africa Re Examined photograph 05", { span: "narrow", ratio: "4/5" }),
-        africaRe("photography/06-landscape.jpg", "Africa Re Examined photograph 06", { span: "wide", ratio: "3/2" }),
-        africaRe("photography/07-portrait.jpg", "Africa Re Examined photograph 07", { span: "narrow", ratio: "4/5" }),
-        africaRe("photography/08-portrait.jpg", "Africa Re Examined photograph 08", { span: "narrow", ratio: "4/5" }),
-        africaRe("photography/09-landscape.jpg", "Africa Re Examined photograph 09", { span: "wide", ratio: "3/2" }),
-        africaRe("photography/10-landscape.jpg", "Africa Re Examined photograph 10", { span: "half", ratio: "3/2" }),
-        africaRe("photography/11-landscape.jpg", "Africa Re Examined photograph 11", { span: "half", ratio: "3/2" }),
-        africaRe("photography/12-landscape.jpg", "Africa Re Examined photograph 12", { span: "full", ratio: "16/9" }),
+        africaRe(
+          "photography/01-landscape.jpg",
+          "Africa Re Examined photograph 01",
+          { span: "half", ratio: "3/2" },
+        ),
+        africaRe(
+          "photography/02-landscape.jpg",
+          "Africa Re Examined photograph 02",
+          { span: "half", ratio: "3/2" },
+        ),
+        africaRe(
+          "photography/03-portrait.jpg",
+          "Africa Re Examined photograph 03",
+          { span: "narrow", ratio: "4/5" },
+        ),
+        africaRe(
+          "photography/04-portrait.jpg",
+          "Africa Re Examined photograph 04",
+          { span: "narrow", ratio: "4/5" },
+        ),
+        africaRe(
+          "photography/05-portrait.jpg",
+          "Africa Re Examined photograph 05",
+          { span: "narrow", ratio: "4/5" },
+        ),
+        africaRe(
+          "photography/06-landscape.jpg",
+          "Africa Re Examined photograph 06",
+          { span: "wide", ratio: "3/2" },
+        ),
+        africaRe(
+          "photography/07-portrait.jpg",
+          "Africa Re Examined photograph 07",
+          { span: "narrow", ratio: "4/5" },
+        ),
+        africaRe(
+          "photography/08-portrait.jpg",
+          "Africa Re Examined photograph 08",
+          { span: "narrow", ratio: "4/5" },
+        ),
+        africaRe(
+          "photography/09-landscape.jpg",
+          "Africa Re Examined photograph 09",
+          { span: "wide", ratio: "3/2" },
+        ),
+        africaRe(
+          "photography/10-landscape.jpg",
+          "Africa Re Examined photograph 10",
+          { span: "half", ratio: "3/2" },
+        ),
+        africaRe(
+          "photography/11-landscape.jpg",
+          "Africa Re Examined photograph 11",
+          { span: "half", ratio: "3/2" },
+        ),
+        africaRe(
+          "photography/12-landscape.jpg",
+          "Africa Re Examined photograph 12",
+          { span: "full", ratio: "16/9" },
+        ),
       ],
     },
 
@@ -1211,7 +1372,8 @@ export const africaReProject: Project = {
       videos: [
         {
           title: "Africa Re Examined Through Lens and Pen", // ✎
-          poster: "/images/work/africa-re-examined-through-lens-and-pen/film/01-film.jpg",
+          poster:
+            "/images/work/africa-re-examined-through-lens-and-pen/film/01-film.jpg",
           // embedUrl: "https://player.vimeo.com/video/000000000",
           // src: "/videos/work/africa-re-examined-through-lens-and-pen/01-film.mp4",
           // duration: "00:00",
@@ -1230,73 +1392,73 @@ export const africaReProject: Project = {
    IMAGES: every path below already has a placeholder in
    /public/images/work/earsc-10th-edition/<same path>. Overwrite each file with
    the real photograph (same name), or add / remove entries to change the count. */
-export const earscProject: Project = {
-  id: "proj-012",
-  slug: "earsc-10th-edition",
-  projectNumber: "ATT / 047", // ✎ your numbering
-  client: "EARSC", // ✎ client name
-  year: 2026, // ✎ confirm
-  category: "Photography",
-  title: "EARSC 10th Edition",
-  // ✎ Replace with your own brief / about text.
-  brief: "Photography coverage of the EARSC 10th Edition.",
-  about: "Photography coverage of the EARSC 10th Edition.",
-  approach:
-    "A photographic record of the event, presented as a clean gallery.",
-  production: ["Photography"],
-  specifications: [
-    { label: "DELIVERABLES", value: "PHOTO GALLERY" },
-    { label: "YEAR", value: "2026" }, // ✎
-  ],
-  gallery: [],
-  featured: true,
-  cover: earsc("cover.jpg", "EARSC 10th Edition"),
+// export const earscProject: Project = {
+//   id: "proj-012",
+//   slug: "earsc-10th-edition",
+//   projectNumber: "ATT / 047", // ✎ your numbering
+//   client: "EARSC", // ✎ client name
+//   year: 2026, // ✎ confirm
+//   category: "Photography",
+//   title: "EARSC 10th Edition",
+//   // ✎ Replace with your own brief / about text.
+//   brief: "Photography coverage of the EARSC 10th Edition.",
+//   about: "Photography coverage of the EARSC 10th Edition.",
+//   approach:
+//     "A photographic record of the event, presented as a clean gallery.",
+//   production: ["Photography"],
+//   specifications: [
+//     { label: "DELIVERABLES", value: "PHOTO GALLERY" },
+//     { label: "YEAR", value: "2026" }, // ✎
+//   ],
+//   gallery: [],
+//   featured: true,
+//   cover: earsc("cover.jpg", "EARSC 10th Edition"),
 
-  chapters: [
-    /* ── 01 Overview ─────────────────────────────────────────────── */
-    {
-      id: "overview",
-      label: "Overview",
-      heading: "EARSC 10th Edition, in photographs.",
-      // ✎ Replace with your own overview text.
-      body: [
-        "A photographic record of the EARSC 10th Edition — the people, the setting and the moments in between.",
-      ],
-      facts: [
-        { label: "EVENT", value: "EARSC 10th Edition" },
-        { label: "SERVICES", value: "Photography" },
-      ],
-      images: [
-        earsc("overview/01-overview.jpg", "EARSC 10th Edition overview", {
-          span: "full",
-        }),
-      ],
-    },
+//   chapters: [
+//     /* ── 01 Overview ─────────────────────────────────────────────── */
+//     {
+//       id: "overview",
+//       label: "Overview",
+//       heading: "EARSC 10th Edition, in photographs.",
+//       // ✎ Replace with your own overview text.
+//       body: [
+//         "A photographic record of the EARSC 10th Edition — the people, the setting and the moments in between.",
+//       ],
+//       facts: [
+//         { label: "EVENT", value: "EARSC 10th Edition" },
+//         { label: "SERVICES", value: "Photography" },
+//       ],
+//       images: [
+//         earsc("overview/01-overview.jpg", "EARSC 10th Edition overview", {
+//           span: "full",
+//         }),
+//       ],
+//     },
 
-    /* ── 02 Photography ──────────────────────────────────────────── */
-    {
-      id: "photography",
-      label: "Photography",
-      // No captions — a clean grid. 12 tiles → rows: 1 · 2 · 3 · 2 · 2 · 2
-      images: [
-        earsc("photography/01-landscape.jpg", "EARSC 10th Edition photograph 01", { span: "full", ratio: "16/9" }),
-        earsc("photography/02-landscape.jpg", "EARSC 10th Edition photograph 02", { span: "half", ratio: "3/2" }),
-        earsc("photography/03-landscape.jpg", "EARSC 10th Edition photograph 03", { span: "half", ratio: "3/2" }),
-        earsc("photography/04-portrait.jpg", "EARSC 10th Edition photograph 04", { span: "narrow", ratio: "4/5" }),
-        earsc("photography/05-portrait.jpg", "EARSC 10th Edition photograph 05", { span: "narrow", ratio: "4/5" }),
-        earsc("photography/06-portrait.jpg", "EARSC 10th Edition photograph 06", { span: "narrow", ratio: "4/5" }),
-        earsc("photography/07-landscape.jpg", "EARSC 10th Edition photograph 07", { span: "wide", ratio: "3/2" }),
-        earsc("photography/08-portrait.jpg", "EARSC 10th Edition photograph 08", { span: "narrow", ratio: "4/5" }),
-        earsc("photography/09-portrait.jpg", "EARSC 10th Edition photograph 09", { span: "narrow", ratio: "4/5" }),
-        earsc("photography/10-landscape.jpg", "EARSC 10th Edition photograph 10", { span: "wide", ratio: "3/2" }),
-        earsc("photography/11-landscape.jpg", "EARSC 10th Edition photograph 11", { span: "half", ratio: "3/2" }),
-        earsc("photography/12-landscape.jpg", "EARSC 10th Edition photograph 12", { span: "half", ratio: "3/2" }),
-      ],
-    },
-  ],
+//     /* ── 02 Photography ──────────────────────────────────────────── */
+//     {
+//       id: "photography",
+//       label: "Photography",
+//       // No captions — a clean grid. 12 tiles → rows: 1 · 2 · 3 · 2 · 2 · 2
+//       images: [
+//         earsc("photography/01-landscape.jpg", "EARSC 10th Edition photograph 01", { span: "full", ratio: "16/9" }),
+//         earsc("photography/02-landscape.jpg", "EARSC 10th Edition photograph 02", { span: "half", ratio: "3/2" }),
+//         earsc("photography/03-landscape.jpg", "EARSC 10th Edition photograph 03", { span: "half", ratio: "3/2" }),
+//         earsc("photography/04-portrait.jpg", "EARSC 10th Edition photograph 04", { span: "narrow", ratio: "4/5" }),
+//         earsc("photography/05-portrait.jpg", "EARSC 10th Edition photograph 05", { span: "narrow", ratio: "4/5" }),
+//         earsc("photography/06-portrait.jpg", "EARSC 10th Edition photograph 06", { span: "narrow", ratio: "4/5" }),
+//         earsc("photography/07-landscape.jpg", "EARSC 10th Edition photograph 07", { span: "wide", ratio: "3/2" }),
+//         earsc("photography/08-portrait.jpg", "EARSC 10th Edition photograph 08", { span: "narrow", ratio: "4/5" }),
+//         earsc("photography/09-portrait.jpg", "EARSC 10th Edition photograph 09", { span: "narrow", ratio: "4/5" }),
+//         earsc("photography/10-landscape.jpg", "EARSC 10th Edition photograph 10", { span: "wide", ratio: "3/2" }),
+//         earsc("photography/11-landscape.jpg", "EARSC 10th Edition photograph 11", { span: "half", ratio: "3/2" }),
+//         earsc("photography/12-landscape.jpg", "EARSC 10th Edition photograph 12", { span: "half", ratio: "3/2" }),
+//       ],
+//     },
+//   ],
 
-  links: [],
-};
+//   links: [],
+// };
 
 export const projects: Project[] = [
   flipflopiProject,
@@ -1304,5 +1466,5 @@ export const projects: Project[] = [
   kovaLogisticsProject,
   siatProject,
   africaReProject,
-  earscProject,
+  // earscProject,
 ];
