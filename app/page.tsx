@@ -54,7 +54,11 @@ export default async function Home() {
         <style>{`[data-hero]{opacity:1!important}`}</style>
       </noscript>
 
-      <section data-hero-root className="p-3 md:p-4" aria-label="Introduction">
+      <section
+        data-hero-root
+        className="relative h-100svh min-h-100svh p-3 md:p-4"
+        aria-label="Introduction"
+      >
         <AttHeroField className="att-hero flex! h-auto! min-h-[calc(100svh-7.5rem)] flex-col! items-center! justify-center! gap-(--att-sp-md) bg-transparent! py-(--att-sp-lg) text-(--hero-fg)! md:gap-(--att-sp-lg) md:py-(--att-sp-xl)">
           <div
             data-fx="hero"
@@ -141,40 +145,38 @@ export default async function Home() {
       </section>
 
       {/* ABOUT US — short intro, links through to /about */}
-      {/* <AttSection id="about">
+      <AttSection id="about">
         <AttContainer>
-          <AttColumnRules>
-            <div className="grid gap-(--att-sp-md) md:grid-cols-4 md:items-end">
-              <div className="md:col-span-2">
-                <h2 data-fx="title" className="att-mega">
-                  About
-                  <br />
-                  <span className="att-mega-accent">us</span>
-                </h2>
-              </div>
-              <div
-                data-fx="text"
-                className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2"
-              >
-                <p className="att-body text-[1.05rem]! leading-snug!">
-                  Attlab is an independent visual communication studio working
-                  at the intersection of strategy, design, and technology.
-                </p>
-                <p className="att-body text-(--att-black)/70">
-                  We help organisations turn complex ideas into clear
-                  communication, build brands with a distinct point of view, and
-                  create experiences that connect with the people who matter.
-                </p>
-                <div>
-                  <AttButton href="/about" arrow>
-                    More about us
-                  </AttButton>
-                </div>
+          <div className="grid gap-(--att-sp-md) md:grid-cols-4 md:items-end">
+            <div className="md:col-span-2">
+              <h2 data-fx="title" className="att-mega">
+                About
+                <br />
+                <span className="att-mega-accent">us</span>
+              </h2>
+            </div>
+            <div
+              data-fx="text"
+              className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2"
+            >
+              <p className="att-body text-[1.05rem]! leading-snug!">
+                Attlab is an independent visual communication studio working at
+                the intersection of strategy, design, and technology.
+              </p>
+              <p className="att-body text-(--att-black)/70">
+                We help organisations turn complex ideas into clear
+                communication, build brands with a distinct point of view, and
+                create experiences that connect with the people who matter.
+              </p>
+              <div>
+                <AttButton href="/about" arrow>
+                  More about us
+                </AttButton>
               </div>
             </div>
-          </AttColumnRules>
+          </div>
         </AttContainer>
-      </AttSection> */}
+      </AttSection>
 
       {/* SELECTED WORK — follows About */}
       <AttSection id="work">
@@ -218,33 +220,6 @@ export default async function Home() {
           </div>
         </AttContainer>
       </AttSection>
-
-      {/* HOW WE WORK */}
-      {/* <AttSection className="border-t border-[var(--att-line)]">
-        <AttContainer>
-          <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
-            How we work
-          </p>
-          <ol
-            data-fx="stagger"
-            className="grid grid-cols-2 border-t border-[var(--att-black)]/15 md:grid-cols-4"
-          >
-            {process.map((step, i) => (
-              <li
-                key={step}
-                className="group border-b border-[var(--att-black)]/15 py-[var(--att-sp-md)] pr-[var(--att-sp-sm)] md:border-b-0 md:py-[var(--att-sp-lg)]"
-              >
-                <span className="att-index block">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="att-heading mt-[var(--att-sp-sm)] block text-[var(--att-fs-3)]! uppercase transition-colors duration-200 group-hover:text-[var(--att-signal)]">
-                  {step}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </AttContainer>
-      </AttSection> */}
 
       {/* CLIENTS */}
       {/* {clients.length > 0 && (
