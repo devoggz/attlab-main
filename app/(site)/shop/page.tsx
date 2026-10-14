@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
 import { AttPageHeader } from "@/components/typography/AttPageHeader";
@@ -6,11 +7,12 @@ import { AttProductCard } from "@/components/shop/AttProductCard";
 import { AttButton } from "@/components/buttons/AttButton";
 import { shopProducts } from "@/lib/content/shop-products";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Shop",
   description:
     "Curated products for corporate and personal brands — apparel, welcome kits, hospitality print, delegate kits, digital cards and landscape prints, specified and produced by ATTLAB.",
-};
+  path: "/shop",
+});
 
 export default function ShopPage() {
   return (

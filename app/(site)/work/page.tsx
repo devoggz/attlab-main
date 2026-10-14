@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
@@ -11,11 +12,12 @@ import { AttCategoryFilter } from "@/components/projects/AttCategoryFilter";
 import { getProjects } from "@/lib/api/projects";
 import { interleaveProjects } from "@/lib/utils/interleave-projects";
 
-export const metadata: Metadata = {
-  title: "Work",
+export const metadata: Metadata = pageMetadata({
+  title: "Selected Work",
   description:
     "Recently made — print, photography, film and impact production for corporates, NGOs and institutions.",
-};
+  path: "/work",
+});
 
 // Backed by the Go API (Milestone 03). Rendered per-request since the
 // archive can change without a rebuild.
@@ -48,9 +50,9 @@ export default async function WorkPage({
       <AttSection>
         <AttContainer>
           {/* <AttColumnRules> */}
-          <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
-            Work
-          </p>
+          <h1 data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
+            Selected work
+          </h1>
           {/* <h1 data-fx="title" className="att-mega">
               Recently
               <br />

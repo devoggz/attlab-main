@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
 import { AttPageHeader } from "@/components/typography/AttPageHeader";
@@ -6,11 +7,12 @@ import { AttButton } from "@/components/buttons/AttButton";
 import { AttServiceCard } from "@/components/services/AttServiceCard";
 import { printLabGroups } from "@/lib/content/services";
 
-export const metadata: Metadata = {
-  title: "Print",
+export const metadata: Metadata = pageMetadata({
+  title: "Print Production",
   description:
     "Corporate stationery, publications, campaign and event production, and branded materials — specified, produced and finished properly.",
-};
+  path: "/print-lab",
+});
 
 export default function PrintLabPage() {
   return (

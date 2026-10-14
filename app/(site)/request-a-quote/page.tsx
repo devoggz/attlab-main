@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
 import { AttQuoteRequestForm } from "@/components/quotes/AttQuoteRequestForm";
@@ -6,11 +8,12 @@ import { getShopProductBySlug } from "@/lib/content/shop-products";
 import { enquiryPrefill } from "@/lib/shop/configurator";
 
 // Metadata must live in a server component; the form itself is client-side.
-export const metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Request a Quote",
   description:
     "Start a project with Attlab. Tell us what you're making and when you need it.",
-};
+  path: "/request-a-quote",
+});
 
 type Param = string | string[] | undefined;
 const first = (v: Param) => (typeof v === "string" ? v : undefined);

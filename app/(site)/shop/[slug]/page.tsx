@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { absoluteUrl, pageMetadata, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -36,23 +38,20 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = getShopProductBySlug(slug);
-  if (!product) return { title: "Product not found" };
+  if (!product) return { title: "Product not found", robots: { index: false } };
 
   const title = product.detail?.seo?.title ?? product.name;
   const description =
     product.detail?.seo?.description ?? product.shortDescription;
 
-  return {
+  return pageMetadata({
     title,
     description,
-    openGraph: {
-      title,
-      description,
-      images: product.image
-        ? [{ url: product.image.src, alt: product.image.alt }]
-        : undefined,
-    },
-  };
+    path: `/shop/${slug}`,
+    images: product.image
+      ? [{ url: product.image.src, alt: product.image.alt }]
+      : undefined,
+  });
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -61,10 +60,25 @@ export default async function ProductPage({ params }: Props) {
 
   if (!product) notFound();
 
-  return isConfigurable(product) ? (
-    <ConfigurableProductView product={product} />
-  ) : (
-    <SimpleProductView product={product} />
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+            { "@type": "ListItem", position: 2, name: "Shop", item: absoluteUrl("/shop") },
+            { "@type": "ListItem", position: 3, name: product.name, item: absoluteUrl(`/shop/${slug}`) },
+          ],
+        }}
+      />
+      {isConfigurable(product) ? (
+        <ConfigurableProductView product={product} />
+      ) : (
+        <SimpleProductView product={product} />
+      )}
+    </>
   );
 }
 

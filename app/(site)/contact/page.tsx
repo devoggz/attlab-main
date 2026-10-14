@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
 import { AttButton } from "@/components/buttons/AttButton";
 import { AttScrollFx } from "@/components/motion/AttScrollFx";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
     "Start a conversation with Attlab, an independent visual communication studio in Nairobi, Kenya.",
-};
+  path: "/contact",
+});
 
 const EMAIL = "hello@attlab.studio";
 

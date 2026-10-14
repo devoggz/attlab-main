@@ -631,19 +631,19 @@ button:hover .att-arrow {
 
 .att-work-card .att-art,
 .att-work-card img {
-  transition: transform 1400ms var(--att-ease-out-expo);
+  transition: transform 1800ms var(--att-ease-out-quint);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .att-work-card:hover .att-art,
   .att-work-card:hover img {
-    transform: scale(1.04);
+    transform: scale(1.02);
   }
 }
 
 .att-work-card:focus-visible .att-art,
 .att-work-card:focus-visible img {
-  transform: scale(1.04);
+  transform: scale(1.02);
 }
 
 /* Touch: a light press state instead of a sticky hover */
@@ -1083,30 +1083,34 @@ button,
    own GPU layer at rest; `will-change` is only set while the pointer is over
    the grid, so the fade has no effect on first paint or scrolling. */
 
+/* work-hover-v2 — calm, premium focus.
+   Only the image frame scales (the caption stays put, so text never shifts):
+   hovered card +1.2 %, the others −1.2 %. A long ease-out and a short release
+   delay stop the grid twitching when the pointer crosses the gaps. */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .att-work-card {
-    transition: transform 900ms var(--att-ease-out-quint);
+  .att-work-media {
+    transition: transform 1200ms var(--att-ease-out-quint) 90ms;
   }
 
-  .att-work-grid:hover .att-work-card {
+  .att-work-grid:hover .att-work-media {
     will-change: transform;
   }
 
-  /* Hovered or keyboard-focused card scales up subtly… */
-  .att-work-card:is(:hover, :focus-visible) {
-    transform: scale(1.025);
-    z-index: 1;
+  .att-work-card:is(:hover, :focus-visible) .att-work-media {
+    transform: scale(1.012);
+    transition-delay: 0ms;
   }
 
-  /* …and every other card steps back slightly. No dimming. */
   .att-work-grid:has(.att-work-card:is(:hover, :focus-visible))
-    .att-work-card:not(:is(:hover, :focus-visible)) {
-    transform: scale(0.975);
+    .att-work-card:not(:is(:hover, :focus-visible))
+    .att-work-media {
+    transform: scale(0.988);
+    transition-delay: 0ms;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .att-work-card {
+  .att-work-media {
     transition: none;
     transform: none !important;
   }

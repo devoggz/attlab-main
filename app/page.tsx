@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
 import { AttButton } from "@/components/buttons/AttButton";
 import { AttProjectCard } from "@/components/projects/AttProjectCard";
 import { AttHeroField } from "@/components/home/AttHeroField";
+import { AttHeroGrid } from "@/components/home/AttHeroGrid";
 import { AttScrollFx } from "@/components/motion/AttScrollFx";
 import { AttHeroIntro } from "@/components/motion/AttHeroIntro";
 import { AttHomeStack } from "@/components/motion/AttHomeStack";
@@ -18,6 +20,10 @@ const HOME_COUNT = 4;
 const HEADLINE_LINES = [["Built", "to", "Move"]];
 const SUBCOPY =
   "Branding, advertising, digital and film for ambitious organisations ready to move forward.";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function Home() {
   const { data: projects } = await getProjects();
@@ -61,6 +67,7 @@ export default async function Home() {
         aria-label="Introduction"
       >
         <AttHeroField className="att-hero flex! h-auto! min-h-[calc(100svh-7.5rem)] flex-col! items-center! justify-center! gap-(--att-sp-md) bg-transparent! py-(--att-sp-lg) text-(--hero-fg)! md:gap-(--att-sp-lg) md:py-(--att-sp-xl)">
+          <AttHeroGrid />
           <div
             data-fx="hero"
             className="pointer-events-none relative -top-2 flex w-full flex-col items-center px-1 text-center md:-top-4 lg:-top-6"
@@ -89,6 +96,10 @@ export default async function Home() {
                   <span className="sr-only">.</span>
                 </span>
               ))}
+              <span className="sr-only">
+                {" "}
+                — Attlab, a branding, print, digital and film studio
+              </span>
             </h1>
 
             <div

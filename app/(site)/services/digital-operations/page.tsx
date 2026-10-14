@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
 import { AttColumnRules } from "@/components/layout/AttColumnRules";
 import { AttButton } from "@/components/buttons/AttButton";
 import { AttScrollFx } from "@/components/motion/AttScrollFx";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Digital Operations",
   description:
     "Attlab designs and implements AI workflows, business automation, connected systems and digital tools that help organisations reduce manual work and operate with greater clarity.",
-};
+  path: "/services/digital-operations",
+});
 
 const capabilities = [
   {

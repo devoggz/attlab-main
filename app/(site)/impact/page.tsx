@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
 import { AttPageHeader } from "@/components/typography/AttPageHeader";
 import { AttButton } from "@/components/buttons/AttButton";
 import { impactServices } from "@/lib/content/services";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Impact",
   description:
     "Advertising, print, digital and film production applied to NGOs, development organisations and institutions in Kenya.",
-};
+  path: "/impact",
+});
 
 const capabilities = ["Advertising", "Print", "Digital", "Film"];
 

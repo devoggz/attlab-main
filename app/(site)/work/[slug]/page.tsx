@@ -17,6 +17,8 @@ import {
 import { AttProjectChapter } from "@/components/projects/AttProjectBlock";
 import { AttProjectPager } from "@/components/projects/AttProjectPager";
 import { getProject, getProjects } from "@/lib/api/projects";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { absoluteUrl, pageMetadata, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -25,18 +27,16 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const result = await getProject(slug);
-  if (!result) return { title: "Project not found" };
+  if (!result) return { title: "Project not found", robots: { index: false } };
 
   const { title, brief, cover } = result.data;
-  return {
+  return pageMetadata({
     title,
     description: brief,
-    openGraph: {
-      title,
-      description: brief,
-      images: cover ? [{ url: cover.src, alt: cover.alt }] : undefined,
-    },
-  };
+    path: `/work/${slug}`,
+    type: "article",
+    images: cover ? [{ url: cover.src, alt: cover.alt }] : undefined,
+  });
 }
 
 const outlineButton =
@@ -140,6 +140,32 @@ export default async function ProjectDetailPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "CreativeWork",
+              name: project.title,
+              description: project.brief,
+              url: absoluteUrl(`/work/${slug}`),
+              dateCreated: String(project.year),
+              image: project.cover
+                ? absoluteUrl(project.cover.src)
+                : undefined,
+              creator: { "@id": `${SITE_URL}/#organization` },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                { "@type": "ListItem", position: 2, name: "Work", item: absoluteUrl("/work") },
+                { "@type": "ListItem", position: 3, name: project.title, item: absoluteUrl(`/work/${slug}`) },
+              ],
+            },
+          ],
+        }}
+      />
       {/* Scroll reveals — same motion as the home page */}
       <AttScrollFx />
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
 import { AttColumnRules } from "@/components/layout/AttColumnRules";
@@ -7,11 +8,12 @@ import { AttScrollFx } from "@/components/motion/AttScrollFx";
 import { AttServiceAccordion } from "@/components/services/AttServiceAccordion";
 import { accordionServices } from "@/lib/content/service-accordion";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
     "Advertising, brand identity, print, film, photography and digital experiences. Strategy, creativity and craft in one studio.",
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

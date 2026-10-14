@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { AttHeader } from "@/components/layout/AttHeader";
 import { AttFooter } from "@/components/layout/AttFooter";
 
@@ -11,37 +12,49 @@ import { AttFooter } from "@/components/layout/AttFooter";
 const themeScript = `try{var t=localStorage.getItem("att-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://attlab.co"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Make it seen. Make it real.",
+    default: "Attlab Co. — Branding, Print, Digital & Film Studio in Nairobi",
     template: "%s — Attlab Co.",
   },
   description:
-    "Attlab Co. is an independent creative and production studio working across advertising, branding, print, digital and film. Make it seen. Make it real.",
+    "Attlab Co. is an independent creative and production studio in Nairobi working across advertising, branding, print, digital and film. Make it seen. Make it real.",
+  applicationName: SITE_NAME,
   openGraph: {
     title: "Attlab Co. — Ads. Brands. Print. Digital. Film.",
     description:
       "An independent creative and production studio working across advertising, print, digital and film.",
+    url: "/",
+    siteName: SITE_NAME,
     type: "website",
     locale: "en_KE",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: "/",
-  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
+  // No site-wide canonical here: each page sets its own (see lib/site.ts).
 };
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Attlab Co.",
-  description:
-    "Independent creative and production studio working across advertising, branding, print, digital and film.",
-  url: "https://attlab.co",
-  areaServed: "KE",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      description:
+        "Independent creative and production studio working across advertising, branding, print, digital and film.",
+      areaServed: "KE",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en-KE",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -50,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en-KE" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link
           rel="preload"

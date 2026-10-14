@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
 import { AttPageHeader } from "@/components/typography/AttPageHeader";
 import { AttButton } from "@/components/buttons/AttButton";
 import { visualLabGroups } from "@/lib/content/services";
 
-export const metadata: Metadata = {
-  title: "Digital & Film",
+export const metadata: Metadata = pageMetadata({
+  title: "Photography, Film & Digital",
   description:
     "Photography, film and digital content across people, places, stories and content — production for brands, products and stories.",
-};
+  path: "/visual-lab",
+});
 
 export default function VisualLabPage() {
   return (
