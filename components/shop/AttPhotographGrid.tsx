@@ -53,7 +53,7 @@ export function AttPhotographGrid({ collection }: { collection: ShopCollection }
               >
                 <span
                   className={cn(
-                    "relative block aspect-[3/2] w-full overflow-hidden bg-[var(--att-ink)] outline-offset-0",
+                    "relative block aspect-[3/2] w-full overflow-hidden rounded-xs bg-[var(--att-ink)] outline-offset-0",
                     on && "outline-2 outline-[var(--att-signal)]",
                   )}
                 >

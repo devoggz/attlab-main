@@ -1,0 +1,1117 @@
+@import "tailwindcss";
+
+/* =========================================================
+   FONTS — Sofia Pro (files live in /public/fonts)
+   ========================================================= */
+
+@font-face {
+  font-family: "Sofia Pro";
+  src:
+    url("/fonts/SFPro-Regular.woff2") format("woff2"),
+    url("/fonts/SFPro-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sofia Pro";
+  src:
+    url("/fonts/SFPro-Medium.woff2") format("woff2"),
+    url("/fonts/SFPro-Medium.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sofia Pro";
+  src:
+    url("/fonts/SFPro-SemiBold.woff2") format("woff2"),
+    url("/fonts/SFPro-SemiBold.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sofia Pro";
+  src:
+    url("/fonts/SFPro-Bold.woff2") format("woff2"),
+    url("/fonts/SFPro-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================================
+   ATTLAB DESIGN SYSTEM
+   Advertising. Print. Digital. Film.
+   Primary:   #0A0A0A  #2E2E2E  #C9C9C9  #FAFAF8  #FF3B30
+   Secondary: #C96928  #39A020  #00A892  #2B8AD8  #A126BF
+   ========================================================= */
+
+/* ---------- Golden ratio ----------
+   φ = 1.618. Every scale below is a φ-step, so spacing, type and
+   column splits all share one proportion:
+     space  → 0.382 · 0.618 · 1 · 1.618 · 2.618 · 4.236 · 6.854 rem
+     type   → √φ steps (1.272) from 1rem up to 4.236rem
+     split  → 1.618fr : 1fr  (61.8% : 38.2%)
+     (the background grid has been removed)                    */
+
+:root {
+  color-scheme: light;
+
+  /* primary */
+  --att-black: #0a0a0a;
+  --att-ink: #2e2e2e;
+  --att-silver: #c9c9c9;
+  --att-paper: #fafaf8;
+  --att-signal: #ff3b30;
+
+  /* secondary */
+  --att-orange: #c96928;
+  --att-green: #39a020;
+  --att-teal: #00a892;
+  --att-blue: #2b8ad8;
+  --att-purple: #a126bf;
+
+  /* surfaces */
+  --att-white: #ffffff;
+  --att-edge: transparent;
+
+  /* derived neutrals (mixes of the tokens above, so they follow the theme) */
+  --att-paper-dim: color-mix(in srgb, var(--att-silver) 22%, var(--att-paper));
+  --att-line: color-mix(in srgb, var(--att-silver) 70%, var(--att-paper));
+  --att-grey: color-mix(in srgb, var(--att-ink) 72%, var(--att-paper));
+
+  /* φ constants */
+  --phi: 1.618;
+  --phi-inv: 0.618;
+
+  /* φ space scale */
+  --att-sp-2xs: 0.382rem;
+  --att-sp-xs: 0.618rem;
+  --att-sp-sm: 1rem;
+  --att-sp-md: 1.618rem;
+  --att-sp-lg: 2.618rem;
+  --att-sp-xl: 4.236rem;
+  --att-sp-2xl: 6.854rem;
+
+  /* φ type scale (√φ steps) */
+  --att-fs-s: 0.786rem;
+  --att-fs-0: 1rem;
+  --att-fs-1: 1.272rem;
+  --att-fs-2: 1.618rem;
+  --att-fs-3: 2.058rem;
+  --att-fs-4: 2.618rem;
+  --att-fs-5: 3.33rem;
+  --att-fs-6: 4.236rem;
+
+  /* type — one family everywhere */
+  --att-font-sans: "Sofia Pro", ui-sans-serif, system-ui, sans-serif;
+  --att-font-mono: "Sofia Pro", ui-sans-serif, system-ui, sans-serif;
+
+  /* easing */
+  --att-ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --att-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --att-max: 1618px;
+  --att-gutter: clamp(1rem, 0.2rem + 3.82vw, 4.236rem);
+}
+
+/* =========================================================
+   DARK MODE
+   Follows the OS by default; <html data-theme="dark|light">
+   (set by AttThemeToggle) overrides it either way.
+
+   The page tokens flip: --att-black becomes the foreground and
+   --att-paper the background, so every existing
+   `var(--att-black)` / `var(--att-paper)` usage inverts for free.
+   Surfaces that are *always* dark (.att-on-dark) and the flat
+   artwork blocks (.att-art) re-pin the original values below, so
+   they look identical in both themes.
+   ========================================================= */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --att-black: #fafaf8;
+    --att-ink: #d6d6d1;
+    --att-silver: #3b3b39;
+    --att-paper: #131312;
+    --att-white: #1b1b1a;
+    --att-edge: color-mix(in srgb, #fafaf8 9%, transparent);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --att-black: #fafaf8;
+  --att-ink: #d6d6d1;
+  --att-silver: #3b3b39;
+  --att-paper: #131312;
+  --att-white: #1b1b1a;
+  --att-edge: color-mix(in srgb, #fafaf8 9%, transparent);
+}
+
+/* Always-dark surfaces and artwork keep the original palette. */
+.att-on-dark,
+.att-art {
+  --att-black: #0a0a0a;
+  --att-ink: #2e2e2e;
+  --att-silver: #c9c9c9;
+  --att-paper: #fafaf8;
+  --att-white: #ffffff;
+  --att-paper-dim: color-mix(in srgb, var(--att-silver) 22%, var(--att-paper));
+  --att-line: color-mix(in srgb, var(--att-silver) 70%, var(--att-paper));
+  --att-grey: color-mix(in srgb, var(--att-ink) 72%, var(--att-paper));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ── Smooth scroll foundation ── */
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--att-paper);
+  color: var(--att-black);
+  font-family: var(--att-font-sans);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: none;
+  overflow-anchor: none;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+img,
+video {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+::selection {
+  background: var(--att-signal);
+  color: var(--att-black);
+}
+
+:focus-visible {
+  outline: 2px solid var(--att-signal);
+  outline-offset: 3px;
+}
+
+/* ── Reduced-motion safety net ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Scroll helpers ── */
+.will-reveal {
+  will-change: opacity, transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.scroll-momentum {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+/* Horizontal rail — hidden scrollbar, momentum, gentle snap */
+.image-rail {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.image-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.image-rail > * {
+  scroll-snap-align: start;
+}
+
+/* ---------- Layout primitives ---------- */
+
+.att-container {
+  width: 100%;
+  max-width: var(--att-max);
+  margin-inline: auto;
+  padding-inline: var(--att-gutter);
+}
+
+.att-section {
+  padding-block: clamp(2.618rem, 6vw, 6.854rem);
+}
+
+.att-rule {
+  border: none;
+  border-top: 1px solid var(--att-line);
+}
+
+.att-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--att-line);
+}
+
+/* ---------- Typography ---------- */
+
+.att-display {
+  font-family: var(--att-font-sans);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-size: clamp(var(--att-fs-3), 1.1rem + 3.4vw, var(--att-fs-6));
+  text-transform: uppercase;
+}
+
+.att-heading {
+  font-family: var(--att-font-sans);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  font-size: clamp(var(--att-fs-1), 0.9rem + 1.6vw, var(--att-fs-3));
+}
+
+.att-body {
+  font-family: var(--att-font-sans);
+  font-weight: 400;
+  line-height: var(--phi);
+  color: var(--att-ink);
+  font-size: 1rem;
+}
+
+.att-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--att-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--att-ink);
+}
+
+.att-eyebrow::before {
+  content: "";
+  width: 0.55em;
+  height: 0.55em;
+  flex: none;
+  background: var(--att-signal);
+}
+
+.att-label {
+  font-family: var(--att-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--att-black) 55%, transparent);
+}
+
+.att-mono {
+  font-family: var(--att-font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.att-spec {
+  font-family: var(--att-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--att-black) 60%, transparent);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.att-spec span:first-child {
+  color: color-mix(in srgb, var(--att-black) 40%, transparent);
+}
+
+/* ---------- Buttons (pill) ---------- */
+
+.att-button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--att-font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: var(--att-sp-xs) var(--att-sp-md);
+  border: 1px solid var(--att-black);
+  border-radius: 9999px;
+  transition: all 200ms ease-out;
+  white-space: nowrap;
+}
+
+.att-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* primary — filled; hover goes signal red */
+.att-button-primary {
+  background: var(--att-black);
+  color: var(--att-paper);
+}
+
+.att-button-primary:hover:not(:disabled) {
+  background: var(--att-signal);
+  border-color: var(--att-signal);
+  color: var(--att-black);
+}
+
+/* ghost / secondary — outline; hover darkens the border only */
+.att-button-secondary {
+  background: transparent;
+  color: var(--att-black);
+  border-color: color-mix(in srgb, var(--att-black) 35%, transparent);
+}
+
+.att-button-secondary:hover:not(:disabled) {
+  border-color: var(--att-black);
+}
+
+/* ---------- Cards / surfaces ---------- */
+
+.att-card {
+  background: var(--att-white);
+  border: 1px solid var(--att-line);
+}
+
+.att-page-header {
+  padding-block: clamp(2.618rem, 6vw, 4.236rem) clamp(1.618rem, 4vw, 2.618rem);
+  border-bottom: 1px solid var(--att-line);
+}
+
+.att-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.618rem, 4vw, 2.618rem);
+}
+
+/* ---------- Editorial grid ---------- */
+/* 4-column on mobile, 12-column from lg — used for asymmetric
+   compositions (§6). Utility classes only; most layouts still use
+   plain Tailwind flex/grid where a simple split is enough. */
+
+.att-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--att-gutter);
+}
+
+@media (min-width: 1024px) {
+  .att-grid-12 {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+
+/* ---------- Editorial numbering & signal mark ---------- */
+
+.att-index {
+  font-family: var(--att-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--att-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.att-signal-mark {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  background: var(--att-signal);
+  margin-left: 0.06em;
+  vertical-align: baseline;
+  transform: translateY(-0.08em);
+}
+
+.att-arrow {
+  display: inline-block;
+  transition: transform 160ms ease;
+}
+
+.att-button:hover .att-arrow,
+a:hover .att-arrow,
+button:hover .att-arrow {
+  transform: translateX(0.2em);
+}
+
+/* ---------- Accessibility ---------- */
+
+.att-skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 100;
+  background: var(--att-black);
+  color: var(--att-paper);
+  padding: 0.75rem 1.25rem;
+  font-family: var(--att-font-mono);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.att-skip-link:focus {
+  top: 0;
+}
+
+/* =========================================================
+   HOME — Craftix-style editorial system
+   ========================================================= */
+
+/* ---------- On-dark surface ---------- */
+
+.att-on-dark {
+  background: var(--att-black);
+  color: var(--att-paper);
+  /* invisible in light mode; a hairline in dark mode so the panel
+     still reads against the dark page */
+  box-shadow: inset 0 0 0 1px var(--att-edge);
+}
+
+.att-on-dark .att-eyebrow,
+.att-on-dark .att-label {
+  color: color-mix(in srgb, var(--att-paper) 72%, transparent);
+}
+
+.att-on-dark .att-button-primary {
+  background: var(--att-signal);
+  border-color: var(--att-signal);
+  color: var(--att-black);
+}
+
+.att-on-dark .att-button-primary:hover:not(:disabled) {
+  background: var(--att-paper);
+  border-color: var(--att-paper);
+}
+
+.att-on-dark .att-button-secondary {
+  border-color: color-mix(in srgb, var(--att-paper) 40%, transparent);
+  color: var(--att-paper);
+}
+
+.att-on-dark .att-button-secondary:hover:not(:disabled) {
+  border-color: var(--att-paper);
+}
+
+/* ---------- Section type ---------- */
+
+.att-mega {
+  font-family: var(--att-font-sans);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-transform: normal;
+  font-size: clamp(var(--att-fs-3), 1.1rem + 3.4vw, var(--att-fs-6));
+}
+
+/* Row-level titles (services accordion) — one φ-step down. */
+.att-mega-sm {
+  font-size: clamp(var(--att-fs-2), 0.9rem + 2.2vw, var(--att-fs-5));
+}
+
+.att-mega-accent {
+  color: var(--att-signal);
+}
+
+/* Hero statement — sentence case, calm weight, balanced lines. */
+.att-statement {
+  font-family: var(--att-font-sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  font-size: clamp(var(--att-fs-3), 1.2rem + 2.4vw, var(--att-fs-6));
+  text-wrap: balance;
+}
+
+/* The wordmark's square full-stop, usable inline. */
+.att-dot {
+  display: inline-block;
+  width: 0.13em;
+  height: 0.13em;
+  margin-left: 0.05em;
+  background: var(--att-signal);
+  vertical-align: baseline;
+}
+
+/* ---------- Golden split ---------- */
+/* 61.8% : 38.2% — used by the hero and every section header. */
+
+.att-split {
+  display: grid;
+  gap: var(--att-sp-md);
+  align-items: end;
+}
+
+@media (min-width: 1024px) {
+  .att-split {
+    grid-template-columns: 1.618fr 1fr;
+    gap: var(--att-sp-lg);
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.att-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--att-sp-xl);
+  min-height: clamp(34rem, 82svh, 55rem);
+  padding: var(--att-sp-xl) var(--att-gutter) var(--att-sp-md);
+}
+
+.att-hero-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--att-sp-sm);
+  padding-top: var(--att-sp-sm);
+  border-top: 1px solid color-mix(in srgb, var(--att-paper) 14%, transparent);
+}
+
+/* ---------- Interactive hero field ---------- */
+/* Wrapper only — the lit grid was removed; --mx / --my / --glow are still
+   written by AttHeroField and are free for other effects. */
+
+.att-field {
+  --mx: 50%;
+  --my: 50%;
+  --glow: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* ---------- Work grid cards ---------- */
+/* One quiet interaction: the artwork drifts in a few percent, slowly.
+   No card lift and no sibling dimming here — the desktop-only focus effect
+   further down handles that, so the two never stack. */
+
+.att-work-card {
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.att-work-card .att-art,
+.att-work-card img {
+  transition: transform 1800ms var(--att-ease-out-quint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .att-work-card:hover .att-art,
+  .att-work-card:hover img {
+    transform: scale(1.02);
+  }
+}
+
+.att-work-card:focus-visible .att-art,
+.att-work-card:focus-visible img {
+  transform: scale(1.02);
+}
+
+/* Touch: a light press state instead of a sticky hover */
+.att-work-card:active {
+  opacity: 0.9;
+  transition: opacity 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att-work-card .att-art,
+  .att-work-card img {
+    transform: none !important;
+    transition: none;
+  }
+}
+
+.att-work-badge {
+  transform: translate(-0.4rem, 0.4rem) scale(0.8);
+  opacity: 0;
+  transition:
+    transform 260ms ease,
+    opacity 260ms ease;
+}
+
+.att-work-card:hover .att-work-badge,
+.att-work-card:focus-visible .att-work-badge {
+  transform: none;
+  opacity: 1;
+}
+
+/* ---------- Expertise accordion ---------- */
+
+.att-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 520ms var(--att-ease-out-expo);
+}
+
+.att-acc-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.att-acc-panel > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.att-acc-title {
+  transition:
+    color 240ms ease,
+    transform 360ms var(--att-ease-out-expo);
+}
+
+.att-acc-row:hover .att-acc-title,
+.att-acc-row[data-open="true"] .att-acc-title {
+  color: var(--att-signal);
+}
+
+.att-acc-row:hover:not([data-open="true"]) .att-acc-title {
+  transform: translateX(0.6rem);
+}
+
+.att-acc-toggle {
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease,
+    transform 360ms var(--att-ease-out-expo);
+}
+
+.att-acc-row:hover .att-acc-toggle,
+.att-acc-row[data-open="true"] .att-acc-toggle {
+  background: var(--att-signal);
+  border-color: var(--att-signal);
+  color: #0a0a0a;
+}
+
+.att-acc-row[data-open="true"] .att-acc-toggle {
+  transform: rotate(180deg);
+}
+
+.att-acc-tags {
+  transition: opacity 240ms ease;
+}
+
+.att-acc-row[data-open="true"] .att-acc-tags {
+  opacity: 0;
+}
+
+/* ---------- Marquee (clients) ---------- */
+
+.att-marquee {
+  display: flex;
+  width: max-content;
+  animation: att-marquee 38s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.att-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes att-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Hero load animation ───────────────────────────── */
+
+/* Mask: each word rises out from behind its own baseline.
+   The bottom padding + negative margin keep descenders (g, y, p)
+   from being clipped without changing the line height. */
+.att-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.att-word > span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: att-rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0ms) forwards;
+}
+
+.att-dot-pop {
+  transform: scale(0);
+  opacity: 0;
+  animation: att-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms)
+    forwards;
+}
+
+.att-fade-up {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: att-fade-up 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0ms)
+    forwards;
+}
+
+@keyframes att-rise {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes att-pop {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes att-fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect "reduce motion": show everything immediately. */
+@media (prefers-reduced-motion: reduce) {
+  .att-word > span,
+  .att-dot-pop,
+  .att-fade-up {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+/* ── Easy-ease for interactions ─────────────────────── */
+:root {
+  --att-ease: cubic-bezier(0.22, 1, 0.36, 1); /* soft ease-out */
+  --att-dur: 400ms;
+}
+
+/* Links, buttons, the toggle, the accordion rows and the button arrow all
+   settle with the same curve, so hovers feel like one system. */
+a,
+button,
+.att-button,
+.att-arrow,
+.att-acc-row,
+.att-acc-title,
+.att-acc-toggle,
+.att-acc-panel,
+.att-acc-panel > div {
+  transition-timing-function: var(--att-ease);
+}
+
+/* Give the accordion panel a longer, softer open/close. */
+.att-acc-panel {
+  transition-duration: 600ms;
+}
+
+/* Interactive colour/background/border changes get a comfortable duration. */
+a,
+button,
+.att-button {
+  transition-duration: var(--att-dur);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a,
+  button,
+  .att-button,
+  .att-arrow,
+  .att-acc-panel {
+    transition-duration: 0.01ms !important;
+  }
+}
+/* ── Hero scroll cue ───────────────────────────────── */
+
+/* The ATTLAB red square travelling down a fine track — the brand's square
+   full-stop as a "keep scrolling" cue. Transform + opacity only, so it stays
+   on the compositor and costs nothing on load. */
+.att-scroll-track {
+  --cue-square: 0.5rem;
+  --cue-track: 6rem;
+  position: relative;
+  display: block;
+  width: var(--cue-square);
+  height: var(--cue-track);
+}
+
+/* The track itself: a hairline that follows the text colour (light or dark). */
+.att-scroll-track::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: color-mix(in srgb, currentColor 26%, transparent);
+  transition: background-color var(--att-dur, 300ms) ease;
+}
+
+.att-scroll-square {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cue-square);
+  height: var(--cue-square);
+  background: var(--att-signal);
+  opacity: 0;
+  animation: att-scroll-square 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.att-scroll-cue:hover .att-scroll-track::before,
+.att-scroll-cue:focus-visible .att-scroll-track::before {
+  background: color-mix(in srgb, var(--att-signal) 70%, transparent);
+}
+
+@keyframes att-scroll-square {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  72% {
+    transform: translateY(calc(var(--cue-track) - var(--cue-square)));
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(calc(var(--cue-track) - var(--cue-square)));
+    opacity: 0;
+  }
+}
+
+/* Once scrolling starts the cue's square steps aside — the red square on the
+   top edge of the first section after the hero (.att-work-handle) takes over at the same spot. */
+.att-scroll-cue.is-latched .att-scroll-square {
+  animation: none;
+  opacity: 0;
+}
+
+/* Hidden until AttScrollFx drives it (so it never shows with reduced motion
+   or without JS). Sits on the first section's top edge, centred. */
+.att-work-handle {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 3;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: -0.25rem;
+  background: var(--att-signal);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att-scroll-square {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ── Theme-aware helpers ────────────────────────────────
+   Dark mode applies when:
+     1. <html> (or an ancestor) has class "dark" or data-theme="dark", or
+     2. nothing is set explicitly and the OS prefers dark.
+   An explicit "light" class / data-theme="light" always wins over the OS. */
+
+/* Logo swap (header, footer, anywhere AttLogo is used) */
+.att-logo-dark {
+  display: none;
+}
+.att-logo-light {
+  display: block;
+}
+
+:is(.dark, [data-theme="dark"]) .att-logo-light {
+  display: none;
+}
+:is(.dark, [data-theme="dark"]) .att-logo-dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(:is(.light, [data-theme="light"])) .att-logo-light {
+    display: none;
+  }
+  html:not(:is(.light, [data-theme="light"])) .att-logo-dark {
+    display: block;
+  }
+}
+
+/* Hero text colours: black in light mode, white in dark mode */
+.att-hero {
+  --hero-fg: #0a0a0a;
+  --hero-fg-muted: rgb(10 10 10 / 0.7);
+}
+
+:is(.dark, [data-theme="dark"]) .att-hero {
+  --hero-fg: #fafaf8;
+  --hero-fg-muted: rgb(250 250 248 / 0.7);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(:is(.light, [data-theme="light"])) .att-hero {
+    --hero-fg: #fafaf8;
+    --hero-fg-muted: rgb(250 250 248 / 0.7);
+  }
+}
+
+/* ── Hero intro (driven by AttHeroIntro) ───────────── */
+
+/* Hidden until the GSAP timeline reveals them. The <noscript> rule in
+   page.tsx shows them if JavaScript is off. */
+[data-hero] {
+  opacity: 0;
+}
+
+/* Word mask: each word rises from behind its own baseline. The padding and
+   negative margin leave room for ascenders/descenders without changing the
+   line height. */
+.att-hw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.08em 0 0.16em;
+  margin: -0.08em 0 -0.16em;
+}
+
+.att-hw-i {
+  display: inline-block;
+}
+/* =========================================================
+   PROJECT PAGES — gallery tiles + lightbox
+   Same language as the home work grid: soft zoom inside the
+   frame, siblings step back while one tile is hovered.
+   ========================================================= */
+
+.att-plate {
+  transition: opacity 360ms var(--att-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .att-gallery:has(.att-plate:hover) .att-plate:not(:hover) {
+    opacity: 0.72;
+  }
+}
+
+@keyframes att-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.att-lightbox {
+  animation: att-fade 320ms var(--att-ease) both;
+}
+
+.att-lightbox-img {
+  animation: att-fade 520ms var(--att-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att-lightbox,
+  .att-lightbox-img {
+    animation: none;
+  }
+}
+/* =========================================================
+   HERO FULL STOP — the red square after "Move"
+   Glow is driven by AttHeroIntro through two custom properties:
+     --g  glow strength (0 = none, 1 = flash)
+     --r  ripple ring progress (0 = at the square, 1 = faded out)
+   Every other .att-dot on the site has no data-hero-dot, so it is untouched.
+   ========================================================= */
+
+.att-dot[data-hero-dot] {
+  --g: 0;
+  --r: 1;
+  transform-origin: 50% 100%;
+  box-shadow:
+    0 0 calc(var(--g) * 0.9em) calc(var(--g) * 0.12em)
+      rgb(255 59 48 / calc(var(--g) * 0.6)),
+    0 0 0 calc(var(--r) * 0.8em) rgb(255 59 48 / calc((1 - var(--r)) * 0.5));
+}
+/* ── Selected work: focus one, soften the rest ───────────
+   DESKTOP ONLY — wide screens with a real mouse. Everything, including the
+   transition itself, lives inside this query, so phones, tablets and touch
+   screens never evaluate it and keep the plain grid.
+
+   Load cost: pure CSS, no JS, no extra requests. Nothing is promoted to its
+   own GPU layer at rest; `will-change` is only set while the pointer is over
+   the grid, so the fade has no effect on first paint or scrolling. */
+
+/* work-hover-v2 — calm, premium focus.
+   Only the image frame scales (the caption stays put, so text never shifts):
+   hovered card +1.2 %, the others −1.2 %. A long ease-out and a short release
+   delay stop the grid twitching when the pointer crosses the gaps. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .att-work-media {
+    transition: transform 1200ms var(--att-ease-out-quint) 90ms;
+  }
+
+  .att-work-grid:hover .att-work-media {
+    will-change: transform;
+  }
+
+  .att-work-card:is(:hover, :focus-visible) .att-work-media {
+    transform: scale(1.012);
+    transition-delay: 0ms;
+  }
+
+  .att-work-grid:has(.att-work-card:is(:hover, :focus-visible))
+    .att-work-card:not(:is(:hover, :focus-visible))
+    .att-work-media {
+    transform: scale(0.988);
+    transition-delay: 0ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att-work-media {
+    transition: none;
+    transform: none !important;
+  }
+}

@@ -106,7 +106,7 @@ export function AttLightbox({ items, index, onClose, onIndexChange }: Props) {
             fill
             sizes="100vw"
             quality={90}
-            className="att-lightbox-img object-contain"
+            className="att-lightbox-img rounded-xs object-contain"
           />
         </div>
       </div>

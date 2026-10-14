@@ -81,7 +81,7 @@ export function AttProductBreakdown({
         <ul className="mt-[var(--att-sp-lg)] grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
           {kit.map((item, i) => (
             <li key={item.id} data-fx="text" className="group">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--att-ink)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xs bg-[var(--att-ink)]">
                 <Image
                   src={item.image.src}
                   alt={item.image.alt}

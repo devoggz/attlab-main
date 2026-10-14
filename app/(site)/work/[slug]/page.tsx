@@ -283,7 +283,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           {/* COVER */}
           <div
             data-fx="text"
-            className="relative mt-(--att-sp-lg) aspect-4/3 w-full overflow-hidden bg-(--att-ink) sm:aspect-video lg:mt-(--att-sp-xl) lg:aspect-2/1"
+            className="relative mt-(--att-sp-lg) aspect-4/3 w-full overflow-hidden rounded-xs bg-(--att-ink) sm:aspect-video lg:mt-(--att-sp-xl) lg:aspect-2/1"
           >
             {project.cover ? (
               <Image

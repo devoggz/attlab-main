@@ -49,6 +49,11 @@ export type ProjectVideo = {
   src?: string;
   /** Or a Vimeo / YouTube embed URL (player.vimeo.com/video/ID, youtube-nocookie.com/embed/ID) */
   embedUrl?: string;
+  /**
+   * Any YouTube link — youtu.be/…, youtube.com/watch?v=…, /shorts/…. It is
+   * embedded and plays on the page (the poster is not used when this is set).
+   */
+  youtubeUrl?: string;
   /** Shown on the poster, e.g. "02:14" */
   duration?: string;
   caption?: string;

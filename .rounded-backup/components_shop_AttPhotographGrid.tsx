@@ -31,7 +31,7 @@ export function AttPhotographGrid({ collection }: { collection: ShopCollection }
         {collection.themes.map((theme) => (
           <li
             key={theme}
-            className="att-mono border border-[var(--att-line)] px-3 py-1.5 text-xs uppercase tracking-wide"
+            className="att-mono rounded-full border border-[var(--att-line)] px-3 py-1.5 text-[0.7rem] uppercase tracking-wide"
           >
             {theme}
           </li>
@@ -87,12 +87,17 @@ export function AttPhotographGrid({ collection }: { collection: ShopCollection }
                 <span className="att-body mt-2 block text-[0.9rem]! text-[var(--att-black)]/70!">
                   {p.description}
                 </span>
-                <span className="att-label mt-2 block">
-                  Formats: {p.formats.join(", ")}
-                </span>
-                <span className="att-label mt-1 block">
-                  Licensing: {p.licensing}
-                </span>
+                {/* Formats and licensing appear once they are confirmed. */}
+                {!p.placeholder && (
+                  <>
+                    <span className="att-label mt-2 block">
+                      Formats: {p.formats.join(", ")}
+                    </span>
+                    <span className="att-label mt-1 block">
+                      Licensing: {p.licensing}
+                    </span>
+                  </>
+                )}
                 <span className="att-label mt-3 block text-[var(--att-black)]!">
                   {on ? "Selected" : "Select this photograph"}
                 </span>

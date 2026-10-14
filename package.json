@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "films:check": "node scripts/ensure-film-links.mjs --check",
+    "films:fix": "node scripts/ensure-film-links.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

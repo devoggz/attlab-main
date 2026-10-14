@@ -100,7 +100,7 @@ function AttProjectTile({
     >
       <div
         className={cn(
-          "att-work-media relative w-full rounded-sm overflow-hidden bg-(--att-ink)",
+          "att-work-media relative w-full rounded-xs overflow-hidden bg-(--att-ink)",
           aspect[shape],
         )}
       >

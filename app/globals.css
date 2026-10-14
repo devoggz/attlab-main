@@ -408,6 +408,7 @@ video {
 .att-card {
   background: var(--att-white);
   border: 1px solid var(--att-line);
+  border-radius: 0.125rem; /* = Tailwind rounded-xs */
 }
 
 .att-page-header {

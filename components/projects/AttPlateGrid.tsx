@@ -10,6 +10,7 @@ import type {
   ProjectVideo,
 } from "@/types/project";
 import { AttLightbox } from "@/components/projects/AttLightbox";
+import { youTubeEmbedUrl } from "@/lib/utils/youtube";
 
 /* ── Layout vocabulary ─────────────────────────────────────────────────
    Class names are written out in full so Tailwind can see them.
@@ -65,7 +66,7 @@ const RHYTHM: PlateSpan[] = [
 const autoSpan = (i: number): PlateSpan => RHYTHM[i % RHYTHM.length];
 
 const frame =
-  "relative block w-full overflow-hidden bg-[var(--att-paper-dim)] outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]";
+  "relative block w-full overflow-hidden rounded-xs bg-[var(--att-paper-dim)] outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]";
 
 const zoom = cn(
   "absolute inset-0",
@@ -125,7 +126,10 @@ function ImagePlate({
   );
 }
 
-/* ── Video tile — poster first, the player only loads on click ── */
+/* ── Video tile ──────────────────────────────────────────────────────────
+   · YouTube link (`youtubeUrl`, or a YouTube `embedUrl`) — the film is embedded
+     and ready to play on the page; the poster is not needed.
+   · Vimeo embed / self-hosted file — poster first, the player loads on click. */
 function VideoPlate({
   video,
   span,
@@ -137,7 +141,10 @@ function VideoPlate({
 }) {
   const [playing, setPlaying] = useState(false);
   const ratio = video.ratio ?? "16/9";
-  const canPlay = Boolean(video.src || video.embedUrl);
+
+  const youtube =
+    youTubeEmbedUrl(video.youtubeUrl) ?? youTubeEmbedUrl(video.embedUrl);
+  const canPlay = Boolean(youtube || video.src || video.embedUrl);
 
   const embed = video.embedUrl
     ? `${video.embedUrl}${video.embedUrl.includes("?") ? "&" : "?"}autoplay=1`
@@ -146,7 +153,19 @@ function VideoPlate({
   return (
     <figure className={cn("att-plate group", SPAN[span])}>
       <div className={cn(frame, RATIO[ratio], "bg-[var(--att-ink)]")}>
-        {playing && video.src && (
+        {youtube && (
+          <iframe
+            src={youtube}
+            title={video.title}
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="absolute inset-0 size-full border-0"
+          />
+        )}
+
+        {!youtube && playing && video.src && (
           <video
             src={video.src}
             poster={video.poster}
@@ -156,7 +175,7 @@ function VideoPlate({
             className="absolute inset-0 size-full bg-black object-contain"
           />
         )}
-        {playing && !video.src && embed && (
+        {!youtube && playing && !video.src && embed && (
           <iframe
             src={embed}
             title={video.title}
@@ -166,7 +185,7 @@ function VideoPlate({
           />
         )}
 
-        {!playing && (
+        {!youtube && !playing && (
           <button
             type="button"
             disabled={!canPlay}

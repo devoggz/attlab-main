@@ -25,6 +25,9 @@ const workImages =
     ...extra,
   });
 
+/** Stand-in film for any project whose own YouTube link isn't in yet. */
+const PLACEHOLDER_FILM_URL = "https://youtu.be/uZ0NfZug9ns"; // ✎
+
 const flipflopi = workImages("the-flipflopi-project");
 const gruth = workImages("gruth-verification-platform");
 
@@ -108,6 +111,7 @@ export const flipflopiProject: Project = {
       {
         title: "Main film", // ✎
         poster: "/images/work/the-flipflopi-project/film/01-main-film.jpg",
+        youtubeUrl: PLACEHOLDER_FILM_URL, // ✎ replace with this film's YouTube link
         // embedUrl: "https://player.vimeo.com/video/000000000",
         // src: "/videos/work/the-flipflopi-project/01-main-film.mp4",
         duration: "02:30", // ✎
@@ -117,6 +121,7 @@ export const flipflopiProject: Project = {
         title: "Behind the scenes", // ✎
         poster:
           "/images/work/the-flipflopi-project/film/02-behind-the-scenes.jpg",
+        youtubeUrl: PLACEHOLDER_FILM_URL, // ✎ replace with this film's YouTube link
         // embedUrl: "https://player.vimeo.com/video/000000000",
         duration: "01:10", // ✎
         span: "half",
@@ -124,6 +129,7 @@ export const flipflopiProject: Project = {
       {
         title: "Short cut", // ✎
         poster: "/images/work/the-flipflopi-project/film/03-short-cut.jpg",
+        youtubeUrl: PLACEHOLDER_FILM_URL, // ✎ replace with this film's YouTube link
         // embedUrl: "https://player.vimeo.com/video/000000000",
         duration: "00:45", // ✎
         span: "half",
@@ -1153,6 +1159,7 @@ export const siatProject: Project = {
         {
           title: "SIAT 2019", // ✎
           poster: "/images/work/siat-2019/film/01-film.jpg",
+          youtubeUrl: PLACEHOLDER_FILM_URL, // ✎ replace with this film's YouTube link
           // embedUrl: "https://player.vimeo.com/video/000000000",
           // src: "/videos/work/siat-2019/01-film.mp4",
           // duration: "00:00",
@@ -1168,17 +1175,6 @@ export const siatProject: Project = {
 const africaRe = workImages("africa-re-examined-through-lens-and-pen");
 const earsc = workImages("earsc-10th-edition");
 
-/* Africa Re Examined Through Lens and Pen — photography and film.
-   Three chapters: Overview · Photography · Film. The photo grid has no
-   captions; landscape frames use `half` / `wide` / `full`, portrait frames use
-   `narrow`, and every row adds up to a full line.
-
-   IMAGES: every path below already has a placeholder in
-   /public/images/work/africa-re-examined-through-lens-and-pen/<same path>.
-   Overwrite each file with the real photograph (same name), or add / remove
-   entries to change the count.
-   FILM: add an `embedUrl` (Vimeo / YouTube) or a self-hosted `src` to make the
-   film playable. */
 export const africaReProject: Project = {
   id: "proj-011",
   slug: "africa-re-examined-through-lens-and-pen",
@@ -1304,6 +1300,7 @@ export const africaReProject: Project = {
           title: "Africa Re Examined Through Lens and Pen", // ✎
           poster:
             "/images/work/africa-re-examined-through-lens-and-pen/film/01-film.jpg",
+          youtubeUrl: "https://youtu.be/uZ0NfZug9ns",
           // embedUrl: "https://player.vimeo.com/video/000000000",
           // src: "/videos/work/africa-re-examined-through-lens-and-pen/01-film.mp4",
           // duration: "00:00",
