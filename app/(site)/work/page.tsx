@@ -111,7 +111,7 @@ export default async function WorkPage({
                 <div
                   key={project.id}
                   data-fx="text"
-                  className={`min-w-0 sm:max-lg:[&:nth-child(odd):last-child]:col-span-2 ${bentoSlot(i, projects.length)}`}
+                  className={`min-w-0 sm:max-lg:[&:nth-child(odd):last-child]:col-span-2 lg:flex lg:h-full lg:flex-col ${bentoSlot(i, projects.length)}`}
                 >
                   <AttProjectCard
                     project={project}
