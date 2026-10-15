@@ -21,6 +21,7 @@ type Level = "chapter" | "group";
 function Block({ block, level }: { block: ProjectBlock; level: Level }) {
   const isChapter = level === "chapter";
   const {
+    layout,
     heading,
     body,
     quote,
@@ -34,6 +35,9 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
     link,
   } = block;
 
+  /* Two-column layout: intro on the left, facts stacked on the right. */
+  const split = layout === "split" && !!facts && facts.length > 0;
+
   /* Sticky intro: when a block has a short intro and a run of images, the intro
      pins beside them on wide screens, so the reader keeps the context while the
      images scroll past — and the intro no longer adds its own height. */
@@ -41,6 +45,7 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
   const introLength =
     (heading?.length ?? 0) + (body?.reduce((n, p) => n + p.length, 0) ?? 0);
   const pinned =
+    !split &&
     (heading || (body && body.length > 0)) &&
     mediaCount >= 2 &&
     introLength <= 560;
@@ -111,7 +116,7 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
         </dl>
       )}
 
-      {facts && facts.length > 0 && (
+      {!split && facts && facts.length > 0 && (
         <dl
           data-fx="stagger"
           className="max-w-[34rem] divide-y divide-[var(--att-line)] border-y border-[var(--att-line)]"
@@ -207,6 +212,33 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
       )}
     </>
   );
+
+  if (split && facts) {
+    return (
+      <div className="flex flex-col gap-[var(--att-sp-lg)]">
+        <div className="grid items-start gap-[var(--att-sp-lg)] md:grid-cols-2 md:gap-x-(--att-sp-xl)">
+          {intro}
+          <dl
+            data-fx="stagger"
+            className="border-b border-[var(--att-line)]"
+          >
+            {facts.map((f) => (
+              <div
+                key={f.label}
+                className="border-t border-[var(--att-line)] py-3"
+              >
+                <dt className="att-label">{f.label}</dt>
+                <dd className="att-body mt-1 text-(length:--att-fs-0)! text-[var(--att-black)]/85!">
+                  {f.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        {rest}
+      </div>
+    );
+  }
 
   if (!pinned) {
     return (

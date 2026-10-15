@@ -31,111 +31,199 @@ const PLACEHOLDER_FILM_URL = "https://youtu.be/uZ0NfZug9ns"; // ✎
 const flipflopi = workImages("the-flipflopi-project");
 const gruth = workImages("gruth-verification-platform");
 
+/* East Africa Regional Workshop on Single Use Plastics (SUPs) — 2023 Report.
+   Chapter-based, same shape as africaRe: the sidebar is built from `chapters`.
+   Sidebar: Overview · Report Design · Photography · Film.
+
+   The slug stays "the-flipflopi-project" so the image folder
+   /public/images/work/the-flipflopi-project/ and existing URLs keep working.
+   ✎ = confirm against the final images (captions describe the report's
+   subjects; rename or swap files to match). */
 export const flipflopiProject: Project = {
   id: "proj-007",
   slug: "the-flipflopi-project",
   projectNumber: "ATT / 042", // ✎ your numbering
   client: "The Flipflopi Project",
-  year: 2023, // ✎ confirm
+  year: 2023,
   category: "Impact",
-  title: "The Flipflopi Project",
-  // ✎ Replace with your own brief / approach from the Behance write-up.
+  title: "East Africa Regional Workshop on Single Use Plastics (SUPs)",
+  meta: ["Report design", "Photography", "Film", "2023"],
   brief:
-    "Tell the story of a plastic-recycling movement from Lamu, Kenya — in a report built to be read, and in photography and film made on the water.",
+    "Design the 2023 report of a regional workshop that gave East African legislators the evidence, case studies and draft law to act on single-use plastics — and capture the people and places behind it in photography and film.",
+  about:
+    "Capacity building for environmental authorities and legislators in East Africa on the issue of plastics: two days of presentations, boardroom debate and recycler site visits in Nairobi, organised by ALN Academy, the ICCF Group and the Flipflopi Project Foundation.",
   approach:
-    "One story told three ways: a report that gives the programme's impact a clear, editorial voice, photography that stays close to the people and the boats, and film that carries the movement beyond the page.",
+    "One workshop told three ways: a 26-page report that gives the findings a clear, editorial voice — impact data, country-by-country legislation and the case for harmonised regional law — photography that stays close to the legislators, speakers and recycling sites, and film that carries the conversation beyond the page.",
   production: ["Report design", "Photography", "Videography"],
   specifications: [
-    { label: "LOCATION", value: "LAMU, KENYA" },
-    { label: "SECTOR", value: "ENVIRONMENT" },
+    { label: "LOCATION", value: "NAIROBI, KENYA" },
+    { label: "SECTOR", value: "ENVIRONMENT & POLICY" },
+    { label: "EVENT", value: "11–12 APRIL 2023" },
     { label: "DELIVERABLES", value: "REPORT / PHOTO / FILM" },
   ],
   gallery: [],
   featured: true,
-  cover: flipflopi("cover.jpg", "The Flipflopi dhow under sail"),
-  galleries: {
-    // 5 tiles → rows: full · half+half · wide+narrow (no gaps)
-    report: [
-      flipflopi("report/01-cover.jpg", "Report cover", {
-        span: "full",
-        caption: "Cover",
-      }),
-      flipflopi("report/02-contents.jpg", "Contents and introduction spread", {
-        span: "half",
-        caption: "Contents & introduction",
-      }),
-      flipflopi("report/03-impact-data.jpg", "Impact data spread", {
-        span: "half",
-        caption: "Impact in numbers",
-      }),
-      flipflopi("report/04-story-spread.jpg", "Photo story spread", {
-        span: "wide",
-        caption: "Photo story",
-      }),
-      flipflopi("report/05-single-page.jpg", "Single report page", {
-        span: "narrow",
-        caption: "Page detail",
-      }),
-    ],
+  cover: flipflopi(
+    "cover.jpg",
+    "East Africa Regional Workshop on Single Use Plastics (SUPs) — 2023 Report cover",
+  ),
 
-    // 8 tiles → the automatic rhythm fills every row exactly
-    photography: [
-      flipflopi("photography/01-dhow-under-sail.jpg", "The dhow under sail", {
-        caption: "Under sail", // ✎
-      }),
-      flipflopi("photography/02-lamu-waterfront.jpg", "Lamu waterfront", {
-        caption: "Lamu waterfront", // ✎
-      }),
-      flipflopi("photography/03-workshop.jpg", "Boat-building workshop", {
-        caption: "The workshop", // ✎
-      }),
-      flipflopi("photography/04-recycling.jpg", "Sorting recycled plastic", {
-        caption: "Sorting plastic", // ✎
-      }),
-      flipflopi("photography/05-crew.jpg", "The crew on board", {
-        caption: "The crew", // ✎
-      }),
-      flipflopi("photography/06-community.jpg", "Community on the shore", {
-        caption: "Community", // ✎
-      }),
-      flipflopi("photography/07-detail.jpg", "Detail of recycled flip-flops", {
-        caption: "Detail", // ✎
-      }),
-      flipflopi("photography/08-cleanup.jpg", "Beach clean-up", {
-        caption: "Clean-up", // ✎
-      }),
-    ],
+  chapters: [
+    /* ── 01 Overview ─────────────────────────────────────────────── */
+    {
+      id: "overview",
+      label: "Overview",
+      layout: "split",
+      heading: "One workshop, told three ways.",
+      body: [
+        "Legislators, regulators and civil society from across East Africa met in Nairobi to deliberate on single-use plastics and the case for harmonised regional law.",
+        "The report, the photography and the film turn those two days into a record that can be read, seen and shared.",
+      ],
+      facts: [
+        { label: "LOCATION", value: "Nairobi, Kenya" },
+        { label: "EVENT", value: "11–12 April 2023" },
+        {
+          label: "ORGANISERS",
+          value: "ALN Academy / ICCF Group / Flipflopi Project Foundation",
+        },
+        {
+          label: "SERVICES",
+          value: "Report design / Photography / Videography",
+        },
+      ],
+    },
 
+    /* ── 02 Report Design ────────────────────────────────────────── */
+    {
+      id: "report",
+      label: "Report Design",
+      heading: "A report built to be read.",
+      body: [
+        "An editorial report for busy legislators: a clear executive summary, impact data set large, a country-by-country legislation table and the case for one regional law.",
+      ],
+      // 5 tiles → rows: full · half+half · wide+narrow (no gaps)
+      images: [
+        flipflopi(
+          "report/01-cover.jpg",
+          "Report cover: linked hands wearing beaded national flags",
+          {
+            span: "full",
+            caption: "Cover",
+          },
+        ),
+        flipflopi(
+          "report/02-contents.jpg",
+          "Executive summary and introduction spread",
+          {
+            span: "half",
+            caption: "Executive summary & introduction",
+          },
+        ),
+        flipflopi(
+          "report/03-impact-data.jpg",
+          "The wide reaching impact of plastic pollution: health, economic and climate",
+          {
+            span: "half",
+            caption: "Impact of plastic pollution",
+          },
+        ),
+        flipflopi(
+          "report/04-story-spread.jpg",
+          "Workshop outcomes spread: the Flipflopi story",
+          {
+            span: "wide",
+            caption: "Workshop outcomes",
+          },
+        ),
+        flipflopi("report/05-single-page.jpg", "Speaker pull-quote page", {
+          span: "narrow",
+          caption: "Speaker pull-quote",
+        }),
+      ],
+    },
+
+    /* ── 03 Photography ──────────────────────────────────────────── */
+    {
+      id: "photography",
+      label: "Photography",
+      heading: "In the room and on site.",
+      body: [
+        "Photography that stays close to the legislators, the speakers and the recycling sites visited.",
+      ],
+      // 8 tiles → the automatic rhythm fills every row exactly
+      images: [
+        flipflopi(
+          "photography/01-legislators.jpg",
+          "Legislators and facilitators at ALN House",
+          // {
+          //   caption: "Legislators and facilitators, ALN House", // ✎
+          // },
+        ),
+        flipflopi(
+          "photography/02-boardroom.jpg",
+          "Boardroom session in Nairobi",
+          // {
+          //   caption: "Boardroom session", // ✎
+          // },
+        ),
+        flipflopi(
+          "photography/03-opening.jpg",
+          "Opening remarks at the workshop",
+          // {
+          //   caption: "Opening remarks", // ✎
+          // },
+        ),
+        flipflopi(
+          "photography/04-recycling.jpg",
+          "Site visit to Mr Green Africa",
+          // {
+          //   caption: "Site visit: Mr Green Africa", // ✎
+          // },
+        ),
+        flipflopi("photography/05-crew.jpg", "Site visit to Gjenge Makers", {
+          // caption: "Site visit: Gjenge Makers", // ✎
+        }),
+        flipflopi(
+          "photography/06-community.jpg",
+          "Speaker presenting to legislators",
+          {
+            // caption: "Speaker presentation", // ✎
+          },
+        ),
+        flipflopi("photography/07-detail.jpg", "Legislators in discussion", {
+          // caption: "Legislators in discussion", // ✎
+        }),
+        flipflopi(
+          "photography/08-cleanup.jpg",
+          "The Flipflopi dhow on Lake Victoria",
+          {
+            // caption: "The Flipflopi dhow", // ✎
+          },
+        ),
+      ],
+    },
+
+    /* ── 04 Film ─────────────────────────────────────────────────── */
     // Posters only until you add an embedUrl (Vimeo/YouTube) or src (mp4).
-    film: [
-      {
-        title: "Main film", // ✎
-        poster: "/images/work/the-flipflopi-project/film/01-main-film.jpg",
-        youtubeUrl: PLACEHOLDER_FILM_URL, // ✎ replace with this film's YouTube link
-        // embedUrl: "https://player.vimeo.com/video/000000000",
-        // src: "/videos/work/the-flipflopi-project/01-main-film.mp4",
-        duration: "02:30", // ✎
-        span: "full",
-      },
-      {
-        title: "Behind the scenes", // ✎
-        poster:
-          "/images/work/the-flipflopi-project/film/02-behind-the-scenes.jpg",
-        youtubeUrl: PLACEHOLDER_FILM_URL, // ✎ replace with this film's YouTube link
-        // embedUrl: "https://player.vimeo.com/video/000000000",
-        duration: "01:10", // ✎
-        span: "half",
-      },
-      {
-        title: "Short cut", // ✎
-        poster: "/images/work/the-flipflopi-project/film/03-short-cut.jpg",
-        youtubeUrl: PLACEHOLDER_FILM_URL, // ✎ replace with this film's YouTube link
-        // embedUrl: "https://player.vimeo.com/video/000000000",
-        duration: "00:45", // ✎
-        span: "half",
-      },
-    ],
-  },
+    {
+      id: "film",
+      label: "Film",
+      heading: "The conversation, in motion.",
+      // body: ["Film that carries the workshop beyond the page."],
+      videos: [
+        {
+          title: "Towards a single-use plastic-free East Africa",
+          poster: "/images/work/the-flipflopi-project/film/01-main-film.jpg",
+          youtubeUrl: "https://youtu.be/_LN38Pg-MDs?si=CJjPpqm2pJ4oTfK-", // ✎ replace with this film's YouTube link
+          // embedUrl: "https://player.vimeo.com/video/000000000",
+          // src: "/videos/work/the-flipflopi-project/01-main-film.mp4",
+          duration: "02:30", // ✎
+          span: "full",
+        },
+      ],
+    },
+  ],
+
   links: [
     // {
     //   label: "View on Behance",
@@ -144,15 +232,6 @@ export const flipflopiProject: Project = {
   ],
 };
 
-/* GRUTH — chapter-based case study.
-   Sidebar: Overview · The Challenge · Discovery · Strategy · Brand Identity ·
-   Platform Design. Chapters with `groups` expand into sub-items.
-
-   IMAGES: every path below already has a placeholder in
-   /public/images/work/gruth-verification-platform/<same path>. To go live,
-   overwrite each file with the real image (same name and folder). Keep the
-   file name, or edit the path here. Frame shape per image: `span` (full /
-   wide / half / narrow) and optional `ratio`. */
 const gruthSpecs = [
   { label: "PLATFORM", value: "WEB APP" },
   { label: "STACK", value: "TYPESCRIPT + GO" },
@@ -1152,21 +1231,21 @@ export const siatProject: Project = {
     },
 
     /* ── 03 Film ─────────────────────────────────────────────────── */
-    {
-      id: "film",
-      label: "Film",
-      videos: [
-        {
-          title: "SIAT 2019", // ✎
-          poster: "/images/work/siat-2019/film/01-film.jpg",
-          youtubeUrl: PLACEHOLDER_FILM_URL, // ✎ replace with this film's YouTube link
-          // embedUrl: "https://player.vimeo.com/video/000000000",
-          // src: "/videos/work/siat-2019/01-film.mp4",
-          // duration: "00:00",
-          span: "full",
-        },
-      ],
-    },
+    // {
+    //   id: "film",
+    //   label: "Film",
+    //   videos: [
+    //     {
+    //       title: "SIAT 2019", // ✎
+    //       poster: "/images/work/siat-2019/film/01-film.jpg",
+    //       youtubeUrl: "", // ✎ replace with this film's YouTube link
+    //       // embedUrl: "https://player.vimeo.com/video/000000000",
+    //       // src: "/videos/work/siat-2019/01-film.mp4",
+    //       // duration: "00:00",
+    //       span: "full",
+    //     },
+    //   ],
+    // },
   ],
 
   links: [],

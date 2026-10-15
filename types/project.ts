@@ -87,6 +87,11 @@ export type ProjectLink = { label: string; href: string };
  * images / videos · link.
  */
 export type ProjectBlock = {
+  /**
+   * "split" sets the heading + body on the left and `facts` stacked on the
+   * right (two columns from tablet up, one column on phones).
+   */
+  layout?: "split";
   heading?: string;
   /** One string per paragraph. */
   body?: string[];

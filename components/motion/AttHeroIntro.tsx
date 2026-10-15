@@ -9,33 +9,6 @@ gsap.registerPlugin(useGSAP);
 /** Longest we will wait for web fonts before starting anyway (seconds). */
 const FONT_WAIT = 0.7;
 
-/**
- * Hero intro — one calm timeline, about two seconds end to end.
- *
- *   1. headline  each word rises out of its own mask, left to right
- *   2. dot       the red full stop scales in once, with a single soft ripple,
- *                then rests with a faint glow (no bouncing)
- *   3. sub       fades up as the last word settles
- *   4. cta       the two buttons follow, one after the other
- *   5. cue       the scroll cue fades in last
- *
- * What changed from the earlier version, and why it feels smoother:
- *   - No blur() or skew on the headline and sub copy. Animating a filter on
- *     very large text forces a repaint every frame; the rise is now a pure
- *     transform, which runs on the GPU.
- *   - No elastic or multi-hop bounce on the dot. One pop, one ripple, done.
- *   - No fixed 250ms delay. The timeline starts as soon as web fonts are
- *     ready, and never waits longer than FONT_WAIT.
- *   - No permanent will-change; transforms are cleared when the timeline ends
- *     so hover transitions on the buttons are handled by CSS again.
- *
- * It finds elements by data attributes inside [data-hero-root], so the page
- * stays a server component. [data-hero] is opacity 0 in globals.css until this
- * runs. Reduced-motion visitors get the finished hero immediately.
- *
- * The dot's glow is two CSS custom properties (--g, --r) rendered by
- * `.att-dot[data-hero-dot]` in globals.css.
- */
 export function AttHeroIntro() {
   useGSAP(() => {
     const root = document.querySelector<HTMLElement>("[data-hero-root]");
@@ -97,11 +70,7 @@ export function AttHeroIntro() {
       );
 
       // 2 · Dot — lands as the last word settles
-      tl.to(
-        dots,
-        { scale: 1, duration: 0.7, ease: "back.out(1.4)" },
-        0.8,
-      )
+      tl.to(dots, { scale: 1, duration: 0.7, ease: "back.out(1.4)" }, 0.8)
         .to(dots, { "--g": 0.9, duration: 0.25, ease: EASE.soft }, 0.8)
         .to(dots, { "--g": 0.4, duration: 1, ease: EASE.soft }, 1.05)
         .fromTo(
