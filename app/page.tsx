@@ -9,13 +9,20 @@ import { AttScrollFx } from "@/components/motion/AttScrollFx";
 import { AttHeroIntro } from "@/components/motion/AttHeroIntro";
 import { AttHomeStack } from "@/components/motion/AttHomeStack";
 import { getProjects } from "@/lib/api/projects";
-import { interleaveProjects } from "@/lib/utils/interleave-projects";
 
 // Rendered per-request since Work archive data is backend-owned (M03).
 export const dynamic = "force-dynamic";
 
 // How many projects the homepage shows (2 rows of 3).
 const HOME_COUNT = 4;
+
+// Homepage order (slugs from the Work archive).
+const HOME_ORDER = [
+  "gruth-verification-platform",
+  "kova-logistics",
+  "africa-re-examined-through-lens-and-pen",
+  "the-flipflopi-project",
+];
 
 const HEADLINE_LINES = [["Built", "to", "Move"]];
 const SUBCOPY =
@@ -28,21 +35,10 @@ export const metadata: Metadata = {
 export default async function Home() {
   const { data: projects } = await getProjects();
 
-  // Selected work: Print projects are replaced by Branding projects.
-  // Order → featured first, then Branding, then everything else.
-  const isCategory = (category: string, name: string) =>
-    category.trim().toLowerCase() === name;
-
-  const pool = projects.filter((p) => !isCategory(p.category, "print"));
-  const rank = (p: (typeof pool)[number]) =>
-    p.featured ? 0 : isCategory(p.category, "branding") ? 1 : 2;
-  // Pick the top projects by rank, then intermix design with photography / film.
-  const ordered = interleaveProjects(
-    pool
-      .map((p, i) => ({ p, i }))
-      .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i) // stable
-      .map(({ p }) => p)
-      .slice(0, HOME_COUNT),
+  // Selected work: fixed order, by project slug.
+  const bySlug = new Map(projects.map((p) => [p.slug, p]));
+  const ordered = HOME_ORDER.map((slug) => bySlug.get(slug)).filter(
+    (p): p is (typeof projects)[number] => Boolean(p),
   );
 
   const clients = Array.from(new Set(projects.map((p) => p.client)));
@@ -215,7 +211,7 @@ export default async function Home() {
           </div>
 
           <div className="att-work-grid mt-(--att-sp-lg) flex flex-col gap-y-10 lg:mt-(--att-sp-xl) lg:gap-y-6">
-            {[ordered.slice(0, 2), ordered.slice(2, 4)].map((row, r) => (
+            {[ordered.slice(0, 2), ordered.slice(2, 11)].map((row, r) => (
               <div
                 key={r}
                 className={`grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:h-[clamp(19rem,30vw,32rem)] lg:gap-6 ${

@@ -1281,6 +1281,7 @@ export const africaReProject: Project = {
     {
       id: "overview",
       label: "Overview",
+      layout: "split",
       heading: "Africa, re-examined through lens and pen.",
       // ✎ Replace with your own overview text.
       body: [

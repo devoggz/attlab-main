@@ -6,6 +6,7 @@ import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
 import { AttButton } from "@/components/buttons/AttButton";
 import { AttScrollFx } from "@/components/motion/AttScrollFx";
+import { AttHeroGrid } from "@/components/home/AttHeroGrid";
 import { AttArtwork, toneForCategory } from "@/components/visuals/AttArtwork";
 import { AttProjectGallery } from "@/components/projects/AttProjectGallery";
 import { AttProjectPlates } from "@/components/projects/AttProjectPlates";
@@ -170,7 +171,8 @@ export default async function ProjectDetailPage({ params }: Props) {
       <AttScrollFx />
 
       {/* HERO */}
-      <AttSection>
+      <AttSection data-glow-host className="relative isolate overflow-hidden">
+        <AttHeroGrid />
         <AttContainer>
           <div
             data-fx="text"
