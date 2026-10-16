@@ -266,7 +266,7 @@ export const gruthProject: Project = {
       body: ["Independent verification, delivered as evidence."],
       quote: "Know what's true. Before you commit.",
       images: [
-        gruth("overview/01-overview.jpg", "GRUTH platform overview", {
+        gruth("overview/01-overview.png", "GRUTH platform overview", {
           span: "full",
           // caption: "Verification platform",
         }),
