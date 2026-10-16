@@ -1,7 +1,7 @@
 /**
  * Route loading state: full-screen dark, with the brand's red square
- * scaling up in steps. Pure CSS (no client JS), always dark whatever the
- * theme. Styles: .att-loader in globals.css.
+ * pulsing. Pure CSS (no client JS), always dark whatever the theme.
+ * Styles: .att-loader in globals.css.
  */
 export default function Loading() {
   return (

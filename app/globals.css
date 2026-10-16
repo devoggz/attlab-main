@@ -1168,8 +1168,8 @@ button,
 }
 
 /* ---------- Route loading state ---------- */
-/* Full-screen dark, always, whatever the theme. One red square that scales
-   up in discrete steps, then starts again. Only transform animates. */
+/* Full-screen dark, always, whatever the theme. One red square that pulses:
+   a quick swell, a soft release, a short rest. Transform and opacity only. */
 
 .att-loader {
   position: fixed;
@@ -1186,8 +1186,8 @@ button,
   width: 3.2rem;
   height: 3.2rem;
   background: #ff3b30;
-  will-change: transform;
-  animation: att-loader-steps 1.2s steps(6, jump-none) infinite;
+  will-change: transform, opacity;
+  animation: att-loader-pulse 1.6s cubic-bezier(0.45, 0, 0.2, 1) infinite;
 }
 
 @keyframes att-loader-in {
@@ -1199,12 +1199,19 @@ button,
   }
 }
 
-@keyframes att-loader-steps {
-  from {
-    transform: scale(0.12);
+@keyframes att-loader-pulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.55;
   }
-  to {
+  30% {
     transform: scale(1);
+    opacity: 1;
+  }
+  70%,
+  100% {
+    transform: scale(0.5);
+    opacity: 0.55;
   }
 }
 
@@ -1214,6 +1221,6 @@ button,
     animation: none;
   }
   .att-loader-square {
-    transform: scale(0.5);
+    transform: scale(0.75);
   }
 }
