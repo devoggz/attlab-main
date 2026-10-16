@@ -1166,3 +1166,116 @@ button,
     stroke-dashoffset: 0;
   }
 }
+
+/* ---------- Route loading state ---------- */
+/* Full-screen dark, always, whatever the theme. Only transform, opacity and
+   a tiny box-shadow animate. */
+
+.att-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0a0a0a;
+  animation: att-loader-in 240ms ease-out both;
+}
+
+.att-loader > * {
+  grid-area: 1 / 1;
+}
+
+.att-loader-square {
+  width: 0.9rem;
+  height: 0.9rem;
+  background: #ff3b30;
+  will-change: transform;
+  animation: att-loader-zoom 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.att-loader-halo {
+  width: min(70vw, 34rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 59 48 / 0.32),
+    rgb(255 59 48 / 0.1) 55%,
+    transparent
+  );
+  will-change: transform, opacity;
+  animation: att-loader-halo 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.att-loader-ring {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1px solid rgb(255 59 48 / 0.7);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: att-loader-ring 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.att-loader-ring-2 {
+  animation-delay: 0.45s;
+}
+
+@keyframes att-loader-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes att-loader-zoom {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 1.2rem 0.1rem rgb(255 59 48 / 0.45);
+  }
+  50% {
+    transform: scale(2.6);
+    box-shadow: 0 0 3.2rem 0.6rem rgb(255 59 48 / 0.8);
+  }
+}
+
+@keyframes att-loader-halo {
+  0%,
+  100% {
+    transform: scale(0.7);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes att-loader-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(14);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att-loader,
+  .att-loader-halo,
+  .att-loader-ring {
+    animation: none;
+  }
+  .att-loader-ring {
+    display: none;
+  }
+  .att-loader-square {
+    animation: none;
+    box-shadow: 0 0 2rem 0.3rem rgb(255 59 48 / 0.6);
+  }
+}
