@@ -26,11 +26,11 @@ function subscribe(onChange: () => void) {
 function getSnapshot(): Theme {
   const set = document.documentElement.dataset.theme;
   if (set === "light" || set === "dark") return set;
-  return window.matchMedia(QUERY).matches ? "dark" : "light";
+  return "dark"; // dark is the site default
 }
 
 function getServerSnapshot(): Theme {
-  return "light";
+  return "dark";
 }
 
 export function AttThemeToggle() {

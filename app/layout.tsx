@@ -8,7 +8,8 @@ import { AttFooter } from "@/components/layout/AttFooter";
 // /public/fonts), not next/font, so the app builds offline.
 
 // Runs before first paint so a saved light/dark choice never flashes.
-// With no saved choice the OS preference applies (see globals.css).
+// Dark is the default (<html data-theme="dark"> above); a saved "light"
+// choice from the toggle replaces it here, before first paint.
 const themeScript = `try{var t=localStorage.getItem("att-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export const metadata: Metadata = {
@@ -63,7 +64,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-KE" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang="en-KE"
+      data-theme="dark"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <link
           rel="preload"

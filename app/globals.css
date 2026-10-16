@@ -122,7 +122,8 @@
 
 /* =========================================================
    DARK MODE
-   Follows the OS by default; <html data-theme="dark|light">
+   Dark by default (<html data-theme="dark">); the toggle switches to light.
+   <html data-theme="dark|light">
    (set by AttThemeToggle) overrides it either way.
 
    The page tokens flip: --att-black becomes the foreground and
@@ -138,7 +139,7 @@
     color-scheme: dark;
     --att-black: #fafaf8;
     --att-ink: #d6d6d1;
-    --att-silver: #3b3b39;
+    --att-silver: #454542;
     --att-paper: #131312;
     --att-white: #1b1b1a;
     --att-edge: color-mix(in srgb, #fafaf8 9%, transparent);
@@ -149,7 +150,7 @@
   color-scheme: dark;
   --att-black: #fafaf8;
   --att-ink: #d6d6d1;
-  --att-silver: #3b3b39;
+  --att-silver: #454542;
   --att-paper: #131312;
   --att-white: #1b1b1a;
   --att-edge: color-mix(in srgb, #fafaf8 9%, transparent);

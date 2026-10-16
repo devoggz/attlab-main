@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AttContainer } from "@/components/layout/AttContainer";
@@ -7,7 +6,6 @@ import { AttSection } from "@/components/layout/AttSection";
 import { AttButton } from "@/components/buttons/AttButton";
 import { AttScrollFx } from "@/components/motion/AttScrollFx";
 import { AttHeroGrid } from "@/components/home/AttHeroGrid";
-import { AttArtwork, toneForCategory } from "@/components/visuals/AttArtwork";
 import { AttProjectGallery } from "@/components/projects/AttProjectGallery";
 import { AttProjectPlates } from "@/components/projects/AttProjectPlates";
 import { AttRelatedProjects } from "@/components/projects/AttRelatedProjects";
@@ -301,35 +299,11 @@ export default async function ProjectDetailPage({ params }: Props) {
               </div>
             )}
           </div>
-
-          {/* COVER */}
-          <div
-            data-fx="text"
-            className="relative mt-(--att-sp-lg) aspect-4/3 w-full overflow-hidden rounded-sm bg-(--att-ink) sm:aspect-video lg:mt-(--att-sp-xl) lg:aspect-2/1"
-          >
-            {project.cover ? (
-              <Image
-                src={project.cover.src}
-                alt={project.cover.alt}
-                fill
-                priority
-                quality={85}
-                sizes="(min-width:1618px) 1500px, 92vw"
-                className="object-cover"
-                style={
-                  project.cover.position
-                    ? { objectPosition: project.cover.position }
-                    : undefined
-                }
-              />
-            ) : (
-              <AttArtwork tone={toneForCategory[project.category] ?? "ink"} />
-            )}
-          </div>
         </AttContainer>
       </AttSection>
 
-      <div className="h-px bg-(--att-line)" />
+      {/* Generous breathing room between the hero and the body */}
+      <div aria-hidden="true" className="h-[clamp(2rem,6vw,6rem)]" />
 
       {/* BODY — sticky section sidebar + sections */}
       <AttProjectLayout sections={sections} />
