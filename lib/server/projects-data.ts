@@ -287,25 +287,7 @@ export const gruthProject: Project = {
       label: "Challenge",
       heading: "Trust has a visibility problem.",
       body: [
-        "Updates come from the people involved. They don't prove what's on the ground.",
-      ],
-      images: [
-        gruth(
-          "challenge/01-the-gap.jpg",
-          "The distance between investor and site",
-          {
-            span: "half",
-            // caption: "Decisions at a distance",
-          },
-        ),
-        gruth(
-          "challenge/02-on-the-ground.jpg",
-          "A site that cannot be seen from abroad",
-          {
-            span: "half",
-            // caption: "Updates vs evidence",
-          },
-        ),
+        "For clients investing from abroad, the only view of a site is what the people involved choose to report. Progress updates, photos and assurances all come from the party with something at stake, and none of it proves what is actually on the ground. Decisions worth a great deal of money end up resting on trust alone. The challenge was to close that distance: to give clients a credible, independent way to know what is really happening, without having to be there.",
       ],
     },
 
@@ -865,24 +847,8 @@ export const kovaLogisticsProject: Project = {
       id: "challenge",
       label: "The Challenge",
       heading: "One brand. Every mode.",
-      body: ["Recognisable across documents, screens, trucks and containers."],
-      images: [
-        kova(
-          "challenge/01-the-challenge.jpg",
-          "One identity across several transport modes",
-          {
-            span: "half",
-            caption: "Many modes, one brand",
-          },
-        ),
-        kova(
-          "challenge/02-touchpoints.jpg",
-          "Brand touchpoints from paperwork to vehicles",
-          {
-            span: "half",
-            caption: "From paperwork to vehicles",
-          },
-        ),
+      body: [
+        "A logistics brand is judged on trust, and that trust has to survive every mode of movement. KOVA moves freight by air, sea and road, so its identity lands on documents, screens, trucks and containers, each with its own scale, surface and constraints. The challenge was to build one recognisable brand that holds together across all of them, so a customer sees the same company on an invoice, a dashboard and the side of a container.",
       ],
     },
 

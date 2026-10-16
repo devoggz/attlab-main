@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils/cn";
 import type {
@@ -9,7 +9,6 @@ import type {
   ProjectImage,
   ProjectVideo,
 } from "@/types/project";
-import { AttLightbox } from "@/components/projects/AttLightbox";
 import { youTubeEmbedUrl } from "@/lib/utils/youtube";
 
 /* ── Layout vocabulary ─────────────────────────────────────────────────
@@ -66,7 +65,7 @@ const RHYTHM: PlateSpan[] = [
 const autoSpan = (i: number): PlateSpan => RHYTHM[i % RHYTHM.length];
 
 const frame =
-  "relative block w-full overflow-hidden rounded-sm bg-[var(--att-paper-dim)] outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]";
+  "relative block w-full overflow-hidden rounded-sm outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]";
 
 const zoom = cn(
   "absolute inset-0",
@@ -85,39 +84,39 @@ function Caption({ text, n }: { text?: string; n: number }) {
   );
 }
 
-/* ── Image tile ── */
+/* ── Image tile ──────────────────────────────────────────────────────────
+   Same Apple-style hover as the home-page tiles (.att-work-card in
+   globals.css): the frame lifts with a soft shadow while the picture zooms in
+   slowly. Images are not clickable — there is no enlarge drawer. */
 function ImagePlate({
   image,
   span,
   n,
-  onOpen,
 }: {
   image: ProjectImage;
   span: PlateSpan;
   n: number;
-  onOpen: () => void;
 }) {
   const ratio = image.ratio ?? DEFAULT_RATIO[span];
   return (
-    <figure className={cn("att-plate group", SPAN[span])}>
-      <button
-        type="button"
-        onClick={onOpen}
-        aria-label={`View larger: ${image.alt}`}
+    <figure className={cn("att-plate att-work-card", SPAN[span])}>
+      <div
         className={cn(
           frame,
+          "att-work-media",
           /* Logos (fit: "contain") sit on white so they stay visible in dark mode. */
           image.fit === "contain" && "bg-white",
-          "cursor-zoom-in",
           RATIO[ratio],
         )}
       >
-        <div className={zoom}>
+        <div className="absolute inset-0">
           <Image
             src={image.src}
             alt={image.alt}
             fill
             sizes={SIZES[span]}
+            quality={90}
+            draggable={false}
             className={
               image.fit === "contain" ? "object-contain p-[8%]" : "object-cover"
             }
@@ -126,7 +125,7 @@ function ImagePlate({
             }
           />
         </div>
-      </button>
+      </div>
       {image.caption && <Caption text={image.caption} n={n} />}
     </figure>
   );
@@ -241,9 +240,10 @@ function VideoPlate({
 
 /**
  * The image / film grid used by every case-study section: a 12-column rhythm,
- * soft zoom on hover, click-to-enlarge lightbox for images, click-to-play for
- * films. Pass `animateIn` when the grid is swapped in after the page has
- * loaded (e.g. changing a tab) so it fades up instead of waiting for scroll.
+ * an Apple-style lift and slow zoom on hover (the other images soften), and
+ * click-to-play for films. Pass `animateIn` when the grid is swapped in after
+ * the page has loaded (e.g. changing a tab) so it fades up instead of waiting
+ * for scroll.
  */
 export function AttPlateGrid({
   images = [],
@@ -256,54 +256,36 @@ export function AttPlateGrid({
   animateIn?: boolean;
   className?: string;
 }) {
-  const [lightbox, setLightbox] = useState<number | null>(null);
-  const closeLightbox = useCallback(() => setLightbox(null), []);
-
   if (images.length === 0 && videos.length === 0) return null;
 
   return (
-    <>
-      <div
-        data-fx="stagger"
-        className={cn(
-          "att-gallery grid grid-cols-6 items-start gap-x-4 gap-y-10 lg:grid-cols-12 lg:gap-x-[1.75%] lg:gap-y-[var(--att-sp-lg)]",
-          animateIn && "att-fade-up",
-          className,
-        )}
-        style={
-          animateIn ? ({ "--d": "0ms" } as React.CSSProperties) : undefined
-        }
-      >
-        {images.map((image, i) => (
-          <ImagePlate
-            key={image.src}
-            image={image}
-            span={image.span ?? autoSpan(i)}
-            n={i + 1}
-            onOpen={() => setLightbox(i)}
-          />
-        ))}
-        {videos.map((video, i) => (
-          <VideoPlate
-            key={video.poster}
-            video={video}
-            span={video.span ?? (i === 0 ? "full" : "half")}
-            n={i + 1}
-          />
-        ))}
-      </div>
-
-      <AttLightbox
-        items={images.map(({ src, alt, caption, fit }) => ({
-          src,
-          alt,
-          caption,
-          fit,
-        }))}
-        index={lightbox}
-        onClose={closeLightbox}
-        onIndexChange={setLightbox}
-      />
-    </>
+    <div
+      data-fx="stagger"
+      className={cn(
+        "att-gallery att-work-grid grid grid-cols-6 items-start gap-x-4 gap-y-10 lg:grid-cols-12 lg:gap-x-[1.75%] lg:gap-y-[var(--att-sp-lg)]",
+        animateIn && "att-fade-up",
+        className,
+      )}
+      style={
+        animateIn ? ({ "--d": "0ms" } as React.CSSProperties) : undefined
+      }
+    >
+      {images.map((image, i) => (
+        <ImagePlate
+          key={image.src}
+          image={image}
+          span={image.span ?? autoSpan(i)}
+          n={i + 1}
+        />
+      ))}
+      {videos.map((video, i) => (
+        <VideoPlate
+          key={video.poster}
+          video={video}
+          span={video.span ?? (i === 0 ? "full" : "half")}
+          n={i + 1}
+        />
+      ))}
+    </div>
   );
 }

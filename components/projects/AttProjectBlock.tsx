@@ -295,8 +295,25 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
  * titled, anchored sub-section (the sidebar's sub-items link to these ids).
  */
 export function AttProjectChapter({ chapter }: { chapter: ProjectChapter }) {
+  // A chapter that is only its intro (e.g. Challenge) has nothing to scroll
+  // past in the main column, so give it height on desktop — otherwise the
+  // sidebar paragraph would flash by.
+  const textOnly =
+    !chapter.groups?.length &&
+    !chapter.images?.length &&
+    !chapter.videos?.length &&
+    !chapter.quote &&
+    !chapter.insights?.length &&
+    !chapter.points?.length &&
+    !chapter.metrics?.length &&
+    !chapter.facts?.length &&
+    !chapter.tools?.length &&
+    !chapter.swatches?.length &&
+    !chapter.typefaces?.length &&
+    !chapter.link;
+
   return (
-    <div>
+    <div className={cn(textOnly && "md:min-h-[44vh]")}>
       <h2 className="sr-only">{chapter.label}</h2>
       <Block block={chapter} level="chapter" />
 
