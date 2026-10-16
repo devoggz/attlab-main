@@ -11,7 +11,11 @@ import type { ShopCollection } from "@/types/shop";
  * Collection section for photograph-led products. Choosing a photograph here
  * selects it in the configurator — it is the same field, not a second one.
  */
-export function AttPhotographGrid({ collection }: { collection: ShopCollection }) {
+export function AttPhotographGrid({
+  collection,
+}: {
+  collection: ShopCollection;
+}) {
   const { values, setValue } = useShopConfigurator();
   const selected = asText(values[collection.fieldId]);
 
@@ -53,7 +57,7 @@ export function AttPhotographGrid({ collection }: { collection: ShopCollection }
               >
                 <span
                   className={cn(
-                    "relative block aspect-[3/2] w-full overflow-hidden rounded-xs bg-[var(--att-ink)] outline-offset-0",
+                    "relative block aspect-[3/2] w-full overflow-hidden rounded-sm bg-[var(--att-ink)] outline-offset-0",
                     on && "outline-2 outline-[var(--att-signal)]",
                   )}
                 >

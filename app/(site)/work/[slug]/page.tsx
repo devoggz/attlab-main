@@ -72,7 +72,9 @@ export default async function ProjectDetailPage({ params }: Props) {
   const { data: all } = await getProjects();
   const at = all.findIndex((p) => p.slug === project.slug);
   const prevProject =
-    at !== -1 && all.length > 1 ? all[(at - 1 + all.length) % all.length] : null;
+    at !== -1 && all.length > 1
+      ? all[(at - 1 + all.length) % all.length]
+      : null;
   const nextProject =
     at !== -1 && all.length > 1 ? all[(at + 1) % all.length] : null;
   const galleries = project.galleries;
@@ -94,6 +96,10 @@ export default async function ProjectDetailPage({ params }: Props) {
         children: chapter.groups?.map((group) => ({
           id: `${chapter.id}-${group.id}`,
           label: group.label,
+          description:
+            group.heading || (group.body && group.body.length > 0)
+              ? { heading: group.heading, body: group.body }
+              : undefined,
         })),
         content: <AttProjectChapter chapter={chapter} />,
       });
@@ -151,17 +157,30 @@ export default async function ProjectDetailPage({ params }: Props) {
               description: project.brief,
               url: absoluteUrl(`/work/${slug}`),
               dateCreated: String(project.year),
-              image: project.cover
-                ? absoluteUrl(project.cover.src)
-                : undefined,
+              image: project.cover ? absoluteUrl(project.cover.src) : undefined,
               creator: { "@id": `${SITE_URL}/#organization` },
             },
             {
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-                { "@type": "ListItem", position: 2, name: "Work", item: absoluteUrl("/work") },
-                { "@type": "ListItem", position: 3, name: project.title, item: absoluteUrl(`/work/${slug}`) },
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Home",
+                  item: SITE_URL,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Work",
+                  item: absoluteUrl("/work"),
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: project.title,
+                  item: absoluteUrl(`/work/${slug}`),
+                },
               ],
             },
           ],
@@ -222,11 +241,13 @@ export default async function ProjectDetailPage({ params }: Props) {
               data-fx="text"
               className="att-label mt-(--att-sp-md) flex flex-wrap items-center justify-center gap-x-2"
             >
-              {(project.meta ?? [
-                project.client,
-                project.category,
-                String(project.year),
-              ]).map((item, i) => (
+              {(
+                project.meta ?? [
+                  project.client,
+                  project.category,
+                  String(project.year),
+                ]
+              ).map((item, i) => (
                 <span key={`${item}-${i}`} className="inline-flex gap-x-2">
                   {i > 0 && (
                     <span aria-hidden="true" className="opacity-40">
@@ -239,8 +260,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             </p>
           </div>
 
-          {/* About · links. Production lives in the sidebar on desktop and
-              shows here on phones, where there is no sidebar. */}
+          {/* About · production · links */}
           <div className="mx-auto mt-(--att-sp-lg) flex max-w-xl flex-col gap-(--att-sp-md) text-center">
             <div data-fx="text">
               <p className="att-eyebrow mb-(--att-sp-sm)">Overview</p>
@@ -248,7 +268,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             </div>
 
             {project.production.length > 0 && (
-              <div data-fx="text" className="md:hidden">
+              <div data-fx="text">
                 <p className="att-label mb-2 text-[0.7rem]! normal-case! tracking-normal! text-(--att-black)/50!">
                   Production
                 </p>
@@ -285,7 +305,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           {/* COVER */}
           <div
             data-fx="text"
-            className="relative mt-(--att-sp-lg) aspect-4/3 w-full overflow-hidden rounded-xs bg-(--att-ink) sm:aspect-video lg:mt-(--att-sp-xl) lg:aspect-2/1"
+            className="relative mt-(--att-sp-lg) aspect-4/3 w-full overflow-hidden rounded-sm bg-(--att-ink) sm:aspect-video lg:mt-(--att-sp-xl) lg:aspect-2/1"
           >
             {project.cover ? (
               <Image
@@ -312,28 +332,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       <div className="h-px bg-(--att-line)" />
 
       {/* BODY — sticky section sidebar + sections */}
-      <AttProjectLayout
-        sections={sections}
-        sidebarFooter={
-          project.production.length > 0 ? (
-            <div>
-              <p className="att-label mb-2 text-[0.7rem]! normal-case! tracking-normal! text-(--att-black)/50!">
-                Production
-              </p>
-              <ul className="flex flex-wrap gap-1">
-                {project.production.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full border border-(--att-line) px-2.5 py-0.5 text-[0.7rem] leading-snug normal-case tracking-normal text-(--att-black)/70"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null
-        }
-      />
+      <AttProjectLayout sections={sections} />
 
       {/* PREVIOUS / NEXT */}
       <div className="border-t border-(--att-line)">

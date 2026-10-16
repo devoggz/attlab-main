@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { cn } from "@/lib/utils/cn";
 
@@ -8,6 +15,8 @@ export type AttProjectSubSection = {
   /** Anchor id of the sub-section in the page. */
   id: string;
   label: string;
+  /** Shown at the bottom of the desktop sidebar while this sub-section is active. */
+  description?: { heading?: string; body?: string[] };
 };
 
 export type AttProjectSection = {
@@ -102,6 +111,11 @@ export function AttProjectLayout({
     sections.find(
       (s) => s.id === activeId || s.children?.some((c) => c.id === activeId),
     ) ?? sections[0];
+
+  const activeChild = sections
+    .flatMap((s) => s.children ?? [])
+    .find((c) => c.id === activeId);
+  const description = activeChild?.description;
 
   return (
     <>
@@ -256,8 +270,34 @@ export function AttProjectLayout({
                 })}
               </nav>
 
-              {sidebarFooter && (
-                <div className="mt-auto shrink-0 pt-4">{sidebarFooter}</div>
+              {(description || sidebarFooter) && (
+                <div className="mt-auto shrink-0 pt-4">
+                  {description && activeChild ? (
+                    <div
+                      key={activeChild.id}
+                      aria-label={`${activeChild.label} description`}
+                      className="att-fade-up max-h-[38vh] overflow-y-auto pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                      style={{ "--d": "0ms" } as CSSProperties}
+                    >
+                      <p className="att-eyebrow mb-3">{activeChild.label}</p>
+                      {description.heading && (
+                        <p className="att-heading mb-2 text-(length:--att-fs-0)! leading-snug!">
+                          {description.heading}
+                        </p>
+                      )}
+                      {description.body?.map((paragraph, i) => (
+                        <p
+                          key={i}
+                          className="att-body mt-2 text-[0.8rem]! leading-relaxed! text-(--att-black)/70!"
+                        >
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
+                  ) : (
+                    sidebarFooter
+                  )}
+                </div>
               )}
             </div>
           </aside>

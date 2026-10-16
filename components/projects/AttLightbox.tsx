@@ -2,8 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { cn } from "@/lib/utils/cn";
 
-export type LightboxItem = { src: string; alt: string; caption?: string };
+export type LightboxItem = {
+  src: string;
+  alt: string;
+  caption?: string;
+  fit?: "cover" | "contain";
+};
 
 type Props = {
   items: LightboxItem[];
@@ -106,7 +112,10 @@ export function AttLightbox({ items, index, onClose, onIndexChange }: Props) {
             fill
             sizes="100vw"
             quality={90}
-            className="att-lightbox-img rounded-xs object-contain"
+            className={cn(
+              "att-lightbox-img rounded-sm object-contain",
+              item.fit === "contain" && "bg-white",
+            )}
           />
         </div>
       </div>

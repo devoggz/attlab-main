@@ -235,7 +235,7 @@ export const flipflopiProject: Project = {
 const gruthSpecs = [
   { label: "PLATFORM", value: "WEB APP" },
   { label: "STACK", value: "TYPESCRIPT + GO" },
-  { label: "COVERAGE", value: "47 COUNTIES" },
+  { label: "STATUS", value: "LIVE" },
   { label: "SURFACES", value: "CLIENT / INSPECTOR / ADMIN" },
 ];
 
@@ -250,19 +250,19 @@ export const gruthProject: Project = {
   // Shown under the title on the project page.
   meta: ["Identity", "Product Design", "Engineering", "2026"],
   brief:
-    "Identity and product for independent, on-the-ground verification of diaspora-funded projects in Kenya.",
+    "Independent verification infrastructure for decisions made at a distance.",
   about:
-    "Vetted inspectors. Timestamped evidence. One secure dashboard, built for the Kenyan diaspora.",
+    "Distance makes it difficult to know whether a project is progressing as promised, a property is what it claims to be, or an important decision is grounded in reality. GRUTH brings independent verification closer, connecting people to on-the-ground evidence through a structured digital platform.",
   approach:
-    "One promise — real evidence, from real people, at the real location — carried from identity to a live product.",
+    "The identity, service journey and digital platform were developed around a shared principle: make the truth easier to establish.",
   problem:
-    "Diaspora investors fund from afar on updates they can't verify. Every payment carries doubt.",
+    "Trust has a visibility problem. Updates are easy to receive, but they do not always establish what is happening on the ground.",
   solution:
-    "A sharp identity and a clear product that connect clients, inspectors and admins around one thing: verified evidence.",
+    "One coherent experience that connects the brand promise to the practical process of requesting, conducting and receiving verification.",
   production: [
     "Brand identity",
-    "Wireframes",
-    "UX / UI design",
+    "Product strategy and wireframes",
+    "UX/UI design",
     "Web development",
   ],
   specifications: gruthSpecs,
@@ -275,23 +275,23 @@ export const gruthProject: Project = {
     {
       id: "overview",
       label: "Overview",
-      heading: "Real evidence. Real people. Real location.",
+      heading: "When you can't be there, we are.",
       body: [
-        "Kenyans abroad send billions home each year for construction, land and family projects, mostly on trust, voice notes and forwarded photos.",
-        "GRUTH swaps that for inspector-led verification: timestamped evidence, delivered to a secure dashboard, across all 47 counties.",
+        "Distance makes it difficult to know whether a project is progressing as promised, a property is what it claims to be, or an important decision is grounded in reality. GRUTH brings independent verification closer, connecting people to on-the-ground evidence through a structured digital platform.",
       ],
+      quote: "Know what's true. Before you commit.",
       images: [
         gruth("overview/01-overview.jpg", "GRUTH platform overview", {
           span: "full",
-          caption: "The platform at a glance",
+          caption: "Verification platform",
         }),
         gruth("overview/02-journey.jpg", "From request to report", {
           span: "half",
-          caption: "Request to report",
+          caption: "From request to report",
         }),
         gruth("overview/03-devices.jpg", "GRUTH across desktop and mobile", {
           span: "half",
-          caption: "Desktop and mobile",
+          caption: "A connected digital experience",
         }),
       ],
     },
@@ -300,9 +300,10 @@ export const gruthProject: Project = {
     {
       id: "challenge",
       label: "Challenge",
-      heading: "No eyes on the ground.",
+      heading: "Trust has a visibility problem.",
       body: [
-        "Funding from abroad means trusting updates nobody can verify. Without proof from site, every payment carries doubt.",
+        "When money, property or important family commitments are managed from abroad, decisions often depend on updates supplied by the very people involved. Messages and photographs can offer reassurance, but they do not always establish what is happening on the ground.",
+        "GRUTH addresses the gap between receiving an update and having independent evidence to act on.",
       ],
       images: [
         gruth(
@@ -310,7 +311,7 @@ export const gruthProject: Project = {
           "The distance between investor and site",
           {
             span: "half",
-            caption: "Funding from a distance",
+            caption: "Decisions made at a distance",
           },
         ),
         gruth(
@@ -318,7 +319,7 @@ export const gruthProject: Project = {
           "A site that cannot be seen from abroad",
           {
             span: "half",
-            caption: "No independent view",
+            caption: "The gap between updates and evidence",
           },
         ),
       ],
@@ -328,20 +329,20 @@ export const gruthProject: Project = {
     {
       id: "discovery",
       label: "Discovery",
-      heading: "Evidence, verified.",
+      heading: "The need was not more information. It was reliable evidence.",
       body: [
-        "One clear promise across identity and product, connecting clients, inspectors and admins.",
+        "The challenge extends beyond access to information. People need a credible way to establish what is happening, understand what has been observed and make informed decisions without being physically present.",
       ],
       insights: [
-        "The anxiety wasn't the payment. It was the silence after.",
-        "Voice notes and forwarded photos carry no timestamp, no GPS, no independent author.",
-        "Clients check in across UK, US and Kenya time zones. Timing matters as much as content.",
-        "Demand shaped seven service categories: construction, land, weddings, funerals, business, material prices, custom.",
+        "Visibility builds confidence. People need more than periodic reassurance. They need evidence that helps them understand the actual state of a project or situation.",
+        "Evidence needs context. Photographs and messages become more useful when supported by relevant location, timing and structured observations.",
+        "Trust must work across distance. The experience must serve clients abroad and field teams in Kenya without creating unnecessary complexity for either audience.",
+        "Verification extends beyond construction. The service model must accommodate different real-world needs, including property, business, family events and material pricing.",
       ],
       images: [
         gruth("discovery/01-research.jpg", "Research and discovery workshop", {
           span: "full",
-          caption: "Discovery",
+          caption: "Discovery process",
         }),
         gruth("discovery/02-insights.jpg", "Key insights", {
           span: "half",
@@ -349,7 +350,7 @@ export const gruthProject: Project = {
         }),
         gruth("discovery/03-categories.jpg", "Seven verification categories", {
           span: "half",
-          caption: "Seven categories",
+          caption: "A broader verification model",
         }),
       ],
     },
@@ -358,26 +359,26 @@ export const gruthProject: Project = {
     {
       id: "strategy",
       label: "Strategy",
-      heading: "From obligation to evidence.",
+      heading: "From assumption to evidence.",
       body: [
-        "Credible to a 58-year-old professional in Manchester. Simple for an inspector in Kisumu.",
+        "GRUTH needed to make an unfamiliar service feel credible, understandable and accessible. The strategy was to build one coherent experience that connects the brand promise to the practical process of requesting, conducting and receiving verification.",
       ],
       groups: [
         {
           id: "approach",
           label: "Approach",
+          heading: "One promise. Every touchpoint.",
           body: [
-            "One promise, carried from identity to wireframes, UI and a live product: client dashboard, inspector portal, admin console.",
+            "The identity, service journey and digital platform were developed around a shared principle: make the truth easier to establish. The brand communicates independence and credibility, while the product translates that promise into a clear workflow for clients, field personnel and administrators.",
           ],
-          quote:
-            "From trust built on obligation (family, contractors, group chats) to trust built on evidence.",
+          quote: "Trust is stronger when it is supported by evidence.",
           images: [
             gruth(
               "strategy/approach/01-approach.jpg",
               "Strategy: from obligation to evidence",
               {
                 span: "full",
-                caption: "From obligation to evidence",
+                caption: "From assumption to evidence",
               },
             ),
           ],
@@ -389,16 +390,19 @@ export const gruthProject: Project = {
     {
       id: "brand",
       label: "Identity",
-      heading: "Two audiences, one mark.",
+      heading: "A mark grounded in truth.",
       body: [
-        "A time-pressured diaspora client and a Kenyan network of lawyers, advisors and inspectors. One brand that holds both.",
+        "GRUTH's identity translates the idea of ground truth into a distinctive visual system. Precise geometry, considered typography and a restrained palette communicate credibility without relying on conventional symbols of security or institutional authority.",
+        "The result is a brand designed to feel analytical, grounded and human, with a visual language that works across digital products, reports and real-world applications.",
       ],
       groups: [
         {
           id: "primary-mark",
           label: "Primary mark",
+          heading: "The Datum mark",
           body: [
-            "An eye above, anchored by a location pin: an observer at a verifiable coordinate. Ground truth.",
+            "The Datum mark brings together the ideas of observation, location and evidence. A downward-looking eye represents direct observation. The coordinate establishes a verifiable point of reference. Three converging dots express the connection of separate observations into a clearer picture of reality.",
+            "Together, these elements represent GRUTH's role in connecting physical places with credible information. The mark is not simply a symbol of inspection. It represents an independent point of observation that makes ground-level truth more accessible.",
           ],
           images: [
             gruth(
@@ -416,6 +420,9 @@ export const gruthProject: Project = {
         {
           id: "logo",
           label: "Logo",
+          body: [
+            "A flexible identity built for recognition across digital interfaces, documents and physical applications.",
+          ],
           images: [
             gruth("brand/logo/01-horizontal.png", "GRUTH horizontal logo", {
               span: "half",
@@ -434,7 +441,7 @@ export const gruthProject: Project = {
             }),
             gruth("brand/logo/04-reversed.png", "GRUTH logo reversed on dark", {
               span: "half",
-              fit: "contain",
+              fit: "cover",
               caption: "Reversed",
             }),
           ],
@@ -442,44 +449,96 @@ export const gruthProject: Project = {
         {
           id: "colour",
           label: "Colour",
-          images: [
-            gruth("brand/colour/01-palette.jpg", "GRUTH colour palette", {
-              span: "full",
-              ratio: "21/9",
-              caption: "Palette",
-            }),
-            gruth("brand/colour/02-usage.jpg", "Colour usage", {
-              span: "half",
-              caption: "Usage",
-            }),
-            gruth("brand/colour/03-contrast.jpg", "Colour contrast pairings", {
-              span: "half",
-              caption: "Contrast",
-            }),
+          body: [
+            "The palette balances authority with a grounded, human character. Charcoal establishes clarity and structure. Muted gold introduces considered emphasis. Olive and natural neutrals connect the system to the physical world without making the brand feel rustic or decorative.",
+          ],
+          // ✎ Forest + Gold are the confirmed brand values. Moss, Sage, Stone,
+          //   Clay and Ink are stand-ins — overwrite the hex values and the
+          //   page updates. Add / remove tiles freely (3–8 lay out cleanly).
+          swatches: [
+            { name: "Forest", hex: "#1B2812", role: "Primary · brand ground" },
+            { name: "Moss", hex: "#3F5A24", role: "Growth" },
+            { name: "Gold", hex: "#C49A36", role: "Accent · the datum" },
+            { name: "Sage", hex: "#A8B89A", role: "Support" },
+            { name: "Stone", hex: "#D8D4C8", role: "Neutral" },
+            { name: "Clay", hex: "#A5573B", role: "Earth · alert" },
+            { name: "Ink", hex: "#0D120A", role: "Text · dark field" },
+          ],
+          // ✎ Usage shares, notes and pairings are proposals built on the
+          //   swatches above (names must match). Edit freely: the bar, the
+          //   legend and every contrast ratio are computed from this data.
+          colourUsage: [
+            { swatch: "Forest", share: 38, note: "Brand ground. Headers, hero fields and the logo itself." },
+            { swatch: "Stone", share: 24, note: "Quiet surfaces for reports and documents." },
+            { swatch: "Ink", share: 16, note: "Body text and dark-field interfaces." },
+            { swatch: "Moss", share: 10, note: "Secondary surfaces and supporting graphics." },
+            { swatch: "Sage", share: 7, note: "Dividers, tags and soft emphasis." },
+            { swatch: "Gold", share: 4, note: "Considered emphasis: the datum, key actions, highlights." },
+            { swatch: "Clay", share: 1, note: "Earth-toned alerts, used sparingly." },
+          ],
+          colourPairings: [
+            { foreground: "Stone", background: "Forest", note: "Headlines and body on the brand ground." },
+            { foreground: "Gold", background: "Forest", note: "Emphasis and key actions on Forest." },
+            { foreground: "Gold", background: "Ink", note: "Highlights on dark interfaces." },
+            { foreground: "Forest", background: "Sage", note: "Tags and soft panels." },
+            { foreground: "Ink", background: "Stone", note: "Reports and long-form reading." },
+            { foreground: "Gold", background: "Stone", note: "Too soft for text. Use Forest instead." },
           ],
         },
         {
           id: "typography",
           label: "Typography",
-          images: [
-            gruth("brand/typography/01-typeface.jpg", "GRUTH typeface", {
-              span: "full",
-              ratio: "21/9",
-              caption: "Typeface",
-            }),
-            gruth("brand/typography/02-hierarchy.jpg", "Type hierarchy", {
-              span: "half",
-              caption: "Hierarchy",
-            }),
-            gruth("brand/typography/03-specimen.jpg", "Type specimen", {
-              span: "half",
-              caption: "Specimen",
-            }),
+          body: [
+            "A clear typographic hierarchy makes complex information easier to navigate. Typography carries the identity across brand communication, verification reports and digital interfaces, balancing confident headlines with readable supporting information.",
+          ],
+          // ✎ Geist + Erode are taken from your GRUTH site notes: confirm them.
+          //   Everything here is live. Edit a size, weight or sample and the
+          //   page follows. `stylesheet` loads the font from its host; for
+          //   production, self-host the files and drop it.
+          typefaces: [
+            {
+              name: "Geist",
+              role: "Primary · headlines, interface, reports",
+              stack: '"Geist", ui-sans-serif, system-ui, sans-serif',
+              stylesheet:
+                "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap",
+              weights: [
+                { label: "Regular", value: 400 },
+                { label: "Medium", value: 500 },
+                { label: "Semibold", value: 600 },
+                { label: "Bold", value: 700 },
+              ],
+              note: "Clear and neutral, built for data and long reading.",
+            },
+            {
+              name: "Erode",
+              role: "Secondary · pull quotes and emphasis",
+              stack: '"Erode", ui-serif, Georgia, serif',
+              stylesheet:
+                "https://api.fontshare.com/v2/css?f[]=erode@400,500,600&display=swap",
+              weights: [
+                { label: "Regular", value: 400 },
+                { label: "Medium", value: 500 },
+                { label: "Semibold", value: 600 },
+              ],
+              note: "A warm serif that gives the analytical sans a human voice.",
+            },
+          ],
+          typeStyles: [
+            { label: "Display", typeface: "Geist", size: 56, weight: 600, lineHeight: 1.05, tracking: -0.02, sample: "Know what's true.", usage: "Hero statements" },
+            { label: "Heading", typeface: "Geist", size: 36, weight: 600, lineHeight: 1.1, tracking: -0.015, sample: "When you can't be there, we are.", usage: "Section headlines" },
+            { label: "Subheading", typeface: "Geist", size: 22, weight: 500, lineHeight: 1.25, sample: "Independent verification, on the ground.", usage: "Lead-ins and card titles" },
+            { label: "Body", typeface: "Geist", size: 16, weight: 400, lineHeight: 1.6, sample: "Distance makes it difficult to know whether a project is progressing as promised. GRUTH brings independent evidence closer.", usage: "Reports and interface copy" },
+            { label: "Quote", typeface: "Erode", size: 28, weight: 500, lineHeight: 1.3, sample: "Trust is stronger when it is supported by evidence.", usage: "Pull quotes" },
+            { label: "Label", typeface: "Geist", size: 12, weight: 500, lineHeight: 1.2, tracking: 0.12, uppercase: true, sample: "Site visit · Evidence report", usage: "Metadata and tags" },
           ],
         },
         {
           id: "applications",
           label: "Applications",
+          body: [
+            "The identity is designed to remain consistent wherever verification takes place, from client communications and field identification to digital reporting and brand collateral.",
+          ],
           images: [
             gruth("brand/applications/01-stationery.jpg", "GRUTH stationery", {
               span: "full",
@@ -522,12 +581,17 @@ export const gruthProject: Project = {
     {
       id: "product-design",
       label: "Product Design",
-      heading: "One product, three surfaces.",
-      body: ["Wireframes, flows, dashboards, website and the live build."],
+      heading: "One verification system. Connected experiences.",
+      body: [
+        "The digital experience brings together the people requesting verification, the personnel conducting fieldwork and the team managing operations. Each interface serves a distinct role within the same service journey, from submitting a request to reviewing its resulting evidence.",
+      ],
       groups: [
         {
           id: "wireframes",
           label: "Wireframes",
+          body: [
+            "The wireframes establish the information architecture and task flows before visual refinement. They organise the experience around clear actions, understandable information and the needs of each user.",
+          ],
           images: [
             gruth("platform/wireframes/01-overview.jpg", "Wireframe overview", {
               span: "full",
@@ -550,12 +614,15 @@ export const gruthProject: Project = {
         {
           id: "request-flows",
           label: "User flows",
-          body: ["Four automated stages, request to report."],
+          heading: "From request to evidence.",
+          body: [
+            "The service journey is designed to make verification straightforward and traceable, guiding users from an initial request through operational handling to the delivery of a structured report.",
+          ],
           points: [
-            "Request: service, county and urgency in, price calculated server-side, then checkout.",
-            "Payment confirmed by signed webhook, inspector assigned by county and availability, client alerted.",
-            "Site visit: structured report with timestamped media, quality ratings and safety notes, delivered to the dashboard.",
-            "Weekly: supplier prices tracked across 47 counties, anomalies flagged, verified prices published.",
+            "Request: Clients select the relevant service, provide the necessary project details and submit a verification request.",
+            "Coordination: The request moves into the operational workflow for review, assignment and communication with the client.",
+            "Field verification: Field personnel document relevant observations and collect supporting evidence according to the requirements of the service.",
+            "Reporting: The resulting information is organised into a report that clients can review through the digital experience.",
           ],
           images: [
             gruth(
@@ -571,6 +638,12 @@ export const gruthProject: Project = {
         {
           id: "dashboards",
           label: "Dashboards",
+          body: [
+            "Three connected interfaces translate a complex operational process into clear, role-specific experiences.",
+            "Client dashboard: a central place for clients to follow their verification requests and access available reports.",
+            "Inspector portal: a dedicated working interface for field personnel to manage assigned work and record verification information.",
+            "Admin console: an operational interface for overseeing requests, coordinating activity and managing the service.",
+          ],
           images: [
             gruth(
               "platform/dashboards/01-client.jpg",
@@ -597,6 +670,9 @@ export const gruthProject: Project = {
         {
           id: "marketing-page",
           label: "Website",
+          body: [
+            "The marketing website introduces GRUTH's purpose, explains its services and guides prospective clients towards requesting independent verification. Its visual language connects the public-facing brand with the broader digital product.",
+          ],
           images: [
             gruth(
               "platform/marketing-page/01-landing.jpg",
@@ -611,7 +687,7 @@ export const gruthProject: Project = {
               "Marketing page sections",
               {
                 span: "half",
-                caption: "Sections",
+                caption: "Page sections",
               },
             ),
             gruth(
@@ -620,7 +696,7 @@ export const gruthProject: Project = {
               {
                 span: "half",
                 ratio: "4/3",
-                caption: "Mobile",
+                caption: "Mobile experience",
               },
             ),
           ],
@@ -628,14 +704,17 @@ export const gruthProject: Project = {
         {
           id: "live-preview",
           label: "Live build",
-          heading: "The product, live.",
+          heading: "Designed, built and live.",
+          body: [
+            "The completed platform brings the identity and product experience into a working digital service. It demonstrates how a clear brand strategy can extend beyond visual communication into the practical systems people use to request, manage and access verification.",
+          ],
           images: [
             gruth(
               "platform/live-preview/01-live-site.jpg",
               "GRUTH live website",
               {
                 span: "full",
-                caption: "The live product",
+                caption: "Live product",
               },
             ),
           ],
@@ -902,7 +981,7 @@ export const kovaLogisticsProject: Project = {
             }),
             kova("brand/logo/04-reversed.jpg", "KOVA logo reversed on dark", {
               span: "half",
-              fit: "contain",
+              fit: "cover",
               caption: "Reversed",
             }),
           ],
@@ -910,47 +989,59 @@ export const kovaLogisticsProject: Project = {
         {
           id: "colour",
           label: "Colour",
-          facts: [
-            { label: "DEEP TEAL", value: "#084F57" },
-            { label: "SIGNAL ORANGE", value: "#FF5C05" },
-            { label: "LOGISTICS SLATE", value: "#243038" },
-            { label: "MIST", value: "#D4DEDE" },
-            { label: "WARM IVORY", value: "#F5F2E8" },
+          swatches: [
+            { name: "Deep Teal", hex: "#084F57", role: "Primary" },
+            { name: "Signal Orange", hex: "#FF5C05", role: "Accent" },
+            { name: "Logistics Slate", hex: "#243038", role: "Text · structure" },
+            { name: "Mist", hex: "#D4DEDE", role: "Surfaces" },
+            { name: "Warm Ivory", hex: "#F5F2E8", role: "Backgrounds" },
           ],
-          images: [
-            kova("brand/colour/01-palette.jpg", "KOVA colour palette", {
-              span: "full",
-              ratio: "21/9",
-              caption: "Palette",
-            }),
-            kova("brand/colour/02-usage.jpg", "Colour usage", {
-              span: "half",
-              caption: "Usage",
-            }),
-            kova("brand/colour/03-contrast.jpg", "Colour contrast pairings", {
-              span: "half",
-              caption: "Contrast pairings",
-            }),
+          // ✎ Usage shares, notes and pairings are proposals built on the
+          //   swatches above (names must match). Edit freely.
+          colourUsage: [
+            { swatch: "Deep Teal", share: 34, note: "Primary brand colour. Logo, headers and vehicle livery." },
+            { swatch: "Warm Ivory", share: 28, note: "Main background for print and digital." },
+            { swatch: "Mist", share: 16, note: "Panels, dividers and supporting surfaces." },
+            { swatch: "Logistics Slate", share: 14, note: "Body text, structure and dark fields." },
+            { swatch: "Signal Orange", share: 8, note: "Direction and action: arrows, calls to action, alerts." },
+          ],
+          colourPairings: [
+            { foreground: "Warm Ivory", background: "Deep Teal", note: "Headlines on the primary colour." },
+            { foreground: "Deep Teal", background: "Mist", note: "Panels and data tables." },
+            { foreground: "Warm Ivory", background: "Logistics Slate", note: "Dark fields and dashboards." },
+            { foreground: "Logistics Slate", background: "Mist", note: "Body text on supporting surfaces." },
+            { foreground: "Signal Orange", background: "Logistics Slate", note: "Large type and icons only." },
+            { foreground: "Warm Ivory", background: "Signal Orange", note: "Too low for text. Keep to shapes." },
           ],
         },
         {
           id: "typography",
           label: "Typography",
           body: ["Set in Satoshi — clear, confident and contemporary."],
-          images: [
-            kova("brand/typography/01-typeface.jpg", "KOVA typeface: Satoshi", {
-              span: "full",
-              ratio: "21/9",
-              caption: "Typeface",
-            }),
-            kova("brand/typography/02-hierarchy.jpg", "Type hierarchy", {
-              span: "half",
-              caption: "Hierarchy",
-            }),
-            kova("brand/typography/03-specimen.jpg", "Type specimen", {
-              span: "half",
-              caption: "Specimen",
-            }),
+          // ✎ Satoshi is confirmed by the copy above. Sizes, weights and
+          //   samples are proposals: edit freely and the page follows.
+          typefaces: [
+            {
+              name: "Satoshi",
+              role: "Primary · all communications",
+              stack: '"Satoshi", ui-sans-serif, system-ui, sans-serif',
+              stylesheet:
+                "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap",
+              weights: [
+                { label: "Regular", value: 400 },
+                { label: "Medium", value: 500 },
+                { label: "Bold", value: 700 },
+              ],
+              note: "Clear, confident and contemporary.",
+            },
+          ],
+          typeStyles: [
+            { label: "Display", typeface: "Satoshi", size: 64, weight: 700, lineHeight: 1, tracking: -0.02, sample: "Moving freight forward.", usage: "Campaign and hero statements" },
+            { label: "Heading", typeface: "Satoshi", size: 40, weight: 700, lineHeight: 1.1, tracking: -0.015, sample: "One network. Air, sea and road.", usage: "Section headlines" },
+            { label: "Subheading", typeface: "Satoshi", size: 24, weight: 500, lineHeight: 1.25, sample: "Tracked from dock to door.", usage: "Lead-ins and card titles" },
+            { label: "Body", typeface: "Satoshi", size: 16, weight: 400, lineHeight: 1.6, sample: "KOVA connects air, sea and road freight through one disciplined system of movement, direction and connection.", usage: "Documents and interface copy" },
+            { label: "Figures", typeface: "Satoshi", size: 32, weight: 700, lineHeight: 1.1, tracking: -0.01, sample: "4,820 kg · 12 pallets", usage: "Shipment data and dashboards" },
+            { label: "Label", typeface: "Satoshi", size: 12, weight: 500, lineHeight: 1.2, tracking: 0.1, uppercase: true, sample: "Air freight · Sea freight · Road", usage: "Metadata and tags" },
           ],
         },
         {

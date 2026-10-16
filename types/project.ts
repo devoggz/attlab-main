@@ -41,6 +41,67 @@ export type ProjectImage = {
   position?: string;
 };
 
+/** One brand colour. Rendered as a tile in the colour bento grid. */
+export type ColourSwatch = {
+  /** e.g. "Deep Teal" */
+  name: string;
+  /** e.g. "#084F57" — the single source of truth for the tile. */
+  hex: string;
+  /** Short role label, e.g. "Primary · brand ground". */
+  role?: string;
+  /** One line shown on the hero tile on hover. */
+  usage?: string;
+};
+
+/** How much of the brand a colour carries. Refers to a swatch by name. */
+export type ColourUsage = {
+  /** Swatch name, e.g. "Forest". */
+  swatch: string;
+  /** Relative weight; the bar normalises, so it need not add up to 100. */
+  share: number;
+  note?: string;
+};
+
+/** A foreground / background pairing. Ratio and grade are computed. */
+export type ColourPairing = {
+  foreground: string;
+  background: string;
+  note?: string;
+};
+
+/** One typeface in the type system. Drawn as a live specimen card. */
+export type Typeface = {
+  /** e.g. "Satoshi" */
+  name: string;
+  /** e.g. "Primary · all communications" */
+  role: string;
+  /** CSS font-family stack, with fallbacks. */
+  stack: string;
+  /** Optional stylesheet URL that loads the font (Google Fonts, Fontshare). */
+  stylesheet?: string;
+  /** Weights offered by the specimen's switcher. */
+  weights: { label: string; value: number }[];
+  note?: string;
+};
+
+/** One step of the type scale. Rendered live, in the real font. */
+export type TypeStyle = {
+  /** e.g. "Display" */
+  label: string;
+  /** Name of one of the block's typefaces. */
+  typeface: string;
+  /** px at desktop; large sizes scale down on small screens. */
+  size: number;
+  weight: number;
+  /** Unitless, e.g. 1.1 */
+  lineHeight: number;
+  /** em, e.g. -0.02 */
+  tracking?: number;
+  uppercase?: boolean;
+  sample?: string;
+  usage?: string;
+};
+
 export type ProjectVideo = {
   title: string;
   /** Poster frame, e.g. "/images/work/<slug>/film/01-poster.jpg" */
@@ -97,6 +158,16 @@ export type ProjectBlock = {
   body?: string[];
   /** A single pull quote. */
   quote?: string;
+  /** Brand colours — drawn as a bento grid of live swatches (3–8 work best). */
+  swatches?: ColourSwatch[];
+  /** Proportion bar under the palette (needs `swatches`). */
+  colourUsage?: ColourUsage[];
+  /** Contrast pairing tiles under the palette (needs `swatches`). */
+  colourPairings?: ColourPairing[];
+  /** Typefaces, drawn as live specimen cards. */
+  typefaces?: Typeface[];
+  /** The type scale (needs `typefaces`). */
+  typeStyles?: TypeStyle[];
   /** Large numbers with a label, e.g. 47 / 47 · Kenyan counties. */
   metrics?: Spec[];
   /** Small label / value rows. */

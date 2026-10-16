@@ -1,4 +1,6 @@
 import { AttPlateGrid } from "@/components/projects/AttPlateGrid";
+import { AttColourBento } from "@/components/projects/AttColourBento";
+import { AttTypeSystem } from "@/components/projects/AttTypeSystem";
 import type {
   ProjectBlock,
   ProjectChapter,
@@ -26,6 +28,11 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
     body,
     quote,
     metrics,
+    swatches,
+    colourUsage,
+    colourPairings,
+    typefaces,
+    typeStyles,
     facts,
     insights,
     points,
@@ -46,12 +53,15 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
     (heading?.length ?? 0) + (body?.reduce((n, p) => n + p.length, 0) ?? 0);
   const pinned =
     !split &&
+    isChapter &&
     (heading || (body && body.length > 0)) &&
     mediaCount >= 2 &&
     introLength <= 560;
 
   const intro = (heading || (body && body.length > 0)) && (
-    <div className={pinned ? undefined : "max-w-[34rem]"}>
+    <div
+      className={cn(pinned ? undefined : "max-w-[34rem]", !isChapter && "md:hidden")}
+    >
       {heading && (
         <p
           data-fx="text"
@@ -196,6 +206,18 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
         </div>
       )}
 
+      {swatches && swatches.length > 0 && (
+        <AttColourBento
+          swatches={swatches}
+          usage={colourUsage}
+          pairings={colourPairings}
+        />
+      )}
+
+      {typefaces && typefaces.length > 0 && (
+        <AttTypeSystem typefaces={typefaces} styles={typeStyles} />
+      )}
+
       <AttPlateGrid images={images} videos={videos} />
 
       {link?.href && (
@@ -280,7 +302,15 @@ export function AttProjectChapter({ chapter }: { chapter: ProjectChapter }) {
             "mt-(--att-sp-xl) border-t border-[var(--att-line)] pt-(--att-sp-lg)",
           )}
         >
-          <h3 data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
+          <h3
+            data-fx="text"
+            className={cn(
+              "att-eyebrow mb-[var(--att-sp-md)]",
+              /* label + description move to the sidebar from md up */
+              (group.heading || (group.body && group.body.length > 0)) &&
+                "md:hidden",
+            )}
+          >
             {group.label}
           </h3>
           <Block block={group} level="group" />

@@ -68,8 +68,18 @@ export default async function ProductPage({ params }: Props) {
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-            { "@type": "ListItem", position: 2, name: "Shop", item: absoluteUrl("/shop") },
-            { "@type": "ListItem", position: 3, name: product.name, item: absoluteUrl(`/shop/${slug}`) },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Shop",
+              item: absoluteUrl("/shop"),
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: product.name,
+              item: absoluteUrl(`/shop/${slug}`),
+            },
           ],
         }}
       />
@@ -153,7 +163,7 @@ function ProductHero({
         {/* COVER */}
         <div
           data-fx="text"
-          className="relative mt-[var(--att-sp-lg)] aspect-[4/3] w-full overflow-hidden rounded-xs bg-[var(--att-ink)] sm:aspect-[16/9] lg:mt-[var(--att-sp-xl)] lg:aspect-[2/1]"
+          className="relative mt-[var(--att-sp-lg)] aspect-[4/3] w-full overflow-hidden rounded-sm bg-[var(--att-ink)] sm:aspect-[16/9] lg:mt-[var(--att-sp-xl)] lg:aspect-[2/1]"
         >
           {product.image ? (
             <Image
@@ -180,7 +190,7 @@ function ProductHero({
             {gallery.map((img) => (
               <li
                 key={img.src}
-                className="relative aspect-[4/3] overflow-hidden rounded-xs bg-[var(--att-ink)]"
+                className="relative aspect-[4/3] overflow-hidden rounded-sm bg-[var(--att-ink)]"
               >
                 <Image
                   src={img.src}

@@ -66,7 +66,7 @@ const RHYTHM: PlateSpan[] = [
 const autoSpan = (i: number): PlateSpan => RHYTHM[i % RHYTHM.length];
 
 const frame =
-  "relative block w-full overflow-hidden rounded-xs bg-[var(--att-paper-dim)] outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]";
+  "relative block w-full overflow-hidden rounded-sm bg-[var(--att-paper-dim)] outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]";
 
 const zoom = cn(
   "absolute inset-0",
@@ -104,7 +104,13 @@ function ImagePlate({
         type="button"
         onClick={onOpen}
         aria-label={`View larger: ${image.alt}`}
-        className={cn(frame, "cursor-zoom-in", RATIO[ratio])}
+        className={cn(
+          frame,
+          /* Logos (fit: "contain") sit on white so they stay visible in dark mode. */
+          image.fit === "contain" && "bg-white",
+          "cursor-zoom-in",
+          RATIO[ratio],
+        )}
       >
         <div className={zoom}>
           <Image
@@ -288,7 +294,12 @@ export function AttPlateGrid({
       </div>
 
       <AttLightbox
-        items={images.map(({ src, alt, caption }) => ({ src, alt, caption }))}
+        items={images.map(({ src, alt, caption, fit }) => ({
+          src,
+          alt,
+          caption,
+          fit,
+        }))}
         index={lightbox}
         onClose={closeLightbox}
         onIndexChange={setLightbox}

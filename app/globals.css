@@ -408,7 +408,7 @@ video {
 .att-card {
   background: var(--att-white);
   border: 1px solid var(--att-line);
-  border-radius: 0.125rem; /* = Tailwind rounded-xs */
+  border-radius: 0.125rem; /* = Tailwind rounded-sm */
 }
 
 .att-page-header {
@@ -1120,21 +1120,25 @@ button,
 /* ---------- About: "How we think" graphic ---------- */
 
 .att-think-fill {
-  transition: height 700ms var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: height 700ms
+    var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .att-think-stage {
-  animation: att-think-in 700ms var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation: att-think-in 700ms
+    var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1)) both;
 }
 
 .att-think-draw {
   stroke-dasharray: 600;
   stroke-dashoffset: 600;
-  animation: att-think-line 1200ms var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
+  animation: att-think-line 1200ms
+    var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
 }
 
 .att-think-copy {
-  animation: att-think-in 500ms var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation: att-think-in 500ms
+    var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1)) both;
 }
 
 @keyframes att-think-in {
