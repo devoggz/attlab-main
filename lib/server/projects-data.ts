@@ -338,7 +338,7 @@ export const gruthProject: Project = {
           quote: "Trust is stronger with evidence.",
           images: [
             gruth(
-              "strategy/approach/01-approach.jpg",
+              "strategy/approach/01-approach.png",
               "Strategy: from obligation to evidence",
               {
                 span: "full",
