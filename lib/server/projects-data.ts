@@ -264,7 +264,7 @@ export const gruthProject: Project = {
       label: "Overview",
       heading: "When you can't be there, we are.",
       body: ["Independent verification, delivered as evidence."],
-      quote: "Know what's true. Before you commit.",
+      // quote: "Know what's true. Before you commit.",
       images: [
         gruth("overview/01-overview.png", "GRUTH platform overview", {
           span: "full",
