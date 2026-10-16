@@ -24,8 +24,6 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
   const isChapter = level === "chapter";
   const {
     layout,
-    heading,
-    body,
     quote,
     metrics,
     swatches,
@@ -41,6 +39,11 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
     videos,
     link,
   } = block;
+
+  // A chapter's heading and intro duplicate the sidebar label, so chapters
+  // render no intro of their own; groups keep theirs.
+  const heading = isChapter ? undefined : block.heading;
+  const body = isChapter ? undefined : block.body;
 
   /* Two-column layout: intro on the left, facts stacked on the right. */
   const split = layout === "split" && !!facts && facts.length > 0;
@@ -238,7 +241,12 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
   if (split && facts) {
     return (
       <div className="flex flex-col gap-[var(--att-sp-lg)]">
-        <div className="grid items-start gap-[var(--att-sp-lg)] md:grid-cols-2 md:gap-x-(--att-sp-xl)">
+        <div
+          className={cn(
+            "grid items-start gap-[var(--att-sp-lg)]",
+            intro && "md:grid-cols-2 md:gap-x-(--att-sp-xl)",
+          )}
+        >
           {intro}
           <dl
             data-fx="stagger"
@@ -288,9 +296,7 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
 export function AttProjectChapter({ chapter }: { chapter: ProjectChapter }) {
   return (
     <div>
-      <h2 data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
-        {chapter.label}
-      </h2>
+      <h2 className="sr-only">{chapter.label}</h2>
       <Block block={chapter} level="chapter" />
 
       {chapter.groups?.map((group) => (
@@ -302,17 +308,7 @@ export function AttProjectChapter({ chapter }: { chapter: ProjectChapter }) {
             "mt-(--att-sp-xl) border-t border-[var(--att-line)] pt-(--att-sp-lg)",
           )}
         >
-          <h3
-            data-fx="text"
-            className={cn(
-              "att-eyebrow mb-[var(--att-sp-md)]",
-              /* label + description move to the sidebar from md up */
-              (group.heading || (group.body && group.body.length > 0)) &&
-                "md:hidden",
-            )}
-          >
-            {group.label}
-          </h3>
+          <h3 className="sr-only">{group.label}</h3>
           <Block block={group} level="group" />
         </div>
       ))}

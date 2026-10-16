@@ -31,14 +31,6 @@ const PLACEHOLDER_FILM_URL = "https://youtu.be/uZ0NfZug9ns"; // ✎
 const flipflopi = workImages("the-flipflopi-project");
 const gruth = workImages("gruth-verification-platform");
 
-/* East Africa Regional Workshop on Single Use Plastics (SUPs) — 2023 Report.
-   Chapter-based, same shape as africaRe: the sidebar is built from `chapters`.
-   Sidebar: Overview · Report Design · Photography · Film.
-
-   The slug stays "the-flipflopi-project" so the image folder
-   /public/images/work/the-flipflopi-project/ and existing URLs keep working.
-   ✎ = confirm against the final images (captions describe the report's
-   subjects; rename or swap files to match). */
 export const flipflopiProject: Project = {
   id: "proj-007",
   slug: "the-flipflopi-project",
@@ -1602,80 +1594,6 @@ export const africaReProject: Project = {
 
   links: [],
 };
-
-/* EARSC 10th Edition — photography only. Two chapters: Overview · Photography.
-   Same caption-free grid as above.
-
-   IMAGES: every path below already has a placeholder in
-   /public/images/work/earsc-10th-edition/<same path>. Overwrite each file with
-   the real photograph (same name), or add / remove entries to change the count. */
-// export const earscProject: Project = {
-//   id: "proj-012",
-//   slug: "earsc-10th-edition",
-//   projectNumber: "ATT / 047", // ✎ your numbering
-//   client: "EARSC", // ✎ client name
-//   year: 2026, // ✎ confirm
-//   category: "Photography",
-//   title: "EARSC 10th Edition",
-//   // ✎ Replace with your own brief / about text.
-//   brief: "Photography coverage of the EARSC 10th Edition.",
-//   about: "Photography coverage of the EARSC 10th Edition.",
-//   approach:
-//     "A photographic record of the event, presented as a clean gallery.",
-//   production: ["Photography"],
-//   specifications: [
-//     { label: "DELIVERABLES", value: "PHOTO GALLERY" },
-//     { label: "YEAR", value: "2026" }, // ✎
-//   ],
-//   gallery: [],
-//   featured: true,
-//   cover: earsc("cover.jpg", "EARSC 10th Edition"),
-
-//   chapters: [
-//     /* ── 01 Overview ─────────────────────────────────────────────── */
-//     {
-//       id: "overview",
-//       label: "Overview",
-//       heading: "EARSC 10th Edition, in photographs.",
-//       // ✎ Replace with your own overview text.
-//       body: [
-//         "A photographic record of the EARSC 10th Edition — the people, the setting and the moments in between.",
-//       ],
-//       facts: [
-//         { label: "EVENT", value: "EARSC 10th Edition" },
-//         { label: "SERVICES", value: "Photography" },
-//       ],
-//       images: [
-//         earsc("overview/01-overview.jpg", "EARSC 10th Edition overview", {
-//           span: "full",
-//         }),
-//       ],
-//     },
-
-//     /* ── 02 Photography ──────────────────────────────────────────── */
-//     {
-//       id: "photography",
-//       label: "Photography",
-//       // No captions — a clean grid. 12 tiles → rows: 1 · 2 · 3 · 2 · 2 · 2
-//       images: [
-//         earsc("photography/01-landscape.jpg", "EARSC 10th Edition photograph 01", { span: "full", ratio: "16/9" }),
-//         earsc("photography/02-landscape.jpg", "EARSC 10th Edition photograph 02", { span: "half", ratio: "3/2" }),
-//         earsc("photography/03-landscape.jpg", "EARSC 10th Edition photograph 03", { span: "half", ratio: "3/2" }),
-//         earsc("photography/04-portrait.jpg", "EARSC 10th Edition photograph 04", { span: "narrow", ratio: "4/5" }),
-//         earsc("photography/05-portrait.jpg", "EARSC 10th Edition photograph 05", { span: "narrow", ratio: "4/5" }),
-//         earsc("photography/06-portrait.jpg", "EARSC 10th Edition photograph 06", { span: "narrow", ratio: "4/5" }),
-//         earsc("photography/07-landscape.jpg", "EARSC 10th Edition photograph 07", { span: "wide", ratio: "3/2" }),
-//         earsc("photography/08-portrait.jpg", "EARSC 10th Edition photograph 08", { span: "narrow", ratio: "4/5" }),
-//         earsc("photography/09-portrait.jpg", "EARSC 10th Edition photograph 09", { span: "narrow", ratio: "4/5" }),
-//         earsc("photography/10-landscape.jpg", "EARSC 10th Edition photograph 10", { span: "wide", ratio: "3/2" }),
-//         earsc("photography/11-landscape.jpg", "EARSC 10th Edition photograph 11", { span: "half", ratio: "3/2" }),
-//         earsc("photography/12-landscape.jpg", "EARSC 10th Edition photograph 12", { span: "half", ratio: "3/2" }),
-//       ],
-//     },
-//   ],
-
-//   links: [],
-// };
 
 export const projects: Project[] = [
   flipflopiProject,
