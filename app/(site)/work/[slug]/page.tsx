@@ -91,6 +91,10 @@ export default async function ProjectDetailPage({ params }: Props) {
         id: chapter.id,
         label: chapter.label,
         summary: chapter.heading,
+        description:
+          chapter.heading || (chapter.body && chapter.body.length > 0)
+            ? { heading: chapter.heading, body: chapter.body }
+            : undefined,
         children: chapter.groups?.map((group) => ({
           id: `${chapter.id}-${group.id}`,
           label: group.label,

@@ -25,6 +25,8 @@ export type AttProjectSection = {
   label: string;
   /** Optional one-liner shown inside the active sidebar card. */
   summary?: string;
+  /** Heading + copy shown at the bottom-left of the desktop sidebar while this chapter is active. */
+  description?: { heading?: string; body?: string[] };
   /** Sub-sections — shown under the chapter while it is active. */
   children?: AttProjectSubSection[];
   content: ReactNode;
@@ -115,7 +117,10 @@ export function AttProjectLayout({
   const activeChild = sections
     .flatMap((s) => s.children ?? [])
     .find((c) => c.id === activeId);
-  const description = activeChild?.description;
+  // A sub-section's own description wins; otherwise the chapter's intro shows.
+  const description = activeChild?.description ?? activeChapter.description;
+  const descriptionOwner = activeChild?.description ? activeChild : activeChapter;
+  const descriptionLabel = descriptionOwner.label;
 
   return (
     <>
@@ -272,14 +277,14 @@ export function AttProjectLayout({
 
               {(description || sidebarFooter) && (
                 <div className="mt-auto shrink-0 pt-4">
-                  {description && activeChild ? (
+                  {description ? (
                     <div
-                      key={activeChild.id}
-                      aria-label={`${activeChild.label} description`}
+                      key={descriptionOwner.id}
+                      aria-label={`${descriptionLabel} description`}
                       className="att-fade-up max-h-[38vh] overflow-y-auto pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                       style={{ "--d": "0ms" } as CSSProperties}
                     >
-                      <p className="att-eyebrow mb-3">{activeChild.label}</p>
+                      <p className="att-eyebrow mb-3">{descriptionLabel}</p>
                       {description.heading && (
                         <p className="att-heading mb-2 text-(length:--att-fs-0)! leading-snug!">
                           {description.heading}

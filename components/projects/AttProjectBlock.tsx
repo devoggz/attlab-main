@@ -10,6 +10,9 @@ import { cn } from "@/lib/utils/cn";
 const outlineButton =
   "att-button att-button-secondary gap-0! px-5! py-2.5! text-[0.78rem]! leading-none! md:px-6! md:py-3!";
 
+/** Pinned intro-beside-images layout for chapters (retired: the sidebar carries the intro). */
+const PIN_CHAPTER_INTRO: boolean = false;
+
 /** Anchor offset: clears the sticky header + (on phones) the section bar. */
 export const ANCHOR_OFFSET = "scroll-mt-[9.5rem] md:scroll-mt-24";
 
@@ -24,6 +27,8 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
   const isChapter = level === "chapter";
   const {
     layout,
+    heading,
+    body,
     quote,
     metrics,
     swatches,
@@ -40,11 +45,6 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
     link,
   } = block;
 
-  // A chapter's heading and intro duplicate the sidebar label, so chapters
-  // render no intro of their own; groups keep theirs.
-  const heading = isChapter ? undefined : block.heading;
-  const body = isChapter ? undefined : block.body;
-
   /* Two-column layout: intro on the left, facts stacked on the right. */
   const split = layout === "split" && !!facts && facts.length > 0;
 
@@ -57,13 +57,14 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
   const pinned =
     !split &&
     isChapter &&
+    PIN_CHAPTER_INTRO &&
     (heading || (body && body.length > 0)) &&
     mediaCount >= 2 &&
     introLength <= 560;
 
   const intro = (heading || (body && body.length > 0)) && (
     <div
-      className={cn(pinned ? undefined : "max-w-[34rem]", !isChapter && "md:hidden")}
+      className={cn(pinned ? undefined : "max-w-[34rem]", "md:hidden")}
     >
       {heading && (
         <p
