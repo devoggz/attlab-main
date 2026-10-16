@@ -270,11 +270,11 @@ export const gruthProject: Project = {
           span: "full",
           // caption: "Verification platform",
         }),
-        gruth("overview/02-journey.jpg", "From request to report", {
+        gruth("overview/02-journey.png", "From request to report", {
           span: "half",
           // caption: "Request to report",
         }),
-        gruth("overview/03-devices.jpg", "GRUTH across desktop and mobile", {
+        gruth("overview/03-devices.png", "GRUTH across desktop and mobile", {
           span: "half",
           // caption: "Connected experience",
         }),
