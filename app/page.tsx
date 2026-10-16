@@ -24,10 +24,9 @@ const HOME_ORDER = [
   "the-flipflopi-project",
 ];
 
-const HEADLINE_LINES = [["Built", "to", "Move"]];
+const HEADLINE_LINES = [["Make", "ideas", "work"]];
 const SUBCOPY =
-  "Branding, advertising, digital and film for ambitious organisations ready to move forward.";
-
+  "We turn ideas into brands, digital experiences and systems that move businesses forward.";
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
@@ -280,8 +279,8 @@ export default async function Home() {
             Start a project
           </p>
           <h2 data-fx="title" className="att-mega text-center">
-            Let&apos;s
-            <span className="att-mega-accent"> Talk</span>
+            The fastest way
+            <span className="att-mega-accent"> to start</span>
             <span className="att-dot" aria-hidden="true" />
           </h2>
           <p

@@ -5,32 +5,26 @@ import { AttSection } from "@/components/layout/AttSection";
 import { AttColumnRules } from "@/components/layout/AttColumnRules";
 import { AttButton } from "@/components/buttons/AttButton";
 import { AttScrollFx } from "@/components/motion/AttScrollFx";
+import { AttHeroGrid } from "@/components/home/AttHeroGrid";
+import { AttThinkGraphic } from "@/components/motion/AttThinkGraphic";
+import { visualCommunication, digitalProducts } from "@/lib/content/practices";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "Attlab is an independent visual communication studio working at the intersection of strategy, design, and technology.",
+    "We bring strategy, design and technology together to help businesses communicate with clarity, build meaningful experiences and work better.",
   path: "/about",
 });
 
-const principles = [
-  {
-    lead: "Clarity over clutter.",
-    text: "Make the message impossible to miss.",
-  },
-  {
-    lead: "Purpose over decoration.",
-    text: "Every creative decision should earn its place.",
-  },
-  {
-    lead: "Systems over one-offs.",
-    text: "Build communication that works today and stays useful tomorrow.",
-  },
-  {
-    lead: "Execution matters.",
-    text: "A good idea is only as good as its delivery.",
-  },
-];
+const rule = "border-t border-(--att-line)";
+
+function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
+  return (
+    <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
+      {n} {children}
+    </p>
+  );
+}
 
 export default function AboutPage() {
   return (
@@ -38,16 +32,15 @@ export default function AboutPage() {
       {/* Remove this line if <AttScrollFx /> already lives in your root layout */}
       <AttScrollFx />
 
-      {/* INTRO */}
-      <AttSection>
+      {/* 01 INTRODUCTION */}
+      <AttSection data-glow-host className="relative isolate overflow-hidden">
+        <AttHeroGrid />
         <AttContainer>
-          <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
-            About Attlab
-          </p>
-          <h1 data-fx="title" className="att-mega">
-            Built to
+          <Eyebrow n="01">Introduction</Eyebrow>
+          <h1 data-fx="title" className="att-mega text-balance">
+            We turn ideas
             <br />
-            <span className="att-mega-accent">move</span>
+            into <span className="att-mega-accent">things that work</span>
             <span className="att-dot" aria-hidden="true" />
             <span className="sr-only">.</span>
           </h1>
@@ -57,136 +50,168 @@ export default function AboutPage() {
               data-fx="text"
               className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:col-start-3 md:pl-2"
             >
-              <p className="att-body text-[1.15rem]! leading-snug! md:text-[1.3rem]!">
-                Attlab is an independent visual communication studio working at
-                the intersection of strategy, design, and technology.
+              <p className="att-body max-w-[34rem] text-[1.15rem]! leading-snug! md:text-[1.3rem]!">
+                We bring strategy, design and technology together to help
+                businesses communicate with clarity, build meaningful
+                experiences and work better. From shaping a brand and producing
+                its campaigns to designing digital products and connecting the
+                systems behind its operations, we turn complex ideas into
+                purposeful, well-crafted solutions.
               </p>
-              <p className="att-body text-(--att-black)/70">
-                We help organisations turn complex ideas into clear
-                communication, build brands with a distinct point of view, and
-                create experiences that connect with the people who matter.
+              <p className="att-body max-w-[34rem] text-(--att-black)/70">
+                We believe good work should do more than look right. It should
+                make sense, solve a problem and move something forward. That
+                means understanding the bigger picture before getting into the
+                details, making deliberate decisions and creating work that
+                delivers value beyond the initial brief.
               </p>
             </div>
           </div>
         </AttContainer>
       </AttSection>
 
-      {/* BELIEF */}
-      <AttSection className="border-t border-(--att-line)">
+      {/* 02 TWO CONNECTED PRACTICES */}
+      <AttSection className={rule}>
         <AttContainer>
-          <AttColumnRules>
-            <div className="grid gap-(--att-sp-lg) md:grid-cols-4">
-              <div className="md:col-span-2">
-                <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
-                  What we believe
-                </p>
-                <h2
-                  data-fx="title"
-                  className="att-heading text-[clamp(1.6rem,3.4vw,2.9rem)]! leading-[1.08]!"
-                >
-                  How you communicate shapes how you are understood.
-                </h2>
-              </div>
+          <Eyebrow n="02">Two connected practices</Eyebrow>
+          <h2 data-fx="title" className="att-mega text-balance">
+            One studio.
+            <br />
+            <span className="att-mega-accent">Two connected practices</span>
+            <span className="att-dot" aria-hidden="true" />
+            <span className="sr-only">.</span>
+          </h2>
 
-              <div
-                data-fx="text"
-                className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2"
-              >
-                <p className="att-body text-(--att-black)/70">
-                  Our work spans advertising, branding, print, film,
-                  photography, and digital experiences. Different disciplines,
-                  one underlying belief.
-                </p>
-                <p className="att-body text-(--att-black)/70">
-                  We approach every project with curiosity, commercial
-                  awareness, and an obsession with the details. No unnecessary
-                  complexity. No design for design’s sake. Just thoughtful work
-                  built around what needs to be said, who needs to hear it, and
-                  what needs to happen next.
-                </p>
-                <p className="att-body text-(--att-black)/70">
-                  We work as a visual communication partner, bringing the right
-                  thinking and creative capabilities together to move projects
-                  from idea to execution.
-                </p>
+          <div className="mt-(--att-sp-lg) lg:mt-(--att-sp-xl)">
+            <AttColumnRules>
+              <div className="grid md:grid-cols-4">
+                {[visualCommunication, digitalProducts].map((p, i) => (
+                  <div
+                    key={p.id}
+                    data-fx="text"
+                    className={`group flex flex-col gap-(--att-sp-md) border-t border-(--att-black)/15 py-(--att-sp-lg) md:col-span-2 ${
+                      i === 1 ? "md:pl-2" : "md:pr-(--att-sp-md)"
+                    }`}
+                  >
+                    <span className="att-index block">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="att-mega att-mega-sm transition-colors duration-300 group-hover:text-(--att-signal)">
+                      {p.label}
+                    </h3>
+                    <p className="att-heading text-[clamp(1.2rem,1.8vw,1.6rem)]! leading-[1.1]! text-(--att-signal)">
+                      {p.headline}
+                    </p>
+                    {p.intro.map((t, j) => (
+                      <p
+                        key={j}
+                        className={`att-body max-w-[30rem] ${
+                          j === 0 ? "" : "text-(--att-black)/70"
+                        }`}
+                      >
+                        {t}
+                      </p>
+                    ))}
+                    <div className="mt-(--att-sp-xs)">
+                      <AttButton
+                        href={`/services#${p.id}`}
+                        variant="secondary"
+                        arrow
+                      >
+                        See the services
+                      </AttButton>
+                    </div>
+                  </div>
+                ))}
               </div>
-            </div>
-          </AttColumnRules>
+            </AttColumnRules>
+          </div>
         </AttContainer>
       </AttSection>
 
-      {/* CREED */}
-      <AttSection className="border-t border-(--att-line)">
+      {/* 03 OUR APPROACH (interactive graphic) */}
+      <AttSection className={rule}>
         <AttContainer>
-          <h2 data-fx="title" className="att-mega att-mega-sm">
-            Less noise.
+          <Eyebrow n="03">Our approach</Eyebrow>
+          <h2 data-fx="title" className="att-mega text-balance">
+            Design with intent.
             <br />
-            More meaning.
-            <br />
-            <span className="att-mega-accent">Better work.</span>
-          </h2>
-        </AttContainer>
-      </AttSection>
-
-      {/* HOW WE THINK */}
-      <AttSection className="border-t border-(--att-line)">
-        <AttContainer>
-          <h2 data-fx="title" className="att-mega">
-            How we
-            <br />
-            <span className="att-mega-accent">think</span>
+            <span className="att-mega-accent">Build with purpose</span>
+            <span className="att-dot" aria-hidden="true" />
+            <span className="sr-only">.</span>
           </h2>
 
-          <ol
-            data-fx="stagger"
-            className="mt-(--att-sp-lg) grid grid-cols-1 border-t border-(--att-black)/15 sm:grid-cols-2 md:grid-cols-4 lg:mt-(--att-sp-xl)"
+          <div
+            data-fx="text"
+            className="mt-(--att-sp-lg) grid gap-(--att-sp-md) md:grid-cols-4 lg:mt-(--att-sp-xl)"
           >
-            {principles.map((p, i) => (
-              <li
-                key={p.lead}
-                className="group border-b border-(--att-black)/15 py-(--att-sp-md) pr-(--att-sp-sm) md:border-b-0 md:py-(--att-sp-lg)"
-              >
-                <span className="att-index block">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="att-heading mt-(--att-sp-sm) text-length:var(--att-fs-3)! uppercase transition-colors duration-300 group-hover:text-(--att-signal)">
-                  {p.lead}
-                </h3>
-                <p className="att-body mt-(--att-sp-xs) max-w-[18rem] text-(--att-black)/70">
-                  {p.text}
-                </p>
-              </li>
-            ))}
-          </ol>
+            <p className="att-body max-w-[34rem] text-[1.05rem]! md:col-span-2">
+              Our approach starts with understanding, not assumptions. We take
+              the time to identify the problem, clarify the objective and
+              establish what a successful outcome should look like before
+              deciding on the solution.
+            </p>
+            <div className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2">
+              <p className="att-body max-w-[34rem] text-(--att-black)/70">
+                From there, we move between strategy, exploration, design and
+                implementation with a focus on clarity at every stage. We pay
+                attention to the details without losing sight of the bigger
+                picture, balancing creative ambition with technical feasibility
+                and commercial reality.
+              </p>
+              <p className="att-body max-w-[34rem] text-(--att-black)/70">
+                The result is work that is considered in its thinking, precise
+                in its execution and built to serve a purpose.
+              </p>
+            </div>
+          </div>
+
+          <div
+            data-fx="text"
+            className="mt-(--att-sp-xl) border-t border-(--att-black)/15 pt-(--att-sp-lg)"
+          >
+            <p className="att-label mb-(--att-sp-md) opacity-60">
+              How we think
+            </p>
+            <AttThinkGraphic />
+          </div>
         </AttContainer>
       </AttSection>
 
-      {/* WHO WE WORK WITH */}
-      <AttSection className="border-t border-(--att-line)">
+      {/* 04 COLLABORATION */}
+      <AttSection className={rule}>
         <AttContainer>
           <AttColumnRules>
             <div className="grid gap-(--att-sp-lg) md:grid-cols-4">
               <div className="md:col-span-2">
-                <h2 data-fx="title" className="att-mega">
-                  Who we
+                <Eyebrow n="04">Collaboration</Eyebrow>
+                <h2 data-fx="title" className="att-mega text-balance">
+                  A partner
                   <br />
-                  <span className="att-mega-accent">work with</span>
+                  <span className="att-mega-accent">in the process</span>
+                  <span className="att-dot" aria-hidden="true" />
+                  <span className="sr-only">.</span>
                 </h2>
               </div>
-
               <div
                 data-fx="text"
                 className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2"
               >
-                <p className="att-body text-[1.05rem]!">
-                  From ambitious startups to established organisations, we
-                  partner with teams that have something worth saying and the
-                  ambition to say it well.
+                <p className="att-body max-w-[34rem] text-[1.05rem]!">
+                  We work collaboratively, bringing the right mix of creative
+                  and technical thinking to each engagement. Some projects call
+                  for a focused specialist. Others need a connected approach
+                  across brand, digital experience and operations.
                 </p>
-                <p className="att-body text-(--att-black)/70">
-                  We bring strategic thinking, creative craft, and practical
-                  execution to businesses across industries, helping them show
-                  up with greater clarity, consistency, and confidence.
+                <p className="att-body max-w-[34rem] text-(--att-black)/70">
+                  We shape our involvement around the challenge rather than
+                  forcing every client into the same process. We value direct
+                  communication, thoughtful collaboration and a shared
+                  understanding of what we are working towards.
+                </p>
+                <p className="att-body max-w-[34rem] text-(--att-black)/70">
+                  Our role is to bring clarity to the challenge, direction to
+                  the process and care to the work.
                 </p>
                 <div className="mt-(--att-sp-xs)">
                   <AttButton href="/work" variant="secondary" arrow>
@@ -199,20 +224,58 @@ export default function AboutPage() {
         </AttContainer>
       </AttSection>
 
-      {/* CTA */}
-      <AttSection>
+      {/* 05 LOOKING AHEAD */}
+      <AttSection className={rule}>
+        <AttContainer>
+          <div className="grid gap-(--att-sp-lg) md:grid-cols-4">
+            <div className="md:col-span-2">
+              <Eyebrow n="05">Looking ahead</Eyebrow>
+              <h2 data-fx="title" className="att-mega text-balance">
+                Built for
+                <br />
+                <span className="att-mega-accent">what comes next</span>
+                <span className="att-dot" aria-hidden="true" />
+                <span className="sr-only">.</span>
+              </h2>
+            </div>
+            <div
+              data-fx="text"
+              className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2"
+            >
+              <p className="att-body max-w-[34rem] text-[1.05rem]!">
+                Businesses are constantly evolving. The way they communicate,
+                serve customers and operate internally must evolve with them.
+              </p>
+              <p className="att-body max-w-[34rem] text-(--att-black)/70">
+                We see design and technology as connected tools for navigating
+                that change. By combining creative thinking with practical
+                systems, we help businesses build stronger identities, better
+                experiences and more effective ways of working.
+              </p>
+            </div>
+          </div>
+        </AttContainer>
+      </AttSection>
+
+      {/* CLOSING + CTA */}
+      <AttSection className={rule}>
         <AttContainer className="flex flex-col items-center text-center">
           <p data-fx="text" className="att-label">
-            Attlab. Built to move.
+            Attlab is where communication meets capability.
           </p>
-          <h2 data-fx="title" className="att-mega mt-(--att-sp-md) text-center">
-            Let&apos;s
-            <span className="att-mega-accent"> Talk</span>
+          <h2
+            data-fx="title"
+            className="att-mega mt-(--att-sp-md) text-balance text-center"
+          >
+            Have a challenge in mind?
+            <br />
+            <span className="att-mega-accent">Let&apos;s work through it</span>
             <span className="att-dot" aria-hidden="true" />
+            <span className="sr-only">.</span>
           </h2>
           <div data-fx="text" className="mt-(--att-sp-lg)">
-            <AttButton href="/request-a-quote" arrow>
-              Start a project
+            <AttButton href="/contact" arrow>
+              Start a conversation
             </AttButton>
           </div>
         </AttContainer>

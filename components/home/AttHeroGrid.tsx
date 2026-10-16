@@ -178,9 +178,29 @@ export function AttHeroGrid() {
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
-    host.addEventListener("pointermove", onMove, { passive: true });
+
+    // Only listen while the hero is on screen. Once it has scrolled away the
+    // pointer handler is removed and any leftover glow is cleared.
+    let listening = false;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !listening) {
+        host.addEventListener("pointermove", onMove, { passive: true });
+        listening = true;
+      } else if (!entry.isIntersecting && listening) {
+        host.removeEventListener("pointermove", onMove);
+        listening = false;
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        blobs = [];
+        last = { x: -999, y: -999 };
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    });
+    io.observe(host);
 
     return () => {
+      io.disconnect();
       host.removeEventListener("pointermove", onMove);
       ro.disconnect();
       if (raf) cancelAnimationFrame(raf);

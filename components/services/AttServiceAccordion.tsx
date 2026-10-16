@@ -12,6 +12,11 @@ const SERVICE_COLORS: Record<string, string> = {
   digital: "#00A892",
   film: "#CB7738",
   print: "#61A253",
+  web: "#3B5BDB",
+  "ux-ui": "#7048E8",
+  systems: "#0C8599",
+  ai: "#D6336C",
+  crm: "#2F9E44",
 };
 
 const FALLBACK_COLOR = "var(--att-signal)";
@@ -42,7 +47,7 @@ function tagColumns(tags: string[]) {
 
 function TagColumn({ tags }: { tags: string[] }) {
   return (
-    <span className="flex flex-col gap-(--att-sp-2xs">
+    <span className="flex flex-col gap-(--att-sp-2xs)">
       {tags.map((tag) => (
         <span
           key={tag}
@@ -55,8 +60,19 @@ function TagColumn({ tags }: { tags: string[] }) {
   );
 }
 
-export function AttServiceAccordion({ items }: { items: Expertise[] }) {
-  const [open, setOpen] = useState<string | null>(items[0]?.id ?? null);
+export function AttServiceAccordion({
+  items,
+  startIndex = 0,
+  defaultOpenFirst = true,
+}: {
+  items: Expertise[];
+  /** Offset for the row numbers, so a second list can continue at 06. */
+  startIndex?: number;
+  defaultOpenFirst?: boolean;
+}) {
+  const [open, setOpen] = useState<string | null>(
+    defaultOpenFirst ? (items[0]?.id ?? null) : null,
+  );
   const uid = useId();
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -112,7 +128,7 @@ export function AttServiceAccordion({ items }: { items: Expertise[] }) {
                 {/* Index above the title */}
                 <span className="block pr-12 md:col-span-2 md:pr-0">
                   <span className="att-index block transition-colors duration-300 group-data-[open=true]/row:text-(--svc)!">
-                    {String(i + 1).padStart(2, "0")}.
+                    {String(i + 1 + startIndex).padStart(2, "0")}.
                   </span>
                   <span
                     className={`att-acc-title att-mega att-mega-sm mt-1 block min-w-0 ${titleColor} transition-[opacity,color] duration-300 group-hover/head:opacity-80`}
@@ -178,7 +194,9 @@ export function AttServiceAccordion({ items }: { items: Expertise[] }) {
 
                       {/* Tags are hidden in the row header on small screens,
                           so list them here instead */}
-                      <ul className="flex flex-wrap gap-x-4 gap-y-1 md:hidden">
+                      <ul
+                        className={`flex flex-wrap gap-x-4 gap-y-1 ${item.tags.length > 6 ? "" : "md:hidden"}`}
+                      >
                         {item.tags.map((tag) => (
                           <li
                             key={tag}

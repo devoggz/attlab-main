@@ -1116,3 +1116,53 @@ button,
     transform: none !important;
   }
 }
+
+/* ---------- About: "How we think" graphic ---------- */
+
+.att-think-fill {
+  transition: height 700ms var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.att-think-stage {
+  animation: att-think-in 700ms var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.att-think-draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: att-think-line 1200ms var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
+}
+
+.att-think-copy {
+  animation: att-think-in 500ms var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+@keyframes att-think-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes att-think-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att-think-fill,
+  .att-think-stage,
+  .att-think-copy {
+    animation: none;
+    transition: none;
+  }
+  .att-think-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

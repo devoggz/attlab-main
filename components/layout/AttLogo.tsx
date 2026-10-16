@@ -17,6 +17,7 @@ export function AttLogo({ className }: { className?: string }) {
         src="/images/att-logo.svg"
         alt="ATTLAB"
         height={28}
+        decoding="async"
         className={cn("att-logo-light w-auto", className)}
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -25,6 +26,7 @@ export function AttLogo({ className }: { className?: string }) {
         alt=""
         aria-hidden="true"
         height={28}
+        decoding="async"
         className={cn("att-logo-dark w-auto", className)}
       />
     </>

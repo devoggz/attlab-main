@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
 // Mobile browser bars showing/hiding resize the viewport; don't re-measure
 // (and visibly jump) every time that happens.
-ScrollTrigger.config({ ignoreMobileResize: true });
+ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true });
 
 /** Remove the compositor hints and inline styles once a reveal has landed. */
 const CLEAR = "transform,opacity,visibility";
