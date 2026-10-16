@@ -290,15 +290,10 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
   );
 }
 
-/**
- * One chapter of the case study: its introduction, then each group as a
- * titled, anchored sub-section (the sidebar's sub-items link to these ids).
- */
-export function AttProjectChapter({ chapter }: { chapter: ProjectChapter }) {
-  // A chapter that is only its intro (e.g. Challenge) has nothing to scroll
-  // past in the main column, so give it height on desktop — otherwise the
-  // sidebar paragraph would flash by.
-  const textOnly =
+/** A chapter that is only its intro (heading + copy) — e.g. Challenge. */
+export function isTextOnlyChapter(chapter: ProjectChapter): boolean {
+  return (
+    Boolean(chapter.heading || chapter.body?.length) &&
     !chapter.groups?.length &&
     !chapter.images?.length &&
     !chapter.videos?.length &&
@@ -310,12 +305,77 @@ export function AttProjectChapter({ chapter }: { chapter: ProjectChapter }) {
     !chapter.tools?.length &&
     !chapter.swatches?.length &&
     !chapter.typefaces?.length &&
-    !chapter.link;
+    !chapter.link
+  );
+}
+
+/* Golden-ratio statement.
+     body      --body  (fluid, ~17–22px)
+     heading   --body × 2.618 (φ²)
+     leading   heading 1.1 · paragraph 1.618 (φ)
+     gap       heading × 0.618 (1/φ)
+     offset    paragraph starts 38.2% (1/φ²) across the row on desktop
+   The first sentence is full strength and the rest is softer, so the eye gets
+   the point first and the detail second. */
+function ChapterStatement({ chapter }: { chapter: ProjectChapter }) {
+  const text = (chapter.body ?? []).join(" ").trim();
+  const cut = text.search(/[.!?](\s|$)/);
+  const lead = cut >= 0 ? text.slice(0, cut + 1) : text;
+  const rest = cut >= 0 ? text.slice(cut + 1).trim() : "";
 
   return (
-    <div className={cn(textOnly && "md:min-h-[44vh]")}>
+    <div
+      className="w-full"
+      style={
+        {
+          "--body": "clamp(1.0625rem, 0.95rem + 0.55vw, 1.375rem)",
+          "--head": "calc(var(--body) * 2.618)",
+        } as React.CSSProperties
+      }
+    >
+      {chapter.heading && (
+        <h3
+          data-fx="text"
+          className="att-heading max-w-[14em] text-(--att-black) tracking-[-0.025em]"
+          style={{ fontSize: "var(--head)", lineHeight: 1.1 }}
+        >
+          {chapter.heading}
+        </h3>
+      )}
+
+      {text && (
+        <p
+          data-fx="text"
+          className="att-body max-w-[36em] lg:ml-[38.2%]"
+          style={{
+            fontSize: "var(--body)",
+            lineHeight: 1.618,
+            marginTop: "calc(var(--head) * 0.618)",
+          }}
+        >
+          <span className="text-(--att-black)/90">{lead}</span>
+          {rest && <span className="text-(--att-black)/55"> {rest}</span>}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * One chapter of the case study: its introduction, then each group as a
+ * titled, anchored sub-section (the sidebar's sub-items link to these ids).
+ */
+export function AttProjectChapter({ chapter }: { chapter: ProjectChapter }) {
+  const textOnly = isTextOnlyChapter(chapter);
+
+  return (
+    <div className={cn(textOnly && "md:flex md:min-h-[62vh] md:items-center")}>
       <h2 className="sr-only">{chapter.label}</h2>
-      <Block block={chapter} level="chapter" />
+      {textOnly ? (
+        <ChapterStatement chapter={chapter} />
+      ) : (
+        <Block block={chapter} level="chapter" />
+      )}
 
       {chapter.groups?.map((group) => (
         <div

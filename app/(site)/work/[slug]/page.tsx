@@ -13,7 +13,10 @@ import {
   AttProjectLayout,
   type AttProjectSection,
 } from "@/components/projects/AttProjectLayout";
-import { AttProjectChapter } from "@/components/projects/AttProjectBlock";
+import {
+  AttProjectChapter,
+  isTextOnlyChapter,
+} from "@/components/projects/AttProjectBlock";
 import { AttProjectPager } from "@/components/projects/AttProjectPager";
 import { getProject, getProjects } from "@/lib/api/projects";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -92,7 +95,8 @@ export default async function ProjectDetailPage({ params }: Props) {
         label: chapter.label,
         summary: chapter.heading,
         description:
-          chapter.heading || (chapter.body && chapter.body.length > 0)
+          !isTextOnlyChapter(chapter) &&
+          (chapter.heading || (chapter.body && chapter.body.length > 0))
             ? { heading: chapter.heading, body: chapter.body }
             : undefined,
         children: chapter.groups?.map((group) => ({
