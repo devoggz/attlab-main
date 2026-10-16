@@ -241,7 +241,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               data-fx="text"
               className="att-label mt-(--att-sp-md) flex flex-wrap items-center justify-center gap-x-2"
             >
-              {(
+              {/* {(
                 project.meta ?? [
                   project.client,
                   project.category,
@@ -256,22 +256,22 @@ export default async function ProjectDetailPage({ params }: Props) {
                   )}
                   <span>{item}</span>
                 </span>
-              ))}
+              ))} */}
             </p>
           </div>
 
           {/* About · production · links */}
           <div className="mx-auto mt-(--att-sp-lg) flex max-w-xl flex-col gap-(--att-sp-md) text-center">
             <div data-fx="text">
-              <p className="att-eyebrow mb-(--att-sp-sm)">Overview</p>
+              <p className="att-eyebrow mb-(--att-sp-sm)">About</p>
               <p className="att-body text-(--att-black)/70!">{about}</p>
             </div>
 
             {project.production.length > 0 && (
               <div data-fx="text">
-                <p className="att-label mb-2 text-[0.7rem]! normal-case! tracking-normal! text-(--att-black)/50!">
+                {/* <p className="att-label mb-2 text-[0.7rem]! normal-case! tracking-normal! text-(--att-black)/50!">
                   Production
-                </p>
+                </p> */}
                 <ul className="flex flex-wrap justify-center gap-1">
                   {project.production.map((item) => (
                     <li
