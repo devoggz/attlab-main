@@ -14,7 +14,7 @@ export function AttProductCard({ product }: { product: ShopProduct }) {
       href={`/shop/${product.slug}`}
       className="att-work-card group block outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]"
     >
-      <div className="att-work-media relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-[var(--att-ink)]">
+      <div className="att-work-media relative aspect-[4/3] w-full overflow-hidden rounded-sm">
         <div className="absolute inset-0">
           {product.image ? (
             <Image

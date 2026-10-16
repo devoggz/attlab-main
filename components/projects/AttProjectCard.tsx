@@ -94,13 +94,16 @@ function AttProjectTile({
     <Link
       href={`/work/${project.slug}`}
       className={cn(
-        "att-work-card group block outline-offset-4 focus-visible:outline-2  focus-visible:outline-(--att-signal)",
+        "att-work-card group block focus-visible:outline-2 focus-visible:outline-(--att-signal)",
         shape === "fill" && "lg:flex lg:min-h-0 lg:flex-1 lg:flex-col",
       )}
     >
       <div
         className={cn(
-          "att-work-media relative w-full rounded-sm overflow-hidden bg-(--att-ink)",
+          "att-work-media relative w-full overflow-hidden rounded-sm",
+          // A solid backing only for the flat placeholder art. Behind a photo
+          // it shows through as a light fringe on the edges while scaling.
+          !project.cover && "bg-(--att-ink)",
           aspect[shape],
         )}
       >
@@ -110,7 +113,9 @@ function AttProjectTile({
               src={project.cover.src}
               alt={project.cover.alt}
               fill
-              sizes="(min-width:1024px) 40vw, (min-width:640px) 50vw, 100vw"
+              sizes="(min-width:1024px) 60vw, (min-width:640px) 50vw, 100vw"
+              quality={90}
+              draggable={false}
               className="object-cover"
               style={
                 project.cover.position

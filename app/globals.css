@@ -620,44 +620,96 @@ button:hover .att-arrow {
   overflow: hidden;
 }
 
-/* ---------- Work grid cards ---------- */
-/* One quiet interaction: the artwork drifts in a few percent, slowly.
-   No card lift and no sibling dimming here — the desktop-only focus effect
-   further down handles that, so the two never stack. */
+/* ---------- Work grid cards (Apple-style) ---------- */
+/* The image frame is the card. On hover it lifts a touch and gains a soft,
+   layered shadow while the picture inside drifts in slower than the frame,
+   so the two feel like separate layers. Press settles it back down.
+
+   Edge fix: the frame is its own isolated, GPU-composited layer. Without that,
+   scaling an overflow:hidden + rounded box leaves hairline seams and light
+   fringes on the edges while the transform runs. There is also no background
+   behind photographs any more (it was the fringe colour).
+
+   One transform on the frame, one on the image. Nothing else moves, so the
+   caption never shifts. Used by project tiles and shop tiles. */
 
 .att-work-card {
+  --att-ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --att-shadow-k: 1;
   position: relative;
+  outline-offset: 4px;
   -webkit-tap-highlight-color: transparent;
 }
 
-.att-work-card .att-art,
-.att-work-card img {
-  transition: transform 1800ms var(--att-ease-out-quint);
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .att-work-card {
+    --att-shadow-k: 1.9;
+  }
+}
+:root[data-theme="dark"] .att-work-card {
+  --att-shadow-k: 1.9;
+}
+
+.att-work-media {
+  isolation: isolate;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 0 0 0 rgb(0 0 0 / 0);
+  transition:
+    transform 650ms var(--att-ease-apple),
+    box-shadow 650ms var(--att-ease-apple),
+    opacity 450ms var(--att-ease-apple);
+}
+
+.att-work-media .att-art,
+.att-work-media img {
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 1400ms var(--att-ease-apple);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .att-work-card:hover .att-art,
-  .att-work-card:hover img {
-    transform: scale(1.02);
+  .att-work-card:hover .att-work-media {
+    transform: translate3d(0, 0, 0) scale(1.02);
+    box-shadow:
+      0 2px 6px rgb(0 0 0 / calc(0.06 * var(--att-shadow-k))),
+      0 16px 32px -12px rgb(0 0 0 / calc(0.24 * var(--att-shadow-k))),
+      0 36px 72px -28px rgb(0 0 0 / calc(0.22 * var(--att-shadow-k)));
+  }
+
+  .att-work-card:hover .att-work-media .att-art,
+  .att-work-card:hover .att-work-media img {
+    transform: translate3d(0, 0, 0) scale(1.045);
+  }
+
+  /* Focus one, soften the rest — opacity only, so neighbours never resize.
+     Delete this rule for a purely per-card effect. */
+  .att-work-grid:has(.att-work-card:hover) .att-work-card:not(:hover) .att-work-media {
+    opacity: 0.8;
   }
 }
 
-.att-work-card:focus-visible .att-art,
-.att-work-card:focus-visible img {
-  transform: scale(1.02);
+/* Keyboard focus gets the same lifted state (plus the outline from the markup). */
+.att-work-card:focus-visible .att-work-media {
+  transform: translate3d(0, 0, 0) scale(1.02);
+}
+.att-work-card:focus-visible .att-work-media .att-art,
+.att-work-card:focus-visible .att-work-media img {
+  transform: translate3d(0, 0, 0) scale(1.045);
 }
 
-/* Touch: a light press state instead of a sticky hover */
-.att-work-card:active {
-  opacity: 0.9;
-  transition: opacity 160ms ease;
+/* Press (mouse and touch): settles slightly below rest, then springs back. */
+.att-work-card:active .att-work-media {
+  transform: translate3d(0, 0, 0) scale(0.985);
+  transition-duration: 180ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .att-work-card .att-art,
-  .att-work-card img {
+  .att-work-media,
+  .att-work-media .att-art,
+  .att-work-media img {
     transform: none !important;
-    transition: none;
+    transition: none !important;
   }
 }
 
@@ -1075,48 +1127,6 @@ button,
       rgb(255 59 48 / calc(var(--g) * 0.6)),
     0 0 0 calc(var(--r) * 0.8em) rgb(255 59 48 / calc((1 - var(--r)) * 0.5));
 }
-/* ── Selected work: focus one, soften the rest ───────────
-   DESKTOP ONLY — wide screens with a real mouse. Everything, including the
-   transition itself, lives inside this query, so phones, tablets and touch
-   screens never evaluate it and keep the plain grid.
-
-   Load cost: pure CSS, no JS, no extra requests. Nothing is promoted to its
-   own GPU layer at rest; `will-change` is only set while the pointer is over
-   the grid, so the fade has no effect on first paint or scrolling. */
-
-/* work-hover-v2 — calm, premium focus.
-   Only the image frame scales (the caption stays put, so text never shifts):
-   hovered card +1.2 %, the others −1.2 %. A long ease-out and a short release
-   delay stop the grid twitching when the pointer crosses the gaps. */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .att-work-media {
-    transition: transform 1200ms var(--att-ease-out-quint) 90ms;
-  }
-
-  .att-work-grid:hover .att-work-media {
-    will-change: transform;
-  }
-
-  .att-work-card:is(:hover, :focus-visible) .att-work-media {
-    transform: scale(1.012);
-    transition-delay: 0ms;
-  }
-
-  .att-work-grid:has(.att-work-card:is(:hover, :focus-visible))
-    .att-work-card:not(:is(:hover, :focus-visible))
-    .att-work-media {
-    transform: scale(0.988);
-    transition-delay: 0ms;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .att-work-media {
-    transition: none;
-    transform: none !important;
-  }
-}
-
 /* ---------- About: "How we think" graphic ---------- */
 
 .att-think-fill {
