@@ -43,7 +43,7 @@ export const flipflopiProject: Project = {
   brief:
     "Design the 2023 report of a regional workshop that gave East African legislators the evidence, case studies and draft law to act on single-use plastics — and capture the people and places behind it in photography and film.",
   about:
-    "Capacity building for environmental authorities and legislators in East Africa on the issue of plastics: two days of presentations, boardroom debate and recycler site visits in Nairobi, organised by ALN Academy, the ICCF Group and the Flipflopi Project Foundation.",
+    "The Flipflopi Project Foundation, with ALN Academy and the ICCF Group, brought East African legislators to Nairobi for two days of debate on single-use plastics. We gave those days a lasting form. A 26-page report sets the impact data large and maps legislation country by country. Photography stays close to the speakers and the recycling sites. Film carries the conversation past the page. Explore the report, the frames and the film.",
   approach:
     "One workshop told three ways: a 26-page report that gives the findings a clear, editorial voice — impact data, country-by-country legislation and the case for harmonised regional law — photography that stays close to the legislators, speakers and recycling sites, and film that carries the conversation beyond the page.",
   production: ["Report design", "Photography", "Videography"],
@@ -242,7 +242,8 @@ export const gruthProject: Project = {
   // Shown under the title on the project page.
   meta: ["Identity", "Product Design", "Engineering", "2026"],
   brief: "Independent verification for decisions made at a distance.",
-  about: "Independent, on-the-ground verification, delivered as evidence.",
+  about:
+    "GRUTH puts independent eyes on the ground for people who can't be there. Clients abroad receive verified evidence instead of updates. We built the whole experience around that promise: a brand identity anchored by the Datum mark, product strategy and wireframes, UX/UI for dashboards and reports, and a live website. Follow the journey from request to report.",
   approach: "One promise, every touchpoint.",
   problem: "Updates are not evidence.",
   solution: "One brand and product that make the truth easier to establish.",
@@ -778,7 +779,8 @@ export const kovaLogisticsProject: Project = {
   title: "KOVA Logistics",
   brief:
     "Visual identity for a logistics brand moving freight by air, sea and road.",
-  about: "A fictional East African logistics brand concept by Attlab.",
+  about:
+    "KOVA is a logistics brand concept we built for East Africa, moving freight by air, sea and road. Trust is the product, so the identity has to hold on every surface. We led it from brand strategy to art direction: a geometric K mark, a teal and orange palette and one visual system that carries from stationery to trucks to containers. See how one brand keeps its shape across every mode.",
   approach:
     "Movement, direction and connection, carried across every application.",
   problem:
@@ -1307,7 +1309,8 @@ export const siatProject: Project = {
   title: "SIAT 2019",
   // ✎ Replace with your own brief / about text.
   brief: "Photography and film coverage of SIAT 2019.",
-  about: "Photography and film coverage of SIAT 2019.",
+  about:
+    "SIAT 2019 happened once, so we made it last. Photography catches the people, the setting and the moments in between. Film moves through the same days as a single piece to watch. Browse the gallery, then press play.",
   approach:
     "A photographic record and a film of the event, presented as a clean gallery and a single piece to watch.",
   production: ["Photography", "Videography"],
@@ -1432,7 +1435,8 @@ export const africaReProject: Project = {
   title: "Africa Re Examined Through Lens and Pen",
   // ✎ Replace with your own brief / about text.
   brief: "Photography and film for Africa Re Examined Through Lens and Pen.",
-  about: "Photography and film for Africa Re Examined Through Lens and Pen.",
+  about:
+    "Africa Re Examined Through Lens and Pen asks viewers to look again. Our photography holds the people, the setting and the moments in between. Film joins those frames in a single piece to watch. Step into the gallery, then press play.",
   approach:
     "A photographic record and a film, presented as a clean gallery and a single piece to watch.",
   production: ["Photography", "Videography"],

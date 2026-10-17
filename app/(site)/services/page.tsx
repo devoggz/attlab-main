@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
-import { AttColumnRules } from "@/components/layout/AttColumnRules";
 import { AttButton } from "@/components/buttons/AttButton";
 import { AttScrollFx } from "@/components/motion/AttScrollFx";
 import { AttHeroGrid } from "@/components/home/AttHeroGrid";
@@ -15,6 +14,13 @@ export const metadata: Metadata = pageMetadata({
     "Two connected practices: Visual Communication, and Digital Products & Systems. Brand, campaigns, content, film, print, web, UX/UI, systems, automation and CRM.",
   path: "/services",
 });
+
+/* Type logic is the home page's:
+   · att-eyebrow labels name a section
+   · statements are sentence-case, medium weight, on the 1 : 2.618 golden grid
+   · att-mega is reserved for the closing call to action */
+const GOLDEN_GRID =
+  "grid gap-(--att-sp-lg) lg:grid-cols-[1fr_2.618fr] lg:gap-(--att-sp-xl)";
 
 function PracticeBlock({
   practice,
@@ -32,36 +38,43 @@ function PracticeBlock({
         className="scroll-mt-24 border-t border-(--att-line) pb-(--att-sp-lg)!"
       >
         <AttContainer>
-          <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
-            Practice {number}
-          </p>
-          <h2 data-fx="title" className="att-mega text-balance">
-            {practice.label}
-            <span className="att-dot" aria-hidden="true" />
-            <span className="sr-only">.</span>
-          </h2>
-
-          <div className="mt-(--att-sp-lg) grid gap-(--att-sp-md) md:grid-cols-4">
-            <p
-              data-fx="text"
-              className="att-heading text-[clamp(1.4rem,2.4vw,2.1rem)]! leading-[1.1]! text-(--att-signal) md:col-span-2"
-            >
-              {practice.headline}
+          <div className={GOLDEN_GRID}>
+            <p data-fx="text" className="att-eyebrow self-start">
+              Practice {number}
             </p>
-            <div
-              data-fx="text"
-              className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2"
-            >
-              {practice.intro.map((p, i) => (
-                <p
-                  key={i}
-                  className={`att-body max-w-[34rem] ${
-                    i === 0 ? "text-[1.05rem]!" : "text-(--att-black)/70"
-                  }`}
-                >
-                  {p}
-                </p>
-              ))}
+
+            <div className="min-w-0">
+              <h2
+                data-fx="title"
+                className="att-heading max-w-[14em] text-[clamp(2rem,1.2rem+3.2vw,4rem)]! leading-[1.05]! font-medium! tracking-[-0.025em]! text-(--att-black)! text-balance"
+              >
+                {practice.label}
+                <span className="att-dot" aria-hidden="true" />
+                <span className="sr-only">.</span>
+              </h2>
+
+              <p
+                data-fx="text"
+                className="att-heading mt-(--att-sp-md) text-[clamp(1.25rem,2vw,1.75rem)]! leading-[1.15]! font-medium! tracking-tight! text-(--att-signal)"
+              >
+                {practice.headline}
+              </p>
+
+              <div
+                data-fx="text"
+                className="mt-(--att-sp-md) flex max-w-[36rem] flex-col gap-(--att-sp-md)"
+              >
+                {practice.intro.map((p, i) => (
+                  <p
+                    key={i}
+                    className={`att-body ${
+                      i === 0 ? "text-[1.05rem]!" : "text-(--att-black)/70"
+                    }`}
+                  >
+                    {p}
+                  </p>
+                ))}
+              </div>
             </div>
           </div>
         </AttContainer>
@@ -69,11 +82,18 @@ function PracticeBlock({
 
       <AttSection className="pt-0!">
         <AttContainer>
-          <AttColumnRules>
+          <div className={GOLDEN_GRID}>
+            <p
+              data-fx="text"
+              className="att-label hidden self-start pt-(--att-sp-md) opacity-60 lg:block"
+            >
+              {String(practice.services.length).padStart(2, "0")} services
+            </p>
+
             <div
               data-fx="stagger"
               data-fx-items=":scope > ul > li"
-              className="border-t border-(--att-black)/15"
+              className="min-w-0 border-t border-(--att-line)"
             >
               <AttServiceAccordion
                 items={practice.services}
@@ -81,7 +101,7 @@ function PracticeBlock({
                 defaultOpenFirst={startIndex === 0}
               />
             </div>
-          </AttColumnRules>
+          </div>
         </AttContainer>
       </AttSection>
     </>
@@ -91,7 +111,6 @@ function PracticeBlock({
 export default function ServicesPage() {
   return (
     <>
-      {/* Remove this line if <AttScrollFx /> already lives in your root layout */}
       <AttScrollFx />
 
       {/* INTRO */}
@@ -101,17 +120,22 @@ export default function ServicesPage() {
           <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
             Services
           </p>
-          <h1 data-fx="title" className="att-mega text-balance">
-            Two practices. <br />
-            <span className="att-mega-accent">One connected approach</span>
+          <h1
+            data-fx="title"
+            className="att-statement max-w-[14em] text-[clamp(2.5rem,1.2rem+6vw,6.5rem)]! leading-none! tracking-[-0.03em]! text-balance"
+          >
+            Two practices.
+            <br />
+            One connected approach
             <span className="att-dot" aria-hidden="true" />
             <span className="sr-only">.</span>
           </h1>
 
-          <div className="mt-(--att-sp-lg) grid gap-(--att-sp-md) md:grid-cols-4 lg:mt-(--att-sp-xl)">
+          <div className={`mt-(--att-sp-lg) lg:mt-(--att-sp-xl) ${GOLDEN_GRID}`}>
+            <span aria-hidden="true" className="hidden lg:block" />
             <div
               data-fx="text"
-              className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:col-start-3 md:pl-2"
+              className="flex max-w-[34rem] flex-col gap-(--att-sp-md)"
             >
               <p className="att-body text-[1.05rem]! text-(--att-black)/80">
                 We bring creative thinking and technical execution together to
@@ -149,39 +173,42 @@ export default function ServicesPage() {
       {/* HOW THE PRACTICES WORK TOGETHER */}
       <AttSection className="border-t border-(--att-line)">
         <AttContainer>
-          <div className="grid gap-(--att-sp-lg) md:grid-cols-4">
-            <div className="md:col-span-2">
-              <h2 data-fx="title" className="att-mega">
-                One partner.
-                <br />
-                <span className="att-mega-accent">A more connected brand</span>
+          <div className={GOLDEN_GRID}>
+            <p data-fx="text" className="att-eyebrow self-start">
+              Together
+            </p>
+            <div className="min-w-0">
+              <h2
+                data-fx="title"
+                className="att-heading max-w-[14em] text-[clamp(2rem,1.2rem+3.2vw,4rem)]! leading-[1.05]! font-medium! tracking-[-0.025em]! text-(--att-black)! text-balance"
+              >
+                One partner. A more connected brand
                 <span className="att-dot" aria-hidden="true" />
                 <span className="sr-only">.</span>
               </h2>
-            </div>
-
-            <div
-              data-fx="text"
-              className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2"
-            >
-              <p className="att-body text-[1.05rem]!">
-                Some projects call for a single specialist. Others need brand,
-                digital experience and operations working as one.
-              </p>
-              <p className="att-body max-w-[34rem] text-(--att-black)/70">
-                Every service can be commissioned on its own. Combined, they
-                share one strategy, one design language and one team, so what
-                people see and how the business runs stay aligned.
-              </p>
+              <div
+                data-fx="text"
+                className="mt-(--att-sp-md) flex max-w-[36rem] flex-col gap-(--att-sp-md)"
+              >
+                <p className="att-body text-[1.05rem]!">
+                  Some projects call for a single specialist. Others need
+                  brand, digital experience and operations working as one.
+                </p>
+                <p className="att-body text-(--att-black)/70">
+                  Every service can be commissioned on its own. Combined, they
+                  share one strategy, one design language and one team, so what
+                  people see and how the business runs stay aligned.
+                </p>
+              </div>
             </div>
           </div>
         </AttContainer>
       </AttSection>
 
-      {/* ENQUIRY */}
+      {/* ENQUIRY — same closing note as the home page */}
       <AttSection className="border-t border-(--att-line)">
         <AttContainer className="flex flex-col items-center text-center">
-          <p data-fx="text" className="att-label">
+          <p data-fx="text" className="att-eyebrow">
             Project enquiries
           </p>
           <h2
@@ -189,8 +216,9 @@ export default function ServicesPage() {
             className="att-mega mt-(--att-sp-md) text-balance text-center"
           >
             Have a project
-            <br />
-            <span className="att-mega-accent">in mind?</span>
+            <span className="att-mega-accent"> in mind</span>
+            <span className="att-dot" aria-hidden="true" />
+            <span className="sr-only">?</span>
           </h2>
           <div data-fx="text" className="mt-(--att-sp-lg)">
             <AttButton href="/request-a-quote" arrow>

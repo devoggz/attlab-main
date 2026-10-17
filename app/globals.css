@@ -1348,3 +1348,118 @@ button,
     transform: none !important;
   }
 }
+
+/* ---------- Services accordion: typographic specification panel ----------
+   Panel height reuses .att-acc-panel. Everything below is type + hover polish. */
+.att-spec-title {
+  transition:
+    opacity 450ms var(--att-ease),
+    transform 450ms var(--att-ease);
+}
+
+.att-spec-toggle {
+  transition:
+    background-color 300ms var(--att-ease),
+    border-color 300ms var(--att-ease),
+    color 300ms var(--att-ease);
+}
+.att-spec-row:hover .att-spec-toggle {
+  border-color: var(--svc);
+  color: var(--svc);
+}
+.att-spec-row[data-open="true"] .att-spec-toggle {
+  background-color: var(--svc);
+  border-color: var(--svc);
+  color: #fff;
+}
+
+/* Ghost numeral: the service colour at a whisper, drifting in on open. */
+.att-spec-ghost {
+  color: color-mix(in srgb, var(--svc) 13%, transparent);
+  opacity: 0;
+  transform: translateY(8%);
+  transition:
+    opacity 900ms var(--att-ease),
+    transform 1100ms var(--att-ease);
+}
+.att-spec-row[data-open="true"] .att-spec-ghost {
+  opacity: 1;
+  transform: none;
+  transition-delay: 160ms;
+}
+
+/* Deliverables rise in one after another when the row opens. */
+.att-spec-item {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity 500ms var(--att-ease),
+    transform 650ms var(--att-ease),
+    border-color 350ms var(--att-ease);
+}
+.att-spec-row[data-open="true"] .att-spec-item {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i, 0) * 45ms + 140ms), calc(var(--i, 0) * 45ms + 140ms), 0ms;
+}
+
+.att-spec-text {
+  transition:
+    opacity 350ms var(--att-ease),
+    transform 450ms var(--att-ease);
+}
+.att-spec-num {
+  transition: color 300ms var(--att-ease);
+}
+.att-spec-arrow {
+  opacity: 0;
+  transform: translateX(-0.5rem);
+  transition:
+    opacity 300ms var(--att-ease),
+    transform 450ms var(--att-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Rows: the others soften, the hovered title nudges right. */
+  .att-spec-acc:hover .att-spec-row:not(:hover):not([data-open="true"]) .att-spec-title {
+    opacity: 0.45;
+  }
+  .att-spec-row:not([data-open="true"]):hover .att-spec-title {
+    transform: translateX(0.5rem);
+  }
+
+  /* Deliverables: the others dim, the hovered one slides, its rule warms. */
+  .att-spec-list:hover .att-spec-item:not(:hover) .att-spec-text {
+    opacity: 0.35;
+  }
+  .att-spec-item:hover {
+    border-top-color: var(--svc);
+  }
+  .att-spec-item:hover .att-spec-text {
+    transform: translateX(0.5rem);
+  }
+  .att-spec-item:hover .att-spec-num {
+    color: var(--svc);
+  }
+  .att-spec-item:hover .att-spec-arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att-spec-title,
+  .att-spec-toggle,
+  .att-spec-ghost,
+  .att-spec-item,
+  .att-spec-text,
+  .att-spec-num,
+  .att-spec-arrow {
+    transition: none !important;
+    transform: none !important;
+  }
+  .att-spec-ghost,
+  .att-spec-item {
+    opacity: 1 !important;
+  }
+}

@@ -130,24 +130,7 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
         </dl>
       )}
 
-      {!split && facts && facts.length > 0 && (
-        <dl
-          data-fx="stagger"
-          className="max-w-[34rem] divide-y divide-[var(--att-line)] border-y border-[var(--att-line)]"
-        >
-          {facts.map((f) => (
-            <div
-              key={f.label}
-              className="flex items-baseline justify-between gap-6 py-2.5"
-            >
-              <dt className="att-label">{f.label}</dt>
-              <dd className="att-mono text-right text-[0.7rem] uppercase tracking-wide">
-                {f.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      )}
+      {!split && facts && facts.length > 0 && <ChapterFacts facts={facts} />}
 
       {insights && insights.length > 0 && (
         <div>
@@ -262,22 +245,7 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
           )}
         >
           {intro}
-          <dl
-            data-fx="stagger"
-            className="border-b border-[var(--att-line)]"
-          >
-            {facts.map((f) => (
-              <div
-                key={f.label}
-                className="border-t border-[var(--att-line)] py-3"
-              >
-                <dt className="att-label">{f.label}</dt>
-                <dd className="att-body mt-1 text-(length:--att-fs-0)! text-[var(--att-black)]/85!">
-                  {f.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <ChapterFacts facts={facts} />
         </div>
         {rest}
       </div>
@@ -328,6 +296,61 @@ export function isTextOnlyChapter(chapter: ProjectChapter): boolean {
     !chapter.swatches?.length &&
     !chapter.typefaces?.length &&
     !chapter.link
+  );
+}
+
+/** Chapter content other than the intro, the facts and the sub-sections. */
+function hasRestContent(chapter: ProjectChapter): boolean {
+  return Boolean(
+    chapter.images?.length ||
+      chapter.videos?.length ||
+      chapter.quote ||
+      chapter.insights?.length ||
+      chapter.points?.length ||
+      chapter.metrics?.length ||
+      chapter.tools?.length ||
+      chapter.swatches?.length ||
+      chapter.typefaces?.length ||
+      chapter.link,
+  );
+}
+
+/**
+ * Chapters whose intro is shown in the body as a golden-ratio statement
+ * (and therefore not repeated in the sidebar): intro-only chapters, and
+ * "intro + facts" chapters (layout: "split").
+ */
+export function showsInlineStatement(chapter: ProjectChapter): boolean {
+  const hasIntro = Boolean(chapter.heading || chapter.body?.length);
+  return (
+    isTextOnlyChapter(chapter) ||
+    (hasIntro && chapter.layout === "split" && Boolean(chapter.facts?.length))
+  );
+}
+
+/**
+ * Facts (location, event, organisers …): small, set on the right margin,
+ * right-aligned, no dividers — quiet reference, not a headline.
+ */
+function ChapterFacts({
+  facts,
+}: {
+  facts: { label: string; value: string }[];
+}) {
+  return (
+    <dl
+      data-fx="stagger"
+      className="ml-auto flex w-full max-w-[17rem] flex-col gap-4 text-right"
+    >
+      {facts.map((f) => (
+        <div key={f.label}>
+          <dt className="att-label text-[0.6rem]! opacity-55">{f.label}</dt>
+          <dd className="att-body mt-1 text-[0.8125rem]! leading-snug! text-(--att-black)/80!">
+            {f.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -389,12 +412,30 @@ function ChapterStatement({ chapter }: { chapter: ProjectChapter }) {
  */
 export function AttProjectChapter({ chapter }: { chapter: ProjectChapter }) {
   const textOnly = isTextOnlyChapter(chapter);
+  const inlineIntro = showsInlineStatement(chapter) && !textOnly;
 
   return (
     <div className={cn(textOnly && "md:flex md:min-h-[62vh] md:items-center")}>
       <h2 className="sr-only">{chapter.label}</h2>
       {textOnly ? (
         <ChapterStatement chapter={chapter} />
+      ) : inlineIntro ? (
+        <div className="flex flex-col gap-(--att-sp-xl)">
+          <ChapterStatement chapter={chapter} />
+          <ChapterFacts facts={chapter.facts ?? []} />
+          {hasRestContent(chapter) && (
+            <Block
+              block={{
+                ...chapter,
+                heading: undefined,
+                body: undefined,
+                facts: undefined,
+                layout: undefined,
+              }}
+              level="chapter"
+            />
+          )}
+        </div>
       ) : (
         <Block block={chapter} level="chapter" />
       )}

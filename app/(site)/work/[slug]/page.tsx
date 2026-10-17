@@ -15,7 +15,7 @@ import {
 } from "@/components/projects/AttProjectLayout";
 import {
   AttProjectChapter,
-  isTextOnlyChapter,
+  showsInlineStatement,
 } from "@/components/projects/AttProjectBlock";
 import { AttProjectPager } from "@/components/projects/AttProjectPager";
 import { getProject, getProjects } from "@/lib/api/projects";
@@ -84,6 +84,10 @@ export default async function ProjectDetailPage({ params }: Props) {
   );
 
   const about = project.about ?? project.brief;
+  // First sentence reads at full strength, the rest a step softer.
+  const aboutCut = about.search(/[.!?](\s|$)/);
+  const aboutLead = aboutCut >= 0 ? about.slice(0, aboutCut + 1) : about;
+  const aboutRest = aboutCut >= 0 ? about.slice(aboutCut + 1).trim() : "";
   const solution = project.solution ?? project.approach;
 
   const sections: AttProjectSection[] = [];
@@ -95,7 +99,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         label: chapter.label,
         summary: chapter.heading,
         description:
-          !isTextOnlyChapter(chapter) &&
+          !showsInlineStatement(chapter) &&
           (chapter.heading || (chapter.body && chapter.body.length > 0))
             ? { heading: chapter.heading, body: chapter.body }
             : undefined,
@@ -267,10 +271,15 @@ export default async function ProjectDetailPage({ params }: Props) {
           </div>
 
           {/* About · production · links */}
-          <div className="mx-auto mt-(--att-sp-lg) flex max-w-xl flex-col gap-(--att-sp-md) text-center">
+          <div className="mx-auto mt-(--att-sp-lg) flex max-w-2xl flex-col gap-(--att-sp-md) text-center">
             <div data-fx="text">
               <p className="att-eyebrow mb-(--att-sp-sm)">About</p>
-              <p className="att-body text-(--att-black)/70!">{about}</p>
+              <p className="att-body text-[1.0625rem]! leading-[1.618]!">
+                <span className="text-(--att-black)">{aboutLead}</span>
+                {aboutRest && (
+                  <span className="text-(--att-black)/65"> {aboutRest}</span>
+                )}
+              </p>
             </div>
 
             {project.production.length > 0 && (
