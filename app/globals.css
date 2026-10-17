@@ -1463,3 +1463,242 @@ button,
     opacity: 1 !important;
   }
 }
+
+/* ALN:BEGIN =========================================================
+   AFRICA RE-EXAMINED — immersive typography, on the ATTLAB identity
+   One family (Sofia Pro, via --att-font-sans), weight 600, tight
+   tracking, φ scale, and signal red used only as a mark: the square
+   eyebrow, the full-stop dot, the timeline years. All colours come from
+   the --att-* tokens, so light/dark follow the theme automatically.
+   Scoped under `.aln`; nothing else on the site changes.
+   ========================================================= */
+
+.aln {
+  --aln-accent: var(--att-signal);
+}
+
+.aln-display {
+  font-family: var(--att-font-sans);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* The giant word (chapter openers, bio names): outline first, ink after. */
+.aln-giant {
+  font-size: clamp(4.25rem, 1.5rem + 15vw, 15rem);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  margin-top: 0.1em;
+  overflow-wrap: anywhere;
+}
+.aln-inkfill {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--att-black);
+  paint-order: stroke fill;
+  background: linear-gradient(var(--att-black), var(--att-black)) no-repeat 0
+    100% / 100% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.aln-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--att-black);
+}
+/* The brand full stop after a giant word. */
+.aln-giant .att-dot {
+  width: 0.1em;
+  height: 0.1em;
+  margin-left: 0.06em;
+}
+
+/* Panel numeral — huge, faint, drifting behind the headline. */
+.aln-numeral {
+  position: absolute;
+  top: -0.1em;
+  z-index: -1;
+  font-family: var(--att-font-sans);
+  font-weight: 600;
+  font-size: clamp(8rem, 4rem + 16vw, 19rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--att-black) 22%, transparent);
+  pointer-events: none;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Headline: black title, softer subtitle on its own line, signal full stop. */
+.aln-title {
+  font-family: var(--att-font-sans);
+  font-weight: 600;
+  font-size: clamp(var(--att-fs-3), 1rem + 3.2vw, var(--att-fs-6));
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--att-black);
+}
+.aln-subtitle {
+  display: block;
+  margin-top: 0.5em;
+  font-weight: 500;
+  font-size: 0.4em;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: color-mix(in srgb, var(--att-black) 55%, transparent);
+}
+.aln-title .att-dot {
+  width: 0.11em;
+  height: 0.11em;
+}
+
+/* Large lead (bio spreads) — same voice as the site's statements. */
+.aln-leadxl {
+  font-family: var(--att-font-sans);
+  font-weight: 500;
+  font-size: clamp(var(--att-fs-2), 1rem + 1.5vw, var(--att-fs-5));
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+/* Type over pictures — always light-on-dark, because it sits on a scrim. */
+.aln-scrim {
+  background: linear-gradient(
+    to top,
+    rgb(10 10 10 / 0.84) 0%,
+    rgb(10 10 10 / 0.5) 30%,
+    rgb(10 10 10 / 0) 62%
+  );
+}
+.aln-pull {
+  max-width: 18em;
+  font-family: var(--att-font-sans);
+  font-weight: 600;
+  font-size: clamp(var(--att-fs-1), 1rem + 1vw, var(--att-fs-3));
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: #fafaf8;
+  text-shadow: 0 1px 18px rgb(0 0 0 / 0.4);
+}
+.aln-chip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--att-font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fafaf8;
+}
+.aln-chip::before {
+  content: "";
+  width: 0.55em;
+  height: 0.55em;
+  background: var(--att-signal);
+}
+.aln-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--att-font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(250 250 248 / 0.9);
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.5);
+}
+
+/* Facts as one horizontal line between two rules; scrolls if it runs long. */
+.aln-facts-row {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  border-block: 1px solid var(--att-line);
+  scrollbar-width: none;
+  outline-offset: 4px;
+}
+.aln-facts-row::-webkit-scrollbar {
+  display: none;
+}
+.aln-facts-item {
+  flex: none;
+  white-space: nowrap;
+  padding: var(--att-sp-md) var(--att-sp-md);
+  border-left: 1px solid var(--att-line);
+}
+.aln-facts-item:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.aln-facts-item:last-child {
+  padding-right: 0;
+}
+
+/* Slow band of words. */
+.aln-marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--att-line);
+  padding-block: clamp(0.75rem, 2vw, 1.5rem);
+}
+.aln-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: aln-marquee 60s linear infinite;
+}
+.aln-marquee:hover .aln-marquee-track {
+  animation-play-state: paused;
+}
+.aln-dot {
+  width: clamp(0.5rem, 0.9vw, 0.85rem);
+  height: clamp(0.5rem, 0.9vw, 0.85rem);
+  flex: none;
+  background: var(--att-signal);
+}
+@keyframes aln-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Scroll-driven motion — progressive: browsers without
+   `animation-timeline` keep the outline + static numerals. */
+@keyframes aln-ink {
+  to {
+    background-size: 100% 100%;
+  }
+}
+@keyframes aln-drift {
+  from {
+    transform: translate3d(0, 4.5rem, 0);
+  }
+  to {
+    transform: translate3d(0, -4.5rem, 0);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .aln-inkfill {
+      animation: aln-ink linear both;
+      animation-timeline: view();
+      animation-range: entry 25% cover 55%;
+    }
+    .aln-drift {
+      animation: aln-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aln-marquee-track {
+    animation: none;
+  }
+  .aln-inkfill {
+    background-size: 100% 100%;
+  }
+}
+/* ALN:END */

@@ -138,6 +138,70 @@ export type GalleryId = keyof ProjectGalleries;
 
 export type ProjectLink = { label: string; href: string };
 
+/* ── Immersive exhibition blocks (Africa Re-examined) ─────────────────── */
+
+/** A dated beat in a bio. Drawn as a typographic timeline. */
+export type ProjectMilestone = { year: string; text: string };
+
+/**
+ * The maker behind the work — a photographer, a cartoonist, a director.
+ * Drawn as a spread: giant name, sticky portrait with a line set over it,
+ * a large lead, the story, then a timeline.
+ */
+export type ProjectBio = {
+  /** Anchor-safe id, unique within the project. */
+  id: string;
+  /** Small tag above the name, e.g. "The Lens". */
+  tag: string;
+  /** e.g. "Photojournalist". */
+  role: string;
+  /** Full name, shown small under the giant word. */
+  name: string;
+  /** The giant word, e.g. "Mo Amin". */
+  display: string;
+  portrait?: ProjectImage;
+  /** A short line set over the bottom of the portrait. */
+  pull?: string;
+  /** The opening sentence(s), set large. */
+  lead: string;
+  body?: string[];
+  milestones?: ProjectMilestone[];
+};
+
+/**
+ * One exhibition panel: a two-tone headline, a short story, and one or two
+ * pictures with a line of type set over the main one.
+ */
+export type ProjectPanel = {
+  /** Display number, e.g. "03". */
+  number: string;
+  /** One word, e.g. "Leadership". */
+  kicker?: string;
+  /** First line of the headline (black). */
+  title: string;
+  /** Second line of the headline (accent, italic). */
+  subtitle?: string;
+  /** A line set over the main picture. */
+  pull?: string;
+  /** First paragraph is the lead (drop cap); the rest follow. */
+  body: string[];
+  image?: ProjectImage;
+  /** A smaller second picture that overlaps the main one. */
+  pairedImage?: ProjectImage;
+  /** Which side the pictures sit on. Defaults to alternating. */
+  align?: "left" | "right";
+};
+
+/** A chapter's opening: one giant word, then a statement. */
+export type ProjectOpener = {
+  /** The giant word, e.g. "Power". */
+  display: string;
+  /** Small label above it. */
+  kicker?: string;
+  heading?: string;
+  body?: string[];
+};
+
 /**
  * A project's story, written as chapters. Each chapter becomes an entry in
  * the case-study sidebar; chapters with `groups` expand to show those groups
@@ -180,6 +244,16 @@ export type ProjectBlock = {
   tools?: { label: string; items: string[] }[];
   images?: ProjectImage[];
   videos?: ProjectVideo[];
+  /** Chapter opener — a giant word that inks in on scroll, then a statement. */
+  opener?: ProjectOpener;
+  /** Lay `facts` out as one horizontal row between two rules (scrolls if long). */
+  factsRow?: boolean;
+  /** Bio spreads (photographer, cartoonist, …). */
+  bios?: ProjectBio[];
+  /** Exhibition panels — headline, story and pictures with type over them. */
+  panels?: ProjectPanel[];
+  /** A slow scrolling band of large words. */
+  marquee?: string[];
   /** A call-to-action link, e.g. the live site. Hidden until it has an href. */
   link?: ProjectLink;
 };

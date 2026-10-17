@@ -1,6 +1,10 @@
 import { AttPlateGrid } from "@/components/projects/AttPlateGrid";
 import { AttColourBento } from "@/components/projects/AttColourBento";
 import { AttTypeSystem } from "@/components/projects/AttTypeSystem";
+import { AttChapterOpener } from "@/components/projects/AttChapterOpener";
+import { AttBioSpread } from "@/components/projects/AttBioSpread";
+import { AttExhibitionPanel } from "@/components/projects/AttExhibitionPanel";
+import { AttTypeBand } from "@/components/projects/AttTypeBand";
 import type {
   ProjectBlock,
   ProjectChapter,
@@ -43,6 +47,10 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
     images,
     videos,
     link,
+    opener,
+    bios,
+    panels,
+    marquee,
   } = block;
 
   /* Two-column layout: intro on the left, facts stacked on the right. */
@@ -103,6 +111,14 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
 
   const rest = (
     <>
+      {opener && <AttChapterOpener opener={opener} />}
+
+      {bios?.map((bio) => <AttBioSpread key={bio.id} bio={bio} />)}
+
+      {panels?.map((panel) => (
+        <AttExhibitionPanel key={panel.number} panel={panel} />
+      ))}
+
       {quote && (
         <blockquote
           data-fx="text"
@@ -220,6 +236,8 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
 
       <AttPlateGrid images={images} videos={videos} />
 
+      {marquee && marquee.length > 0 && <AttTypeBand words={marquee} />}
+
       {link?.href && (
         <div data-fx="text">
           <a
@@ -295,6 +313,10 @@ export function isTextOnlyChapter(chapter: ProjectChapter): boolean {
     !chapter.tools?.length &&
     !chapter.swatches?.length &&
     !chapter.typefaces?.length &&
+    !chapter.opener &&
+    !chapter.bios?.length &&
+    !chapter.panels?.length &&
+    !chapter.marquee?.length &&
     !chapter.link
   );
 }
@@ -311,6 +333,10 @@ function hasRestContent(chapter: ProjectChapter): boolean {
       chapter.tools?.length ||
       chapter.swatches?.length ||
       chapter.typefaces?.length ||
+      chapter.opener ||
+      chapter.bios?.length ||
+      chapter.panels?.length ||
+      chapter.marquee?.length ||
       chapter.link,
   );
 }
@@ -334,9 +360,31 @@ export function showsInlineStatement(chapter: ProjectChapter): boolean {
  */
 function ChapterFacts({
   facts,
+  row = false,
 }: {
   facts: { label: string; value: string }[];
+  row?: boolean;
 }) {
+  /* Row: one line, left to right, between two rules; scrolls sideways if long. */
+  if (row) {
+    return (
+      <dl
+        data-fx="text"
+        tabIndex={0}
+        aria-label="Project facts"
+        className="aln-facts-row"
+      >
+        {facts.map((f) => (
+          <div key={f.label} className="aln-facts-item">
+            <dt className="att-label text-[0.6rem]! opacity-55">{f.label}</dt>
+            <dd className="att-body mt-1 text-[0.8125rem]! leading-snug! text-(--att-black)/80!">
+              {f.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    );
+  }
   return (
     <dl
       data-fx="stagger"
@@ -422,7 +470,7 @@ export function AttProjectChapter({ chapter }: { chapter: ProjectChapter }) {
       ) : inlineIntro ? (
         <div className="flex flex-col gap-(--att-sp-xl)">
           <ChapterStatement chapter={chapter} />
-          <ChapterFacts facts={chapter.facts ?? []} />
+          <ChapterFacts facts={chapter.facts ?? []} row={chapter.factsRow} />
           {hasRestContent(chapter) && (
             <Block
               block={{

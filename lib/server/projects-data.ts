@@ -3,7 +3,11 @@
  * server-rendered pages and the browser-facing code path can import it
  * without pulling in the private seed data (staff accounts, clients, etc.).
  */
-import type { Project, ProjectImage } from "@/types/project";
+import type {
+  Project,
+  ProjectImage,
+  ProjectPanel,
+} from "@/types/project";
 
 /**
  * Image helper — builds paths under /public/images/work/<slug>/.
@@ -1425,28 +1429,357 @@ export const siatProject: Project = {
 const africaRe = workImages("africa-re-examined-through-lens-and-pen");
 const earsc = workImages("earsc-10th-edition");
 
+/* ALN:BEGIN — Africa Re-examined: Through the Lens and Pen ───────────────
+ *
+ * Content comes from the exhibition booklet (ALN_EXHIBITION_2023.pdf).
+ * Every picture below is a slot: drop your file at the path shown and it
+ * replaces the placeholder — nothing else to change. If you change a
+ * `ratio` / `span`, run `pnpm aln:placeholders -- --force` to redraw any
+ * placeholder that has not been replaced yet.
+ *
+ *   panels/NN-name-a.jpg   main picture of a panel (type is set over it)
+ *   panels/NN-name-b.jpg   second picture (overlaps the main one)
+ *   portraits/*.jpg        bio portraits
+ *   photography/*.jpg      the gallery grid (existing)
+ * ------------------------------------------------------------------------ */
+
+/* ── The panels, in reading order ──────────────────────────────────────── */
+
+const panelParliamentaryPuppetry: ProjectPanel = {
+  number: "01",
+  kicker: "Leadership",
+  title: "Parliamentary Puppetry",
+  subtitle: "The Big Man Behind the Scenes",
+  pull: "Longest-serving. Iron-fisted.",
+  body: [
+    "Daniel arap Moi, the formidable figure at the helm of Kenya’s leadership, was widely seen as the quintessential “Big Man”: authority exercised with an iron fist and little regard for the deliberations of parliament.",
+    "Kenya’s longest-serving president to date, Moi carved his name into the nation’s history and left an indelible mark on its political landscape.",
+  ],
+  image: africaRe(
+    "panels/01-parliamentary-puppetry-a.jpg",
+    "Parliamentary Puppetry — main picture",
+    { ratio: "4/5" },
+  ),
+  pairedImage: africaRe(
+    "panels/01-parliamentary-puppetry-b.jpg",
+    "Parliamentary Puppetry — second picture",
+    { ratio: "3/2" },
+  ),
+};
+
+const panelStatesmen: ProjectPanel = {
+  number: "02",
+  kicker: "Independence",
+  title: "Statesmen of Kenya",
+  subtitle: "A Tale of Continuity and Change",
+  pull: "Independence, 1963 — and the leaders who followed.",
+  body: [
+    "Look back over the leaders Kenya has had since independence in 1963 and a handful of figures emerge.",
+    "Mzee Jomo Kenyatta (1894–1978), the revered first president, left an indelible mark on the nation’s history. Daniel Toroitich arap Moi (1924–2020) served as his Vice-President, then as the second president from 1978 to 2002. Mwai Kibaki (1931–2022) held several crucial roles — Vice-President to Moi, Minister for Finance — before becoming the third president.",
+    "And Governor-General Malcolm MacDonald, who left State House as Kenya became a republic, only to return in a remarkable turn as Britain’s High Commissioner to Kenya.",
+  ],
+  image: africaRe(
+    "panels/02-statesmen-of-kenya-a.jpg",
+    "Statesmen of Kenya — main picture",
+    { ratio: "3/2" },
+  ),
+  pairedImage: africaRe(
+    "panels/02-statesmen-of-kenya-b.jpg",
+    "Statesmen of Kenya — second picture",
+    { ratio: "4/5" },
+  ),
+};
+
+const panelDoubleO: ProjectPanel = {
+  number: "03",
+  kicker: "Opposition",
+  title: "The Opposition",
+  subtitle: "in the Shadow of ‘Double O’",
+  pull: "The nation bid farewell to its indomitable opposition leader.",
+  body: [
+    "On 20 January 1994, Kenya mourned a great son, a stalwart nationalist and a visionary leader: Jaramogi Oginga Odinga, known in African political circles as ‘Double O’.",
+    "He had served as Kenya’s first Vice-President under Jomo Kenyatta, and went on to lead the opposition. His legacy still shapes the political landscape. He is the father of Raila Odinga, who in turn became one of Kenya’s defining opposition figures.",
+  ],
+  image: africaRe(
+    "panels/03-the-opposition-a.jpg",
+    "The Opposition in the Shadow of ‘Double O’ — main picture",
+    { ratio: "4/5" },
+  ),
+  pairedImage: africaRe(
+    "panels/03-the-opposition-b.jpg",
+    "The Opposition in the Shadow of ‘Double O’ — second picture",
+    { ratio: "3/2" },
+  ),
+};
+
+const panelMboya: ProjectPanel = {
+  number: "04",
+  kicker: "Pan-Africanism",
+  title: "The Tragic Assassination",
+  subtitle: "of a Character",
+  pull: "Mo Amin was there in his last moments.",
+  body: [
+    "Tom Mboya, born in 1930, played a crucial role in Kenya’s fight for independence. A self-made man with Pan-Africanist ideals, he was devoted to the emancipation of Africans, both on the continent and in the diaspora.",
+    "Among his best-known initiatives was Airlift Africa, which in the run-up to independence sent some of Kenya’s most promising young people to universities across the United States.",
+    "Mboya’s life was cut short on 5 July 1969, when he fell to an assassin’s bullet. Mo Amin was with him in his last moments, capturing not only his passing but — as he had before — documenting his life.",
+  ],
+  image: africaRe(
+    "panels/04-the-tragic-assassination-a.jpg",
+    "The Tragic Assassination of a Character — main picture",
+    { ratio: "3/2" },
+  ),
+  pairedImage: africaRe(
+    "panels/04-the-tragic-assassination-b.jpg",
+    "The Tragic Assassination of a Character — second picture",
+    { ratio: "4/5" },
+  ),
+};
+
+const panelDiplomacy: ProjectPanel = {
+  number: "05",
+  kicker: "Diplomacy",
+  title: "Leading by Example,",
+  subtitle: "To Be on the Same Page",
+  pull: "Diplomacy, one handshake at a time.",
+  body: [
+    "At the All Africa Trade Fair in Kenya in 1972, leaders gathered in an atmosphere of diplomatic engagement: President Jomo Kenyatta, Emperor Haile Selassie I of Ethiopia, Uganda’s Idi Amin Dada and Mauritania’s Moktar Ould Daddah.",
+    "In 1977, Zaire’s President Mobutu Sese Seko warmly welcomed Idi Amin, who had offered his troops to help in the conflict in Zaire’s Shaba Province.",
+    "And in 1965, Kenyatta and Tanzania’s President Julius Nyerere met in a moment that symbolised regional cooperation and partnership.",
+  ],
+  image: africaRe(
+    "panels/05-leading-by-example-a.jpg",
+    "Leading by Example — main picture",
+    { ratio: "3/2" },
+  ),
+  pairedImage: africaRe(
+    "panels/05-leading-by-example-b.jpg",
+    "Leading by Example — second picture",
+    { ratio: "4/5" },
+  ),
+};
+
+const panelMandela: ProjectPanel = {
+  number: "06",
+  kicker: "Freedom",
+  title: "A Diehard Dreamer",
+  subtitle: "Championing Freedom and Democracy",
+  pull: "Prepared to sacrifice his life for a free society.",
+  body: [
+    "Nelson Mandela, revered in South Africa, is widely regarded as one of the greatest leaders in history. His place among the great statesmen rests on an unwavering dedication to equality.",
+    "He gave himself tirelessly to the pursuit of equality for all in his country, and declared his commitment to a “democratic and free society” — an ideal for which he said he was prepared to sacrifice his life.",
+  ],
+  image: africaRe(
+    "panels/06-a-diehard-dreamer-a.jpg",
+    "A Diehard Dreamer — main picture",
+    { ratio: "3/2" },
+  ),
+  pairedImage: africaRe(
+    "panels/06-a-diehard-dreamer-b.jpg",
+    "A Diehard Dreamer — second picture",
+    { ratio: "4/5" },
+  ),
+};
+
+const panelGaddafi: ProjectPanel = {
+  number: "07",
+  kicker: "Unity",
+  title: "Best Laid Plans",
+  subtitle: "From Unity to Disarray",
+  pull: "A dream of one Africa. A nation left fractured.",
+  body: [
+    "Colonel Muammar Gaddafi, Libya’s formidable head of state, harboured an ambitious vision of uniting the African continent, and invested generously in projects across it.",
+    "Then came his overthrow and death. Libya was plunged into chaos and civil strife, and the country is still grappling with the consequences of a fractured state.",
+  ],
+  image: africaRe(
+    "panels/07-best-laid-plans-a.jpg",
+    "Best Laid Plans — main picture",
+    { ratio: "4/5" },
+  ),
+  pairedImage: africaRe(
+    "panels/07-best-laid-plans-b.jpg",
+    "Best Laid Plans — second picture",
+    { ratio: "3/2" },
+  ),
+};
+
+const panelImmigration: ProjectPanel = {
+  number: "08",
+  kicker: "Migration",
+  title: "The Inconvenient Immigration",
+  subtitle: "Exported Prosperity and Imported Controversy",
+  pull: "Their toil built prosperity. Their presence stirred controversy.",
+  body: [
+    "The forced expulsion of Asian communities from East Africa in the politically charged 1970s, and the movement of Africans within the continent and beyond — as desperate refugees and as hopeful migrants — have sparked enduring debate.",
+    "Despite the undeniable socio-economic benefits of their toil and resilience, migration remains a source of controversy that continues to shape the intricate tapestry of Africa’s modern history.",
+  ],
+  image: africaRe(
+    "panels/08-the-inconvenient-immigration-a.jpg",
+    "The Inconvenient Immigration — main picture",
+    { ratio: "3/2" },
+  ),
+  pairedImage: africaRe(
+    "panels/08-the-inconvenient-immigration-b.jpg",
+    "The Inconvenient Immigration — second picture",
+    { ratio: "4/5" },
+  ),
+};
+
+const panelFamine: ProjectPanel = {
+  number: "09",
+  kicker: "Famine & aid",
+  title: "Do They Know It’s Christmas?",
+  subtitle: "Surviving in Silence",
+  pull: "The images that became Live Aid.",
+  body: [
+    "Bob Geldof, lead singer of the Boomtown Rats, was so moved by the images Mohamed Amin captured of the Ethiopian famine in 1984 that he resolved to act.",
+    "He rallied fellow musicians to record “Do They Know It’s Christmas?” and organised Live Aid, the largest concert in history, raising substantial funds for famine relief. Geldof also faced criticism in some quarters for focusing solely on poverty in Africa.",
+    "At the famine’s height, hundreds died every day. This poignant image captures a young boy, abandoned and left to perish alone beneath a meagre blanket in Korem, 1984.",
+  ],
+  image: africaRe(
+    "panels/09-do-they-know-its-christmas-a.jpg",
+    "Do They Know It’s Christmas? — main picture",
+    { ratio: "4/5" },
+  ),
+  pairedImage: africaRe(
+    "panels/09-do-they-know-its-christmas-b.jpg",
+    "Surviving in Silence — second picture",
+    { ratio: "3/2" },
+  ),
+};
+
+const panelCrocodile: ProjectPanel = {
+  number: "10",
+  kicker: "Resources",
+  title: "From Delectable Crocodile Treats…",
+  subtitle: "…to the Curse of Black Gold for a Tribe",
+  pull: "A rare breakfast. A fading tribe.",
+  body: [
+    "The discovery of “black gold” has been a curse to African countries, bringing widespread corruption and the misallocation of resources.",
+    "Crocodile breakfasts are a rare delicacy, and a young El Molo boy trots home triumphantly with his surprise treat for the family. Sadly, the El Molo have all but disappeared from the shores of Lake Turkana, leaving behind a fading legacy.",
+  ],
+  image: africaRe(
+    "panels/10-crocodile-treats-a.jpg",
+    "From Delectable Crocodile Treats — main picture",
+    { ratio: "4/5" },
+  ),
+  pairedImage: africaRe(
+    "panels/10-crocodile-treats-b.jpg",
+    "…to the Curse of Black Gold for a Tribe — second picture",
+    { ratio: "3/2" },
+  ),
+};
+
+const panelNoahsArk: ProjectPanel = {
+  number: "11",
+  kicker: "Climate",
+  title: "Noah’s Ark in Nairobi…",
+  subtitle: "…and the Struggle of Drought for a National Park",
+  pull: "Drought, a few metres from the city’s edge.",
+  body: [
+    "The relentless, recurring cycle of drought has become an alarming problem, and climate change is taking a devastating toll.",
+    "Its reach extends even to the world-famous Nairobi National Park, which sits just a few metres from the edge of the bustling city.",
+  ],
+  image: africaRe(
+    "panels/11-noahs-ark-in-nairobi-a.jpg",
+    "Noah’s Ark in Nairobi — main picture",
+    { ratio: "3/2" },
+  ),
+  pairedImage: africaRe(
+    "panels/11-noahs-ark-in-nairobi-b.jpg",
+    "…and the Struggle of Drought for a National Park — second picture",
+    { ratio: "4/5" },
+  ),
+};
+
+const panelPoaching: ProjectPanel = {
+  number: "12",
+  kicker: "Wildlife",
+  title: "The Poaching Menace",
+  pull: "Soaring prices. A remorseless massacre.",
+  body: [
+    "Poaching has taken a catastrophic toll on the magnificent wildlife of the African continent: countless millions of animals lost.",
+    "The decline began in the late 18th and 19th centuries, when big-game hunting took hold. It worsened with the soaring demand and exorbitant prices for elephant ivory and rhino horn, culminating in a remorseless massacre of these majestic creatures.",
+  ],
+  image: africaRe(
+    "panels/12-the-poaching-menace-a.jpg",
+    "The Poaching Menace — main picture",
+    { ratio: "4/5" },
+  ),
+  pairedImage: africaRe(
+    "panels/12-the-poaching-menace-b.jpg",
+    "The Poaching Menace — second picture",
+    { ratio: "3/2" },
+  ),
+};
+
+const panelCutAbove: ProjectPanel = {
+  number: "13",
+  kicker: "Tradition",
+  title: "A Cut Above the Rest",
+  subtitle: "The Pristine Path to Matrimony",
+  pull: "A grave issue the continent is striving to combat.",
+  body: [
+    "Female genital mutilation (FGM) is a grave issue that the continent is actively striving to combat.",
+    "Here, a recently married Samburu girl, in exquisite attire, is attended by family as she prepares to leave for her husband’s home. Tradition favours the full moon and certain auspicious days for marriage, when the bride undergoes the painful procedure of clitoridectomy. As she sets out, elders spit on her and sprinkle her with milk, a gesture believed to bring blessings.",
+  ],
+  image: africaRe(
+    "panels/13-a-cut-above-the-rest-a.jpg",
+    "A Cut Above the Rest — main picture",
+    { ratio: "3/2" },
+  ),
+  pairedImage: africaRe(
+    "panels/13-a-cut-above-the-rest-b.jpg",
+    "A Cut Above the Rest — second picture",
+    { ratio: "4/5" },
+  ),
+};
+
+const panelMarathon: ProjectPanel = {
+  number: "14",
+  kicker: "Sport",
+  title: "Marathon Marvels",
+  subtitle: "Put their Best Foot Forward",
+  pull: "Three Kenyan legends. The greatest marathoner of all time.",
+  body: [
+    "Kenya has won worldwide recognition for its exceptional long-distance runners. Here, three athletes from its rich history face off against the greatest marathon runner of all time.",
+    "In 1970, Charles Asati won the 400 m final at the Commonwealth Games in Edinburgh. Three years later, Sabina Chebichi captivated the crowds running barefoot in her iconic green petticoat. And Kipchoge Keino, cheered on by devoted supporters, won the 1,500 m final at the same 1970 Games, also in Scotland.",
+  ],
+  image: africaRe(
+    "panels/14-marathon-marvels-a.jpg",
+    "Marathon Marvels — main picture",
+    { ratio: "4/5" },
+  ),
+  pairedImage: africaRe(
+    "panels/14-marathon-marvels-b.jpg",
+    "Marathon Marvels — second picture",
+    { ratio: "3/2" },
+  ),
+};
+
+/* ── The project ───────────────────────────────────────────────────────── */
+
 export const africaReProject: Project = {
   id: "proj-011",
   slug: "africa-re-examined-through-lens-and-pen",
   projectNumber: "ATT / 046", // ✎ your numbering
-  client: "Africa Re Examined Through Lens and Pen", // ✎ client name
-  year: 2026, // ✎ confirm
+  client: "ALN", // ✎ confirm client name
+  year: 2023, // ✎ confirm — the exhibition booklet is dated 2023
   category: "Photography",
-  title: "Africa Re Examined Through Lens and Pen",
-  // ✎ Replace with your own brief / about text.
-  brief: "Photography and film for Africa Re Examined Through Lens and Pen.",
+  title: "Africa Re-examined: Through the Lens and Pen",
+  brief:
+    "Photography and film documenting Africa Re-examined: Through the Lens and Pen — a 2023 Nairobi exhibition pairing Mo Amin’s photojournalism with Gado’s political cartoons.",
   about:
-    "Africa Re Examined Through Lens and Pen asks viewers to look again. Our photography holds the people, the setting and the moments in between. Film joins those frames in a single piece to watch. Step into the gallery, then press play.",
+    "Africa Re-examined asks visitors to look twice: once through Mo Amin’s lens, once through Gado’s pen. Our photography holds the walls, the pairings and the pauses in front of each panel, and film carries the dialogue beyond the gallery. Step inside, then press play.",
   approach:
-    "A photographic record and a film, presented as a clean gallery and a single piece to watch.",
+    "A photographic record and a film of the exhibition, presented panel by panel — the way a visitor walks it.",
   production: ["Photography", "Videography"],
   specifications: [
     { label: "DELIVERABLES", value: "PHOTO / FILM" },
-    { label: "YEAR", value: "2026" }, // ✎
+    { label: "YEAR", value: "2023" }, // ✎
   ],
   gallery: [],
   featured: true,
-  cover: africaRe("cover.jpg", "Africa Re Examined Through Lens and Pen"),
+  cover: africaRe("cover.jpg", "Africa Re-examined: Through the Lens and Pen"),
 
   chapters: [
     /* ── 01 Overview ─────────────────────────────────────────────── */
@@ -1454,102 +1787,357 @@ export const africaReProject: Project = {
       id: "overview",
       label: "Overview",
       layout: "split",
+      factsRow: true,
       heading: "Africa, re-examined through lens and pen.",
-      // ✎ Replace with your own overview text.
       body: [
-        "A photographic and film record of Africa Re Examined Through Lens and Pen — the people, the setting and the moments in between.",
+        "Africa Re-examined: Through the Lens and Pen is a celebration of Africa’s rich and intricate history and culture, told as a dialogue between two art forms.",
+        "On one side, the photographs of Mohamed “Mo” Amin, Africa’s most iconic photojournalist, whose lens spent four decades on terrorism, climate change, disease and politics. On the other, the cartoons of Godfrey Mwampembwa — Gado — whose pen has become synonymous with East and Central Africa.",
+        "We photographed and filmed the exhibition so the conversation could carry on past the gallery walls.",
       ],
       facts: [
-        { label: "PROJECT", value: "Africa Re Examined Through Lens and Pen" },
-        { label: "SERVICES", value: "Photography / Videography" },
+        {
+          label: "EXHIBITION",
+          value: "Africa Re-examined: Through the Lens and Pen",
+        },
+        { label: "WHERE & WHEN", value: "Nairobi · 2023" },
+        {
+          label: "FEATURING",
+          value: "Mohamed “Mo” Amin · Godfrey “Gado” Mwampembwa",
+        },
+        {
+          label: "CURATORS",
+          value: "Salim Amin · Carlotta Dal Lago · Trupti Shah",
+        },
+        { label: "COPYWRITER", value: "Anthony Kamau" },
+        { label: "DESIGN", value: "Ken Govoga" },
+        { label: "INSTALLATION", value: "Conferencing In A Box" },
+        { label: "OUR ROLE", value: "Photography / Videography" },
       ],
       images: [
         africaRe(
           "overview/01-overview.jpg",
-          "Africa Re Examined Through Lens and Pen overview",
-          {
-            span: "full",
-          },
+          "Africa Re-examined: Through the Lens and Pen overview",
+          { span: "full" },
         ),
+      ],
+      marquee: [
+        "Lens",
+        "Pen",
+        "Memory",
+        "Power",
+        "Dialogue",
+        "Africa, re-examined",
       ],
     },
 
-    /* ── 02 Photography ──────────────────────────────────────────── */
+    /* ── 02 The Lens — Mo Amin ───────────────────────────────────── */
+    {
+      id: "lens",
+      label: "The Lens",
+      bios: [
+        {
+          id: "mo-amin",
+          tag: "The Lens",
+          role: "Photojournalist",
+          name: "Mohamed “Mo” Amin",
+          display: "Mo Amin",
+          portrait: africaRe(
+            "portraits/01-mo-amin.jpg",
+            "Mohamed “Mo” Amin",
+            { ratio: "4/5", position: "50% 20%" },
+          ),
+          pull: "No one has caught Africa’s pain and passion more incisively.",
+          lead: "The most famous photojournalist in the world, Mo Amin made the news as often as he covered it.",
+          body: [
+            "He trained his unwavering lens on every aspect of African life — never shying from the tragedy, never failing to revel in the success. His coverage of the 1984 Ethiopian famine proved so compelling that it stirred a global conscience and sparked the greatest act of giving of the 20th century.",
+            "Across more than forty years, Mo was our eyes on the frontline. His honest, unwavering approach to photojournalism earned him the unconditional respect of friends and enemies alike. He covered every major event in Africa and beyond — braving 28 days of torture, surviving bombs and bullets, even losing his left arm in an ammunition dump explosion — to become the most decorated news cameraman of all time.",
+            "His life was cut short in November 1996, when hijackers took over an Ethiopian airliner and it crash-landed in the Indian Ocean, killing 123 passengers and crew. Mo died on his feet, trying to negotiate and reason with the hijackers.",
+          ],
+          milestones: [
+            {
+              year: "1969",
+              text: "At Tom Mboya’s side in his last moments, he documents the assassination — as he had documented Mboya’s life.",
+            },
+            {
+              year: "1984",
+              text: "His Ethiopian famine coverage reaches the world. Bob Geldof, moved by the images, goes on to create “Do They Know It’s Christmas?” and Live Aid.",
+            },
+            {
+              year: "1996",
+              text: "Hijackers force an Ethiopian airliner down in the Indian Ocean, killing 123 passengers and crew. Mo dies trying to negotiate with them.",
+            },
+          ],
+        },
+      ],
+    },
+
+    /* ── 03 The Pen — Gado ───────────────────────────────────────── */
+    {
+      id: "pen",
+      label: "The Pen",
+      bios: [
+        {
+          id: "gado",
+          tag: "The Pen",
+          role: "Political cartoonist",
+          name: "Godfrey Mwampembwa",
+          display: "Gado",
+          portrait: africaRe("portraits/02-gado.jpg", "Godfrey Mwampembwa, “Gado”", {
+            ratio: "4/5",
+            position: "50% 20%",
+          }),
+          pull: "Illustrations that have become synonymous with East and Central Africa.",
+          lead: "Godfrey Mwampembwa — Gado — is the political cartoonist whose work has become synonymous with East and Central Africa.",
+          body: [
+            "Born in Dar es Salaam, Tanzania, on 6 August 1969, Gado is the editorial cartoonist for The EastAfrican Standard in Nairobi. His work has also appeared in the Daily Nation (Kenya), Le Monde and Courrier International (France), Deutsche Welle (Germany) and The Guardian of London, among others.",
+            "He is co-founder and Executive Chairman of Buni Media, an independent multimedia company in Nairobi. A classical animator trained at the Vancouver Film School, he created and produces The XYZ Show, the weekly satirical puppet show that has aired on Kenyan television since 2009.",
+            "Gado is a member of the Cartoonists Rights Network, Cartoonists for Peace and the Kenya Union of Journalists.",
+          ],
+          milestones: [
+            {
+              year: "1969",
+              text: "Born in Dar es Salaam, Tanzania, on 6 August.",
+            },
+            { year: "2007", text: "Named a Prince Claus Laureate." },
+            {
+              year: "2009",
+              text: "The XYZ Show, his weekly satirical puppet show, begins on Kenyan television.",
+            },
+            {
+              year: "2011",
+              text: "One of 12 extraordinary leaders honoured with a Visionaries Award from the Ford Foundation for innovative work on the frontlines of key social issues.",
+            },
+            {
+              year: "2014 & 2016",
+              text: "Named one of the 100 most influential people in Africa by New African.",
+            },
+            {
+              year: "2016",
+              text: "Wins the Cartoon for Peace International Editorial Cartoon Award.",
+            },
+            {
+              year: "2018",
+              text: "Receives the KHRC Lifetime Achievement Award in Journalism.",
+            },
+            {
+              year: "2022",
+              text: "Made Chevalier dans l’ordre des Arts et des Lettres by the French government.",
+            },
+          ],
+        },
+      ],
+    },
+
+    /* ── 04 Power & Politics ─────────────────────────────────────── */
+    {
+      id: "power",
+      label: "Power & Politics",
+      opener: {
+        display: "Power",
+        kicker: "Panels 01 — 05",
+        heading: "Who holds power, and who draws it.",
+        body: [
+          "From independence in 1963 to the corridors of State House, these panels read Kenya’s leaders twice: once through Mo Amin’s lens, once through Gado’s pen.",
+        ],
+      },
+      groups: [
+        {
+          id: "parliamentary-puppetry",
+          label: "Parliamentary Puppetry",
+          panels: [panelParliamentaryPuppetry],
+        },
+        {
+          id: "statesmen-of-kenya",
+          label: "Statesmen of Kenya",
+          panels: [panelStatesmen],
+        },
+        {
+          id: "double-o",
+          label: "The Opposition",
+          panels: [panelDoubleO],
+        },
+        {
+          id: "tragic-assassination",
+          label: "The Tragic Assassination",
+          panels: [panelMboya],
+        },
+        {
+          id: "leading-by-example",
+          label: "Leading by Example",
+          panels: [panelDiplomacy],
+        },
+      ],
+    },
+
+    /* ── 05 Dreams & Reckonings ──────────────────────────────────── */
+    {
+      id: "dreams",
+      label: "Dreams & Reckonings",
+      opener: {
+        display: "Dreams",
+        kicker: "Panels 06 — 09",
+        heading: "Big dreams. Hard accounts.",
+        body: [
+          "Mandela’s free and democratic society. Gaddafi’s united continent. Families on the move, and a famine the world watched on screen. Here the exhibition weighs what Africa hoped for against what followed.",
+        ],
+      },
+      groups: [
+        {
+          id: "a-diehard-dreamer",
+          label: "A Diehard Dreamer",
+          panels: [panelMandela],
+        },
+        {
+          id: "best-laid-plans",
+          label: "Best Laid Plans",
+          panels: [panelGaddafi],
+        },
+        {
+          id: "inconvenient-immigration",
+          label: "The Inconvenient Immigration",
+          panels: [panelImmigration],
+        },
+        {
+          id: "do-they-know-its-christmas",
+          label: "Do They Know It’s Christmas?",
+          panels: [panelFamine],
+        },
+      ],
+    },
+
+    /* ── 06 Land & People ────────────────────────────────────────── */
+    {
+      id: "land",
+      label: "Land & People",
+      opener: {
+        display: "Land",
+        kicker: "Panels 10 — 14",
+        heading: "The country, close up.",
+        body: [
+          "Shores a tribe is leaving, a park waiting for rain, animals hunted for their horns, a bride preparing for her husband’s home, a barefoot runner in a green petticoat. Panels on the land, and on the people who live on it.",
+        ],
+      },
+      groups: [
+        {
+          id: "crocodile-treats",
+          label: "Crocodile Treats & Black Gold",
+          panels: [panelCrocodile],
+        },
+        {
+          id: "noahs-ark-in-nairobi",
+          label: "Noah’s Ark in Nairobi",
+          panels: [panelNoahsArk],
+        },
+        {
+          id: "poaching-menace",
+          label: "The Poaching Menace",
+          panels: [panelPoaching],
+        },
+        {
+          id: "a-cut-above",
+          label: "A Cut Above the Rest",
+          panels: [panelCutAbove],
+        },
+        {
+          id: "marathon-marvels",
+          label: "Marathon Marvels",
+          panels: [panelMarathon],
+        },
+      ],
+    },
+
+    /* ── 07 The Gallery ──────────────────────────────────────────── */
     {
       id: "photography",
-      label: "Photography",
+      label: "The Gallery",
+      opener: {
+        display: "Inside",
+        kicker: "The Gallery",
+        heading: "The room, as visitors found it.",
+        body: [
+          "Walls, pairings and pauses — the exhibition floor, as our cameras held it.",
+        ],
+      },
       // No captions — a clean grid. 12 tiles → rows: 2 · 3 · 2 · 2 · 2 · 1
       images: [
         africaRe(
           "photography/01-landscape.jpg",
-          "Africa Re Examined photograph 01",
+          "Africa Re-examined photograph 01",
           { span: "half", ratio: "3/2" },
         ),
         africaRe(
           "photography/02-landscape.jpg",
-          "Africa Re Examined photograph 02",
+          "Africa Re-examined photograph 02",
           { span: "half", ratio: "3/2" },
         ),
         africaRe(
           "photography/03-portrait.jpg",
-          "Africa Re Examined photograph 03",
+          "Africa Re-examined photograph 03",
           { span: "narrow", ratio: "4/5" },
         ),
         africaRe(
           "photography/04-portrait.jpg",
-          "Africa Re Examined photograph 04",
+          "Africa Re-examined photograph 04",
           { span: "narrow", ratio: "4/5" },
         ),
         africaRe(
           "photography/05-portrait.jpg",
-          "Africa Re Examined photograph 05",
+          "Africa Re-examined photograph 05",
           { span: "narrow", ratio: "4/5" },
         ),
         africaRe(
           "photography/06-landscape.jpg",
-          "Africa Re Examined photograph 06",
+          "Africa Re-examined photograph 06",
           { span: "wide", ratio: "3/2" },
         ),
         africaRe(
           "photography/07-portrait.jpg",
-          "Africa Re Examined photograph 07",
+          "Africa Re-examined photograph 07",
           { span: "narrow", ratio: "4/5" },
         ),
         africaRe(
           "photography/08-portrait.jpg",
-          "Africa Re Examined photograph 08",
+          "Africa Re-examined photograph 08",
           { span: "narrow", ratio: "4/5" },
         ),
         africaRe(
           "photography/09-landscape.jpg",
-          "Africa Re Examined photograph 09",
+          "Africa Re-examined photograph 09",
           { span: "wide", ratio: "3/2" },
         ),
         africaRe(
           "photography/10-landscape.jpg",
-          "Africa Re Examined photograph 10",
+          "Africa Re-examined photograph 10",
           { span: "half", ratio: "3/2" },
         ),
         africaRe(
           "photography/11-landscape.jpg",
-          "Africa Re Examined photograph 11",
+          "Africa Re-examined photograph 11",
           { span: "half", ratio: "3/2" },
         ),
         africaRe(
           "photography/12-landscape.jpg",
-          "Africa Re Examined photograph 12",
+          "Africa Re-examined photograph 12",
           { span: "full", ratio: "16/9" },
         ),
       ],
     },
 
-    /* ── 03 Film ─────────────────────────────────────────────────── */
+    /* ── 08 Film ─────────────────────────────────────────────────── */
     {
       id: "film",
       label: "Film",
+      opener: {
+        display: "Play",
+        kicker: "The Film",
+        heading: "The dialogue, in motion.",
+        body: [
+          "One film carries the exhibition beyond the gallery walls.",
+        ],
+      },
       videos: [
         {
-          title: "Africa Re Examined Through Lens and Pen", // ✎
+          title: "Africa Re-examined: Through the Lens and Pen", // ✎
           poster:
             "/images/work/africa-re-examined-through-lens-and-pen/film/01-film.jpg",
           youtubeUrl: "https://youtu.be/uZ0NfZug9ns",
@@ -1564,6 +2152,7 @@ export const africaReProject: Project = {
 
   links: [],
 };
+/* ALN:END */
 
 export const projects: Project[] = [
   flipflopiProject,
