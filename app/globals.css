@@ -1304,3 +1304,47 @@ button,
     background-color: color-mix(in srgb, var(--att-paper) 96%, transparent);
   }
 }
+
+/* ---------- Home services (minimal accordion) ----------
+   The panel open/close reuses .att-acc-panel. Everything here is hover polish:
+   the other rows soften and the hovered title nudges right, Apple-style. */
+.att-svc-title {
+  transition:
+    opacity 450ms var(--att-ease),
+    transform 450ms var(--att-ease);
+}
+
+.att-svc-toggle {
+  transition:
+    background-color 300ms var(--att-ease),
+    border-color 300ms var(--att-ease),
+    color 300ms var(--att-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .att-svc-list:hover .att-svc-row:not(:hover):not([data-open="true"]) .att-svc-title {
+    opacity: 0.45;
+  }
+  .att-svc-row:not([data-open="true"]):hover .att-svc-title {
+    transform: translateX(0.5rem);
+  }
+}
+
+.att-svc-row:hover .att-svc-toggle {
+  border-color: var(--att-black);
+  color: var(--att-black);
+}
+
+.att-svc-row[data-open="true"] .att-svc-toggle {
+  background-color: var(--att-black);
+  border-color: var(--att-black);
+  color: var(--att-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att-svc-title,
+  .att-svc-toggle {
+    transition: none !important;
+    transform: none !important;
+  }
+}

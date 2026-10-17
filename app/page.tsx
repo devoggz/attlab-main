@@ -3,6 +3,8 @@ import { AttContainer } from "@/components/layout/AttContainer";
 import { AttSection } from "@/components/layout/AttSection";
 import { AttButton } from "@/components/buttons/AttButton";
 import { AttProjectCard } from "@/components/projects/AttProjectCard";
+import { AttHomeServices } from "@/components/home/AttHomeServices";
+import { practices } from "@/lib/content/practices";
 import { AttHeroField } from "@/components/home/AttHeroField";
 import { AttHeroGrid } from "@/components/home/AttHeroGrid";
 import { AttScrollFx } from "@/components/motion/AttScrollFx";
@@ -24,6 +26,11 @@ const HOME_ORDER = [
   "the-flipflopi-project",
 ];
 
+// Services shown on the homepage accordion (ids from lib/content/practices.ts).
+const HOME_SERVICE_IDS = ["branding", "advertising", "film", "web", "ux-ui", "systems"];
+
+const firstSentence = (text: string) => text.split(/(?<=[.!?])\s/)[0];
+
 const HEADLINE_LINES = [["Make", "ideas", "work"]];
 const SUBCOPY =
   "We turn ideas into brands, digital experiences and systems that move businesses forward.";
@@ -41,6 +48,24 @@ export default async function Home() {
   );
 
   const clients = Array.from(new Set(projects.map((p) => p.client)));
+
+  // Services accordion: chosen services, linked to their practice on /services.
+  const allServices = practices.flatMap((practice) =>
+    practice.services.map((service) => ({ practice, service })),
+  );
+  const homeServices = HOME_SERVICE_IDS.flatMap((id) => {
+    const hit = allServices.find((entry) => entry.service.id === id);
+    return hit
+      ? [
+          {
+            id: hit.service.id,
+            title: hit.service.title,
+            copy: firstSentence(hit.service.copy),
+            href: `/services#${hit.practice.id}`,
+          },
+        ]
+      : [];
+  });
 
   return (
     <>
@@ -234,6 +259,36 @@ export default async function Home() {
                 ))}
               </div>
             ))}
+          </div>
+        </AttContainer>
+      </AttSection>
+
+      {/* SERVICES — minimal accordion, same grid as Who we are */}
+      <AttSection
+        id="services"
+        data-stack="services"
+        className="relative z-10 bg-(--att-paper)"
+      >
+        <AttContainer>
+          <div className="flex items-end justify-between gap-(--att-sp-md)">
+            <h2 data-rv className="att-eyebrow">
+              Services
+            </h2>
+            <div data-rv>
+              <AttButton href="/services" arrow>
+                See all services
+              </AttButton>
+            </div>
+          </div>
+
+          <div className="mt-(--att-sp-lg) grid gap-(--att-sp-lg) lg:mt-(--att-sp-xl) lg:grid-cols-[1fr_2.618fr] lg:gap-(--att-sp-xl)">
+            <p
+              data-rv
+              className="att-heading max-w-[12em] text-(length:--att-fs-2)! leading-[1.15]! font-medium! tracking-tight! text-(--att-black)!"
+            >
+              Two practices. One connected approach.
+            </p>
+            <AttHomeServices items={homeServices} />
           </div>
         </AttContainer>
       </AttSection>
