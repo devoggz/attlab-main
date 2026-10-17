@@ -125,7 +125,7 @@ export function AttProjectLayout({
   return (
     <>
       {/* Mobile bar: chapters, then the active chapter's sub-sections */}
-      <div className="sticky top-[calc(3.5rem+1px)] z-30 border-b border-(--att-line) bg-(--att-paper)/95 backdrop-blur md:hidden">
+      <div className="sticky top-[calc(3.5rem+1px)] z-30 att-glass md:hidden">
         <AttContainer>
           <nav
             aria-label="Project sections"
@@ -219,7 +219,7 @@ export function AttProjectLayout({
                         </span>
                         <span
                           className={cn(
-                            "att-heading text-(length:--att-fs-0)! leading-snug! transition-colors duration-300",
+                            "att-heading text-(length:--att-fs-0)! leading-snug! font-medium! transition-colors duration-300",
                             on
                               ? "text-(--att-black)"
                               : "text-(--att-black)/55 group-hover:text-(--att-black)",
@@ -254,7 +254,7 @@ export function AttProjectLayout({
                                   >
                                     <span
                                       className={cn(
-                                        "text-(length:--att-fs-s) transition-colors duration-300",
+                                        "text-(length:--att-fs-s) font-medium transition-colors duration-300",
                                         childOn
                                           ? "text-(--att-black)"
                                           : "text-(--att-black)/50 group-hover/sub:text-(--att-black)",

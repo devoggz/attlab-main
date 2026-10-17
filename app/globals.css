@@ -1248,3 +1248,59 @@ button,
   transform: translate3d(0, 0, 0) scale(1.02);
   transition-duration: 650ms;
 }
+
+/* ---------- Raised tile (What we learned, other text cards) ----------
+   The same surface, hairline shadow and smooth lift as the image cards
+   (.att-work-card), for cards that hold text instead of a picture. */
+.att-surface-card {
+  --att-ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --att-shadow-k: 1.9;
+  isolation: isolate;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: color-mix(in srgb, var(--att-black) 6%, var(--att-paper));
+  box-shadow: 0 1px 2px rgb(0 0 0 / calc(0.05 * var(--att-shadow-k)));
+  transition:
+    transform 650ms var(--att-ease-apple),
+    box-shadow 650ms var(--att-ease-apple);
+}
+:root[data-theme="light"] .att-surface-card {
+  --att-shadow-k: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .att-surface-card:hover {
+    transform: translate3d(0, 0, 0) scale(1.02);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / calc(0.07 * var(--att-shadow-k))),
+      0 4px 12px -6px rgb(0 0 0 / calc(0.16 * var(--att-shadow-k)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att-surface-card {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Frosted glass (header, mobile section bar) ----------
+   Translucent paper over a strong blur + a little saturation, so content
+   scrolling underneath reads as soft colour rather than clutter. The hairline
+   is an inset shadow, so it never changes the bar's height. Tune the 72%
+   for more or less see-through. */
+.att-glass {
+  background-color: color-mix(in srgb, var(--att-paper) 72%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--att-black) 7%, transparent);
+}
+
+/* Browsers without backdrop-filter: stay nearly opaque so text never fights
+   whatever scrolls underneath. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .att-glass {
+    background-color: color-mix(in srgb, var(--att-paper) 96%, transparent);
+  }
+}

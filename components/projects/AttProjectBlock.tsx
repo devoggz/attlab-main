@@ -154,20 +154,33 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
           <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-sm)]">
             What we learned
           </p>
-          <ol data-fx="stagger" className="grid gap-(--att-sp-sm) sm:grid-cols-2">
-            {insights.map((text, i) => (
-              <li
-                key={i}
-                className="border border-[var(--att-line)] p-(--att-sp-md)"
-              >
-                <span className="att-index block">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <p className="att-body mt-3 text-[0.9rem]! text-[var(--att-black)]/75!">
-                  {text}
-                </p>
-              </li>
-            ))}
+          <ol data-fx="stagger" className="grid gap-4 sm:grid-cols-2 lg:gap-6">
+            {insights.map((text, i) => {
+              const { lead, rest } = splitLead(text);
+              return (
+                <li
+                  key={i}
+                  className="att-surface-card flex flex-col gap-[clamp(1.5rem,3vw,2.75rem)] rounded-sm p-[clamp(1.5rem,2.4vw,2.25rem)]"
+                >
+                  <span className="att-index block text-(--att-signal)">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <p className="att-heading text-(length:--att-fs-1)! leading-snug! font-medium! text-(--att-black)">
+                      {lead}
+                    </p>
+                    {rest && (
+                      <p
+                        className="att-body mt-[0.618em] text-[0.95rem]! text-(--att-black)/60!"
+                        style={{ lineHeight: 1.618 }}
+                      >
+                        {rest}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </div>
       )}
@@ -288,6 +301,15 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
       <div className="flex min-w-0 flex-col gap-[var(--att-sp-lg)]">{rest}</div>
     </div>
   );
+}
+
+/** Splits a sentence-led string into its first sentence and the remainder. */
+function splitLead(text: string): { lead: string; rest: string } {
+  const t = text.trim();
+  const cut = t.search(/[.!?](\s|$)/);
+  return cut >= 0
+    ? { lead: t.slice(0, cut + 1), rest: t.slice(cut + 1).trim() }
+    : { lead: t, rest: "" };
 }
 
 /** A chapter that is only its intro (heading + copy) — e.g. Challenge. */
