@@ -82,10 +82,6 @@ export const flipflopiProject: Project = {
           label: "ORGANISERS",
           value: "ALN Academy / ICCF Group / Flipflopi Project Foundation",
         },
-        {
-          label: "SERVICES",
-          value: "Report design / Photography / Videography",
-        },
       ],
     },
 
@@ -826,10 +822,6 @@ export const kovaLogisticsProject: Project = {
       facts: [
         { label: "INDUSTRY", value: "Logistics & supply chain" },
         { label: "REGION", value: "East Africa" },
-        {
-          label: "SERVICES",
-          value: "Brand strategy / Logo design / Visual identity",
-        },
         { label: "YEAR", value: "2026" },
       ],
       images: [
@@ -1338,7 +1330,6 @@ export const siatProject: Project = {
       ],
       facts: [
         { label: "EVENT", value: "SIAT 2019" },
-        { label: "SERVICES", value: "Photography / Videography" },
         { label: "YEAR", value: "2019" },
       ],
       images: [
@@ -1808,10 +1799,6 @@ export const africaReProject: Project = {
           label: "CURATORS",
           value: "Salim Amin · Carlotta Dal Lago · Trupti Shah",
         },
-        { label: "COPYWRITER", value: "Anthony Kamau" },
-        { label: "DESIGN", value: "Ken Govoga" },
-        { label: "INSTALLATION", value: "Conferencing In A Box" },
-        { label: "OUR ROLE", value: "Photography / Videography" },
       ],
       images: [
         africaRe(

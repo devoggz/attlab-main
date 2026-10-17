@@ -360,7 +360,7 @@ export function showsInlineStatement(chapter: ProjectChapter): boolean {
  */
 function ChapterFacts({
   facts,
-  row = false,
+  row = true,
 }: {
   facts: { label: string; value: string }[];
   row?: boolean;

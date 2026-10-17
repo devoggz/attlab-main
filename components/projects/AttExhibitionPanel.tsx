@@ -41,15 +41,6 @@ export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
 
   return (
     <article className="aln relative isolate overflow-x-clip py-(--att-sp-md)">
-      <span
-        aria-hidden="true"
-        className={cn(
-          "aln-numeral aln-drift",
-          pictureRight ? "left-0" : "right-0",
-        )}
-      >
-        {panel.number}
-      </span>
 
       <div className="grid items-start gap-(--att-sp-lg) lg:grid-cols-12 lg:gap-x-[1.75%]">
         {/* Text */}
@@ -60,10 +51,6 @@ export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
             pictureRight ? "lg:order-1" : "lg:order-2",
           )}
         >
-          <p data-fx="text" className="att-eyebrow">
-            {panel.number}
-            {panel.kicker ? ` — ${panel.kicker}` : ""}
-          </p>
 
           <h4 data-fx="text" className="aln-title">
             {panel.title}
@@ -145,10 +132,6 @@ export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
                       className="aln-scrim pointer-events-none absolute inset-0"
                     />
                     <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-[clamp(1rem,2.4vw,2rem)]">
-                      <span className="aln-chip">
-                        {panel.number}
-                        {panel.kicker ? ` · ${panel.kicker}` : ""}
-                      </span>
                       <p className="aln-pull">{panel.pull}</p>
                     </div>
                   </>

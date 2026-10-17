@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ProjectBio } from "@/types/project";
+import { AttMilestoneRail } from "@/components/projects/AttMilestoneRail";
 
 /**
  * A bio, set as a spread.
@@ -103,25 +104,7 @@ export function AttBioSpread({ bio }: { bio: ProjectBio }) {
           )}
 
           {bio.milestones && bio.milestones.length > 0 && (
-            <ol
-              data-fx="stagger"
-              className="border-b border-(--att-line)"
-              aria-label={`${bio.name}: milestones`}
-            >
-              {bio.milestones.map((m) => (
-                <li
-                  key={`${m.year}-${m.text.slice(0, 16)}`}
-                  className="grid grid-cols-[minmax(5.5rem,8.5rem)_minmax(0,1fr)] items-baseline gap-x-4 border-t border-(--att-line) py-5 sm:grid-cols-[minmax(8rem,12rem)_minmax(0,1fr)]"
-                >
-                  <span className="att-heading text-balance text-[clamp(var(--att-fs-2),1rem+1.4vw,var(--att-fs-4))]! leading-none! text-(--att-signal)">
-                    {m.year}
-                  </span>
-                  <p className="att-body max-w-[34rem] text-[0.95rem]! leading-[1.6]! text-(--att-black)/80!">
-                    {m.text}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            <AttMilestoneRail items={bio.milestones} label={bio.name} />
           )}
         </div>
       </div>
