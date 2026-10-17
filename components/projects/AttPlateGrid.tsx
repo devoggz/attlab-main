@@ -105,7 +105,7 @@ function ImagePlate({
           frame,
           "att-work-media",
           /* Logos (fit: "contain") sit on white so they stay visible in dark mode. */
-          image.fit === "contain" && "bg-white",
+          image.fit === "contain" && "[--att-media-bg:#fff]",
           RATIO[ratio],
         )}
       >

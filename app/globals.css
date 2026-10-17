@@ -637,6 +637,8 @@ button:hover .att-arrow {
 .att-work-card {
   --att-ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
   --att-shadow-k: 1;
+  /* Very light gray surface; flips with the theme because --att-black / --att-paper do. */
+  --att-card-bg: color-mix(in srgb, var(--att-black) 6%, var(--att-paper));
   position: relative;
   outline-offset: 4px;
   -webkit-tap-highlight-color: transparent;
@@ -656,7 +658,8 @@ button:hover .att-arrow {
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  box-shadow: 0 0 0 0 rgb(0 0 0 / 0);
+  background-color: var(--att-media-bg, var(--att-card-bg));
+  box-shadow: 0 1px 2px rgb(0 0 0 / calc(0.05 * var(--att-shadow-k)));
   transition:
     transform 650ms var(--att-ease-apple),
     box-shadow 650ms var(--att-ease-apple),
@@ -673,9 +676,8 @@ button:hover .att-arrow {
   .att-work-card:hover .att-work-media {
     transform: translate3d(0, 0, 0) scale(1.02);
     box-shadow:
-      0 2px 6px rgb(0 0 0 / calc(0.06 * var(--att-shadow-k))),
-      0 16px 32px -12px rgb(0 0 0 / calc(0.24 * var(--att-shadow-k))),
-      0 36px 72px -28px rgb(0 0 0 / calc(0.22 * var(--att-shadow-k)));
+      0 1px 2px rgb(0 0 0 / calc(0.07 * var(--att-shadow-k))),
+      0 4px 12px -6px rgb(0 0 0 / calc(0.16 * var(--att-shadow-k)));
   }
 
   .att-work-card:hover .att-work-media .att-art,
