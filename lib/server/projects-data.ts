@@ -3,11 +3,7 @@
  * server-rendered pages and the browser-facing code path can import it
  * without pulling in the private seed data (staff accounts, clients, etc.).
  */
-import type {
-  Project,
-  ProjectImage,
-  ProjectPanel,
-} from "@/types/project";
+import type { Project, ProjectImage, ProjectPanel } from "@/types/project";
 
 /**
  * Image helper — builds paths under /public/images/work/<slug>/.
@@ -584,7 +580,7 @@ export const gruthProject: Project = {
               // caption: "Social",
             }),
             gruth(
-              "brand/applications/03-signage.jpg",
+              "brand/applications/07-notebooks.jpg",
               "GRUTH inspector identity",
               {
                 span: "half",
@@ -1820,11 +1816,10 @@ export const africaReProject: Project = {
           role: "Photojournalist",
           name: "Mohamed “Mo” Amin",
           display: "Mo Amin",
-          portrait: africaRe(
-            "portraits/01-mo-amin.jpg",
-            "Mohamed “Mo” Amin",
-            { ratio: "4/5", position: "50% 20%" },
-          ),
+          portrait: africaRe("portraits/01-mo-amin.jpg", "Mohamed “Mo” Amin", {
+            ratio: "4/5",
+            position: "50% 20%",
+          }),
           pull: "No one has caught Africa’s pain and passion more incisively.",
           lead: "The most famous photojournalist in the world, Mo Amin made the news as often as he covered it.",
           body: [
@@ -1861,10 +1856,14 @@ export const africaReProject: Project = {
           role: "Political cartoonist",
           name: "Godfrey Mwampembwa",
           display: "Gado",
-          portrait: africaRe("portraits/02-gado.jpg", "Godfrey Mwampembwa, “Gado”", {
-            ratio: "4/5",
-            position: "50% 20%",
-          }),
+          portrait: africaRe(
+            "portraits/02-gado.jpg",
+            "Godfrey Mwampembwa, “Gado”",
+            {
+              ratio: "4/5",
+              position: "50% 20%",
+            },
+          ),
           pull: "Illustrations that have become synonymous with East and Central Africa.",
           lead: "Godfrey Mwampembwa — Gado — is the political cartoonist whose work has become synonymous with East and Central Africa.",
           body: [
@@ -2110,9 +2109,7 @@ export const africaReProject: Project = {
         display: "Play",
         kicker: "The Film",
         heading: "The dialogue, in motion.",
-        body: [
-          "One film carries the exhibition beyond the gallery walls.",
-        ],
+        body: ["One film carries the exhibition beyond the gallery walls."],
       },
       videos: [
         {
