@@ -96,7 +96,7 @@ export const flipflopiProject: Project = {
           "Report cover: linked hands wearing beaded national flags",
           {
             span: "full",
-            caption: "Cover",
+            // caption: "Cover",
           },
         ),
         flipflopi(
@@ -104,7 +104,7 @@ export const flipflopiProject: Project = {
           "Executive summary and introduction spread",
           {
             span: "half",
-            caption: "Executive summary & introduction",
+            // caption: "Executive summary & introduction",
           },
         ),
         flipflopi(
@@ -112,7 +112,7 @@ export const flipflopiProject: Project = {
           "The wide reaching impact of plastic pollution: health, economic and climate",
           {
             span: "half",
-            caption: "Impact of plastic pollution",
+            // caption: "Impact of plastic pollution",
           },
         ),
         flipflopi(
@@ -125,7 +125,7 @@ export const flipflopiProject: Project = {
         ),
         flipflopi("report/05-single-page.jpg", "Speaker pull-quote page", {
           span: "narrow",
-          caption: "Speaker pull-quote",
+          // caption: "Speaker pull-quote",
         }),
       ],
     },
