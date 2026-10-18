@@ -195,20 +195,48 @@ export function AttProjectLayout({
                 {sections.map((section, i) => {
                   const on = activeChapter.id === section.id;
                   const hasChildren = (section.children?.length ?? 0) > 0;
+                  const first = i === 0;
+                  const last = i === sections.length - 1;
+                  /* The dot sits on the first text line (button py-2 + half of
+                     a snug 1rem line ≈ 1.19rem). The line runs dot to dot. */
+                  const DOT_Y = "1.19rem";
                   return (
-                    <div key={section.id}>
+                    <div key={section.id} className="relative">
+                      {/* Grey leading line — one continuous rule through every
+                          item and the open sub-sections. */}
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "pointer-events-none absolute left-[calc(0.4rem-1px)] w-[2px] bg-(--att-line) transition-[bottom] duration-500",
+                          EASE,
+                        )}
+                        style={{
+                          top: first ? DOT_Y : 0,
+                          bottom: last
+                            ? on && hasChildren
+                              ? "0.5rem"
+                              : `calc(100% - ${DOT_Y})`
+                            : 0,
+                        }}
+                      />
+
                       <button
                         type="button"
                         onClick={() => scrollTo(section.id)}
                         aria-current={on ? "true" : undefined}
-                        className={cn(
-                          "group flex w-full items-baseline gap-3 border-l-2 py-2 pl-4 pr-2 text-left outline-offset-2 transition-[border-color] duration-500 focus-visible:outline-2 focus-visible:outline-(--att-signal)",
-                          EASE,
-                          on
-                            ? "border-(--att-signal)"
-                            : "border-(--att-line)",
-                        )}
+                        className="group relative flex w-full items-baseline gap-3 py-2 pl-6 pr-2 text-left outline-offset-2 focus-visible:outline-2 focus-visible:outline-(--att-signal)"
                       >
+                        {/* Square dot: hollow grey, filled signal when active */}
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "att-side-dot absolute left-[0.1rem] top-[0.89rem] z-10 size-[0.6rem] border transition-[background-color,border-color,transform] duration-500",
+                            EASE,
+                            on
+                              ? "scale-110 border-(--att-signal) bg-(--att-signal)"
+                              : "border-(--att-black)/35 bg-(--att-paper) group-hover:border-(--att-black)/70",
+                          )}
+                        />
                         <span
                           className={cn(
                             "att-index text-(length:--att-fs-s)! transition-colors duration-300",
@@ -233,11 +261,11 @@ export function AttProjectLayout({
                       {hasChildren && (
                         <div
                           className={cn(
-                            "grid border-l-2 transition-[grid-template-rows,opacity,border-color] duration-500",
+                            "grid transition-[grid-template-rows,opacity] duration-500",
                             EASE,
                             on
-                              ? "grid-rows-[1fr] border-(--att-signal) opacity-100"
-                              : "grid-rows-[0fr] border-(--att-line) opacity-0",
+                              ? "grid-rows-[1fr] opacity-100"
+                              : "grid-rows-[0fr] opacity-0",
                           )}
                         >
                           <ul className="overflow-hidden" aria-hidden={!on}>
@@ -250,7 +278,7 @@ export function AttProjectLayout({
                                     tabIndex={on ? 0 : -1}
                                     onClick={() => scrollTo(child.id)}
                                     aria-current={childOn ? "true" : undefined}
-                                    className="group/sub flex w-full items-center py-1 pl-[2.9rem] pr-2 text-left outline-offset-2 focus-visible:outline-2 focus-visible:outline-(--att-signal)"
+                                    className="group/sub flex w-full items-center py-1 pl-[3.4rem] pr-2 text-left outline-offset-2 focus-visible:outline-2 focus-visible:outline-(--att-signal)"
                                   >
                                     <span
                                       className={cn(
@@ -321,24 +349,6 @@ export function AttProjectLayout({
                   )}
                 >
                   {section.content}
-
-                  {next && (
-                    <div className="mt-(--att-sp-xl) flex justify-end">
-                      <button
-                        type="button"
-                        onClick={() => scrollTo(next.id)}
-                        className="att-label group inline-flex items-center gap-2 transition-colors hover:text-(--att-signal)!"
-                      >
-                        Next — {next.label}
-                        <span
-                          aria-hidden="true"
-                          className="transition-transform duration-300 group-hover:translate-x-1"
-                        >
-                          →
-                        </span>
-                      </button>
-                    </div>
-                  )}
                 </section>
               );
             })}

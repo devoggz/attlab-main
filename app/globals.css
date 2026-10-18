@@ -1130,57 +1130,143 @@ button,
       rgb(255 59 48 / calc(var(--g) * 0.6)),
     0 0 0 calc(var(--r) * 0.8em) rgb(255 59 48 / calc((1 - var(--r)) * 0.5));
 }
-/* ---------- About: "How we think" graphic ---------- */
+/* ---------- About: "How we think" — pinned scroll sequence ----------
+   AttThinkGraphic writes --t (0→1 through the pin), --fill (track) and --k
+   (per word) on scroll; everything here only reads them. Transform, opacity
+   and colour only. */
 
-.att-think-fill {
-  transition: height 700ms
-    var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1));
+.att-think-track {
+  --e: var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1));
+  height: calc(100vh + var(--steps, 3) * 60vh);
+  height: calc(100svh + var(--steps, 3) * 60svh);
+}
+.att-think-pane {
+  position: sticky;
+  top: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: calc(100vh - 3.5rem);
+  height: calc(100svh - 3.5rem);
+}
+@media (min-width: 768px) {
+  .att-think-pane {
+    top: 4rem;
+    height: calc(100vh - 4rem);
+    height: calc(100svh - 4rem);
+  }
 }
 
-.att-think-stage {
-  animation: att-think-in 700ms
-    var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1)) both;
+/* Track fill grows with scroll (compositor-only). */
+.att-think-fill {
+  transform-origin: top;
+  transform: scaleY(var(--fill, 0));
+  transition: transform 120ms linear;
+}
+
+/* Words ease grey → signal and nudge right as they take over. */
+.att-think-word {
+  color: color-mix(
+    in srgb,
+    var(--att-signal) calc(var(--k, 0) * 100%),
+    color-mix(in srgb, var(--att-black) 38%, transparent)
+  );
+  transform: translate3d(calc(var(--k, 0) * 0.5rem), 0, 0);
+  transition:
+    color 200ms linear,
+    transform 200ms linear;
+}
+button:hover > span > .att-think-word {
+  color: color-mix(
+    in srgb,
+    var(--att-signal) calc(var(--k, 0) * 100%),
+    color-mix(in srgb, var(--att-black) 70%, transparent)
+  );
+}
+
+.att-think-grid {
+  transform: translate3d(0, calc(var(--t, 0) * -48px), 0);
+}
+.att-think-progress {
+  transform-origin: left;
+  transform: scaleX(var(--t, 0));
+}
+
+/* Diagram layers: the previous one steps back, the next one draws in. */
+.att-think-layer {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.97);
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transition:
+    opacity 450ms var(--e),
+    transform 700ms var(--e);
+}
+.att-think-layer[data-on="true"] {
+  opacity: 1;
+  transform: none;
 }
 
 .att-think-draw {
-  stroke-dasharray: 600;
-  stroke-dashoffset: 600;
-  animation: att-think-line 1200ms
-    var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 400ms var(--e);
+}
+.att-think-layer[data-on="true"] .att-think-draw {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1200ms var(--e) var(--d, 0ms);
 }
 
+.att-think-pop,
+.att-think-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  transition: transform 300ms var(--e);
+}
+.att-think-bar {
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+}
+.att-think-layer[data-on="true"] .att-think-pop {
+  transform: scale(1);
+  transition: transform 700ms var(--e) var(--d, 0ms);
+}
+.att-think-layer[data-on="true"] .att-think-bar {
+  transform: scaleY(1);
+  transition: transform 900ms var(--e) var(--d, 0ms);
+}
+
+/* Copy cross-fades in place. */
 .att-think-copy {
-  animation: att-think-in 500ms
-    var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  pointer-events: none;
+  transition:
+    opacity 300ms var(--e),
+    transform 300ms var(--e);
 }
-
-@keyframes att-think-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes att-think-line {
-  to {
-    stroke-dashoffset: 0;
-  }
+.att-think-copy[data-on="true"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity 600ms var(--e) 150ms,
+    transform 700ms var(--e) 150ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .att-think-fill,
-  .att-think-stage,
+  .att-think-word,
+  .att-think-layer,
+  .att-think-draw,
+  .att-think-pop,
+  .att-think-bar,
   .att-think-copy {
-    animation: none;
-    transition: none;
+    transition: none !important;
   }
-  .att-think-draw {
-    animation: none;
-    stroke-dashoffset: 0;
+  .att-think-grid {
+    transform: none;
   }
 }
 

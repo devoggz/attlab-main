@@ -1807,14 +1807,6 @@ export const africaReProject: Project = {
           { span: "full" },
         ),
       ],
-      marquee: [
-        "Lens",
-        "Pen",
-        "Memory",
-        "Power",
-        "Dialogue",
-        "Africa, re-examined",
-      ],
     },
 
     /* ── 02 The Lens — Mo Amin ───────────────────────────────────── */

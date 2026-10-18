@@ -16,10 +16,10 @@ import { youTubeEmbedUrl } from "@/lib/utils/youtube";
    Desktop is a 12-column grid; phones stack (halves pair up from `sm`). */
 
 const SPAN: Record<PlateSpan, string> = {
-  full: "col-span-6 lg:col-span-12",
-  wide: "col-span-6 lg:col-span-8",
-  half: "col-span-6 sm:col-span-3 lg:col-span-6",
-  narrow: "col-span-6 sm:col-span-3 lg:col-span-4",
+  full: "col-span-6 min-w-0 lg:col-span-12",
+  wide: "col-span-6 min-w-0 lg:col-span-8",
+  half: "col-span-6 min-w-0 sm:col-span-3 lg:col-span-6",
+  narrow: "col-span-6 min-w-0 sm:col-span-3 lg:col-span-4",
 };
 
 const RATIO: Record<PlateRatio, string> = {

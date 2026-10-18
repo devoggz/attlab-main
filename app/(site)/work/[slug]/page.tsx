@@ -17,7 +17,6 @@ import {
   AttProjectChapter,
   showsInlineStatement,
 } from "@/components/projects/AttProjectBlock";
-import { AttProjectPager } from "@/components/projects/AttProjectPager";
 import { getProject, getProjects } from "@/lib/api/projects";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { absoluteUrl, pageMetadata, SITE_URL } from "@/lib/site";
@@ -324,13 +323,6 @@ export default async function ProjectDetailPage({ params }: Props) {
 
       {/* BODY — sticky section sidebar + sections */}
       <AttProjectLayout sections={sections} />
-
-      {/* PREVIOUS / NEXT */}
-      <div className="border-t border-(--att-line)">
-        <AttContainer>
-          <AttProjectPager prev={prevProject} next={nextProject} />
-        </AttContainer>
-      </div>
 
       {/* RELATED */}
       <AttSection className="border-t border-(--att-line)">

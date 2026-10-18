@@ -40,13 +40,13 @@ export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
   const leadRest = cut >= 0 ? first.slice(cut + 1).trim() : "";
 
   return (
-    <article className="aln relative isolate overflow-x-clip py-(--att-sp-md)">
+    <article className="aln relative isolate w-full max-w-full overflow-x-clip py-(--att-sp-md)">
 
-      <div className="grid items-start gap-(--att-sp-lg) lg:grid-cols-12 lg:gap-x-[1.75%]">
+      <div className="grid grid-cols-1 items-start gap-(--att-sp-lg) lg:grid-cols-12 lg:gap-x-[1.75%]">
         {/* Text */}
         <div
           className={cn(
-            "flex flex-col gap-(--att-sp-md) lg:sticky lg:top-28",
+            "flex min-w-0 flex-col gap-(--att-sp-md) lg:sticky lg:top-28",
             image ? "lg:col-span-5" : "lg:col-span-8",
             pictureRight ? "lg:order-1" : "lg:order-2",
           )}
@@ -92,7 +92,7 @@ export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
         {image && (
           <div
             className={cn(
-              "lg:col-span-7",
+              "min-w-0 lg:col-span-7",
               pictureRight ? "lg:order-2" : "lg:order-1",
             )}
           >

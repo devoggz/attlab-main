@@ -30,9 +30,9 @@ export function AttBioSpread({ bio }: { bio: ProjectBio }) {
         </p>
       </header>
 
-      <div className="grid items-start gap-(--att-sp-lg) lg:grid-cols-12 lg:gap-x-[1.75%]">
+      <div className="grid grid-cols-1 items-start gap-(--att-sp-lg) lg:grid-cols-12 lg:gap-x-[1.75%]">
         {portrait && (
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <figure
               data-fx="text"
               className="att-plate att-work-card lg:sticky lg:top-28"
@@ -81,7 +81,7 @@ export function AttBioSpread({ bio }: { bio: ProjectBio }) {
         <div
           className={
             portrait
-              ? "flex flex-col gap-(--att-sp-lg) lg:col-span-7"
+              ? "flex min-w-0 flex-col gap-(--att-sp-lg) lg:col-span-7"
               : "flex max-w-[44rem] flex-col gap-(--att-sp-lg) lg:col-span-12"
           }
         >

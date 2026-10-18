@@ -166,13 +166,9 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div
-            data-fx="text"
-            className="mt-(--att-sp-xl) border-t border-(--att-black)/15 pt-(--att-sp-lg)"
-          >
-            <p className="att-label mb-(--att-sp-md) opacity-60">
-              How we think
-            </p>
+          {/* Pinned scroll sequence — kept free of data-fx wrappers and
+              overflow clipping so `position: sticky` can work. */}
+          <div className="mt-(--att-sp-xl) border-t border-(--att-black)/15 pt-(--att-sp-lg)">
             <AttThinkGraphic />
           </div>
         </AttContainer>
