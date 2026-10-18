@@ -115,18 +115,18 @@ export const flipflopiProject: Project = {
             // caption: "Impact of plastic pollution",
           },
         ),
-        flipflopi(
-          "report/04-story-spread.jpg",
-          "Workshop outcomes spread: the Flipflopi story",
-          {
-            span: "wide",
-            caption: "Workshop outcomes",
-          },
-        ),
-        flipflopi("report/05-single-page.jpg", "Speaker pull-quote page", {
-          span: "narrow",
-          // caption: "Speaker pull-quote",
-        }),
+        // flipflopi(
+        //   "report/04-story-spread.jpg",
+        //   "Workshop outcomes spread: the Flipflopi story",
+        //   {
+        //     span: "wide",
+        //     caption: "Workshop outcomes",
+        //   },
+        // ),
+        // flipflopi("report/05-single-page.jpg", "Speaker pull-quote page", {
+        //   span: "narrow",
+        //   // caption: "Speaker pull-quote",
+        // }),
       ],
     },
 
