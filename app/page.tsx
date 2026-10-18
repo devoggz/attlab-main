@@ -27,7 +27,14 @@ const HOME_ORDER = [
 ];
 
 // Services shown on the homepage accordion (ids from lib/content/practices.ts).
-const HOME_SERVICE_IDS = ["branding", "advertising", "film", "web", "ux-ui", "systems"];
+const HOME_SERVICE_IDS = [
+  "branding",
+  "advertising",
+  "film",
+  "web",
+  "ux-ui",
+  "systems",
+];
 
 const firstSentence = (text: string) => text.split(/(?<=[.!?])\s/)[0];
 
@@ -200,11 +207,10 @@ export default async function Home() {
                 data-scrub-text
                 className="att-heading max-w-160 text-(length:--att-fs-2)! leading-[1.3]! font-medium! tracking-tight! text-(--att-black)!"
               >
-                We are a Nairobi-based visual communication studio working at
-                the intersection of strategy, design, and technology. We help
-                you turn ideas into clear communication, build brands with a
-                distinct point of view, and create experiences that connect with
-                the people who matter.
+                We are a visual communication studio working at the intersection
+                of strategy, design, and technology. We help you turn ideas into
+                clear communication, build brands with a distinct point of view,
+                and create experiences that connect with the people who matter.
               </p>
               <div className="mt-(--att-sp-lg) border-t border-(--att-line) pt-(--att-sp-md)">
                 <AttButton href="/about" arrow>
