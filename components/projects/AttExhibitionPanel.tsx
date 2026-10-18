@@ -96,6 +96,7 @@ export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
               pictureRight ? "lg:order-2" : "lg:order-1",
             )}
           >
+            <div className="relative">
             <figure data-fx="text" className="att-plate att-work-card">
               <div
                 className={cn(
@@ -126,15 +127,10 @@ export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
                 </div>
 
                 {panel.pull && (
-                  <>
-                    <div
-                      aria-hidden="true"
-                      className="aln-scrim pointer-events-none absolute inset-0"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-[clamp(1rem,2.4vw,2rem)]">
-                      <p className="aln-pull">{panel.pull}</p>
-                    </div>
-                  </>
+                  <div
+                    aria-hidden="true"
+                    className="aln-scrim pointer-events-none absolute inset-0"
+                  />
                 )}
               </div>
               {image.caption && (
@@ -143,6 +139,16 @@ export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
                 </figcaption>
               )}
             </figure>
+
+            {panel.pull && (
+              <div
+                data-fx="text"
+                className="aln-pull-over pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col gap-2 p-[clamp(1rem,2.4vw,2rem)] opacity-65"
+              >
+                <p className="aln-pull">{panel.pull}</p>
+              </div>
+            )}
+            </div>
 
             {pairedImage && (
               <figure

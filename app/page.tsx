@@ -21,9 +21,9 @@ const HOME_COUNT = 4;
 // Homepage order (slugs from the Work archive).
 const HOME_ORDER = [
   "gruth-verification-platform",
-  "kova-logistics",
-  "africa-re-examined-through-lens-and-pen",
+  "siat-2019",
   "the-flipflopi-project",
+  "africa-re-examined-through-lens-and-pen",
 ];
 
 // Services shown on the homepage accordion (ids from lib/content/practices.ts).
