@@ -323,27 +323,20 @@ export const gruthProject: Project = {
       id: "strategy",
       label: "Strategy",
       heading: "From assumption to evidence.",
-      body: ["One experience, from brand promise to verification report."],
-      groups: [
-        {
-          id: "approach",
-          label: "Approach",
-          heading: "One promise. Every touchpoint.",
-          body: [
-            "Brand, service and platform share one aim: make truth easier to establish.",
-          ],
-          quote: "Trust is stronger with evidence.",
-          images: [
-            gruth(
-              "strategy/approach/01-approach.png",
-              "Strategy: from obligation to evidence",
-              {
-                span: "full",
-                // caption: "Assumption to evidence",
-              },
-            ),
-          ],
-        },
+      body: [
+        "One experience, from brand promise to verification report.",
+        "Brand, service and platform share one aim: make truth easier to establish.",
+      ],
+      quote: "Trust is stronger with evidence.",
+      images: [
+        gruth(
+          "strategy/approach/01-approach.png",
+          "Strategy: from obligation to evidence",
+          {
+            span: "full",
+            // caption: "Assumption to evidence",
+          },
+        ),
       ],
     },
 
@@ -368,7 +361,7 @@ export const gruthProject: Project = {
               {
                 span: "full",
                 ratio: "16/9",
-                fit: "contain",
+                fit: "cover",
                 // caption: "Primary mark",
               },
             ),
