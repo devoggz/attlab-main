@@ -1270,6 +1270,26 @@ button:hover > span > .att-think-word {
   }
 }
 
+/* ---------- Typography: the scale stage swaps style with a soft rise ---------- */
+.att-type-in {
+  animation: att-type-in 600ms var(--att-ease-out-quint, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+@keyframes att-type-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .att-type-in {
+    animation: none;
+  }
+}
+
 /* ---------- Route loading state ---------- */
 /* Full-screen dark, always, whatever the theme. One red square that pulses:
    a quick swell, a soft release, a short rest. Transform and opacity only. */

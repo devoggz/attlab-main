@@ -49,7 +49,7 @@ export type ColourSwatch = {
   hex: string;
   /** Short role label, e.g. "Primary · brand ground". */
   role?: string;
-  /** One line shown on the hero tile on hover. */
+  /** One line on what this colour does. Shown on its tile. */
   usage?: string;
 };
 
@@ -59,7 +59,6 @@ export type ColourUsage = {
   swatch: string;
   /** Relative weight; the bar normalises, so it need not add up to 100. */
   share: number;
-  note?: string;
 };
 
 /** A foreground / background pairing. Ratio and grade are computed. */

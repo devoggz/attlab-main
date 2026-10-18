@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils/cn";
 import type { ColourPairing, ColourSwatch, ColourUsage } from "@/types/project";
 
@@ -139,155 +139,87 @@ function Tile({
   swatch,
   index,
   total,
-  copied,
-  onCopy,
 }: {
   swatch: ColourSwatch;
   index: number;
   total: number;
-  copied: boolean;
-  onCopy: (hex: string) => void;
 }) {
   const hex = swatch.hex.toUpperCase();
-  const { fg, ratio, grade } = readable(hex);
+  const { fg } = readable(hex);
   const [r, g, b] = toRgb(hex);
   const hero = index === 0;
 
   return (
     <li className={cn("min-h-0", slot(index, total))}>
-      <button
-        type="button"
-        onClick={() => onCopy(hex)}
-        aria-label={`Copy ${swatch.name} ${hex}`}
-        className={cn(
-          "group relative flex size-full flex-col justify-between overflow-hidden rounded-sm p-4 text-left md:p-5",
-          "transition-[transform,box-shadow] duration-500",
-          EASE,
-          "hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-14px_rgba(0,0,0,0.55)]",
-          "focus-visible:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--att-signal)]",
-          "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
-        )}
+      <div
+        className="relative flex size-full flex-col justify-between gap-3 overflow-hidden rounded-sm p-4 md:p-5"
         style={{ backgroundColor: hex, color: fg, boxShadow: ring(fg) }}
       >
-        <span className="flex items-start justify-between gap-3">
-          <span className="min-w-0">
-            <span
-              className={cn(
-                "block font-medium leading-tight tracking-tight",
-                hero ? "text-[clamp(1.25rem,2vw,1.75rem)]" : "text-[1rem]",
-              )}
-            >
-              {swatch.name}
-            </span>
-            {swatch.role && (
-              <span className="att-mono mt-1 block text-[0.68rem]! uppercase tracking-[0.08em] opacity-70">
-                {swatch.role}
-              </span>
-            )}
-          </span>
-
-          <span
-            aria-hidden="true"
+        <div className="min-w-0">
+          <p
             className={cn(
-              "att-mono shrink-0 rounded-full px-2.5 py-1 text-[0.62rem]! uppercase tracking-[0.1em]",
-              "transition-opacity duration-300",
-              copied
-                ? "opacity-100"
-                : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100",
+              "font-medium leading-tight tracking-tight",
+              hero ? "text-[clamp(1.25rem,2vw,1.75rem)]" : "text-[1rem]",
             )}
-            style={{
-              backgroundColor: `color-mix(in srgb, ${fg} 16%, transparent)`,
-            }}
           >
-            {copied ? "Copied ✓" : "Copy"}
-          </span>
-        </span>
-
-        <span className="flex items-end justify-between gap-3">
-          <span className="min-w-0">
-            <span
+            {swatch.name}
+          </p>
+          {swatch.role && (
+            <p className="att-mono mt-1 text-[0.68rem]! uppercase tracking-[0.08em] opacity-70">
+              {swatch.role}
+            </p>
+          )}
+          {swatch.usage && (
+            <p
               className={cn(
-                "att-mono block uppercase",
-                hero ? "text-[1.05rem]!" : "text-[0.85rem]!",
+                "mt-2 max-w-[24rem] leading-snug opacity-90",
+                hero ? "text-[0.95rem]" : "text-[0.82rem]",
               )}
             >
-              {hex}
-            </span>
-            <span className="att-mono mt-0.5 block text-[0.68rem]! opacity-70">
-              RGB {r} {g} {b}
-            </span>
-          </span>
+              {swatch.usage}
+            </p>
+          )}
+        </div>
 
-          <span
-            className="att-mono shrink-0 rounded-full px-2 py-0.5 text-[0.62rem]! uppercase tracking-[0.08em]"
-            style={{
-              boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${fg} 35%, transparent)`,
-            }}
-            title={`Text contrast on this colour: ${ratio.toFixed(1)}:1`}
-          >
-            Aa {ratio.toFixed(1)} · {grade}
+        <p
+          className={cn(
+            "att-mono uppercase",
+            hero ? "text-[0.85rem]!" : "text-[0.72rem]!",
+          )}
+        >
+          {hex}
+          <span className="opacity-60">
+            {" "}
+            · RGB {r} {g} {b}
           </span>
-        </span>
-
-        {swatch.usage && hero && (
-          <span className="pointer-events-none absolute inset-x-5 bottom-14 hidden text-[0.8rem] leading-snug opacity-0 transition-opacity duration-500 group-hover:opacity-80 md:block">
-            {swatch.usage}
-          </span>
-        )}
-      </button>
+        </p>
+      </div>
     </li>
   );
 }
 
 function Palette({ swatches }: { swatches: ColourSwatch[] }) {
-  const [copied, setCopied] = useState<string | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(
-    () => () => {
-      if (timer.current) clearTimeout(timer.current);
-    },
-    [],
-  );
-
-  const onCopy = async (hex: string) => {
-    try {
-      await navigator.clipboard.writeText(hex);
-    } catch {
-      /* clipboard blocked: the hex is on the tile anyway */
-    }
-    setCopied(hex);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(null), 1600);
-  };
-
   return (
-    <>
-      <ul
-        data-fx="stagger"
-        className="grid auto-rows-[8.5rem] grid-cols-2 gap-2.5 md:auto-rows-[9.5rem] md:grid-cols-12 md:gap-3"
-      >
-        {swatches.map((swatch, i) => (
-          <Tile
-            key={swatch.name}
-            swatch={swatch}
-            index={i}
-            total={swatches.length}
-            copied={copied === swatch.hex.toUpperCase()}
-            onCopy={onCopy}
-          />
-        ))}
-      </ul>
-      <p className="sr-only" role="status" aria-live="polite">
-        {copied ? `${copied} copied to clipboard` : ""}
-      </p>
-    </>
+    <ul
+      data-fx="stagger"
+      className="grid auto-rows-[11rem] grid-cols-2 gap-2.5 md:auto-rows-[11rem] md:grid-cols-12 md:gap-3"
+    >
+      {swatches.map((swatch, i) => (
+        <Tile
+          key={swatch.name}
+          swatch={swatch}
+          index={i}
+          total={swatches.length}
+        />
+      ))}
+    </ul>
   );
 }
 
-/* ── 02 Usage: proportion bar + legend ───────────────────────────────────
-   Segments are sized by `share`. Hover or focus a segment or a legend row
-   and the matching pair lights up while the rest recede.                  */
+/* ── 02 Usage: proportion bar ────────────────────────────────────────────
+   Segments are sized by `share` and labelled in place. Hover or focus a
+   segment and it grows while the rest recede. What each colour does lives
+   on its palette tile, so there is no legend.                             */
 
 type Lookup = Map<string, ColourSwatch>;
 
@@ -296,108 +228,62 @@ function Usage({ items, lookup }: { items: ColourUsage[]; lookup: Lookup }) {
 
   const rows = items.flatMap((u) => {
     const s = lookup.get(u.swatch.toLowerCase());
-    return s
-      ? [
-          {
-            name: s.name,
-            hex: s.hex.toUpperCase(),
-            share: u.share,
-            note: u.note,
-          },
-        ]
-      : [];
+    return s ? [{ name: s.name, hex: s.hex.toUpperCase(), share: u.share }] : [];
   });
   if (rows.length === 0) return null;
 
   const total = rows.reduce((n, r) => n + r.share, 0) || 1;
   const pct = (n: number) => Math.round((n / total) * 100);
 
-  const hover = (name: string | null) => ({
-    onMouseEnter: () => setActive(name),
-    onMouseLeave: () => setActive(null),
-    onFocus: () => setActive(name),
-    onBlur: () => setActive(null),
-  });
-
   return (
-    <>
-      <ul
-        aria-label="Colour proportions"
-        className="flex h-28 gap-0.5 overflow-hidden rounded-sm md:h-36"
-      >
-        {rows.map((r) => {
-          const { fg } = readable(r.hex);
-          const on = active === r.name;
-          const dim = active !== null && !on;
-          return (
-            <li
-              key={r.name}
-              tabIndex={0}
-              aria-label={`${r.name}, ${pct(r.share)} percent`}
-              {...hover(r.name)}
-              className={cn(
-                "relative min-w-0 outline-offset-2 transition-[flex-grow,opacity] duration-500",
-                EASE,
-                "focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]",
-                "motion-reduce:transition-none",
-              )}
-              style={{
-                flexBasis: 0,
-                flexGrow: r.share * (on ? 1.6 : 1),
-                opacity: dim ? 0.4 : 1,
-                backgroundColor: r.hex,
-                color: fg,
-                boxShadow: ring(fg),
-              }}
-            >
-              {pct(r.share) >= 6 && (
-                <span className="att-mono absolute bottom-2 left-2.5 text-[0.7rem]!">
-                  {pct(r.share)}%
-                </span>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-
-      <ol className="mt-4 grid gap-x-8 md:grid-cols-2">
-        {rows.map((r) => {
-          const dim = active !== null && active !== r.name;
-          return (
-            <li
-              key={r.name}
-              {...hover(r.name)}
-              className={cn(
-                "flex items-start gap-3 border-t border-[var(--att-line)] py-3 transition-opacity duration-300",
-                dim && "opacity-40",
-              )}
-            >
-              <span
-                aria-hidden="true"
-                className="mt-1 size-3.5 shrink-0 rounded-[2px]"
-                style={{
-                  backgroundColor: r.hex,
-                  boxShadow: "inset 0 0 0 1px rgba(128,128,128,0.4)",
-                }}
-              />
-              <span className="min-w-0 flex-1">
-                <span className="flex items-baseline justify-between gap-3">
-                  <span className="font-medium">{r.name}</span>
-                  <span className="att-mono text-[0.75rem]! opacity-70">
-                    {pct(r.share)}%
-                  </span>
-                </span>
-                {r.note && (
-                  <span className="mt-0.5 block text-[0.85rem] leading-snug text-[var(--att-black)]/70">
-                    {r.note}
+    <ul
+      aria-label="Colour proportions"
+      className="flex h-20 gap-0.5 overflow-hidden rounded-sm md:h-24"
+    >
+      {rows.map((r) => {
+        const { fg } = readable(r.hex);
+        const on = active === r.name;
+        const dim = active !== null && !on;
+        const p = pct(r.share);
+        return (
+          <li
+            key={r.name}
+            tabIndex={0}
+            title={`${r.name} · ${p}%`}
+            aria-label={`${r.name}, ${p} percent`}
+            onMouseEnter={() => setActive(r.name)}
+            onMouseLeave={() => setActive(null)}
+            onFocus={() => setActive(r.name)}
+            onBlur={() => setActive(null)}
+            className={cn(
+              "relative min-w-0 outline-offset-2 transition-[flex-grow,opacity] duration-500",
+              EASE,
+              "focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]",
+              "motion-reduce:transition-none",
+            )}
+            style={{
+              flexBasis: 0,
+              flexGrow: r.share * (on ? 1.6 : 1),
+              opacity: dim ? 0.4 : 1,
+              backgroundColor: r.hex,
+              color: fg,
+              boxShadow: ring(fg),
+            }}
+          >
+            {p >= 6 && (
+              <span className="absolute inset-x-2.5 bottom-2 flex min-w-0 items-baseline justify-between gap-2 text-[0.7rem]">
+                {p >= 10 && (
+                  <span className="hidden min-w-0 truncate sm:block">
+                    {r.name}
                   </span>
                 )}
+                <span className="att-mono shrink-0 text-[0.7rem]!">{p}%</span>
               </span>
-            </li>
-          );
-        })}
-      </ol>
-    </>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

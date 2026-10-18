@@ -1,16 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils/cn";
 import type { Typeface, TypeStyle } from "@/types/project";
 
 const EASE = "ease-[var(--att-ease-out-quint)]";
-
-const GLYPHS = [
-  "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
-  "abcdefghijklmnopqrstuvwxyz",
-  "0123456789 & @ # % ! ?",
-];
 
 const WEIGHT_NAME: Record<number, string> = {
   100: "Thin",
@@ -55,9 +49,10 @@ function FontLinks({ faces }: { faces: Typeface[] }) {
   );
 }
 
-/* ── 01 Typeface ──────────────────────────────────────────────────────── */
+/* ── 01 Typeface: one compact card each ──────────────────────────────────
+   A big live "Aa" and the weights. Pick a weight and the Aa follows.       */
 
-function Specimen({ face, wide }: { face: Typeface; wide: boolean }) {
+function Specimen({ face }: { face: Typeface }) {
   const start = Math.max(
     0,
     face.weights.findIndex((w) => w.value === 500),
@@ -66,20 +61,30 @@ function Specimen({ face, wide }: { face: Typeface; wide: boolean }) {
   const weight = face.weights[index]?.value ?? 400;
 
   return (
-    <div className="flex h-full flex-col gap-6 rounded-xs bg-[var(--att-paper-dim)] p-5 text-[var(--att-black)] md:p-7">
-      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-        <div className="min-w-0">
-          <p className="text-[1.05rem] font-medium leading-tight">{face.name}</p>
-          <p className="att-mono mt-1 text-[0.68rem]! uppercase tracking-[0.08em] opacity-65">
-            {face.role}
-          </p>
-        </div>
+    <div className="flex h-full items-center gap-5 rounded-xs bg-[var(--att-paper-dim)] p-5 text-[var(--att-black)] md:gap-7 md:p-6">
+      <p
+        aria-hidden="true"
+        className="w-[1.25em] shrink-0 select-none leading-[0.85] tracking-tight transition-[font-weight] duration-500"
+        style={{
+          fontFamily: face.stack,
+          fontWeight: weight,
+          fontSize: "clamp(4.5rem, 9vw, 7rem)",
+        }}
+      >
+        Aa
+      </p>
+
+      <div className="min-w-0 flex-1">
+        <p className="text-[1.05rem] font-medium leading-tight">{face.name}</p>
+        <p className="att-mono mt-1 text-[0.68rem]! uppercase tracking-[0.08em] opacity-65">
+          {face.role}
+        </p>
 
         {face.weights.length > 1 && (
           <div
             role="group"
             aria-label={`${face.name} weight`}
-            className="flex flex-wrap gap-1.5"
+            className="mt-4 flex flex-wrap gap-1.5"
           >
             {face.weights.map((w, i) => (
               <button
@@ -101,182 +106,132 @@ function Specimen({ face, wide }: { face: Typeface; wide: boolean }) {
           </div>
         )}
       </div>
-
-      <div
-        className={cn(
-          "flex flex-1 flex-col gap-6",
-          wide && "md:grid md:grid-cols-[auto_minmax(0,1fr)] md:items-end md:gap-12",
-        )}
-      >
-        <p
-          aria-hidden="true"
-          className="select-none leading-[0.85] tracking-tight transition-[font-weight] duration-500"
-          style={{
-            fontFamily: face.stack,
-            fontWeight: weight,
-            fontSize: "clamp(6rem, 15vw, 11rem)",
-          }}
-        >
-          Aa
-        </p>
-
-        <div>
-          <div
-            style={{ fontFamily: face.stack, fontWeight: weight }}
-            className="space-y-1.5 text-[clamp(1.05rem,1.7vw,1.5rem)] leading-snug break-words"
-          >
-            {GLYPHS.map((row) => (
-              <p key={row}>{row}</p>
-            ))}
-          </div>
-          {face.note && (
-            <p className="mt-4 max-w-[34rem] text-[0.85rem] leading-snug opacity-70">
-              {face.note}
-            </p>
-          )}
-        </div>
-      </div>
     </div>
   );
 }
 
-/* ── 02 Hierarchy ─────────────────────────────────────────────────────── */
+/* ── 02 Scale: one stage, six styles ─────────────────────────────────────
+   Instead of a tall stack of rows, pick a style and it appears once, at its
+   real size, in its real font. Same fixed height whichever you choose.     */
 
-function Hierarchy({
-  styles,
-  faces,
-}: {
-  styles: TypeStyle[];
-  faces: Typeface[];
-}) {
-  const [copied, setCopied] = useState<string | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(
-    () => () => {
-      if (timer.current) clearTimeout(timer.current);
-    },
-    [],
-  );
+function Scale({ styles, faces }: { styles: TypeStyle[]; faces: Typeface[] }) {
+  const [index, setIndex] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const lookup = useMemo(
     () => new Map(faces.map((f) => [f.name.toLowerCase(), f])),
     [faces],
   );
 
-  const onCopy = async (label: string, css: string) => {
-    try {
-      await navigator.clipboard.writeText(css);
-    } catch {
-      /* clipboard blocked: the spec is on the row anyway */
+  const style = styles[index] ?? styles[0];
+  const face = lookup.get(style.typeface.toLowerCase()) ?? faces[0];
+  const stack = face?.stack ?? "inherit";
+  const tracking = style.tracking ?? 0;
+
+  const onKeyDown = (e: React.KeyboardEvent, i: number) => {
+    const n = styles.length;
+    let next = -1;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % n;
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + n) % n;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = n - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      setIndex(next);
+      tabs.current[next]?.focus();
     }
-    setCopied(label);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(null), 1600);
   };
 
   return (
-    <>
-      <ol className="border-y border-[var(--att-line)]">
-        {styles.map((style) => {
-          const face = lookup.get(style.typeface.toLowerCase()) ?? faces[0];
-          const stack = face?.stack ?? "inherit";
-          const tracking = style.tracking ?? 0;
-          const css = [
-            `font-family: ${stack};`,
-            `font-size: ${style.size}px;`,
-            `font-weight: ${style.weight};`,
-            `line-height: ${style.lineHeight};`,
-            tracking ? `letter-spacing: ${tracking}em;` : null,
-            style.uppercase ? "text-transform: uppercase;" : null,
-          ]
-            .filter(Boolean)
-            .join("\n");
-          const on = copied === style.label;
-
+    <div className="grid gap-3 md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] md:gap-3">
+      <div
+        role="tablist"
+        aria-label="Type scale"
+        className="flex flex-wrap gap-1.5 md:flex-col md:flex-nowrap md:gap-0 md:border-t md:border-[var(--att-line)]"
+      >
+        {styles.map((s, i) => {
+          const on = i === index;
           return (
-            <li
-              key={style.label}
-              className="border-b border-[var(--att-line)] last:border-b-0"
+            <button
+              key={s.label}
+              ref={(el) => {
+                tabs.current[i] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`type-tab-${i}`}
+              aria-selected={on}
+              aria-controls="type-stage"
+              tabIndex={on ? 0 : -1}
+              onClick={() => setIndex(i)}
+              onMouseEnter={() => setIndex(i)}
+              onKeyDown={(e) => onKeyDown(e, i)}
+              className={cn(
+                "group flex items-center gap-2 rounded-full border px-3 py-1.5 text-left",
+                "md:w-full md:justify-between md:rounded-none md:border-0 md:border-b md:border-[var(--att-line)] md:px-0 md:py-3.5",
+                "transition-colors duration-300 outline-offset-2 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]",
+                on
+                  ? "border-[var(--att-black)] bg-[var(--att-black)] text-[var(--att-paper)] md:bg-transparent md:text-[var(--att-black)]"
+                  : "border-[var(--att-line)] text-[var(--att-black)]/55 hover:text-[var(--att-black)]",
+              )}
             >
-              <button
-                type="button"
-                onClick={() => onCopy(style.label, css)}
-                aria-label={`Copy CSS for ${style.label}`}
-                className={cn(
-                  "group relative grid w-full gap-3 py-5 pl-4 pr-2 text-left md:grid-cols-[12rem_minmax(0,1fr)] md:gap-10 md:py-7",
-                  "outline-offset-2 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]",
-                )}
-              >
+              <span className="flex items-center gap-2.5">
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-[var(--att-signal)] transition-transform duration-500",
+                    "hidden size-1.5 bg-[var(--att-signal)] transition-transform duration-500 md:block",
                     EASE,
-                    "group-hover:scale-y-100 group-focus-visible:scale-y-100",
-                    "motion-reduce:transition-none",
+                    on ? "scale-100" : "scale-0",
                   )}
                 />
-
-                <span className="min-w-0">
-                  <span className="flex items-center gap-2">
-                    <span className="att-label">{style.label}</span>
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "att-mono rounded-full bg-[var(--att-line)] px-2 py-0.5 text-[0.58rem]! uppercase tracking-[0.1em] text-[var(--att-black)]",
-                        "transition-opacity duration-300",
-                        on
-                          ? "opacity-100"
-                          : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100",
-                      )}
-                    >
-                      {on ? "Copied ✓" : "Copy CSS"}
-                    </span>
-                  </span>
-                  <span className="att-mono mt-1.5 block text-[0.7rem]! uppercase leading-snug tracking-[0.04em] text-[var(--att-black)]/75">
-                    {style.size}px / {style.lineHeight} ·{" "}
-                    {WEIGHT_NAME[style.weight] ?? style.weight}
-                    {tracking ? ` · ${tracking > 0 ? "+" : ""}${tracking}em` : ""}
-                  </span>
-                  <span className="att-mono mt-0.5 block text-[0.7rem]! uppercase tracking-[0.04em] text-[var(--att-black)]/55">
-                    {face?.name}
-                  </span>
-                  {style.usage && (
-                    <span className="mt-2 block text-[0.8rem] leading-snug text-[var(--att-black)]/65">
-                      {style.usage}
-                    </span>
-                  )}
-                </span>
-
-                <span
-                  className="block min-w-0 break-words text-[var(--att-black)]"
-                  style={{
-                    fontFamily: stack,
-                    fontSize: fluid(style.size),
-                    fontWeight: style.weight,
-                    lineHeight: style.lineHeight,
-                    letterSpacing: tracking ? `${tracking}em` : undefined,
-                    textTransform: style.uppercase ? "uppercase" : undefined,
-                  }}
-                >
-                  {style.sample ?? style.label}
-                </span>
-              </button>
-            </li>
+                <span className="text-[0.95rem] font-medium">{s.label}</span>
+              </span>
+              <span className="att-mono hidden text-[0.7rem]! opacity-70 md:block">
+                {s.size}
+              </span>
+            </button>
           );
         })}
-      </ol>
-      <p className="sr-only" role="status" aria-live="polite">
-        {copied ? `CSS for ${copied} copied to clipboard` : ""}
-      </p>
-    </>
+      </div>
+
+      <div
+        id="type-stage"
+        role="tabpanel"
+        aria-labelledby={`type-tab-${index}`}
+        className="flex min-h-[15rem] flex-col justify-between gap-8 rounded-xs bg-[var(--att-paper-dim)] p-5 text-[var(--att-black)] md:min-h-[17rem] md:p-7"
+      >
+        <p
+          key={style.label}
+          className="att-type-in my-auto min-w-0 break-words"
+          style={{
+            fontFamily: stack,
+            fontSize: fluid(style.size),
+            fontWeight: style.weight,
+            lineHeight: style.lineHeight,
+            letterSpacing: tracking ? `${tracking}em` : undefined,
+            textTransform: style.uppercase ? "uppercase" : undefined,
+          }}
+        >
+          {style.sample ?? style.label}
+        </p>
+
+        <div className="att-mono text-[0.68rem]! uppercase leading-relaxed tracking-[0.06em] opacity-70">
+          <p>
+            {face?.name} · {style.size}px / {style.lineHeight} ·{" "}
+            {WEIGHT_NAME[style.weight] ?? style.weight}
+            {tracking ? ` · ${tracking > 0 ? "+" : ""}${tracking}em` : ""}
+          </p>
+          {style.usage && <p className="opacity-80">{style.usage}</p>}
+        </div>
+      </div>
+    </div>
   );
 }
 
 /**
- * The whole typography section, drawn from data: a specimen per typeface and
- * the live type scale. Edit the data in projects-data.ts and the page follows.
+ * The whole typography section, drawn from data: a card per typeface and one
+ * live stage for the type scale. Edit the data in projects-data.ts and the
+ * page follows.
  */
 export function AttTypeSystem({
   typefaces,
@@ -304,7 +259,7 @@ export function AttTypeSystem({
         >
           {typefaces.map((face) => (
             <li key={face.name} className="min-w-0">
-              <Specimen face={face} wide={typefaces.length === 1} />
+              <Specimen face={face} />
             </li>
           ))}
         </ul>
@@ -313,7 +268,7 @@ export function AttTypeSystem({
 
       {styles && styles.length > 0 && (
         <figure>
-          <Hierarchy styles={styles} faces={typefaces} />
+          <Scale styles={styles} faces={typefaces} />
           <Caption text="Hierarchy" n={n++} />
         </figure>
       )}

@@ -411,29 +411,59 @@ export const gruthProject: Project = {
           //   Clay and Ink are stand-ins — overwrite the hex values and the
           //   page updates. Add / remove tiles freely (3–8 lay out cleanly).
           swatches: [
-            { name: "Forest", hex: "#1B2812", role: "Primary · brand ground" },
-            { name: "Moss", hex: "#3F5A24", role: "Growth" },
-            { name: "Gold", hex: "#C49A36", role: "Accent · the datum" },
-            { name: "Sage", hex: "#A8B89A", role: "Support" },
-            { name: "Stone", hex: "#D8D4C8", role: "Neutral" },
-            { name: "Clay", hex: "#A5573B", role: "Earth · alert" },
-            { name: "Ink", hex: "#0D120A", role: "Text · dark field" },
-          ],
-          // ✎ Usage shares, notes and pairings are proposals built on the
-          //   swatches above (names must match). Edit freely: the bar, the
-          //   legend and every contrast ratio are computed from this data.
-          colourUsage: [
             {
-              swatch: "Forest",
-              share: 38,
-              note: "Brand ground. Headers and logo.",
+              name: "Forest",
+              hex: "#1B2812",
+              role: "Primary · brand ground",
+              usage: "Brand ground. Headers and logo.",
             },
-            { swatch: "Stone", share: 24, note: "Reports and documents." },
-            { swatch: "Ink", share: 16, note: "Text and dark interfaces." },
-            { swatch: "Moss", share: 10, note: "Secondary surfaces." },
-            { swatch: "Sage", share: 7, note: "Tags and soft emphasis." },
-            { swatch: "Gold", share: 4, note: "The datum. Key actions." },
-            { swatch: "Clay", share: 1, note: "Alerts. Sparingly." },
+            {
+              name: "Moss",
+              hex: "#3F5A24",
+              role: "Growth",
+              usage: "Secondary surfaces.",
+            },
+            {
+              name: "Gold",
+              hex: "#C49A36",
+              role: "Accent · the datum",
+              usage: "The datum. Key actions.",
+            },
+            {
+              name: "Sage",
+              hex: "#A8B89A",
+              role: "Support",
+              usage: "Tags and soft emphasis.",
+            },
+            {
+              name: "Stone",
+              hex: "#D8D4C8",
+              role: "Neutral",
+              usage: "Reports and documents.",
+            },
+            {
+              name: "Clay",
+              hex: "#A5573B",
+              role: "Earth · alert",
+              usage: "Alerts. Sparingly.",
+            },
+            {
+              name: "Ink",
+              hex: "#0D120A",
+              role: "Text · dark field",
+              usage: "Text and dark interfaces.",
+            },
+          ],
+          // ✎ Each swatch's `usage` is the line shown on its tile. The bar
+          //   below is sized by `share` (names must match the swatches).
+          colourUsage: [
+            { swatch: "Forest", share: 38 },
+            { swatch: "Stone", share: 24 },
+            { swatch: "Ink", share: 16 },
+            { swatch: "Moss", share: 10 },
+            { swatch: "Sage", share: 7 },
+            { swatch: "Gold", share: 4 },
+            { swatch: "Clay", share: 1 },
           ],
           colourPairings: [
             {
@@ -978,32 +1008,45 @@ export const kovaLogisticsProject: Project = {
           id: "colour",
           label: "Colour",
           swatches: [
-            { name: "Deep Teal", hex: "#084F57", role: "Primary" },
-            { name: "Signal Orange", hex: "#FF5C05", role: "Accent" },
+            {
+              name: "Deep Teal",
+              hex: "#084F57",
+              role: "Primary",
+              usage: "Logo, headers, livery.",
+            },
+            {
+              name: "Signal Orange",
+              hex: "#FF5C05",
+              role: "Accent",
+              usage: "Direction and action.",
+            },
             {
               name: "Logistics Slate",
               hex: "#243038",
               role: "Text · structure",
+              usage: "Text and dark fields.",
             },
-            { name: "Mist", hex: "#D4DEDE", role: "Surfaces" },
-            { name: "Warm Ivory", hex: "#F5F2E8", role: "Backgrounds" },
+            {
+              name: "Mist",
+              hex: "#D4DEDE",
+              role: "Surfaces",
+              usage: "Panels and dividers.",
+            },
+            {
+              name: "Warm Ivory",
+              hex: "#F5F2E8",
+              role: "Backgrounds",
+              usage: "Main background.",
+            },
           ],
-          // ✎ Usage shares, notes and pairings are proposals built on the
-          //   swatches above (names must match). Edit freely.
+          // ✎ Each swatch's `usage` is the line shown on its tile. The bar
+          //   below is sized by `share` (names must match the swatches).
           colourUsage: [
-            { swatch: "Deep Teal", share: 34, note: "Logo, headers, livery." },
-            { swatch: "Warm Ivory", share: 28, note: "Main background." },
-            { swatch: "Mist", share: 16, note: "Panels and dividers." },
-            {
-              swatch: "Logistics Slate",
-              share: 14,
-              note: "Text and dark fields.",
-            },
-            {
-              swatch: "Signal Orange",
-              share: 8,
-              note: "Direction and action.",
-            },
+            { swatch: "Deep Teal", share: 34 },
+            { swatch: "Warm Ivory", share: 28 },
+            { swatch: "Mist", share: 16 },
+            { swatch: "Logistics Slate", share: 14 },
+            { swatch: "Signal Orange", share: 8 },
           ],
           colourPairings: [
             {
