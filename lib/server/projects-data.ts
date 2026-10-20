@@ -728,22 +728,18 @@ export const gruthProject: Project = {
           label: "Wireframes",
           body: ["Structure and task flows before visual design."],
           images: [
-            gruth("platform/wireframes/01-overview.jpg", "Wireframe overview", {
+            gruth("platform/wireframes/01-client.png", "Wireframe overview", {
               span: "full",
               caption: "Overview",
             }),
-            gruth("platform/wireframes/02-client.jpg", "Client wireframes", {
+            gruth("platform/wireframes/02-inspector.png", "Client wireframes", {
               span: "half",
               caption: "Client",
             }),
-            gruth(
-              "platform/wireframes/03-inspector.jpg",
-              "Inspector wireframes",
-              {
-                span: "half",
-                caption: "Inspector",
-              },
-            ),
+            gruth("platform/wireframes/03-admin.png", "Inspector wireframes", {
+              span: "half",
+              caption: "Inspector",
+            }),
           ],
         },
         {
