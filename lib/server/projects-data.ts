@@ -812,7 +812,7 @@ export const gruthProject: Project = {
               },
             ),
             gruth(
-              "platform/marketing-page/02-sections.jpg",
+              "platform/marketing-page/02-sections.png",
               "Marketing page sections",
               {
                 span: "half",
@@ -820,7 +820,7 @@ export const gruthProject: Project = {
               },
             ),
             gruth(
-              "platform/marketing-page/03-mobile.jpg",
+              "platform/marketing-page/03-mobile.png",
               "Marketing page on mobile",
               {
                 span: "half",
