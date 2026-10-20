@@ -442,7 +442,7 @@ export function AttThinkGraphic() {
                   <p className="att-heading text-[clamp(1.3rem,2.2vw,1.9rem)]! leading-[1.1]!">
                     {item.lead}
                   </p>
-                  <p className="att-body mt-(--att-sp-xs) max-w-[26rem] text-(--att-black)/70">
+                  <p className="att-body mt-(--att-sp-xs) max-w-104 text-(--att-black)/70">
                     {item.text}
                   </p>
                 </div>

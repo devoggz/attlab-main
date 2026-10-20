@@ -49,7 +49,7 @@ export default function AdminLoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="att-body w-full border border-[var(--att-line)] bg-[var(--att-white)] px-3 py-2.5 outline-none transition-colors focus:border-[var(--att-black)]"
+            className="att-body w-full border border-(--att-line) bg-(--att-white) px-3 py-2.5 outline-none transition-colors focus:border-(--att-black)"
             placeholder="you@attlab.studio"
           />
           {error && <p className="att-mono mt-2 text-xs text-red-700">{error}</p>}

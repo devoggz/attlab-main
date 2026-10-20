@@ -23,7 +23,7 @@ export default function AdminOverviewPage() {
         <h1 className="att-heading mb-8">Welcome, {staff.name.split(" ")[0]}.</h1>
 
         {!overview ? (
-          <p className="att-body text-[var(--att-black)]/60">Loading…</p>
+          <p className="att-body text-(--att-black)/60">Loading…</p>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             <AttDashboardCard label="OPEN QUOTES" value={overview.openQuotes} />

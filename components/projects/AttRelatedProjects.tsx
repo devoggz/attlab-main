@@ -6,9 +6,9 @@ export function AttRelatedProjects({ projects }: { projects: Project[] }) {
 
   return (
     <div>
-      <div className="att-split mb-[var(--att-sp-lg)]">
+      <div className="att-split mb-(--att-sp-lg)">
         <div>
-          <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
+          <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
             More work
           </p>
           <h2 data-fx="title" className="att-mega">

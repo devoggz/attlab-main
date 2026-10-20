@@ -12,7 +12,7 @@ export function AttEmptyState({
       {eyebrow && <p className="att-eyebrow mb-2">{eyebrow}</p>}
       <p className="att-heading text-lg">{title}</p>
       {description && (
-        <p className="att-body mt-2 text-[var(--att-black)]/60">{description}</p>
+        <p className="att-body mt-2 text-(--att-black)/60">{description}</p>
       )}
     </div>
   );

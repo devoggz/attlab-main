@@ -30,9 +30,9 @@ export function AttQuoteStepIndicator({
     <nav aria-label="Quote request progress">
       {/* Compact — below lg */}
       <div className="lg:hidden">
-        <p className="text-sm font-medium text-[var(--att-black)]">
+        <p className="text-sm font-medium text-(--att-black)">
           Step {current} of {total}
-          <span className="font-normal text-[var(--att-black)]/70">
+          <span className="font-normal text-(--att-black)/70">
             {" "}
             · {QUOTE_STEPS[current - 1].title}
           </span>
@@ -50,9 +50,9 @@ export function AttQuoteStepIndicator({
               key={s.title}
               className={cn(
                 "h-1.5 flex-1 rounded-full transition-colors",
-                i + 1 < current && "bg-[var(--att-black)]",
-                i + 1 === current && "bg-[var(--att-signal)]",
-                i + 1 > current && "bg-[var(--att-black)]/15",
+                i + 1 < current && "bg-(--att-black)",
+                i + 1 === current && "bg-(--att-signal)",
+                i + 1 > current && "bg-(--att-black)/15",
               )}
             />
           ))}
@@ -75,7 +75,7 @@ export function AttQuoteStepIndicator({
                   aria-hidden="true"
                   className={cn(
                     "absolute left-4 top-10 bottom-1 w-px -translate-x-1/2",
-                    done ? "bg-[var(--att-black)]" : "bg-[var(--att-black)]/20",
+                    done ? "bg-(--att-black)" : "bg-(--att-black)/20",
                   )}
                 />
               )}
@@ -97,13 +97,13 @@ export function AttQuoteStepIndicator({
                   className={cn(
                     "grid size-8 flex-none place-items-center rounded-full border text-sm font-semibold transition-colors",
                     done &&
-                      "border-[var(--att-black)] bg-[var(--att-black)] text-[var(--att-paper)]",
+                      "border-(--att-black) bg-(--att-black) text-(--att-paper)",
                     // Signal red is the same in both themes, so pin the text colour.
                     active &&
-                      "border-[var(--att-signal)] bg-[var(--att-signal)] text-[#0a0a0a]",
+                      "border-(--att-signal) bg-(--att-signal) text-[#0a0a0a]",
                     !done &&
                       !active &&
-                      "border-[var(--att-black)]/45 text-[var(--att-black)]/70",
+                      "border-(--att-black)/45 text-(--att-black)/70",
                   )}
                 >
                   {done ? <Check size={16} strokeWidth={3} /> : step}
@@ -113,14 +113,14 @@ export function AttQuoteStepIndicator({
                     className={cn(
                       "block text-[0.9375rem] leading-tight",
                       active || done
-                        ? "font-semibold text-[var(--att-black)]"
-                        : "font-medium text-[var(--att-black)]/70",
+                        ? "font-semibold text-(--att-black)"
+                        : "font-medium text-(--att-black)/70",
                       clickable && "group-hover:underline",
                     )}
                   >
                     {s.title}
                   </span>
-                  <span className="mt-1 block text-sm text-[var(--att-black)]/65">
+                  <span className="mt-1 block text-sm text-(--att-black)/65">
                     {s.hint}
                   </span>
                 </span>

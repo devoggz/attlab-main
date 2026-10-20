@@ -23,7 +23,7 @@ export default function AdminClientsPage() {
         <AttPageHeader eyebrow="CLIENTS" title="Organisations." />
         <div className="mt-8">
           {!clients ? (
-            <p className="att-body text-[var(--att-black)]/60">Loading…</p>
+            <p className="att-body text-(--att-black)/60">Loading…</p>
           ) : clients.length === 0 ? (
             <AttEmptyState title="No clients yet" />
           ) : (
@@ -34,7 +34,7 @@ export default function AdminClientsPage() {
                     <p className="att-heading text-lg">{client.organization}</p>
                     <p className="att-label mt-1">{client.contactName}</p>
                   </div>
-                  <p className="att-mono text-sm text-[var(--att-black)]/60">{client.email}</p>
+                  <p className="att-mono text-sm text-(--att-black)/60">{client.email}</p>
                 </div>
               ))}
             </div>

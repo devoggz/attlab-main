@@ -163,7 +163,7 @@ export function AttMilestoneRail({
       {overflow && (
         <div aria-hidden="true" className="h-px bg-(--att-line)">
           <div
-            className="h-px bg-(--att-signal) transition-[width] duration-500 ease-[var(--att-ease)]"
+            className="h-px bg-(--att-signal) transition-[width] duration-500 ease-(--att-ease)"
             style={{ width: `${Math.round(progress * 100)}%` }}
           />
         </div>

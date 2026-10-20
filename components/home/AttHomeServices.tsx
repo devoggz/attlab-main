@@ -111,7 +111,7 @@ export function AttHomeServices({ items }: { items: HomeService[] }) {
             >
               <div>
                 <div className="flex flex-col gap-(--att-sp-sm) pb-[clamp(1.5rem,3vw,2.5rem)] pl-[calc(1.75rem+var(--att-sp-md))] md:flex-row md:items-end md:justify-between md:gap-(--att-sp-lg)">
-                  <p className="att-body max-w-[30rem] text-[1.05rem]! text-(--att-black)/70!">
+                  <p className="att-body max-w-120 text-[1.05rem]! text-(--att-black)/70!">
                     {item.copy}
                   </p>
                   <Link

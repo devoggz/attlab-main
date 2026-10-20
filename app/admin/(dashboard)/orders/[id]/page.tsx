@@ -63,7 +63,7 @@ export default function AdminOrderDetailPage({
     return (
       <AttSection>
         <AttContainer>
-          <p className="att-body text-[var(--att-black)]/60">Loading…</p>
+          <p className="att-body text-(--att-black)/60">Loading…</p>
         </AttContainer>
       </AttSection>
     );
@@ -85,7 +85,7 @@ export default function AdminOrderDetailPage({
 
         <div className="mt-8">
           {order.status === "CANCELLED" ? (
-            <p className="att-body text-[var(--att-black)]/60">This order was cancelled.</p>
+            <p className="att-body text-(--att-black)/60">This order was cancelled.</p>
           ) : (
             <AttOrderTimeline currentStepIndex={stepIndex} />
           )}

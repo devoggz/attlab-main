@@ -30,11 +30,11 @@ export default function ImpactPage() {
           <div className="flex flex-wrap items-center gap-2">
             {capabilities.map((step, i) => (
               <div key={step} className="flex items-center gap-2">
-                <span className="att-mono border border-[var(--att-black)] px-3 py-1.5 text-sm uppercase tracking-wide">
+                <span className="att-mono border border-(--att-black) px-3 py-1.5 text-sm uppercase tracking-wide">
                   {step}
                 </span>
                 {i < capabilities.length - 1 && (
-                  <span className="att-mono text-[var(--att-signal)]">→</span>
+                  <span className="att-mono text-(--att-signal)">→</span>
                 )}
               </div>
             ))}
@@ -42,7 +42,7 @@ export default function ImpactPage() {
         </AttContainer>
       </AttSection>
 
-      <AttSection className="border-t border-[var(--att-line)] bg-[var(--att-paper-dim)]">
+      <AttSection className="border-t border-(--att-line) bg-(--att-paper-dim)">
         <AttContainer>
           <p className="att-eyebrow mb-4">WHAT THAT LOOKS LIKE</p>
           <div className="grid gap-x-8 gap-y-2 sm:grid-cols-2 md:grid-cols-3">
@@ -53,10 +53,10 @@ export default function ImpactPage() {
         </AttContainer>
       </AttSection>
 
-      <AttSection className="border-t border-[var(--att-line)]">
+      <AttSection className="border-t border-(--att-line)">
         <AttContainer>
           <h2 className="att-heading max-w-xl">Documenting a programme?</h2>
-          <p className="att-body mt-4 max-w-md text-[var(--att-black)]/70">
+          <p className="att-body mt-4 max-w-md text-(--att-black)/70">
             Send us the brief. We&apos;ll figure out the production.
           </p>
           <div className="mt-6">

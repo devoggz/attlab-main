@@ -21,28 +21,28 @@ export function AttPhotographGrid({
 
   return (
     <div>
-      <h2 data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
+      <h2 data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
         Collection
       </h2>
       <p
         data-fx="text"
-        className="att-body max-w-[38rem] text-[clamp(1.2rem,2.2vw,1.7rem)]! leading-snug! text-[var(--att-black)]/85!"
+        className="att-body max-w-152 text-[clamp(1.2rem,2.2vw,1.7rem)]! leading-snug! text-(--att-black)/85!"
       >
         Choose a photograph to configure.
       </p>
 
-      <ul className="mt-[var(--att-sp-md)] flex flex-wrap gap-2">
+      <ul className="mt-(--att-sp-md) flex flex-wrap gap-2">
         {collection.themes.map((theme) => (
           <li
             key={theme}
-            className="att-mono rounded-full border border-[var(--att-line)] px-3 py-1.5 text-[0.7rem] uppercase tracking-wide"
+            className="att-mono rounded-full border border-(--att-line) px-3 py-1.5 text-[0.7rem] uppercase tracking-wide"
           >
             {theme}
           </li>
         ))}
       </ul>
 
-      <ul className="mt-[var(--att-sp-lg)] grid gap-x-6 gap-y-10 sm:grid-cols-2">
+      <ul className="mt-(--att-sp-lg) grid gap-x-6 gap-y-10 sm:grid-cols-2">
         {collection.photographs.map((p) => {
           const on = selected === p.id;
           return (
@@ -52,13 +52,13 @@ export function AttPhotographGrid({
                 aria-pressed={on}
                 onClick={() => setValue(collection.fieldId, p.id)}
                 className={cn(
-                  "block w-full text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]",
+                  "block w-full text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-(--att-signal)",
                 )}
               >
                 <span
                   className={cn(
-                    "relative block aspect-[3/2] w-full overflow-hidden rounded-sm bg-[var(--att-ink)] outline-offset-0",
-                    on && "outline-2 outline-[var(--att-signal)]",
+                    "relative block aspect-[3/2] w-full overflow-hidden rounded-sm bg-(--att-ink) outline-offset-0",
+                    on && "outline-2 outline-(--att-signal)",
                   )}
                 >
                   {p.image ? (
@@ -88,7 +88,7 @@ export function AttPhotographGrid({
                   {p.location}
                   {p.placeholder ? " · Placeholder" : ""}
                 </span>
-                <span className="att-body mt-2 block text-[0.9rem]! text-[var(--att-black)]/70!">
+                <span className="att-body mt-2 block text-[0.9rem]! text-(--att-black)/70!">
                   {p.description}
                 </span>
                 {/* Formats and licensing appear once they are confirmed. */}
@@ -102,7 +102,7 @@ export function AttPhotographGrid({
                     </span>
                   </>
                 )}
-                <span className="att-label mt-3 block text-[var(--att-black)]!">
+                <span className="att-label mt-3 block text-(--att-black)!">
                   {on ? "Selected" : "Select this photograph"}
                 </span>
               </button>

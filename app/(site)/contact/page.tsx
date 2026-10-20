@@ -62,10 +62,10 @@ export default function ContactPage() {
               data-fx="text"
               className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:col-start-3 md:pl-2"
             >
-              <p className="att-body max-w-[34rem] text-[1.15rem]! leading-snug! md:text-[1.3rem]!">
+              <p className="att-body max-w-136 text-[1.15rem]! leading-snug! md:text-[1.3rem]!">
                 Got a brief, a deadline, or an idea still taking shape?
               </p>
-              <p className="att-body max-w-[34rem] text-(--att-black)/70">
+              <p className="att-body max-w-136 text-(--att-black)/70">
                 Tell us what you are making, building or fixing, and where it
                 needs to land. We will help you turn it into clear
                 communication, a better digital experience or a system that
@@ -150,7 +150,7 @@ export default function ContactPage() {
                 <h3 className="att-heading mt-(--att-sp-sm) text-(length:--att-fs-2)! leading-tight! transition-colors duration-300 group-hover:text-(--att-signal)">
                   {step.title}
                 </h3>
-                <p className="att-body mt-(--att-sp-xs) max-w-[26rem] text-(--att-black)/70!">
+                <p className="att-body mt-(--att-sp-xs) max-w-104 text-(--att-black)/70!">
                   {step.text}
                 </p>
               </li>
@@ -177,7 +177,7 @@ export default function ContactPage() {
           </h2>
           <p
             data-fx="text"
-            className="att-body mt-(--att-sp-md) max-w-[28rem] text-(--att-black)/70"
+            className="att-body mt-(--att-sp-md) max-w-md text-(--att-black)/70"
           >
             Send a quote request and we will figure out the work together.
           </p>

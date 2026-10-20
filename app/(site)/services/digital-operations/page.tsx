@@ -241,7 +241,10 @@ export default function DigitalOperationsPage() {
                 <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
                   The problem
                 </p>
-                <h2 data-fx="title" className="att-mega att-mega-sm text-balance">
+                <h2
+                  data-fx="title"
+                  className="att-mega att-mega-sm text-balance"
+                >
                   Too much work happening{" "}
                   <span className="att-mega-accent">around the work</span>
                   <span className="att-dot" aria-hidden="true" />
@@ -282,10 +285,7 @@ export default function DigitalOperationsPage() {
             <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
               Our capabilities
             </p>
-            <ul
-              data-fx="stagger"
-              className="border-b border-(--att-black)/15"
-            >
+            <ul data-fx="stagger" className="border-b border-(--att-black)/15">
               {capabilities.map((c, i) => (
                 <li
                   key={c.label}
@@ -301,7 +301,7 @@ export default function DigitalOperationsPage() {
                   </div>
 
                   <div className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2">
-                    <div className="flex max-w-[30rem] flex-col gap-(--att-sp-xs)">
+                    <div className="flex max-w-120 flex-col gap-(--att-sp-xs)">
                       {c.copy.map((p, j) => (
                         <p
                           key={j}
@@ -345,7 +345,10 @@ export default function DigitalOperationsPage() {
                 <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
                   Who we work with
                 </p>
-                <h2 data-fx="title" className="att-mega att-mega-sm text-balance">
+                <h2
+                  data-fx="title"
+                  className="att-mega att-mega-sm text-balance"
+                >
                   For teams ready to{" "}
                   <span className="att-mega-accent">work differently</span>
                   <span className="att-dot" aria-hidden="true" />
@@ -379,7 +382,10 @@ export default function DigitalOperationsPage() {
       </AttSection>
 
       {/* OUR APPROACH */}
-      <AttSection id="approach" className="scroll-mt-20 border-t border-(--att-line)">
+      <AttSection
+        id="approach"
+        className="scroll-mt-20 border-t border-(--att-line)"
+      >
         <AttContainer>
           <AttColumnRules>
             <div className="grid gap-(--att-sp-lg) md:grid-cols-4">
@@ -387,7 +393,10 @@ export default function DigitalOperationsPage() {
                 <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
                   Our approach
                 </p>
-                <h2 data-fx="title" className="att-mega att-mega-sm text-balance">
+                <h2
+                  data-fx="title"
+                  className="att-mega att-mega-sm text-balance"
+                >
                   Understand the work.{" "}
                   <span className="att-mega-accent">Improve the system</span>
                   <span className="att-dot" aria-hidden="true" />
@@ -398,8 +407,8 @@ export default function DigitalOperationsPage() {
                 data-fx="text"
                 className="att-body max-w-[26.18rem] text-(--att-black)/70 md:col-span-2 md:pl-2"
               >
-                We do not automate for the sake of automation. We start with
-                the problem, then build only what makes the process better.
+                We do not automate for the sake of automation. We start with the
+                problem, then build only what makes the process better.
               </p>
             </div>
 
@@ -418,7 +427,7 @@ export default function DigitalOperationsPage() {
                       {s.name}
                     </h3>
                   </div>
-                  <p className="att-body max-w-[30rem] text-(--att-black)/70 md:col-span-2 md:pl-2">
+                  <p className="att-body max-w-120 text-(--att-black)/70 md:col-span-2 md:pl-2">
                     {s.text}
                   </p>
                 </li>
@@ -437,7 +446,10 @@ export default function DigitalOperationsPage() {
                 <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
                   Why Attlab
                 </p>
-                <h2 data-fx="title" className="att-mega att-mega-sm text-balance">
+                <h2
+                  data-fx="title"
+                  className="att-mega att-mega-sm text-balance"
+                >
                   Creative thinking. Technical execution.{" "}
                   <span className="att-mega-accent">One partner</span>
                   <span className="att-dot" aria-hidden="true" />
@@ -445,7 +457,7 @@ export default function DigitalOperationsPage() {
                 </h2>
                 <p
                   data-fx="text"
-                  className="att-body mt-(--att-sp-md) max-w-[30rem] text-(--att-black)/70"
+                  className="att-body mt-(--att-sp-md) max-w-120 text-(--att-black)/70"
                 >
                   We bring together design, technology and business thinking to
                   create systems that work for the people using them.
@@ -466,7 +478,9 @@ export default function DigitalOperationsPage() {
                   <p className="att-heading mt-(--att-sp-sm) text-[1.05rem]!">
                     {r.lead}
                   </p>
-                  <p className="att-body mt-2 text-(--att-black)/70">{r.text}</p>
+                  <p className="att-body mt-2 text-(--att-black)/70">
+                    {r.text}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -483,9 +497,11 @@ export default function DigitalOperationsPage() {
                 <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
                   FAQs
                 </p>
-                <h2 data-fx="title" className="att-mega att-mega-sm text-balance">
-                  Questions,{" "}
-                  <span className="att-mega-accent">answered</span>
+                <h2
+                  data-fx="title"
+                  className="att-mega att-mega-sm text-balance"
+                >
+                  Questions, <span className="att-mega-accent">answered</span>
                   <span className="att-dot" aria-hidden="true" />
                   <span className="sr-only">.</span>
                 </h2>
@@ -515,7 +531,7 @@ export default function DigitalOperationsPage() {
                         <span className="absolute h-3 w-px bg-current transition-transform duration-300 group-open:scale-y-0 motion-reduce:transition-none" />
                       </span>
                     </summary>
-                    <p className="att-body max-w-[30rem] pb-(--att-sp-md) text-(--att-black)/70">
+                    <p className="att-body max-w-120 pb-(--att-sp-md) text-(--att-black)/70">
                       {f.a}
                     </p>
                   </details>
@@ -541,7 +557,7 @@ export default function DigitalOperationsPage() {
               data-fx="text"
               className="max-w-[26.18rem] lg:justify-self-end"
             >
-              <p className="att-body text-[var(--att-fs-1)]! text-[var(--att-paper)]/70!">
+              <p className="att-body text-(--att-fs-1)! ">
                 Tell us where work gets stuck. We will help you figure out what
                 to improve, what to connect and what to automate.
               </p>

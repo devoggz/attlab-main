@@ -1808,3 +1808,48 @@ button:hover > span > .att-think-word {
   }
 }
 /* ALN:END */
+
+/* =========================================================
+   ATT IMAGE PROTECTION
+   Images can't be targeted, dragged, selected or long-press
+   saved. A transparent shield covers each frame so a right
+   click lands on the shield, not on an <img>, so the browser
+   never offers "Save image as…". Hover/zoom still works
+   because the pointer is still inside the card.
+   ========================================================= */
+.att-work-media img,
+.att-plate img,
+.att-lightbox img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.att-work-media::after,
+.att-lightbox-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.att-work-media,
+.att-lightbox {
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media print {
+  .att-work-media img,
+  .att-plate img,
+  .att-lightbox img {
+    visibility: hidden;
+  }
+}

@@ -46,7 +46,7 @@ function PracticeBlock({
             <div className="min-w-0">
               <h2
                 data-fx="title"
-                className="att-heading max-w-[14em] text-[clamp(2rem,1.2rem+3.2vw,4rem)]! leading-[1.05]! font-medium! tracking-[-0.025em]! text-(--att-black)! text-balance"
+                className="att-heading max-w-[14em] text-[clamp(2rem,1.2rem+3.2vw,4rem)]! leading-[1.05]! font-medium! tracking-tight! text-(--att-black)! text-balance"
               >
                 {practice.label}
                 <span className="att-dot" aria-hidden="true" />
@@ -62,7 +62,7 @@ function PracticeBlock({
 
               <div
                 data-fx="text"
-                className="mt-(--att-sp-md) flex max-w-[36rem] flex-col gap-(--att-sp-md)"
+                className="mt-(--att-sp-md) flex max-w-xl flex-col gap-(--att-sp-md)"
               >
                 {practice.intro.map((p, i) => (
                   <p
@@ -131,11 +131,13 @@ export default function ServicesPage() {
             <span className="sr-only">.</span>
           </h1>
 
-          <div className={`mt-(--att-sp-lg) lg:mt-(--att-sp-xl) ${GOLDEN_GRID}`}>
+          <div
+            className={`mt-(--att-sp-lg) lg:mt-(--att-sp-xl) ${GOLDEN_GRID}`}
+          >
             <span aria-hidden="true" className="hidden lg:block" />
             <div
               data-fx="text"
-              className="flex max-w-[34rem] flex-col gap-(--att-sp-md)"
+              className="flex max-w-136 flex-col gap-(--att-sp-md)"
             >
               <p className="att-body text-[1.05rem]! text-(--att-black)/80">
                 We bring creative thinking and technical execution together to
@@ -180,7 +182,7 @@ export default function ServicesPage() {
             <div className="min-w-0">
               <h2
                 data-fx="title"
-                className="att-heading max-w-[14em] text-[clamp(2rem,1.2rem+3.2vw,4rem)]! leading-[1.05]! font-medium! tracking-[-0.025em]! text-(--att-black)! text-balance"
+                className="att-heading max-w-[14em] text-[clamp(2rem,1.2rem+3.2vw,4rem)]! leading-[1.05]! font-medium! tracking-tight! text-(--att-black)! text-balance"
               >
                 One partner. A more connected brand
                 <span className="att-dot" aria-hidden="true" />
@@ -188,11 +190,11 @@ export default function ServicesPage() {
               </h2>
               <div
                 data-fx="text"
-                className="mt-(--att-sp-md) flex max-w-[36rem] flex-col gap-(--att-sp-md)"
+                className="mt-(--att-sp-md) flex max-w-xl flex-col gap-(--att-sp-md)"
               >
                 <p className="att-body text-[1.05rem]!">
-                  Some projects call for a single specialist. Others need
-                  brand, digital experience and operations working as one.
+                  Some projects call for a single specialist. Others need brand,
+                  digital experience and operations working as one.
                 </p>
                 <p className="att-body text-(--att-black)/70">
                   Every service can be commissioned on its own. Combined, they

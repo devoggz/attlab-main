@@ -12,7 +12,7 @@ export function AttProductCard({ product }: { product: ShopProduct }) {
   return (
     <Link
       href={`/shop/${product.slug}`}
-      className="att-work-card group block outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]"
+      className="att-work-card group block outline-offset-4 focus-visible:outline-2 focus-visible:outline-(--att-signal)"
     >
       <div className="att-work-media relative aspect-[4/3] w-full overflow-hidden rounded-sm">
         <div className="absolute inset-0">
@@ -49,10 +49,10 @@ export function AttProductCard({ product }: { product: ShopProduct }) {
             {product.priceLabel}
           </p>
         </div>
-        <p className="att-body mt-3 max-w-md text-[0.9rem] text-[var(--att-black)]/70!">
+        <p className="att-body mt-3 max-w-md text-[0.9rem] text-(--att-black)/70!">
           {product.shortDescription}
         </p>
-        <p className="att-label mt-3 inline-flex items-center gap-2 text-[var(--att-black)]!">
+        <p className="att-label mt-3 inline-flex items-center gap-2 text-(--att-black)!">
           View product
           <span
             aria-hidden="true"

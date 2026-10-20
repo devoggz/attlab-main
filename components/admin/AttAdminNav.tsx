@@ -21,10 +21,10 @@ export function AttAdminNav() {
   const { staff, logout } = useAdmin();
 
   return (
-    <nav className="border-b border-[var(--att-line)] bg-[var(--att-black)] text-[var(--att-paper)]">
+    <nav className="border-b border-(--att-line) bg-(--att-black) text-(--att-paper)">
       <div className="att-container flex flex-wrap items-center justify-between gap-4 py-4">
         <div className="flex flex-wrap items-center gap-1">
-          <span className="att-mono mr-4 text-xs uppercase tracking-wide text-[var(--att-signal)]">
+          <span className="att-mono mr-4 text-xs uppercase tracking-wide text-(--att-signal)">
             ADMIN
           </span>
           {links.map((link) => {
@@ -37,8 +37,8 @@ export function AttAdminNav() {
                 className={cn(
                   "att-mono px-3 py-1.5 text-xs uppercase tracking-wide transition-colors",
                   active
-                    ? "bg-[var(--att-paper)] text-[var(--att-black)]"
-                    : "text-[var(--att-paper)]/60 hover:text-[var(--att-paper)]"
+                    ? "bg-(--att-paper) text-(--att-black)"
+                    : "text-(--att-paper)/60 hover:text-(--att-paper)"
                 )}
               >
                 {link.label}
@@ -47,13 +47,13 @@ export function AttAdminNav() {
           })}
         </div>
         <div className="flex items-center gap-3">
-          <span className="att-label text-[var(--att-paper)]/50">
+          <span className="att-label text-(--att-paper)/50">
             {staff.name} · {staff.role}
           </span>
           <button
             type="button"
             onClick={logout}
-            className="att-mono text-xs uppercase tracking-wide text-[var(--att-paper)]/60 hover:text-[var(--att-signal)]"
+            className="att-mono text-xs uppercase tracking-wide text-(--att-paper)/60 hover:text-(--att-signal)"
           >
             Sign out
           </button>

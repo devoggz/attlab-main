@@ -46,7 +46,7 @@ export default function PortalOrderDetailPage({
     return (
       <AttSection>
         <AttContainer>
-          <p className="att-body text-[var(--att-black)]/60">Loading…</p>
+          <p className="att-body text-(--att-black)/60">Loading…</p>
         </AttContainer>
       </AttSection>
     );
@@ -67,7 +67,7 @@ export default function PortalOrderDetailPage({
 
         <div className="mt-8">
           {order.status === "CANCELLED" ? (
-            <p className="att-body text-[var(--att-black)]/60">
+            <p className="att-body text-(--att-black)/60">
               This order was cancelled.
             </p>
           ) : (
@@ -90,7 +90,7 @@ export default function PortalOrderDetailPage({
                   className="att-card flex items-center justify-between p-4"
                 >
                   <p className="att-mono text-sm">{doc.fileName}</p>
-                  <span className="att-mono text-xs text-[var(--att-black)]/50">
+                  <span className="att-mono text-xs text-(--att-black)/50">
                     {formatSize(doc.sizeBytes)}
                   </span>
                 </div>

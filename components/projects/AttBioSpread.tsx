@@ -82,7 +82,7 @@ export function AttBioSpread({ bio }: { bio: ProjectBio }) {
           className={
             portrait
               ? "flex min-w-0 flex-col gap-(--att-sp-lg) lg:col-span-7"
-              : "flex max-w-[44rem] flex-col gap-(--att-sp-lg) lg:col-span-12"
+              : "flex max-w-176 flex-col gap-(--att-sp-lg) lg:col-span-12"
           }
         >
           <p data-fx="text" className="aln-leadxl text-(--att-black)">
@@ -90,7 +90,7 @@ export function AttBioSpread({ bio }: { bio: ProjectBio }) {
           </p>
 
           {bio.body && bio.body.length > 0 && (
-            <div className="flex max-w-[36rem] flex-col gap-(--att-sp-sm)">
+            <div className="flex max-w-144 flex-col gap-(--att-sp-sm)">
               {bio.body.map((paragraph, i) => (
                 <p
                   key={i}

@@ -50,7 +50,7 @@ export default function AboutPage() {
               data-fx="text"
               className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:col-start-3 md:pl-2"
             >
-              <p className="att-body max-w-[34rem] text-[1.15rem]! leading-snug! md:text-[1.3rem]!">
+              <p className="att-body max-w-136 text-[1.15rem]! leading-snug! md:text-[1.3rem]!">
                 We bring strategy, design and technology together to help
                 businesses communicate with clarity, build meaningful
                 experiences and work better. From shaping a brand and producing
@@ -58,7 +58,7 @@ export default function AboutPage() {
                 systems behind its operations, we turn complex ideas into
                 purposeful, well-crafted solutions.
               </p>
-              <p className="att-body max-w-[34rem] text-(--att-black)/70">
+              <p className="att-body max-w-136 text-(--att-black)/70">
                 We believe good work should do more than look right. It should
                 make sense, solve a problem and move something forward. That
                 means understanding the bigger picture before getting into the
@@ -105,7 +105,7 @@ export default function AboutPage() {
                     {p.intro.map((t, j) => (
                       <p
                         key={j}
-                        className={`att-body max-w-[30rem] ${
+                        className={`att-body max-w-120 ${
                           j === 0 ? "" : "text-(--att-black)/70"
                         }`}
                       >
@@ -145,21 +145,21 @@ export default function AboutPage() {
             data-fx="text"
             className="mt-(--att-sp-lg) grid gap-(--att-sp-md) md:grid-cols-4 lg:mt-(--att-sp-xl)"
           >
-            <p className="att-body max-w-[34rem] text-[1.05rem]! md:col-span-2">
+            <p className="att-body max-w-136 text-[1.05rem]! md:col-span-2">
               Our approach starts with understanding, not assumptions. We take
               the time to identify the problem, clarify the objective and
               establish what a successful outcome should look like before
               deciding on the solution.
             </p>
             <div className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2">
-              <p className="att-body max-w-[34rem] text-(--att-black)/70">
+              <p className="att-body max-w-136 text-(--att-black)/70">
                 From there, we move between strategy, exploration, design and
                 implementation with a focus on clarity at every stage. We pay
                 attention to the details without losing sight of the bigger
                 picture, balancing creative ambition with technical feasibility
                 and commercial reality.
               </p>
-              <p className="att-body max-w-[34rem] text-(--att-black)/70">
+              <p className="att-body max-w-136 text-(--att-black)/70">
                 The result is work that is considered in its thinking, precise
                 in its execution and built to serve a purpose.
               </p>
@@ -193,19 +193,19 @@ export default function AboutPage() {
                 data-fx="text"
                 className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2"
               >
-                <p className="att-body max-w-[34rem] text-[1.05rem]!">
+                <p className="att-body max-w-136 text-[1.05rem]!">
                   We work collaboratively, bringing the right mix of creative
                   and technical thinking to each engagement. Some projects call
                   for a focused specialist. Others need a connected approach
                   across brand, digital experience and operations.
                 </p>
-                <p className="att-body max-w-[34rem] text-(--att-black)/70">
+                <p className="att-body max-w-136 text-(--att-black)/70">
                   We shape our involvement around the challenge rather than
                   forcing every client into the same process. We value direct
                   communication, thoughtful collaboration and a shared
                   understanding of what we are working towards.
                 </p>
-                <p className="att-body max-w-[34rem] text-(--att-black)/70">
+                <p className="att-body max-w-136 text-(--att-black)/70">
                   Our role is to bring clarity to the challenge, direction to
                   the process and care to the work.
                 </p>
@@ -238,11 +238,11 @@ export default function AboutPage() {
               data-fx="text"
               className="flex flex-col gap-(--att-sp-md) md:col-span-2 md:pl-2"
             >
-              <p className="att-body max-w-[34rem] text-[1.05rem]!">
+              <p className="att-body max-w-136 text-[1.05rem]!">
                 Businesses are constantly evolving. The way they communicate,
                 serve customers and operate internally must evolve with them.
               </p>
-              <p className="att-body max-w-[34rem] text-(--att-black)/70">
+              <p className="att-body max-w-136 text-(--att-black)/70">
                 We see design and technology as connected tools for navigating
                 that change. By combining creative thinking with practical
                 systems, we help businesses build stronger identities, better

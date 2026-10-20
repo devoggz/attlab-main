@@ -86,20 +86,20 @@ export function AttFileUpload({
         className={cn(
           "flex w-full flex-col items-center gap-2 border border-dashed px-5 py-6 text-center transition-colors",
           dragging
-            ? "border-[var(--att-signal)] bg-[var(--att-signal)]/10"
-            : "border-[var(--att-black)]/40 bg-transparent hover:border-[var(--att-black)]",
+            ? "border-(--att-signal) bg-(--att-signal)/10"
+            : "border-(--att-black)/40 bg-transparent hover:border-(--att-black)",
         )}
       >
         <span
           aria-hidden="true"
-          className="grid size-9 place-items-center rounded-full bg-[var(--att-black)] text-[var(--att-paper)]"
+          className="grid size-9 place-items-center rounded-full bg-(--att-black) text-(--att-paper)"
         >
           <Upload size={16} />
         </span>
-        <span className="text-sm font-semibold text-[var(--att-black)]">
+        <span className="text-sm font-semibold text-(--att-black)">
           Drop your brief here, or <span className="underline">browse</span>
         </span>
-        <span className="max-w-xs text-xs text-[var(--att-black)]/70">
+        <span className="max-w-xs text-xs text-(--att-black)/70">
           PDF, DOC, DOCX, XLS, XLSX, JPG, PNG or ZIP — up to 25 MB each.
         </span>
       </button>
@@ -135,24 +135,24 @@ export function AttFileUpload({
           {files.map((file, i) => (
             <li
               key={`${file.name}-${file.size}-${i}`}
-              className="flex items-center gap-3 border-b border-[var(--att-line)] py-2"
+              className="flex items-center gap-3 border-b border-(--att-line) py-2"
             >
               <FileText
                 size={18}
-                className="flex-none text-[var(--att-black)]/70"
+                className="flex-none text-(--att-black)/70"
                 aria-hidden="true"
               />
-              <span className="min-w-0 flex-1 truncate text-sm font-medium text-[var(--att-black)]">
+              <span className="min-w-0 flex-1 truncate text-sm font-medium text-(--att-black)">
                 {file.name}
               </span>
-              <span className="flex-none text-sm text-[var(--att-black)]/70">
+              <span className="flex-none text-sm text-(--att-black)/70">
                 {formatSize(file.size)}
               </span>
               <button
                 type="button"
                 onClick={() => removeFile(i)}
                 aria-label={`Remove ${file.name}`}
-                className="grid size-8 flex-none place-items-center rounded-full text-[var(--att-black)] transition-colors hover:bg-[var(--att-black)]/10"
+                className="grid size-8 flex-none place-items-center rounded-full text-(--att-black) transition-colors hover:bg-(--att-black)/10"
               >
                 <X size={16} />
               </button>

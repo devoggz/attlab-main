@@ -3,6 +3,7 @@ import "./globals.css";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { AttHeader } from "@/components/layout/AttHeader";
 import { AttFooter } from "@/components/layout/AttFooter";
+import { AttImageGuard } from "@/components/projects/AttImageGuard";
 
 // NOTE: Sofia Pro is loaded via @font-face in globals.css (files under
 // /public/fonts), not next/font, so the app builds offline.
@@ -97,6 +98,7 @@ export default function RootLayout({
         <a href="#main-content" className="att-skip-link">
           Skip to content
         </a>
+        <AttImageGuard />
         <AttHeader />
         <main id="main-content">{children}</main>
         <AttFooter />

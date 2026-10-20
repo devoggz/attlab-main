@@ -23,7 +23,7 @@ type Props = {
 
 const aspect: Record<Shape, string> = {
   square: "aspect-square",
-  wide: "aspect-[16/9]",
+  wide: "aspect-video",
   large: "aspect-[9/8]",
   standard: "aspect-[4/3]",
   // Bento: 4:3 on phones / tablets; from `lg` it stretches to fill its grid cell.

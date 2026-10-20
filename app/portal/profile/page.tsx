@@ -22,7 +22,7 @@ export default function PortalProfilePage() {
           <AttSpec label="EMAIL" value={client.email} />
           {client.phone && <AttSpec label="PHONE" value={client.phone} />}
         </div>
-        <p className="att-body mt-4 text-sm text-[var(--att-black)]/50">
+        <p className="att-body mt-4 text-sm text-(--att-black)/50">
           To update these details, get in touch with your ATTLAB contact.
         </p>
       </AttContainer>

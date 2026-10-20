@@ -74,7 +74,7 @@ export default function AdminQuotesPage() {
 
         <AttSectionHeader eyebrow="QUOTE REQUESTS" title="Incoming briefs." />
         {!requests ? (
-          <p className="att-body text-[var(--att-black)]/60">Loading…</p>
+          <p className="att-body text-(--att-black)/60">Loading…</p>
         ) : requests.length === 0 ? (
           <AttEmptyState title="No requests yet" />
         ) : (
@@ -82,7 +82,7 @@ export default function AdminQuotesPage() {
             {requests.map((req) => (
               <div key={req.id} className="att-card flex items-center justify-between p-4">
                 <div>
-                  <p className="att-mono text-sm text-[var(--att-black)]/60">
+                  <p className="att-mono text-sm text-(--att-black)/60">
                     {req.requestNumber}
                   </p>
                   <p className="att-body">
@@ -99,7 +99,7 @@ export default function AdminQuotesPage() {
 
         <AttSectionHeader eyebrow="QUOTES" title="Build, price and send." />
         {!quotes ? (
-          <p className="att-body text-[var(--att-black)]/60">Loading…</p>
+          <p className="att-body text-(--att-black)/60">Loading…</p>
         ) : quotes.length === 0 ? (
           <AttEmptyState title="No quotes yet" description="Convert a request above to get started." />
         ) : (
@@ -108,7 +108,7 @@ export default function AdminQuotesPage() {
               <div key={quote.id} className="att-card p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="att-mono text-sm text-[var(--att-black)]/60">
+                    <p className="att-mono text-sm text-(--att-black)/60">
                       {quote.quoteNumber || "Not yet numbered"}
                     </p>
                     <p className="att-heading text-lg">{quote.projectName}</p>
@@ -127,7 +127,7 @@ export default function AdminQuotesPage() {
                 )}
 
                 {quote.status === "QUOTED" && (
-                  <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-[var(--att-line)] pt-4">
+                  <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-(--att-line) pt-4">
                     <p className="att-mono text-sm">
                       TOTAL: KES {quote.total.toLocaleString()}
                     </p>
@@ -183,13 +183,13 @@ function QuoteBuilder({
   }
 
   return (
-    <div className="mt-4 flex flex-wrap items-end gap-3 border-t border-[var(--att-line)] pt-4">
+    <div className="mt-4 flex flex-wrap items-end gap-3 border-t border-(--att-line) pt-4">
       <div>
         <label className="att-label mb-1 block">Product</label>
         <select
           value={productId}
           onChange={(e) => setProductId(e.target.value)}
-          className="att-mono border border-[var(--att-line)] px-2 py-1.5 text-sm"
+          className="att-mono border border-(--att-line) px-2 py-1.5 text-sm"
         >
           {products.map((p) => (
             <option key={p.id} value={p.id}>
@@ -205,7 +205,7 @@ function QuoteBuilder({
           min={1}
           value={quantity}
           onChange={(e) => setQuantity(Number(e.target.value))}
-          className="att-mono w-20 border border-[var(--att-line)] px-2 py-1.5 text-sm"
+          className="att-mono w-20 border border-(--att-line) px-2 py-1.5 text-sm"
         />
       </div>
       <div>
@@ -213,7 +213,7 @@ function QuoteBuilder({
         <select
           value={zoneId}
           onChange={(e) => setZoneId(e.target.value)}
-          className="att-mono border border-[var(--att-line)] px-2 py-1.5 text-sm"
+          className="att-mono border border-(--att-line) px-2 py-1.5 text-sm"
         >
           <option value="">None</option>
           {zones.map((z) => (

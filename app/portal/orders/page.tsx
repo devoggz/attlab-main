@@ -26,7 +26,7 @@ export default function PortalOrdersPage() {
         <h1 className="att-heading mb-8">Your orders.</h1>
 
         {!orders ? (
-          <p className="att-body text-[var(--att-black)]/60">Loading…</p>
+          <p className="att-body text-(--att-black)/60">Loading…</p>
         ) : orders.length === 0 ? (
           <AttEmptyState
             title="No orders yet"
@@ -38,18 +38,18 @@ export default function PortalOrdersPage() {
               <Link
                 key={order.id}
                 href={`/portal/orders/${order.id}`}
-                className="att-card block p-6 transition-colors hover:border-[var(--att-black)]"
+                className="att-card block p-6 transition-colors hover:border-(--att-black)"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="att-mono text-sm text-[var(--att-black)]/60">
+                    <p className="att-mono text-sm text-(--att-black)/60">
                       {order.orderNumber}
                     </p>
                     <p className="att-heading text-lg">{order.projectName}</p>
                   </div>
                   <AttStatus status={order.status} />
                 </div>
-                <div className="mt-4 border-t border-[var(--att-line)] pt-4">
+                <div className="mt-4 border-t border-(--att-line) pt-4">
                   <AttSpec label="TOTAL" value={`KES ${order.total.toLocaleString()}`} />
                 </div>
               </Link>

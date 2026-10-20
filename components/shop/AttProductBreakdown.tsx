@@ -67,27 +67,27 @@ export function AttProductBreakdown({
 
   return (
     <div>
-      <h2 data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
+      <h2 data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
         {hasKit ? "The kit" : "Details"}
       </h2>
       <p
         data-fx="text"
-        className="att-body max-w-[38rem] text-[clamp(1.2rem,2.2vw,1.7rem)]! leading-snug! text-[var(--att-black)]/85!"
+        className="att-body max-w-152 text-[clamp(1.2rem,2.2vw,1.7rem)]! leading-snug! text-(--att-black)/85!"
       >
         {leadFor(kit)}
       </p>
 
       {hasKit && (
-        <ul className="mt-[var(--att-sp-lg)] grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-(--att-sp-lg) grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
           {kit.map((item, i) => (
             <li key={item.id} data-fx="text" className="group">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-[var(--att-ink)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-(--att-ink)">
                 <Image
                   src={item.image.src}
                   alt={item.image.alt}
                   fill
                   sizes="(min-width:1280px) 24vw, (min-width:640px) 40vw, 92vw"
-                  className="object-cover transition-transform duration-[1400ms] ease-[var(--att-ease-out-expo)] group-hover:scale-[1.04] motion-reduce:transform-none motion-reduce:transition-none"
+                  className="object-cover transition-transform duration-[1400ms] ease-(--att-ease-out-expo) group-hover:scale-[1.04] motion-reduce:transform-none motion-reduce:transition-none"
                   style={
                     item.image.position
                       ? { objectPosition: item.image.position }
@@ -106,7 +106,7 @@ export function AttProductBreakdown({
                   {STATUS_TAG[item.status]}
                 </p>
               </div>
-              <p className="att-body mt-1.5 max-w-md text-[0.9rem]! text-[var(--att-black)]/70!">
+              <p className="att-body mt-1.5 max-w-md text-[0.9rem]! text-(--att-black)/70!">
                 {item.description}
               </p>
             </li>
@@ -117,27 +117,27 @@ export function AttProductBreakdown({
       {notes.length > 0 && (
         <div
           data-fx="text"
-          className="mt-[var(--att-sp-xl)] grid gap-x-12 gap-y-8 border-t border-[var(--att-line)] pt-[var(--att-sp-md)] md:grid-cols-2"
+          className="mt-(--att-sp-xl) grid gap-x-12 gap-y-8 border-t border-(--att-line) pt-(--att-sp-md) md:grid-cols-2"
         >
           {notes.map((group) => (
             <div key={group.id}>
-              <h3 className="att-label text-[var(--att-black)]!">
+              <h3 className="att-label text-(--att-black)!">
                 {group.label}
               </h3>
               {group.intro && (
-                <p className="att-body mt-1 text-[0.85rem]! text-[var(--att-black)]/65!">
+                <p className="att-body mt-1 text-[0.85rem]! text-(--att-black)/65!">
                   {group.intro}
                 </p>
               )}
-              <ul className="mt-3 divide-y divide-[var(--att-line)] border-y border-[var(--att-line)]">
+              <ul className="mt-3 divide-y divide-(--att-line) border-y border-(--att-line)">
                 {group.items.map((item) => (
                   <li
                     key={item.label}
-                    className="att-body py-2.5 text-[0.9rem]! leading-snug! text-[var(--att-black)]!"
+                    className="att-body py-2.5 text-[0.9rem]! leading-snug! text-(--att-black)!"
                   >
                     {item.label}
                     {item.note && (
-                      <span className="mt-0.5 block text-[0.8rem] text-[var(--att-black)]/60">
+                      <span className="mt-0.5 block text-[0.8rem] text-(--att-black)/60">
                         {item.note}
                       </span>
                     )}
@@ -150,11 +150,11 @@ export function AttProductBreakdown({
       )}
 
       {supplierNotice && (
-        <p className="att-body mt-[var(--att-sp-md)] max-w-[38rem] border-l-2 border-[var(--att-signal)] pl-4 text-[0.9rem]! text-[var(--att-black)]/80!">
+        <p className="att-body mt-(--att-sp-md) max-w-152 border-l-2 border-(--att-signal) pl-4 text-[0.9rem]! text-(--att-black)/80!">
           {supplierNotice}
         </p>
       )}
-      <p className="att-body mt-[var(--att-sp-md)] max-w-[38rem] text-[0.8rem]! text-[var(--att-black)]/55!">
+      <p className="att-body mt-(--att-sp-md) max-w-152 text-[0.8rem]! text-(--att-black)/55!">
         Options are subject to availability and confirmed in your quotation.
       </p>
     </div>

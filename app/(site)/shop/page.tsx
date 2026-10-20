@@ -31,7 +31,7 @@ export default function ShopPage() {
             ))}
           </div>
 
-          <div className="mt-[var(--att-sp-xl)] flex flex-col items-start gap-4 border-t border-[var(--att-line)] pt-[var(--att-sp-lg)] sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-(--att-sp-xl) flex flex-col items-start gap-4 border-t border-(--att-line) pt-(--att-sp-lg) sm:flex-row sm:items-center sm:justify-between">
             <p className="att-body max-w-md">
               Need something that isn&apos;t listed? Send us the brief.
             </p>

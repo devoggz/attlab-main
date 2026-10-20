@@ -116,11 +116,11 @@ function ProductHero({
       <AttContainer>
         <div
           data-fx="text"
-          className="mb-[var(--att-sp-lg)] flex items-center justify-between gap-4"
+          className="mb-(--att-sp-lg) flex items-center justify-between gap-4"
         >
           <Link
             href="/shop"
-            className="att-label group inline-flex items-center gap-2 transition-colors hover:text-[var(--att-signal)]!"
+            className="att-label group inline-flex items-center gap-2 transition-colors hover:text-(--att-signal)!"
           >
             <span
               aria-hidden="true"
@@ -133,25 +133,25 @@ function ProductHero({
           <p className="att-index">{product.category}</p>
         </div>
 
-        <div className="mx-auto flex max-w-[56rem] flex-col items-center text-center">
+        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <h1 data-fx="title" className="att-mega text-balance">
             {product.name}
           </h1>
           <p
             data-fx="text"
-            className="att-body mt-[var(--att-sp-md)] max-w-[40rem] text-[clamp(1.2rem,2.2vw,1.7rem)]! leading-snug! text-balance text-[var(--att-black)]/85!"
+            className="att-body mt-(--att-sp-md) max-w-160 text-[clamp(1.2rem,2.2vw,1.7rem)]! leading-snug! text-balance text-(--att-black)/85!"
           >
             {headline}
           </p>
           <p
             data-fx="text"
-            className="att-body mt-[var(--att-sp-sm)] max-w-[34rem] text-[0.95rem]! text-balance text-[var(--att-black)]/65!"
+            className="att-body mt-(--att-sp-sm) max-w-136 text-[0.95rem]! text-balance text-(--att-black)/65!"
           >
             {product.description}
           </p>
           <div
             data-fx="text"
-            className="mt-[var(--att-sp-md)] flex flex-wrap items-center justify-center gap-x-5 gap-y-3"
+            className="mt-(--att-sp-md) flex flex-wrap items-center justify-center gap-x-5 gap-y-3"
           >
             <AttButton href={ctaHref} arrow>
               {cta}
@@ -163,7 +163,7 @@ function ProductHero({
         {/* COVER */}
         <div
           data-fx="text"
-          className="relative mt-[var(--att-sp-lg)] aspect-[4/3] w-full overflow-hidden rounded-sm bg-[var(--att-ink)] sm:aspect-[16/9] lg:mt-[var(--att-sp-xl)] lg:aspect-[2/1]"
+          className="relative mt-(--att-sp-lg) aspect-4/3 w-full overflow-hidden rounded-sm bg-(--att-ink) sm:aspect-video lg:mt-(--att-sp-xl) lg:aspect-2/1"
         >
           {product.image ? (
             <Image
@@ -190,7 +190,7 @@ function ProductHero({
             {gallery.map((img) => (
               <li
                 key={img.src}
-                className="relative aspect-[4/3] overflow-hidden rounded-sm bg-[var(--att-ink)]"
+                className="relative aspect-4/3 overflow-hidden rounded-sm bg-(--att-ink)"
               >
                 <Image
                   src={img.src}
@@ -221,10 +221,10 @@ function ClosingCta() {
             <span className="att-dot" aria-hidden="true" />
           </h2>
           <div data-fx="text" className="max-w-[26.18rem] lg:justify-self-end">
-            <p className="att-body text-[var(--att-fs-1)]! text-[var(--att-paper)]/70!">
+            <p className="att-body text-(--att-fs-1)!">
               Send us the brief. We&apos;ll figure out the production.
             </p>
-            <div className="mt-[var(--att-sp-md)]">
+            <div className="mt-(--att-sp-md)">
               <AttButton href="/request-a-quote" arrow>
                 Start a project
               </AttButton>
@@ -299,7 +299,7 @@ function ConfigurableProductView({
         gallery={detail.gallery}
       />
 
-      <div className="h-px bg-[var(--att-line)]" />
+      <div className="h-px bg-(--att-line)" />
 
       <AttConfiguratorProvider product={product}>
         <AttProjectLayout
@@ -307,7 +307,7 @@ function ConfigurableProductView({
           sidebarFooter={
             <div>
               <p className="att-eyebrow mb-3">Pricing</p>
-              <p className="att-mono border border-[var(--att-line)] px-2 py-1 text-[0.65rem] uppercase tracking-wide">
+              <p className="att-mono border border-(--att-line) px-2 py-1 text-[0.65rem] uppercase tracking-wide">
                 {product.priceLabel}
               </p>
             </div>
@@ -339,7 +339,7 @@ function SimpleProductView({ product }: { product: ShopProduct }) {
         ctaHref={quoteHref}
       />
 
-      <div className="h-px bg-[var(--att-line)]" />
+      <div className="h-px bg-(--att-line)" />
 
       <AttSection>
         <AttContainer>
@@ -347,12 +347,12 @@ function SimpleProductView({ product }: { product: ShopProduct }) {
             <AttProductBreakdown kit={product.kit} groups={[]} />
           ) : (
             <div>
-              <p className="att-eyebrow mb-[var(--att-sp-sm)]">Includes</p>
+              <p className="att-eyebrow mb-(--att-sp-sm)">Includes</p>
               <ul className="flex flex-wrap gap-2">
                 {product.features.map((feature) => (
                   <li
                     key={feature}
-                    className="att-mono rounded-full border border-[var(--att-line)] px-3 py-1.5 text-[0.7rem] uppercase tracking-wide"
+                    className="att-mono rounded-full border border-(--att-line) px-3 py-1.5 text-[0.7rem] uppercase tracking-wide"
                   >
                     {feature}
                   </li>
@@ -361,7 +361,7 @@ function SimpleProductView({ product }: { product: ShopProduct }) {
             </div>
           )}
 
-          <div className="mt-[var(--att-sp-lg)] flex flex-wrap items-center gap-3 border-t border-[var(--att-line)] pt-[var(--att-sp-md)]">
+          <div className="mt-(--att-sp-lg) flex flex-wrap items-center gap-3 border-t border-(--att-line) pt-(--att-sp-md)">
             <AttButton href={quoteHref} arrow>
               Request a quote
             </AttButton>

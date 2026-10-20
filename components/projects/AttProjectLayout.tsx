@@ -32,7 +32,7 @@ export type AttProjectSection = {
   content: ReactNode;
 };
 
-const EASE = "ease-[var(--att-ease-out-quint)]";
+const EASE = "ease-(--att-ease-out-quint)";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
@@ -207,7 +207,7 @@ export function AttProjectLayout({
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "pointer-events-none absolute left-[calc(0.4rem-1px)] w-[2px] bg-(--att-line) transition-[bottom] duration-500",
+                          "pointer-events-none absolute left-[calc(0.4rem-1px)] w-0.5 bg-(--att-line) transition-[bottom] duration-500",
                           EASE,
                         )}
                         style={{

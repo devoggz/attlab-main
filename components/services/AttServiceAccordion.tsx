@@ -157,7 +157,7 @@ export function AttServiceAccordion({
                   </span>
 
                   <div className="relative z-10 flex flex-col gap-(--att-sp-md) self-start">
-                    <p className="att-body max-w-[26rem] text-[1.05rem]!">
+                    <p className="att-body max-w-104 text-[1.05rem]!">
                       {item.copy}
                     </p>
                     <AttButton

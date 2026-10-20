@@ -37,7 +37,7 @@ export default function AdminDocumentsPage() {
         <AttPageHeader eyebrow="DOCUMENTS" title="Uploaded briefs." />
         <div className="mt-8">
           {!requests ? (
-            <p className="att-body text-[var(--att-black)]/60">Loading…</p>
+            <p className="att-body text-(--att-black)/60">Loading…</p>
           ) : documents.length === 0 ? (
             <AttEmptyState title="No documents yet" />
           ) : (
@@ -53,7 +53,7 @@ export default function AdminDocumentsPage() {
                       {doc.request.requestNumber} · {doc.request.organization}
                     </p>
                   </div>
-                  <span className="att-mono text-xs text-[var(--att-black)]/50">
+                  <span className="att-mono text-xs text-(--att-black)/50">
                     {formatSize(doc.sizeBytes)}
                   </span>
                 </div>

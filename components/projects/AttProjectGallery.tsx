@@ -65,9 +65,9 @@ export function AttProjectGallery({
 
   return (
     <div>
-      <div className="att-split mb-[var(--att-sp-lg)]">
+      <div className="att-split mb-(--att-sp-lg)">
         <div>
-          <p data-fx="text" className="att-eyebrow mb-[var(--att-sp-md)]">
+          <p data-fx="text" className="att-eyebrow mb-(--att-sp-md)">
             Gallery
           </p>
           <h2 data-fx="title" className="att-mega">
@@ -100,8 +100,8 @@ export function AttProjectGallery({
                   className={cn(
                     "att-mono border px-3 py-1.5 text-xs uppercase tracking-wide transition-colors",
                     on
-                      ? "border-[var(--att-black)] bg-[var(--att-black)] text-[var(--att-paper)]"
-                      : "border-[var(--att-line)] text-[var(--att-black)]/70 hover:border-[var(--att-black)]",
+                      ? "border-(--att-black) bg-(--att-black) text-(--att-paper)"
+                      : "border-(--att-line) text-(--att-black)/70 hover:border-(--att-black)",
                   )}
                 >
                   {t.label}

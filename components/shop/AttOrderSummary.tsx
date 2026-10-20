@@ -20,7 +20,7 @@ export function AttOrderSummary() {
   return (
     <div
       id="summary"
-      className="mt-[var(--att-sp-lg)] scroll-mt-[9.5rem] border border-[var(--att-line)] bg-[var(--att-paper-dim)] p-5 sm:p-6 md:scroll-mt-24"
+      className="mt-(--att-sp-lg) scroll-mt-[9.5rem] border border-(--att-line) bg-(--att-paper-dim) p-5 sm:p-6 md:scroll-mt-24"
     >
       <div className="flex items-baseline justify-between gap-4">
         <h3 className="att-eyebrow">Your selection</h3>
@@ -39,12 +39,12 @@ export function AttOrderSummary() {
               <div
                 key={row.id}
                 className={cn(
-                  "flex flex-col gap-0.5 border-t border-[var(--att-line)] py-2.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6",
+                  "flex flex-col gap-0.5 border-t border-(--att-line) py-2.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6",
                   wide && "sm:col-span-2",
                 )}
               >
                 <dt className="att-label shrink-0">{row.label}</dt>
-                <dd className="att-body whitespace-pre-line break-words text-[0.9rem]! text-[var(--att-black)]! sm:text-right">
+                <dd className="att-body whitespace-pre-line break-words text-[0.9rem]! text-(--att-black)! sm:text-right">
                   {row.value}
                 </dd>
               </div>
@@ -52,28 +52,28 @@ export function AttOrderSummary() {
           })}
         </dl>
       ) : (
-        <p className="att-body mt-3 text-[0.9rem]! text-[var(--att-black)]/70!">
+        <p className="att-body mt-3 text-[0.9rem]! text-(--att-black)/70!">
           Nothing selected yet.
         </p>
       )}
 
       {showErrors && outstanding.length > 0 && (
-        <p className="att-body mt-3 text-[0.9rem]! text-[var(--att-black)]/85!">
+        <p className="att-body mt-3 text-[0.9rem]! text-(--att-black)/85!">
           Still needed: {outstanding.map((f) => f.label).join(", ")}.
         </p>
       )}
 
       {product.detail.supplierNotice && (
-        <p className="att-body mt-4 max-w-[38rem] border-l-2 border-[var(--att-signal)] pl-4 text-[0.85rem]! text-[var(--att-black)]/80!">
+        <p className="att-body mt-4 max-w-152 border-l-2 border-(--att-signal) pl-4 text-[0.85rem]! text-(--att-black)/80!">
           {product.detail.supplierNotice}
         </p>
       )}
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-[var(--att-line)] pt-5">
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-(--att-line) pt-5">
         <AttButton onClick={submit} arrow>
           Continue to quote request
         </AttButton>
-        <p className="att-body max-w-sm text-[0.8rem]! leading-snug! text-[var(--att-black)]/65!">
+        <p className="att-body max-w-sm text-[0.8rem]! leading-snug! text-(--att-black)/65!">
           No price is shown here. ATTLAB confirms pricing and availability in
           your quotation, and nothing is sent until you submit the request.
         </p>

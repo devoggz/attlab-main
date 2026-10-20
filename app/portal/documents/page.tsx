@@ -29,7 +29,7 @@ export default function PortalDocumentsPage() {
         <h1 className="att-heading mb-8">Your documents.</h1>
 
         {!documents ? (
-          <p className="att-body text-[var(--att-black)]/60">Loading…</p>
+          <p className="att-body text-(--att-black)/60">Loading…</p>
         ) : documents.length === 0 ? (
           <AttEmptyState
             title="No documents yet"
@@ -48,7 +48,7 @@ export default function PortalDocumentsPage() {
                     {doc.quoteRequestNumber} · {doc.projectName}
                   </p>
                 </div>
-                <span className="att-mono text-xs text-[var(--att-black)]/50">
+                <span className="att-mono text-xs text-(--att-black)/50">
                   {formatSize(doc.sizeBytes)}
                 </span>
               </div>

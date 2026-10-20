@@ -30,7 +30,7 @@ export default function PortalDashboardPage() {
         </h1>
 
         {loading || !dashboard ? (
-          <p className="att-body text-[var(--att-black)]/60">Loading…</p>
+          <p className="att-body text-(--att-black)/60">Loading…</p>
         ) : (
           <>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -56,7 +56,7 @@ export default function PortalDashboardPage() {
                     >
                       <div>
                         <p className="att-mono text-sm">{quote.quoteNumber || "Not yet numbered"}</p>
-                        <p className="att-body text-[var(--att-black)]/70">{quote.projectName}</p>
+                        <p className="att-body text-(--att-black)/70">{quote.projectName}</p>
                       </div>
                       <AttStatus status={quote.status} />
                     </div>

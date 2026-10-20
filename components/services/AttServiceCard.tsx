@@ -12,12 +12,12 @@ export function AttServiceCard({
   href?: string;
 }) {
   return (
-    <div className="border-t border-[var(--att-line)] pt-6">
+    <div className="border-t border-(--att-line) pt-6">
       {typeof index === "number" && (
         <p className="att-index mb-3">{String(index).padStart(2, "0")}</p>
       )}
       <h3 className="att-heading text-xl uppercase">{group.title}.</h3>
-      <ul className="att-body mt-4 space-y-1.5 text-[var(--att-black)]/70">
+      <ul className="att-body mt-4 space-y-1.5 text-(--att-black)/70">
         {group.items.map((item) => (
           <li key={item}>{item}.</li>
         ))}
@@ -25,7 +25,7 @@ export function AttServiceCard({
       {href && (
         <Link
           href={href}
-          className="att-label mt-5 inline-flex items-center gap-1.5 hover:text-[var(--att-signal)]"
+          className="att-label mt-5 inline-flex items-center gap-1.5 hover:text-(--att-signal)"
         >
           Explore <span className="att-arrow">→</span>
         </Link>

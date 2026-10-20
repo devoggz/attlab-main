@@ -63,7 +63,7 @@ function readable(hex: string) {
 const ring = (fg: string) =>
   `inset 0 0 0 1px color-mix(in srgb, ${fg} 14%, transparent)`;
 
-const EASE = "ease-[var(--att-ease-out-quint)]";
+const EASE = "ease-(--att-ease-out-quint)";
 
 /* ── Caption row — same anatomy as the image tiles ───────────────────── */
 
@@ -172,7 +172,7 @@ function Tile({
           {swatch.usage && (
             <p
               className={cn(
-                "mt-2 max-w-[24rem] leading-snug opacity-90",
+                "mt-2 max-w-96 leading-snug opacity-90",
                 hero ? "text-[0.95rem]" : "text-[0.82rem]",
               )}
             >
@@ -258,7 +258,7 @@ function Usage({ items, lookup }: { items: ColourUsage[]; lookup: Lookup }) {
             className={cn(
               "relative min-w-0 outline-offset-2 transition-[flex-grow,opacity] duration-500",
               EASE,
-              "focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]",
+              "focus-visible:outline-2 focus-visible:outline-(--att-signal)",
               "motion-reduce:transition-none",
             )}
             style={{
@@ -328,11 +328,11 @@ function Pairings({
             <div
               tabIndex={0}
               className={cn(
-                "group relative flex h-full min-h-[11.5rem] flex-col justify-between gap-6 overflow-hidden rounded-sm p-4 md:p-5",
+                "group relative flex h-full min-h-46 flex-col justify-between gap-6 overflow-hidden rounded-sm p-4 md:p-5",
                 "transition-[transform,box-shadow] duration-500",
                 EASE,
                 "hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-14px_rgba(0,0,0,0.55)]",
-                "focus-visible:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--att-signal)]",
+                "focus-visible:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--att-signal)",
                 "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
               )}
               style={{

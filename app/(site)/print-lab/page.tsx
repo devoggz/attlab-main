@@ -33,7 +33,7 @@ export default function PrintLabPage() {
         </AttContainer>
       </AttSection>
 
-      <AttSection className="border-t border-[var(--att-line)] bg-[var(--att-paper-dim)]">
+      <AttSection className="border-t border-(--att-line) bg-(--att-paper-dim)">
         <AttContainer>
           <p className="att-eyebrow mb-3">SPEC SHEET</p>
           <div className="att-spec flex flex-wrap gap-x-8 gap-y-2 text-sm">
@@ -45,10 +45,10 @@ export default function PrintLabPage() {
         </AttContainer>
       </AttSection>
 
-      <AttSection className="border-t border-[var(--att-line)]">
+      <AttSection className="border-t border-(--att-line)">
         <AttContainer>
           <h2 className="att-heading max-w-xl">Have a print job?</h2>
-          <p className="att-body mt-4 max-w-md text-[var(--att-black)]/70">
+          <p className="att-body mt-4 max-w-md text-(--att-black)/70">
             Send us the brief. We&apos;ll figure out the production.
           </p>
           <div className="mt-6">

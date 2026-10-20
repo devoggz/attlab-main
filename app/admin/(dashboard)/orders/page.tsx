@@ -51,7 +51,7 @@ export default function AdminOrdersPage() {
         <AttPageHeader eyebrow="ORDERS" title="Order management." />
         <div className="mt-8">
           {!orders ? (
-            <p className="att-body text-[var(--att-black)]/60">Loading…</p>
+            <p className="att-body text-(--att-black)/60">Loading…</p>
           ) : orders.length === 0 ? (
             <AttEmptyState title="No orders yet" />
           ) : (
@@ -64,7 +64,7 @@ export default function AdminOrdersPage() {
                       <div>
                         <Link
                           href={`/admin/orders/${order.id}`}
-                          className="att-mono text-sm text-[var(--att-black)]/60 hover:text-[var(--att-signal)]"
+                          className="att-mono text-sm text-(--att-black)/60 hover:text-(--att-signal)"
                         >
                           {order.orderNumber}
                         </Link>
@@ -73,7 +73,7 @@ export default function AdminOrdersPage() {
                       <AttStatus status={order.status} />
                     </div>
                     {next && (
-                      <div className="mt-4 border-t border-[var(--att-line)] pt-4">
+                      <div className="mt-4 border-t border-(--att-line) pt-4">
                         <AttButton
                           variant="secondary"
                           onClick={() => handleAdvance(order.id, next)}

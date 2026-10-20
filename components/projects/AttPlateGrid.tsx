@@ -24,7 +24,7 @@ const SPAN: Record<PlateSpan, string> = {
 
 const RATIO: Record<PlateRatio, string> = {
   "21/9": "aspect-[21/9]",
-  "16/9": "aspect-[16/9]",
+  "16/9": "aspect-video",
   "3/2": "aspect-[3/2]",
   "4/3": "aspect-[4/3]",
   "1/1": "aspect-square",
@@ -65,11 +65,11 @@ const RHYTHM: PlateSpan[] = [
 const autoSpan = (i: number): PlateSpan => RHYTHM[i % RHYTHM.length];
 
 const frame =
-  "relative block w-full overflow-hidden rounded-sm outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]";
+  "relative block w-full overflow-hidden rounded-sm outline-offset-4 focus-visible:outline-2 focus-visible:outline-(--att-signal)";
 
 const zoom = cn(
   "absolute inset-0",
-  "transition-transform duration-[1200ms]! ease-[var(--att-ease)]!",
+  "transition-transform duration-[1200ms]! ease-(--att-ease)!",
   "group-hover:scale-[1.04] group-focus-visible:scale-[1.04]",
   "motion-reduce:transition-none motion-reduce:group-hover:scale-100",
 );
@@ -115,7 +115,7 @@ function ImagePlate({
             alt={image.alt}
             fill
             sizes={SIZES[span]}
-            quality={90}
+            quality={85}
             draggable={false}
             className={
               image.fit === "contain" ? "object-contain p-[8%]" : "object-cover"
@@ -157,7 +157,7 @@ function VideoPlate({
 
   return (
     <figure className={cn("att-plate group", SPAN[span])}>
-      <div className={cn(frame, RATIO[ratio], "bg-[var(--att-ink)]")}>
+      <div className={cn(frame, RATIO[ratio], "bg-(--att-ink)")}>
         {youtube && (
           <iframe
             src={youtube}
@@ -196,7 +196,7 @@ function VideoPlate({
             disabled={!canPlay}
             onClick={() => setPlaying(true)}
             aria-label={`Play film: ${video.title}`}
-            className="absolute inset-0 block size-full cursor-pointer outline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)] disabled:cursor-default"
+            className="absolute inset-0 block size-full cursor-pointer outline-offset-4 focus-visible:outline-2 focus-visible:outline-(--att-signal) disabled:cursor-default"
           >
             <div className={zoom}>
               <Image
@@ -214,7 +214,7 @@ function VideoPlate({
             </div>
             <span className="absolute inset-0 bg-black/10 transition-colors duration-500 group-hover:bg-black/25" />
             {canPlay && (
-              <span className="absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-black/25 text-[#fafaf8] backdrop-blur-sm transition-[transform,background-color,border-color] duration-500 ease-[var(--att-ease)] group-hover:scale-105 group-hover:border-[var(--att-signal)] group-hover:bg-[var(--att-signal)] group-hover:text-[#0a0a0a]">
+              <span className="absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-black/25 text-[#fafaf8] backdrop-blur-sm transition-[transform,background-color,border-color] duration-500 ease-(--att-ease) group-hover:scale-105 group-hover:border-(--att-signal) group-hover:bg-(--att-signal) group-hover:text-[#0a0a0a]">
                 <svg
                   width="18"
                   height="20"
@@ -262,7 +262,7 @@ export function AttPlateGrid({
     <div
       data-fx="stagger"
       className={cn(
-        "att-gallery att-work-grid grid grid-cols-6 items-start gap-x-4 gap-y-10 lg:grid-cols-12 lg:gap-x-[1.75%] lg:gap-y-[var(--att-sp-lg)]",
+        "att-gallery att-work-grid grid grid-cols-6 items-start gap-x-4 gap-y-10 lg:grid-cols-12 lg:gap-x-[1.75%] lg:gap-y-(--att-sp-lg)",
         animateIn && "att-fade-up",
         className,
       )}

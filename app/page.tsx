@@ -303,7 +303,7 @@ export default async function Home() {
       {/* {clients.length > 0 && (
         <section
           aria-label="Selected clients"
-          className="overflow-hidden border-y border-[var(--att-line)] bg-[var(--att-paper)] py-6"
+          className="overflow-hidden border-y border-(--att-line) bg-(--att-paper) py-6"
         >
           <AttContainer className="mb-4">
             <p className="att-eyebrow">Selected clients</p>
@@ -322,7 +322,7 @@ export default async function Home() {
                   >
                     {client}
                     <span
-                      className="size-2.5 bg-[var(--att-signal)]"
+                      className="size-2.5 bg-(--att-signal)"
                       aria-hidden="true"
                     />
                   </li>

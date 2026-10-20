@@ -25,10 +25,10 @@ export function AttOrderTimeline({ currentStepIndex }: { currentStepIndex: numbe
             className={cn(
               "att-mono border px-3 py-1.5 text-xs uppercase tracking-wide",
               active
-                ? "border-[var(--att-black)] bg-[var(--att-black)] text-[var(--att-paper)]"
+                ? "border-(--att-black) bg-(--att-black) text-(--att-paper)"
                 : done
-                  ? "border-[var(--att-signal)] text-[var(--att-signal)]"
-                  : "border-[var(--att-line)] text-[var(--att-black)]/40"
+                  ? "border-(--att-signal) text-(--att-signal)"
+                  : "border-(--att-line) text-(--att-black)/40"
             )}
           >
             {step}

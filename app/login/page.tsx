@@ -53,7 +53,7 @@ export default function LoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="att-body w-full border border-[var(--att-line)] bg-[var(--att-white)] px-3 py-2.5 outline-none transition-colors focus:border-[var(--att-black)]"
+            className="att-body w-full border border-(--att-line) bg-(--att-white) px-3 py-2.5 outline-none transition-colors focus:border-(--att-black)"
             placeholder="you@organisation.org"
           />
           {error && <p className="att-mono mt-2 text-xs text-red-700">{error}</p>}
@@ -63,7 +63,7 @@ export default function LoginPage() {
             </AttButton>
           </div>
         </form>
-        <p className="att-body mt-8 text-sm text-[var(--att-black)]/50">
+        <p className="att-body mt-8 text-sm text-(--att-black)/50">
           No account yet? Submitting a quote request creates one automatically.
         </p>
       </AttContainer>

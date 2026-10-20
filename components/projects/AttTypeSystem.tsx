@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils/cn";
 import type { Typeface, TypeStyle } from "@/types/project";
 
-const EASE = "ease-[var(--att-ease-out-quint)]";
+const EASE = "ease-(--att-ease-out-quint)";
 
 const WEIGHT_NAME: Record<number, string> = {
   100: "Thin",
@@ -61,7 +61,7 @@ function Specimen({ face }: { face: Typeface }) {
   const weight = face.weights[index]?.value ?? 400;
 
   return (
-    <div className="flex h-full items-center gap-5 rounded-xs bg-[var(--att-paper-dim)] p-5 text-[var(--att-black)] md:gap-7 md:p-6">
+    <div className="flex h-full items-center gap-5 rounded-xs bg-(--att-paper-dim) p-5 text-(--att-black) md:gap-7 md:p-6">
       <p
         aria-hidden="true"
         className="w-[1.25em] shrink-0 select-none leading-[0.85] tracking-tight transition-[font-weight] duration-500"
@@ -94,10 +94,10 @@ function Specimen({ face }: { face: Typeface }) {
                 onClick={() => setIndex(i)}
                 className={cn(
                   "att-mono rounded-full border px-2.5 py-1 text-[0.62rem]! uppercase tracking-[0.08em]",
-                  "transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--att-signal)]",
+                  "transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--att-signal)",
                   i === index
-                    ? "border-[var(--att-black)] bg-[var(--att-black)] text-[var(--att-paper)]"
-                    : "border-[var(--att-line)] opacity-75 hover:opacity-100",
+                    ? "border-(--att-black) bg-(--att-black) text-(--att-paper)"
+                    : "border-(--att-line) opacity-75 hover:opacity-100",
                 )}
               >
                 {w.label}
@@ -147,7 +147,7 @@ function Scale({ styles, faces }: { styles: TypeStyle[]; faces: Typeface[] }) {
       <div
         role="tablist"
         aria-label="Type scale"
-        className="flex flex-wrap gap-1.5 md:flex-col md:flex-nowrap md:gap-0 md:border-t md:border-[var(--att-line)]"
+        className="flex flex-wrap gap-1.5 md:flex-col md:flex-nowrap md:gap-0 md:border-t md:border-(--att-line)"
       >
         {styles.map((s, i) => {
           const on = i === index;
@@ -168,18 +168,18 @@ function Scale({ styles, faces }: { styles: TypeStyle[]; faces: Typeface[] }) {
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cn(
                 "group flex items-center gap-2 rounded-full border px-3 py-1.5 text-left",
-                "md:w-full md:justify-between md:rounded-none md:border-0 md:border-b md:border-[var(--att-line)] md:px-0 md:py-3.5",
-                "transition-colors duration-300 outline-offset-2 focus-visible:outline-2 focus-visible:outline-[var(--att-signal)]",
+                "md:w-full md:justify-between md:rounded-none md:border-0 md:border-b md:border-(--att-line) md:px-0 md:py-3.5",
+                "transition-colors duration-300 outline-offset-2 focus-visible:outline-2 focus-visible:outline-(--att-signal)",
                 on
-                  ? "border-[var(--att-black)] bg-[var(--att-black)] text-[var(--att-paper)] md:bg-transparent md:text-[var(--att-black)]"
-                  : "border-[var(--att-line)] text-[var(--att-black)]/55 hover:text-[var(--att-black)]",
+                  ? "border-(--att-black) bg-(--att-black) text-(--att-paper) md:bg-transparent md:text-(--att-black)"
+                  : "border-(--att-line) text-(--att-black)/55 hover:text-(--att-black)",
               )}
             >
               <span className="flex items-center gap-2.5">
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "hidden size-1.5 bg-[var(--att-signal)] transition-transform duration-500 md:block",
+                    "hidden size-1.5 bg-(--att-signal) transition-transform duration-500 md:block",
                     EASE,
                     on ? "scale-100" : "scale-0",
                   )}
@@ -198,7 +198,7 @@ function Scale({ styles, faces }: { styles: TypeStyle[]; faces: Typeface[] }) {
         id="type-stage"
         role="tabpanel"
         aria-labelledby={`type-tab-${index}`}
-        className="flex min-h-[15rem] flex-col justify-between gap-8 rounded-xs bg-[var(--att-paper-dim)] p-5 text-[var(--att-black)] md:min-h-[17rem] md:p-7"
+        className="flex min-h-60 flex-col justify-between gap-8 rounded-xs bg-(--att-paper-dim) p-5 text-(--att-black) md:min-h-68 md:p-7"
       >
         <p
           key={style.label}

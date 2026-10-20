@@ -104,14 +104,14 @@ export function AttLightbox({ items, index, onClose, onIndexChange }: Props) {
         className="relative min-h-0 flex-1 px-(--att-gutter)"
         onClick={onClose}
       >
-        <div className="relative size-full">
+        <div className="att-lightbox-stage relative size-full">
           <Image
             key={item.src}
             src={item.src}
             alt={item.alt}
             fill
             sizes="100vw"
-            quality={90}
+            quality={85}
             className={cn(
               "att-lightbox-img rounded-sm object-contain",
               item.fit === "contain" && "bg-white",

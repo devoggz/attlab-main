@@ -5,7 +5,7 @@ import type { PlateRatio, ProjectPanel } from "@/types/project";
 /* Class names written out in full so Tailwind can see them. */
 const RATIO: Record<PlateRatio, string> = {
   "21/9": "aspect-[21/9]",
-  "16/9": "aspect-[16/9]",
+  "16/9": "aspect-video",
   "3/2": "aspect-[3/2]",
   "4/3": "aspect-[4/3]",
   "1/1": "aspect-square",
@@ -64,7 +64,7 @@ export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
             )}
           </h4>
 
-          <div className="flex max-w-[34rem] flex-col gap-(--att-sp-sm)">
+          <div className="flex max-w-136 flex-col gap-(--att-sp-sm)">
             {lead && (
               <p
                 data-fx="text"

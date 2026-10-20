@@ -66,7 +66,7 @@ export default function PortalQuotesPage() {
         {error && <p className="att-mono mb-4 text-xs text-red-700">{error}</p>}
 
         {!quotes ? (
-          <p className="att-body text-[var(--att-black)]/60">Loading…</p>
+          <p className="att-body text-(--att-black)/60">Loading…</p>
         ) : quotes.length === 0 ? (
           <AttEmptyState
             title="No quotes yet"
@@ -78,7 +78,7 @@ export default function PortalQuotesPage() {
               <div key={quote.id} className="att-card p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="att-mono text-sm text-[var(--att-black)]/60">
+                    <p className="att-mono text-sm text-(--att-black)/60">
                       {quote.quoteNumber || "Not yet numbered"}
                     </p>
                     <p className="att-heading text-lg">{quote.projectName}</p>
@@ -86,14 +86,14 @@ export default function PortalQuotesPage() {
                   <AttStatus status={quote.status} />
                 </div>
                 {quote.status !== "DRAFT" && quote.status !== "SUBMITTED" && (
-                  <div className="mt-4 flex flex-wrap gap-x-8 gap-y-1 border-t border-[var(--att-line)] pt-4">
+                  <div className="mt-4 flex flex-wrap gap-x-8 gap-y-1 border-t border-(--att-line) pt-4">
                     <AttSpec label="SUBTOTAL" value={`KES ${quote.subtotal.toLocaleString()}`} />
                     <AttSpec label="TAX" value={`KES ${quote.taxAmount.toLocaleString()}`} />
                     <AttSpec label="TOTAL" value={`KES ${quote.total.toLocaleString()}`} />
                   </div>
                 )}
                 {ACTIONABLE_STATUSES.has(quote.status) && (
-                  <div className="mt-4 flex gap-3 border-t border-[var(--att-line)] pt-4">
+                  <div className="mt-4 flex gap-3 border-t border-(--att-line) pt-4">
                     <AttButton
                       onClick={() => handleApprove(quote.id)}
                       disabled={actingOn === quote.id}
