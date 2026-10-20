@@ -808,7 +808,7 @@ export const gruthProject: Project = {
           ],
           images: [
             gruth(
-              "platform/marketing-page/01-landing.jpg",
+              "platform/marketing-page/01-landing.png",
               "GRUTH landing page design",
               {
                 span: "full",
