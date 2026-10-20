@@ -835,25 +835,16 @@ export const gruthProject: Project = {
           label: "Live build",
           heading: "Designed, built, live.",
           body: ["The identity and product, working as one service."],
-          images: [
-            gruth(
-              "platform/live-preview/01-live-site.jpg",
-              "GRUTH live website",
-              {
-                span: "full",
-                caption: "Live product",
-              },
-            ),
-          ],
-          // ✎ Add the live site URL to show the "Visit live site" button.
-          link: { label: "Visit live site", href: "" },
+          // Image placeholder removed: this group is now just the heading,
+          // copy and the button to the live site.
+          link: { label: "Visit live site", href: "https://www.gruth.co.ke" },
         },
       ],
     },
   ],
 
   links: [
-    // { label: "Visit GRUTH", href: "https://your-gruth-url" },
+    // { label: "Visit GRUTH", href: "https://www.gruth.co.ke" },
   ],
 };
 
