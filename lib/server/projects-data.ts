@@ -779,7 +779,7 @@ export const gruthProject: Project = {
           ],
           images: [
             gruth(
-              "platform/dashboards/01-client.jpg",
+              "platform/dashboards/01-client.png",
               "Client dashboard design",
               {
                 span: "full",
@@ -787,14 +787,14 @@ export const gruthProject: Project = {
               },
             ),
             gruth(
-              "platform/dashboards/02-inspector.jpg",
+              "platform/dashboards/02-inspector.png",
               "Inspector portal design",
               {
                 span: "half",
                 caption: "Inspector portal",
               },
             ),
-            gruth("platform/dashboards/03-admin.jpg", "Admin console design", {
+            gruth("platform/dashboards/03-admin.png", "Admin console design", {
               span: "half",
               caption: "Admin console",
             }),
