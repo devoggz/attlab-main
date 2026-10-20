@@ -137,6 +137,58 @@ export type GalleryId = keyof ProjectGalleries;
 
 export type ProjectLink = { label: string; href: string };
 
+/* ── Discovery board (research, insights, categories) ─────────────────── */
+
+/** One research insight: a title, the finding, and the voice behind it. */
+export type DiscoveryInsight = {
+  title: string;
+  text: string;
+  /** A line from an interview, set with its source. */
+  quote?: string;
+  /** e.g. "— Diaspora client, UK". */
+  source?: string;
+  /** A number that counts up on the card, e.g. 48 · hrs · Ideal turnaround. */
+  figure?: { value: number; unit?: string; label: string };
+};
+
+/** One client concern. `value` is a percentage (0–100). */
+export type DiscoveryConcern = { label: string; value: number };
+
+/** One research method. `note` is the small label on the right. */
+export type DiscoverySource = { label: string; note?: string };
+
+/** One verification category. Use `tags` instead of `text` for a long list. */
+export type DiscoveryCategory = {
+  title: string;
+  text?: string;
+  tags?: string[];
+  optional?: boolean;
+};
+
+/**
+ * The Discovery chapter, drawn from data instead of images: numbers at a
+ * glance, the big picture, insights, concerns (animated bars), research
+ * footprint and the verification categories. Every part is optional.
+ */
+export type ProjectDiscovery = {
+  /** Opening paragraph. The first sentence is full strength. */
+  intro?: string;
+  bigPicture?: {
+    kicker?: string;
+    /** First line, softer. */
+    lead: string;
+    /** Second line, full strength. */
+    emphasis: string;
+    note?: string;
+  };
+  insights?: DiscoveryInsight[];
+  concerns?: DiscoveryConcern[];
+  locations?: string[];
+  sources?: DiscoverySource[];
+  categories?: { heading?: string; body?: string; items: DiscoveryCategory[] };
+  closing?: { title: string; line: string };
+};
+
 /* ── Immersive exhibition blocks (Africa Re-examined) ─────────────────── */
 
 /** A dated beat in a bio. Drawn as a typographic timeline. */
@@ -253,6 +305,8 @@ export type ProjectBlock = {
   panels?: ProjectPanel[];
   /** A slow scrolling band of large words. */
   marquee?: string[];
+  /** Data-driven Discovery board: animated numbers, bars and bento tiles. */
+  discovery?: ProjectDiscovery;
   /** A call-to-action link, e.g. the live site. Hidden until it has an href. */
   link?: ProjectLink;
 };

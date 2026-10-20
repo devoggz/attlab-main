@@ -5,6 +5,7 @@ import { AttChapterOpener } from "@/components/projects/AttChapterOpener";
 import { AttBioSpread } from "@/components/projects/AttBioSpread";
 import { AttExhibitionPanel } from "@/components/projects/AttExhibitionPanel";
 import { AttTypeBand } from "@/components/projects/AttTypeBand";
+import { AttDiscoveryBoard } from "@/components/projects/AttDiscoveryBoard";
 import type {
   ProjectBlock,
   ProjectChapter,
@@ -51,6 +52,7 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
     bios,
     panels,
     marquee,
+    discovery,
   } = block;
 
   /* Two-column layout: intro on the left, facts stacked on the right. */
@@ -222,6 +224,8 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
         </div>
       )}
 
+      {discovery && <AttDiscoveryBoard discovery={discovery} />}
+
       {swatches && swatches.length > 0 && (
         <AttColourBento
           swatches={swatches}
@@ -317,6 +321,7 @@ export function isTextOnlyChapter(chapter: ProjectChapter): boolean {
     !chapter.bios?.length &&
     !chapter.panels?.length &&
     !chapter.marquee?.length &&
+    !chapter.discovery &&
     !chapter.link
   );
 }
@@ -337,6 +342,7 @@ function hasRestContent(chapter: ProjectChapter): boolean {
       chapter.bios?.length ||
       chapter.panels?.length ||
       chapter.marquee?.length ||
+      chapter.discovery ||
       chapter.link,
   );
 }
