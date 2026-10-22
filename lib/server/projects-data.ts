@@ -335,7 +335,8 @@ export const gruthProject: Project = {
             title: "Trust is fragile",
             icon: "eye",
             text: "Diaspora clients rely on updates from people with a vested interest. Without independent verification, there’s always doubt.",
-            quote: "“Photos can be old. Updates can be staged. You never really know.”",
+            quote:
+              "“Photos can be old. Updates can be staged. You never really know.”",
             source: "— Diaspora client, UK",
           },
           {
@@ -358,7 +359,8 @@ export const gruthProject: Project = {
             title: "Speed builds confidence",
             icon: "users",
             text: "Timely reports create momentum and reduce anxiety. The ideal turnaround is 48 hours.",
-            quote: "“The sooner I get the report, the easier it is to make decisions.”",
+            quote:
+              "“The sooner I get the report, the easier it is to make decisions.”",
             source: "— Diaspora client, UK",
             figure: { value: 48, unit: "hrs", label: "Ideal turnaround" },
           },
@@ -380,14 +382,14 @@ export const gruthProject: Project = {
           "Mombasa",
         ],
         sources: [
-          { label: "Client interviews",
-            icon: "handshake", note: "Diaspora" },
-          { label: "Site visits",
-            icon: "hardhat", note: "Local inspectors" },
-          { label: "Community feedback",
-            icon: "users", note: "Beneficiaries" },
-          { label: "Market research",
-            icon: "store", note: "Contractors & suppliers" },
+          { label: "Client interviews", icon: "handshake", note: "Diaspora" },
+          { label: "Site visits", icon: "hardhat", note: "Local inspectors" },
+          { label: "Community feedback", icon: "users", note: "Beneficiaries" },
+          {
+            label: "Market research",
+            icon: "store",
+            note: "Contractors & suppliers",
+          },
         ],
         categories: {
           heading: "More than construction.",
@@ -396,7 +398,10 @@ export const gruthProject: Project = {
             {
               title: "Construction Verification",
               icon: "building",
-              image: gruth("discovery/categories/01-construction.jpg", "A building under construction, checked stage by stage"),
+              image: gruth(
+                "discovery/categories/01-construction.jpg",
+                "A building under construction, checked stage by stage",
+              ),
               tags: [
                 "Stage visits",
                 "Materials",
@@ -410,38 +415,56 @@ export const gruthProject: Project = {
             {
               title: "Land & Property",
               icon: "land",
-              image: gruth("discovery/categories/02-land.jpg", "Land and property being verified"),
+              image: gruth(
+                "discovery/categories/02-land.jpg",
+                "Land and property being verified",
+              ),
               text: "Land status, ownership, boundary checks, property condition.",
             },
             {
               title: "Family Events",
               icon: "users",
-              image: gruth("discovery/categories/03-family.jpg", "A family together at a milestone moment"),
+              image: gruth(
+                "discovery/categories/03-family.jpg",
+                "A family together at a milestone moment",
+              ),
               text: "Same-day photo and video coverage for important moments.",
             },
             {
               title: "Business Investment",
               icon: "trend",
-              image: gruth("discovery/categories/04-business.jpg", "Business due diligence and site assessment"),
+              image: gruth(
+                "discovery/categories/04-business.jpg",
+                "Business due diligence and site assessment",
+              ),
               text: "Due diligence, site visits and market assessment.",
             },
             {
               title: "Material Pricing Audit",
               icon: "coins",
-              image: gruth("discovery/categories/05-materials.jpg", "Building materials, priced and checked"),
+              image: gruth(
+                "discovery/categories/05-materials.jpg",
+                "Building materials, priced and checked",
+              ),
               text: "Market price checks and overcharge flags.",
             },
             {
               title: "IP Camera",
               icon: "camera",
-              image: gruth("discovery/categories/06-camera.jpg", "An IP camera for live site monitoring"),
+              image: gruth(
+                "discovery/categories/06-camera.jpg",
+                "An IP camera for live site monitoring",
+              ),
               text: "Live or scheduled monitoring for added security.",
               optional: true,
             },
             {
               title: "Family & Events",
               icon: "calendar",
-              image: gruth("discovery/categories/07-events.jpg", "A wedding or ceremony set for celebration"),
+              image: gruth(
+                "discovery/categories/07-events.jpg",
+                "A wedding or ceremony set for celebration",
+              ),
               text: "Weddings, graduations, ceremonies and special events.",
             },
           ],
@@ -778,16 +801,16 @@ export const gruthProject: Project = {
           label: "Wireframes",
           body: ["Structure and task flows before visual design."],
           images: [
-            gruth("platform/wireframes/01-overview.jpg", "Wireframe overview", {
+            gruth("platform/wireframes/01-overview.png", "Wireframe overview", {
               span: "full",
               caption: "Overview",
             }),
-            gruth("platform/wireframes/02-client.jpg", "Client wireframes", {
+            gruth("platform/wireframes/02-client.png", "Client wireframes", {
               span: "half",
               caption: "Client",
             }),
             gruth(
-              "platform/wireframes/03-inspector.jpg",
+              "platform/wireframes/03-inspector.png",
               "Inspector wireframes",
               {
                 span: "half",
@@ -829,7 +852,7 @@ export const gruthProject: Project = {
           ],
           images: [
             gruth(
-              "platform/dashboards/01-client.jpg",
+              "platform/dashboards/01-client.png",
               "Client dashboard design",
               {
                 span: "full",
@@ -837,14 +860,14 @@ export const gruthProject: Project = {
               },
             ),
             gruth(
-              "platform/dashboards/02-inspector.jpg",
+              "platform/dashboards/02-inspector.png",
               "Inspector portal design",
               {
                 span: "half",
                 caption: "Inspector portal",
               },
             ),
-            gruth("platform/dashboards/03-admin.jpg", "Admin console design", {
+            gruth("platform/dashboards/03-admin.png", "Admin console design", {
               span: "half",
               caption: "Admin console",
             }),
@@ -858,7 +881,7 @@ export const gruthProject: Project = {
           ],
           images: [
             gruth(
-              "platform/marketing-page/01-landing.jpg",
+              "platform/marketing-page/01-landing.png",
               "GRUTH landing page design",
               {
                 span: "full",
@@ -866,7 +889,7 @@ export const gruthProject: Project = {
               },
             ),
             gruth(
-              "platform/marketing-page/02-sections.jpg",
+              "platform/marketing-page/02-sections.png",
               "Marketing page sections",
               {
                 span: "half",
@@ -874,7 +897,7 @@ export const gruthProject: Project = {
               },
             ),
             gruth(
-              "platform/marketing-page/03-mobile.jpg",
+              "platform/marketing-page/03-mobile.png",
               "Marketing page on mobile",
               {
                 span: "half",
