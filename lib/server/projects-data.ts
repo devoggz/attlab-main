@@ -2192,7 +2192,7 @@ export const africaReProject: Project = {
       opener: {
         display: "Inside",
         kicker: "The Gallery",
-        heading: "The room, as visitors found it.",
+        heading: "The venue, as visitors found it.",
         body: [
           "Walls, pairings and pauses — the exhibition floor, as our cameras held it.",
         ],

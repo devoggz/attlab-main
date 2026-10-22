@@ -1,50 +1,6 @@
 @import "tailwindcss";
 
 /* =========================================================
-   FONTS — Sofia Pro (files live in /public/fonts)
-   ========================================================= */
-
-@font-face {
-  font-family: "Sofia Pro";
-  src:
-    url("/fonts/SFPro-Regular.woff2") format("woff2"),
-    url("/fonts/SFPro-Regular.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Sofia Pro";
-  src:
-    url("/fonts/SFPro-Medium.woff2") format("woff2"),
-    url("/fonts/SFPro-Medium.woff") format("woff");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Sofia Pro";
-  src:
-    url("/fonts/SFPro-SemiBold.woff2") format("woff2"),
-    url("/fonts/SFPro-SemiBold.woff") format("woff");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Sofia Pro";
-  src:
-    url("/fonts/SFPro-Bold.woff2") format("woff2"),
-    url("/fonts/SFPro-Bold.woff") format("woff");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* =========================================================
    ATTLAB DESIGN SYSTEM
    Advertising. Print. Digital. Film.
    Primary:   #0A0A0A  #2E2E2E  #C9C9C9  #FAFAF8  #FF3B30
@@ -108,9 +64,9 @@
   --att-fs-5: 3.33rem;
   --att-fs-6: 4.236rem;
 
-  /* type — one family everywhere */
-  --att-font-sans: "Sofia Pro", ui-sans-serif, system-ui, sans-serif;
-  --att-font-mono: "Sofia Pro", ui-sans-serif, system-ui, sans-serif;
+  /* type — one family everywhere: Geist (loaded in app/layout.tsx via next/font) */
+  --att-font-sans: var(--font-geist-sans), sans-serif;
+  --att-font-mono: var(--att-font-sans);
 
   /* easing */
   --att-ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -177,6 +133,13 @@
 html {
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
+  /* Geist smoothing: grayscale AA on the root so text never flips between
+     subpixel and grayscale when a layer is promoted during scroll. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-synthesis: none;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -1572,7 +1535,7 @@ button:hover > span > .att-think-word {
 
 /* ALN:BEGIN =========================================================
    AFRICA RE-EXAMINED — immersive typography, on the ATTLAB identity
-   One family (Sofia Pro, via --att-font-sans), weight 600, tight
+   One family (Geist, via --att-font-sans), weight 600, tight
    tracking, φ scale, and signal red used only as a mark: the square
    eyebrow, the full-stop dot, the timeline years. All colours come from
    the --att-* tokens, so light/dark follow the theme automatically.

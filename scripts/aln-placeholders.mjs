@@ -117,7 +117,7 @@ function drawSvg(slot, w, h) {
     fill,
     s,
     extra = "",
-    family = "Helvetica, Arial, sans-serif",
+    family = "Geist, sans-serif",
   ) =>
     `<text x="${cx}" y="${line(n)}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="middle" font-family="${family}" ${extra}>${esc(s)}</text>`;
 
@@ -133,7 +133,7 @@ function drawSvg(slot, w, h) {
   ${text(0.57, bh * 0.075, 600, "#2e2e2e", `${slot.ratio.replace("/", ":")} · ${orient} · export as JPG`)}
   ${text(0.70, bh * 0.065, 500, "#2e2e2e", clip(placement(slot), 74))}
   ${text(0.83, bh * 0.058, 400, "#555", clip(slot.alt, 80))}
-  ${text(0.94, bh * 0.052, 400, "#ff3b30", slot.rel, "", "Menlo, Consolas, monospace")}
+  ${text(0.94, bh * 0.052, 400, "#ff3b30", slot.rel, "", "Geist, sans-serif")}
 </svg>`;
 }
 

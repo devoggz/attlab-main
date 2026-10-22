@@ -34,8 +34,7 @@ function Caption({ text, n }: { text: string; n: number }) {
 }
 
 /* Load each font from its host once. If it is blocked or offline, the stack's
-   fallbacks keep the page readable. For production, self-host the files in
-   /public/fonts and add @font-face to globals.css instead. */
+   fallbacks keep the page readable. For production, self-host the files with next/font instead. */
 function FontLinks({ faces }: { faces: Typeface[] }) {
   const urls = Array.from(
     new Set(faces.map((f) => f.stylesheet).filter((u): u is string => !!u)),

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { GeistSans } from "geist/font/sans";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { AttHeader } from "@/components/layout/AttHeader";
 import { AttFooter } from "@/components/layout/AttFooter";
 import { AttImageGuard } from "@/components/projects/AttImageGuard";
 
-// NOTE: Sofia Pro is loaded via @font-face in globals.css (files under
-// /public/fonts), not next/font, so the app builds offline.
+// Geist (variable, 100–900) is self-hosted by the `geist` package through
+// next/font, so there is no network request at build or run time.
 
 // Runs before first paint so a saved light/dark choice never flashes.
 // Dark is the default (<html data-theme="dark"> above); a saved "light"
@@ -67,25 +68,12 @@ export default function RootLayout({
   return (
     <html
       lang="en-KE"
+      className={GeistSans.variable}
       data-theme="dark"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
-        <link
-          rel="preload"
-          href="/fonts/SFPro-Regular.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/SFPro-SemiBold.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
