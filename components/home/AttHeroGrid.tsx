@@ -8,9 +8,9 @@ const FADE_MS = 1000; // how long a glow lasts
 const MAX_BLOBS = 60;
 const RED = "255,59,48"; // --att-signal
 const LINE_ALPHA = 0.95; // line opacity: high, so the red reads crisp
-const LINE_BLUR = 2; // line bloom, px (was 6) — tighter keeps the red sharp
+const LINE_BLUR = 1; // line bloom, px (was 6) — tighter keeps the red sharp
 const NODE = 3; // size of the bright dot where grid lines cross, px
-const HALO_ALPHA = 0.08; // faint ambient spotlight behind the grid (0 = off)
+const HALO_ALPHA = 0; // faint ambient spotlight behind the grid (0 = off)
 const TRAIL_GAP = 14; // px between trail blobs
 
 type Blob = { x: number; y: number; t: number };
