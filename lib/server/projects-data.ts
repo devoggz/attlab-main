@@ -440,16 +440,16 @@ export const gruthProject: Project = {
               ),
               text: "Market price checks and overcharge flags.",
             },
-            {
-              title: "IP Camera",
-              icon: "camera",
-              image: gruth(
-                "discovery/categories/06-camera.jpg",
-                "An IP camera for live site monitoring",
-              ),
-              text: "Live or scheduled monitoring for added security.",
-              optional: true,
-            },
+            // {
+            //   title: "IP Camera",
+            //   icon: "camera",
+            //   image: gruth(
+            //     "discovery/categories/06-camera.jpg",
+            //     "An IP camera for live site monitoring",
+            //   ),
+            //   text: "Live or scheduled monitoring for added security.",
+            //   optional: true,
+            // },
             {
               title: "Family & Events",
               icon: "calendar",
