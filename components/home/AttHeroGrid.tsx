@@ -2,18 +2,6 @@
 
 import { useEffect, useRef } from "react";
 
-/**
- * Cursor-revealed square grid for the hero.
- *
- * Hidden at rest, in light and dark. Moving the mouse lights the grid in the
- * brand red around the pointer; the glow trails and fades out when it stops.
- *
- * Performance: one canvas, no React state, no CSS-variable writes. The grid is
- * drawn once to an offscreen canvas; each frame only paints a few soft blobs
- * and masks the grid with them. The animation loop runs only while a glow is
- * still visible, so an idle hero costs nothing. Fine pointers only, and not
- * with reduced motion.
- */
 const CELL = 44; // grid square size, px
 const RADIUS = 160; // glow radius, px
 const FADE_MS = 1000; // how long a glow lasts
@@ -33,8 +21,8 @@ export function AttHeroGrid() {
   useEffect(() => {
     const canvas = ref.current;
     const host = canvas?.parentElement?.closest<HTMLElement>(
-        "[data-hero-root], [data-glow-host]",
-      );
+      "[data-hero-root], [data-glow-host]",
+    );
     if (!canvas || !host) return;
     if (
       !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
@@ -135,7 +123,14 @@ export function AttHeroGrid() {
         const rise = Math.min(1, (now - head.t) / 140);
         const R = RADIUS * 1.6;
         const a = life * life * rise * HALO_ALPHA;
-        const hg = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, R);
+        const hg = ctx.createRadialGradient(
+          head.x,
+          head.y,
+          0,
+          head.x,
+          head.y,
+          R,
+        );
         hg.addColorStop(0, `rgba(${RED},${a})`);
         hg.addColorStop(0.5, `rgba(${RED},${a * 0.35})`);
         hg.addColorStop(1, `rgba(${RED},0)`);

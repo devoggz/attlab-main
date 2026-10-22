@@ -12,13 +12,10 @@ import { AttHeroIntro } from "@/components/motion/AttHeroIntro";
 import { AttHomeStack } from "@/components/motion/AttHomeStack";
 import { getProjects } from "@/lib/api/projects";
 
-// Rendered per-request since Work archive data is backend-owned (M03).
 export const dynamic = "force-dynamic";
 
-// How many projects the homepage shows (2 rows of 3).
 const HOME_COUNT = 4;
 
-// Homepage order (slugs from the Work archive).
 const HOME_ORDER = [
   "gruth-verification-platform",
   "siat-2019",
@@ -26,7 +23,6 @@ const HOME_ORDER = [
   "africa-re-examined-through-lens-and-pen",
 ];
 
-// Services shown on the homepage accordion (ids from lib/content/practices.ts).
 const HOME_SERVICE_IDS = [
   "branding",
   "advertising",
@@ -38,7 +34,7 @@ const HOME_SERVICE_IDS = [
 
 const firstSentence = (text: string) => text.split(/(?<=[.!?])\s/)[0];
 
-const HEADLINE_LINES = [["Make", "ideas", "work"]];
+const HEADLINE_LINES = [["Make", "it", "seen"]];
 const SUBCOPY =
   "We turn ideas into brands, digital experiences and systems that move businesses forward.";
 export const metadata: Metadata = {
@@ -76,11 +72,8 @@ export default async function Home() {
 
   return (
     <>
-      {/* Scroll animations (GSAP) — driven by the data-fx attributes below */}
       <AttScrollFx />
-      {/* Hero intro timeline (GSAP) — driven by the data-hero attributes */}
       <AttHeroIntro />
-      {/* Stacking scroll: sections replace each other (GSAP, scrubbed) */}
       <AttHomeStack />
 
       {/* If JavaScript is off, show the hero instead of leaving it hidden */}
@@ -138,9 +131,6 @@ export default async function Home() {
               </p>
             </div>
 
-            {/* Buttons: side by side and compact on mobile (equal minimum
-                width so the pair looks balanced), wrapping and centered
-                only if the screen is very narrow. */}
             <div
               data-hero="cta"
               className="pointer-events-auto mt-(--att-sp-md) flex flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-3"
@@ -162,9 +152,6 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* Scroll cue — centered, animated, clickable (jumps to #about).
-              Kept in normal flow so it never overlaps the buttons on small
-              screens. */}
           <div
             data-hero="cue"
             className="att-hero-meta relative! inset-auto! flex w-full justify-center! justify-items-center! text-center! text-(--hero-fg)!"
@@ -183,7 +170,6 @@ export default async function Home() {
         </AttHeroField>
       </section>
 
-      {/* WHO WE ARE — small eyebrow left, large statement right */}
       <AttSection
         id="about"
         data-stack="about"
