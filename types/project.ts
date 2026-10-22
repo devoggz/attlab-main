@@ -137,58 +137,6 @@ export type GalleryId = keyof ProjectGalleries;
 
 export type ProjectLink = { label: string; href: string };
 
-/* ── Discovery board (research, insights, categories) ─────────────────── */
-
-/** One research insight: a title, the finding, and the voice behind it. */
-export type DiscoveryInsight = {
-  title: string;
-  text: string;
-  /** A line from an interview, set with its source. */
-  quote?: string;
-  /** e.g. "— Diaspora client, UK". */
-  source?: string;
-  /** A number that counts up on the card, e.g. 48 · hrs · Ideal turnaround. */
-  figure?: { value: number; unit?: string; label: string };
-};
-
-/** One client concern. `value` is a percentage (0–100). */
-export type DiscoveryConcern = { label: string; value: number };
-
-/** One research method. `note` is the small label on the right. */
-export type DiscoverySource = { label: string; note?: string };
-
-/** One verification category. Use `tags` instead of `text` for a long list. */
-export type DiscoveryCategory = {
-  title: string;
-  text?: string;
-  tags?: string[];
-  optional?: boolean;
-};
-
-/**
- * The Discovery chapter, drawn from data instead of images: numbers at a
- * glance, the big picture, insights, concerns (animated bars), research
- * footprint and the verification categories. Every part is optional.
- */
-export type ProjectDiscovery = {
-  /** Opening paragraph. The first sentence is full strength. */
-  intro?: string;
-  bigPicture?: {
-    kicker?: string;
-    /** First line, softer. */
-    lead: string;
-    /** Second line, full strength. */
-    emphasis: string;
-    note?: string;
-  };
-  insights?: DiscoveryInsight[];
-  concerns?: DiscoveryConcern[];
-  locations?: string[];
-  sources?: DiscoverySource[];
-  categories?: { heading?: string; body?: string; items: DiscoveryCategory[] };
-  closing?: { title: string; line: string };
-};
-
 /* ── Immersive exhibition blocks (Africa Re-examined) ─────────────────── */
 
 /** A dated beat in a bio. Drawn as a typographic timeline. */
@@ -220,8 +168,9 @@ export type ProjectBio = {
 };
 
 /**
- * One exhibition panel: a two-tone headline, a short story, and one or two
- * pictures with a line of type set over the main one.
+ * One exhibition panel: a two-tone headline, a short story, and its pictures —
+ * a main one with a line of type over it, a second pinned beside it, and any
+ * number of extras set as a wall underneath.
  */
 export type ProjectPanel = {
   /** Display number, e.g. "03". */
@@ -239,6 +188,13 @@ export type ProjectPanel = {
   image?: ProjectImage;
   /** A smaller second picture that overlaps the main one. */
   pairedImage?: ProjectImage;
+  /**
+   * Further pictures from the same wall — the third, fourth, fifth… Set as a
+   * "wall" under the first two, in this order. Use each image's `span` to
+   * place it on the 12-column row: "full" (12) · "wide" (8) · "half" (6) ·
+   * "narrow" (4). Two "half" or a "wide" + "narrow" share a row.
+   */
+  extraImages?: ProjectImage[];
   /** Which side the pictures sit on. Defaults to alternating. */
   align?: "left" | "right";
 };
@@ -305,8 +261,6 @@ export type ProjectBlock = {
   panels?: ProjectPanel[];
   /** A slow scrolling band of large words. */
   marquee?: string[];
-  /** Data-driven Discovery board: animated numbers, bars and bento tiles. */
-  discovery?: ProjectDiscovery;
   /** A call-to-action link, e.g. the live site. Hidden until it has an href. */
   link?: ProjectLink;
 };

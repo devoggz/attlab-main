@@ -292,115 +292,30 @@ export const gruthProject: Project = {
     {
       id: "discovery",
       label: "Discovery",
-      heading: "What we learned.",
-      body: ["Real needs. Clear patterns. A bigger picture."],
-      discovery: {
-        intro:
-          "We spoke with diaspora clients, local inspectors, contractors and community members across Kenya to understand what really matters. The research revealed consistent concerns, practical needs and opportunities to do more than just “report” — to build trust through verified, independent evidence.",
-        bigPicture: {
-          kicker: "The big picture",
-          lead: "People don’t just want updates.",
-          emphasis: "They want evidence.",
-          note: "The need isn’t for more information. It’s for independent, time-stamped, verifiable proof that builds confidence and reduces risk.",
-        },
-        insights: [
-          {
-            title: "Trust is fragile",
-            text: "Diaspora clients rely on updates from people with a vested interest. Without independent verification, there’s always doubt.",
-            quote:
-              "“Photos can be old. Updates can be staged. You never really know.”",
-            source: "— Diaspora client, UK",
-          },
-          {
-            title: "Location and context matter",
-            text: "Time, GPS location and real context turn photos into credible evidence. It’s not just what you see — it’s where and when it happened.",
-            quote:
-              "“I need to see the location, the date and the actual progress, not just a photo.”",
-            source: "— Diaspora client, US",
-          },
-          {
-            title: "A wider range of needs",
-            text: "Verification isn’t just for construction. People also need it for property, investments, family events, business and market pricing.",
-            quote:
-              "“It’s not only about buildings. I also need to verify land, events and even market prices.”",
-            source: "— Diaspora client, Australia",
-          },
-          {
-            title: "Speed builds confidence",
-            text: "Timely reports create momentum and reduce anxiety. The ideal turnaround is 48 hours.",
-            quote:
-              "“The sooner I get the report, the easier it is to make decisions.”",
-            source: "— Diaspora client, UK",
-            figure: { value: 48, unit: "hrs", label: "Ideal turnaround" },
-          },
-        ],
-        concerns: [
-          { label: "Delays / Fraud", value: 68 },
-          { label: "Poor quality / Wrong materials", value: 52 },
-          { label: "Lack of transparency", value: 43 },
-          { label: "Inaccurate updates", value: 31 },
-          { label: "Overcharging", value: 18 },
-        ],
-        locations: [
-          "Eldoret",
-          "Nakuru",
-          "Kisumu",
-          "Kiambu",
-          "Nairobi",
-          "Machakos",
-          "Mombasa",
-        ],
-        sources: [
-          { label: "Client interviews", note: "Diaspora" },
-          { label: "Site visits", note: "Local inspectors" },
-          { label: "Community feedback", note: "Beneficiaries" },
-          { label: "Market research", note: "Contractors & suppliers" },
-        ],
-        categories: {
-          heading: "More than construction.",
-          body: "Our research showed that trust is needed across many areas of life and investment. We designed GRUTH to cover the key categories that matter most.",
-          items: [
-            {
-              title: "Construction Verification",
-              tags: [
-                "Stage visits",
-                "Materials",
-                "Quantities",
-                "Grades",
-                "Plan check",
-                "GPS reports",
-                "Timestamped photos + video",
-              ],
-            },
-            {
-              title: "Land & Property",
-              text: "Land status, ownership, boundary checks, property condition.",
-            },
-
-            {
-              title: "Business Investment",
-              text: "Due diligence, site visits and market assessment.",
-            },
-            {
-              title: "Material Pricing Audit",
-              text: "Market price checks and overcharge flags.",
-            },
-            {
-              title: "IP Camera",
-              text: "Live or scheduled monitoring for added security.",
-              optional: true,
-            },
-            {
-              title: "Family & Events",
-              text: "Weddings, graduations, ceremonies and special events.",
-            },
-          ],
-        },
-        closing: {
-          title: "GRUTH",
-          line: "Independent verification for decisions made at a distance.",
-        },
-      },
+      heading: "Not more information. Reliable evidence.",
+      body: [
+        "People need a credible way to know what's happening without being there.",
+      ],
+      insights: [
+        "Visibility builds confidence. Show the actual state.",
+        "Evidence needs context. Location, time, observation.",
+        "Trust must work across distance. Clients abroad, teams in Kenya.",
+        "Verification goes beyond construction. Property, business, events, pricing.",
+      ],
+      images: [
+        gruth("discovery/01-research.jpg", "Research and discovery workshop", {
+          span: "full",
+          // caption: "Discovery process",
+        }),
+        gruth("discovery/02-insights.jpg", "Key insights", {
+          span: "half",
+          // caption: "Key insights",
+        }),
+        gruth("discovery/03-categories.jpg", "Seven verification categories", {
+          span: "half",
+          // caption: "Beyond construction",
+        }),
+      ],
     },
 
     /* ── 04 Strategy ─────────────────────────────────────────────── */
@@ -728,18 +643,22 @@ export const gruthProject: Project = {
           label: "Wireframes",
           body: ["Structure and task flows before visual design."],
           images: [
-            gruth("platform/wireframes/01-client.png", "Wireframe overview", {
+            gruth("platform/wireframes/01-overview.jpg", "Wireframe overview", {
               span: "full",
               caption: "Overview",
             }),
-            gruth("platform/wireframes/02-inspector.png", "Client wireframes", {
+            gruth("platform/wireframes/02-client.jpg", "Client wireframes", {
               span: "half",
               caption: "Client",
             }),
-            gruth("platform/wireframes/03-admin.png", "Inspector wireframes", {
-              span: "half",
-              caption: "Inspector",
-            }),
+            gruth(
+              "platform/wireframes/03-inspector.jpg",
+              "Inspector wireframes",
+              {
+                span: "half",
+                caption: "Inspector",
+              },
+            ),
           ],
         },
         {
@@ -775,7 +694,7 @@ export const gruthProject: Project = {
           ],
           images: [
             gruth(
-              "platform/dashboards/01-client.png",
+              "platform/dashboards/01-client.jpg",
               "Client dashboard design",
               {
                 span: "full",
@@ -783,14 +702,14 @@ export const gruthProject: Project = {
               },
             ),
             gruth(
-              "platform/dashboards/02-inspector.png",
+              "platform/dashboards/02-inspector.jpg",
               "Inspector portal design",
               {
                 span: "half",
                 caption: "Inspector portal",
               },
             ),
-            gruth("platform/dashboards/03-admin.png", "Admin console design", {
+            gruth("platform/dashboards/03-admin.jpg", "Admin console design", {
               span: "half",
               caption: "Admin console",
             }),
@@ -804,7 +723,7 @@ export const gruthProject: Project = {
           ],
           images: [
             gruth(
-              "platform/marketing-page/01-landing.png",
+              "platform/marketing-page/01-landing.jpg",
               "GRUTH landing page design",
               {
                 span: "full",
@@ -812,7 +731,7 @@ export const gruthProject: Project = {
               },
             ),
             gruth(
-              "platform/marketing-page/02-sections.png",
+              "platform/marketing-page/02-sections.jpg",
               "Marketing page sections",
               {
                 span: "half",
@@ -820,7 +739,7 @@ export const gruthProject: Project = {
               },
             ),
             gruth(
-              "platform/marketing-page/03-mobile.png",
+              "platform/marketing-page/03-mobile.jpg",
               "Marketing page on mobile",
               {
                 span: "half",
@@ -835,16 +754,25 @@ export const gruthProject: Project = {
           label: "Live build",
           heading: "Designed, built, live.",
           body: ["The identity and product, working as one service."],
-          // Image placeholder removed: this group is now just the heading,
-          // copy and the button to the live site.
-          link: { label: "Visit live site", href: "https://www.gruth.co.ke" },
+          images: [
+            gruth(
+              "platform/live-preview/01-live-site.jpg",
+              "GRUTH live website",
+              {
+                span: "full",
+                caption: "Live product",
+              },
+            ),
+          ],
+          // ✎ Add the live site URL to show the "Visit live site" button.
+          link: { label: "Visit live site", href: "" },
         },
       ],
     },
   ],
 
   links: [
-    // { label: "Visit GRUTH", href: "https://www.gruth.co.ke" },
+    // { label: "Visit GRUTH", href: "https://your-gruth-url" },
   ],
 };
 
@@ -860,534 +788,534 @@ const siat = workImages("siat-2019");
    file with the real image (same name and folder). Keep the file name, or edit
    the path here. Frame shape per image: `span` (full / wide / half / narrow)
    and optional `ratio`. */
-// export const kovaLogisticsProject: Project = {
-//   id: "proj-009",
-//   slug: "kova-logistics",
-//   projectNumber: "ATT / 044",
-//   client: "KOVA Logistics",
-//   year: 2026,
-//   category: "Branding",
-//   title: "KOVA Logistics",
-//   brief:
-//     "Visual identity for a logistics brand moving freight by air, sea and road.",
-//   about:
-//     "KOVA is a logistics brand concept we built for East Africa, moving freight by air, sea and road. Trust is the product, so the identity has to hold on every surface. We led it from brand strategy to art direction: a geometric K mark, a teal and orange palette and one visual system that carries from stationery to trucks to containers. See how one brand keeps its shape across every mode.",
-//   approach:
-//     "Movement, direction and connection, carried across every application.",
-//   problem:
-//     "Logistics competes on trust. The brand had to stay recognisable in every mode.",
-//   solution:
-//     "A geometric K mark, a teal and orange palette, one system across modes.",
-//   production: [
-//     "Brand strategy",
-//     "Logo design",
-//     "Visual identity",
-//     "Brand applications",
-//     "Art direction",
-//   ],
-//   specifications: [
-//     { label: "INDUSTRY", value: "LOGISTICS & SUPPLY CHAIN" },
-//     { label: "SERVICES", value: "AIR / SEA / ROAD FREIGHT" },
-//     { label: "DELIVERABLES", value: "IDENTITY / STATIONERY / APPLICATIONS" },
-//     { label: "YEAR", value: "2026" },
-//   ],
-//   gallery: [],
-//   featured: true,
-//   cover: kova(
-//     "cover.jpg",
-//     "KOVA Logistics brand identity across stationery, vehicles and containers",
-//   ),
+export const kovaLogisticsProject: Project = {
+  id: "proj-009",
+  slug: "kova-logistics",
+  projectNumber: "ATT / 044",
+  client: "KOVA Logistics",
+  year: 2026,
+  category: "Branding",
+  title: "KOVA Logistics",
+  brief:
+    "Visual identity for a logistics brand moving freight by air, sea and road.",
+  about:
+    "KOVA is a logistics brand concept we built for East Africa, moving freight by air, sea and road. Trust is the product, so the identity has to hold on every surface. We led it from brand strategy to art direction: a geometric K mark, a teal and orange palette and one visual system that carries from stationery to trucks to containers. See how one brand keeps its shape across every mode.",
+  approach:
+    "Movement, direction and connection, carried across every application.",
+  problem:
+    "Logistics competes on trust. The brand had to stay recognisable in every mode.",
+  solution:
+    "A geometric K mark, a teal and orange palette, one system across modes.",
+  production: [
+    "Brand strategy",
+    "Logo design",
+    "Visual identity",
+    "Brand applications",
+    "Art direction",
+  ],
+  specifications: [
+    { label: "INDUSTRY", value: "LOGISTICS & SUPPLY CHAIN" },
+    { label: "SERVICES", value: "AIR / SEA / ROAD FREIGHT" },
+    { label: "DELIVERABLES", value: "IDENTITY / STATIONERY / APPLICATIONS" },
+    { label: "YEAR", value: "2026" },
+  ],
+  gallery: [],
+  featured: true,
+  cover: kova(
+    "cover.jpg",
+    "KOVA Logistics brand identity across stationery, vehicles and containers",
+  ),
 
-//   chapters: [
-//     /* ── 01 Overview ─────────────────────────────────────────────── */
-//     {
-//       id: "overview",
-//       label: "Overview",
-//       heading: "Moving Africa forward.",
-//       body: ["One identity across air, sea and road freight."],
-//       metrics: [
-//         { label: "Transport modes", value: "Air / Sea / Road" },
-//         { label: "Brand colours", value: "5" },
-//         { label: "Core applications", value: "6" },
-//       ],
-//       facts: [
-//         { label: "INDUSTRY", value: "Logistics & supply chain" },
-//         { label: "REGION", value: "East Africa" },
-//         { label: "YEAR", value: "2026" },
-//       ],
-//       images: [
-//         kova("overview/01-overview.jpg", "KOVA identity overview", {
-//           span: "full",
-//           caption: "The identity at a glance",
-//         }),
-//         kova("overview/02-modes.jpg", "KOVA across air, sea and road", {
-//           span: "half",
-//           caption: "Air, sea and road",
-//         }),
-//         kova("overview/03-devices.jpg", "KOVA across print and digital", {
-//           span: "half",
-//           caption: "Print and digital",
-//         }),
-//       ],
-//     },
+  chapters: [
+    /* ── 01 Overview ─────────────────────────────────────────────── */
+    {
+      id: "overview",
+      label: "Overview",
+      heading: "Moving Africa forward.",
+      body: ["One identity across air, sea and road freight."],
+      metrics: [
+        { label: "Transport modes", value: "Air / Sea / Road" },
+        { label: "Brand colours", value: "5" },
+        { label: "Core applications", value: "6" },
+      ],
+      facts: [
+        { label: "INDUSTRY", value: "Logistics & supply chain" },
+        { label: "REGION", value: "East Africa" },
+        { label: "YEAR", value: "2026" },
+      ],
+      images: [
+        kova("overview/01-overview.jpg", "KOVA identity overview", {
+          span: "full",
+          caption: "The identity at a glance",
+        }),
+        kova("overview/02-modes.jpg", "KOVA across air, sea and road", {
+          span: "half",
+          caption: "Air, sea and road",
+        }),
+        kova("overview/03-devices.jpg", "KOVA across print and digital", {
+          span: "half",
+          caption: "Print and digital",
+        }),
+      ],
+    },
 
-//     /* ── 02 The Challenge ────────────────────────────────────────── */
-//     {
-//       id: "challenge",
-//       label: "The Challenge",
-//       heading: "One brand. Every mode.",
-//       body: [
-//         "A logistics brand is judged on trust, and that trust has to survive every mode of movement. KOVA moves freight by air, sea and road, so its identity lands on documents, screens, trucks and containers, each with its own scale, surface and constraints. The challenge was to build one recognisable brand that holds together across all of them, so a customer sees the same company on an invoice, a dashboard and the side of a container.",
-//       ],
-//     },
+    /* ── 02 The Challenge ────────────────────────────────────────── */
+    {
+      id: "challenge",
+      label: "The Challenge",
+      heading: "One brand. Every mode.",
+      body: [
+        "A logistics brand is judged on trust, and that trust has to survive every mode of movement. KOVA moves freight by air, sea and road, so its identity lands on documents, screens, trucks and containers, each with its own scale, surface and constraints. The challenge was to build one recognisable brand that holds together across all of them, so a customer sees the same company on an invoice, a dashboard and the side of a container.",
+      ],
+    },
 
-//     /* ── 03 Discovery ────────────────────────────────────────────── */
-//     {
-//       id: "discovery",
-//       label: "Discovery",
-//       heading: "Built around movement.",
-//       body: [
-//         "Direction, connection, and routes that meet. Credible and clear at a glance.",
-//       ],
-//       images: [
-//         kova(
-//           "discovery/01-discovery.jpg",
-//           "Discovery: movement, direction and connection",
-//           {
-//             span: "full",
-//             caption: "Movement, direction, connection",
-//           },
-//         ),
-//         kova("discovery/02-references.jpg", "Visual references and mood", {
-//           span: "half",
-//           caption: "References and mood",
-//         }),
-//         kova(
-//           "discovery/03-sketches.jpg",
-//           "Early sketches of the K-inspired mark",
-//           {
-//             span: "half",
-//             caption: "Early mark sketches",
-//           },
-//         ),
-//       ],
-//     },
+    /* ── 03 Discovery ────────────────────────────────────────────── */
+    {
+      id: "discovery",
+      label: "Discovery",
+      heading: "Built around movement.",
+      body: [
+        "Direction, connection, and routes that meet. Credible and clear at a glance.",
+      ],
+      images: [
+        kova(
+          "discovery/01-discovery.jpg",
+          "Discovery: movement, direction and connection",
+          {
+            span: "full",
+            caption: "Movement, direction, connection",
+          },
+        ),
+        kova("discovery/02-references.jpg", "Visual references and mood", {
+          span: "half",
+          caption: "References and mood",
+        }),
+        kova(
+          "discovery/03-sketches.jpg",
+          "Early sketches of the K-inspired mark",
+          {
+            span: "half",
+            caption: "Early mark sketches",
+          },
+        ),
+      ],
+    },
 
-//     /* ── 04 Strategy ─────────────────────────────────────────────── */
-//     {
-//       id: "strategy",
-//       label: "Strategy",
-//       heading: "A visual language that moves.",
-//       body: ["Geometry, colour, type and applications in one system."],
-//       groups: [
-//         {
-//           id: "approach",
-//           label: "Approach",
-//           body: ["One system, from letterhead to container."],
-//           quote: "One mark. One palette. One voice.",
-//           images: [
-//             kova(
-//               "strategy/approach/01-approach.jpg",
-//               "Strategy: a visual language designed to move",
-//               {
-//                 span: "full",
-//                 caption: "Designed to move",
-//               },
-//             ),
-//           ],
-//         },
-//         {
-//           id: "design-principles",
-//           label: "Design principles",
-//           points: [
-//             "Direction. Angular geometry points everything forward.",
-//             "Connection. Shapes that link and meet.",
-//             "Discipline. Teal base, orange used sparingly.",
-//             "Consistency. One system, adapted for every mode.",
-//           ],
-//           images: [
-//             kova(
-//               "strategy/design-principles/01-principles.jpg",
-//               "KOVA design principles",
-//               {
-//                 span: "full",
-//                 caption: "Design principles",
-//               },
-//             ),
-//           ],
-//         },
-//       ],
-//     },
+    /* ── 04 Strategy ─────────────────────────────────────────────── */
+    {
+      id: "strategy",
+      label: "Strategy",
+      heading: "A visual language that moves.",
+      body: ["Geometry, colour, type and applications in one system."],
+      groups: [
+        {
+          id: "approach",
+          label: "Approach",
+          body: ["One system, from letterhead to container."],
+          quote: "One mark. One palette. One voice.",
+          images: [
+            kova(
+              "strategy/approach/01-approach.jpg",
+              "Strategy: a visual language designed to move",
+              {
+                span: "full",
+                caption: "Designed to move",
+              },
+            ),
+          ],
+        },
+        {
+          id: "design-principles",
+          label: "Design principles",
+          points: [
+            "Direction. Angular geometry points everything forward.",
+            "Connection. Shapes that link and meet.",
+            "Discipline. Teal base, orange used sparingly.",
+            "Consistency. One system, adapted for every mode.",
+          ],
+          images: [
+            kova(
+              "strategy/design-principles/01-principles.jpg",
+              "KOVA design principles",
+              {
+                span: "full",
+                caption: "Design principles",
+              },
+            ),
+          ],
+        },
+      ],
+    },
 
-//     /* ── 05 Brand Identity ───────────────────────────────────────── */
-//     {
-//       id: "brand",
-//       label: "Brand Identity",
-//       heading: "A mark that moves.",
-//       body: ["A geometric K with a directional arrow."],
-//       groups: [
-//         {
-//           id: "primary-mark",
-//           label: "Primary mark",
-//           body: ["Angular forms, with an arrow that pushes forward."],
-//           images: [
-//             kova(
-//               "brand/primary-mark/01-primary-mark.jpg",
-//               "KOVA primary mark",
-//               {
-//                 span: "full",
-//                 ratio: "16/9",
-//                 fit: "contain",
-//                 caption: "Primary mark",
-//               },
-//             ),
-//           ],
-//         },
-//         {
-//           id: "logo",
-//           label: "Logo variations",
-//           images: [
-//             kova("brand/logo/01-horizontal.jpg", "KOVA horizontal logo", {
-//               span: "half",
-//               fit: "contain",
-//               caption: "Horizontal",
-//             }),
-//             kova("brand/logo/02-stacked.jpg", "KOVA stacked logo", {
-//               span: "half",
-//               fit: "contain",
-//               caption: "Stacked",
-//             }),
-//             kova("brand/logo/03-icon.jpg", "KOVA icon", {
-//               span: "half",
-//               fit: "contain",
-//               caption: "Icon",
-//             }),
-//             kova("brand/logo/04-reversed.jpg", "KOVA logo reversed on dark", {
-//               span: "half",
-//               fit: "cover",
-//               caption: "Reversed",
-//             }),
-//           ],
-//         },
-//         {
-//           id: "colour",
-//           label: "Colour",
-//           swatches: [
-//             {
-//               name: "Deep Teal",
-//               hex: "#084F57",
-//               role: "Primary",
-//               usage: "Logo, headers, livery.",
-//             },
-//             {
-//               name: "Signal Orange",
-//               hex: "#FF5C05",
-//               role: "Accent",
-//               usage: "Direction and action.",
-//             },
-//             {
-//               name: "Logistics Slate",
-//               hex: "#243038",
-//               role: "Text · structure",
-//               usage: "Text and dark fields.",
-//             },
-//             {
-//               name: "Mist",
-//               hex: "#D4DEDE",
-//               role: "Surfaces",
-//               usage: "Panels and dividers.",
-//             },
-//             {
-//               name: "Warm Ivory",
-//               hex: "#F5F2E8",
-//               role: "Backgrounds",
-//               usage: "Main background.",
-//             },
-//           ],
-//           // ✎ Each swatch's `usage` is the line shown on its tile. The bar
-//           //   below is sized by `share` (names must match the swatches).
-//           colourUsage: [
-//             { swatch: "Deep Teal", share: 34 },
-//             { swatch: "Warm Ivory", share: 28 },
-//             { swatch: "Mist", share: 16 },
-//             { swatch: "Logistics Slate", share: 14 },
-//             { swatch: "Signal Orange", share: 8 },
-//           ],
-//           colourPairings: [
-//             {
-//               foreground: "Warm Ivory",
-//               background: "Deep Teal",
-//               note: "Headlines on teal.",
-//             },
-//             {
-//               foreground: "Deep Teal",
-//               background: "Mist",
-//               note: "Panels and tables.",
-//             },
-//             {
-//               foreground: "Warm Ivory",
-//               background: "Logistics Slate",
-//               note: "Dark fields.",
-//             },
-//             {
-//               foreground: "Logistics Slate",
-//               background: "Mist",
-//               note: "Text on panels.",
-//             },
-//             {
-//               foreground: "Signal Orange",
-//               background: "Logistics Slate",
-//               note: "Large type and icons only.",
-//             },
-//             {
-//               foreground: "Warm Ivory",
-//               background: "Signal Orange",
-//               note: "Shapes only.",
-//             },
-//           ],
-//         },
-//         {
-//           id: "typography",
-//           label: "Typography",
-//           body: ["Satoshi. Clear, confident, contemporary."],
-//           // ✎ Satoshi is confirmed by the copy above. Sizes, weights and
-//           //   samples are proposals: edit freely and the page follows.
-//           typefaces: [
-//             {
-//               name: "Satoshi",
-//               role: "Primary · all communications",
-//               stack: '"Satoshi", ui-sans-serif, system-ui, sans-serif',
-//               stylesheet:
-//                 "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap",
-//               weights: [
-//                 { label: "Regular", value: 400 },
-//                 { label: "Medium", value: 500 },
-//                 { label: "Bold", value: 700 },
-//               ],
-//               note: "Clear and confident.",
-//             },
-//           ],
-//           typeStyles: [
-//             {
-//               label: "Display",
-//               typeface: "Satoshi",
-//               size: 64,
-//               weight: 700,
-//               lineHeight: 1,
-//               tracking: -0.02,
-//               sample: "Moving freight forward.",
-//               usage: "Campaign and hero statements",
-//             },
-//             {
-//               label: "Heading",
-//               typeface: "Satoshi",
-//               size: 40,
-//               weight: 700,
-//               lineHeight: 1.1,
-//               tracking: -0.015,
-//               sample: "One network. Air, sea and road.",
-//               usage: "Section headlines",
-//             },
-//             {
-//               label: "Subheading",
-//               typeface: "Satoshi",
-//               size: 24,
-//               weight: 500,
-//               lineHeight: 1.25,
-//               sample: "Tracked from dock to door.",
-//               usage: "Lead-ins and card titles",
-//             },
-//             {
-//               label: "Body",
-//               typeface: "Satoshi",
-//               size: 16,
-//               weight: 400,
-//               lineHeight: 1.6,
-//               sample: "One disciplined system of movement and connection.",
-//               usage: "Documents and interface copy",
-//             },
-//             {
-//               label: "Figures",
-//               typeface: "Satoshi",
-//               size: 32,
-//               weight: 700,
-//               lineHeight: 1.1,
-//               tracking: -0.01,
-//               sample: "4,820 kg · 12 pallets",
-//               usage: "Shipment data and dashboards",
-//             },
-//             {
-//               label: "Label",
-//               typeface: "Satoshi",
-//               size: 12,
-//               weight: 500,
-//               lineHeight: 1.2,
-//               tracking: 0.1,
-//               uppercase: true,
-//               sample: "Air freight · Sea freight · Road",
-//               usage: "Metadata and tags",
-//             },
-//           ],
-//         },
-//         {
-//           id: "applications",
-//           label: "Applications",
-//           body: ["Stationery, icons, vehicles and containers."],
-//           images: [
-//             kova("brand/applications/01-stationery.jpg", "KOVA stationery", {
-//               span: "full",
-//               caption: "Stationery",
-//             }),
-//             kova(
-//               "brand/applications/02-business-cards.jpg",
-//               "KOVA business cards",
-//               {
-//                 span: "half",
-//                 caption: "Business cards",
-//               },
-//             ),
-//             kova(
-//               "brand/applications/03-digital-icons.jpg",
-//               "KOVA digital iconography",
-//               {
-//                 span: "half",
-//                 caption: "Digital iconography",
-//               },
-//             ),
-//             kova(
-//               "brand/applications/04-freight-vehicles.jpg",
-//               "KOVA freight vehicles",
-//               {
-//                 span: "wide",
-//                 caption: "Freight vehicles",
-//               },
-//             ),
-//             kova(
-//               "brand/applications/05-shipping-containers.jpg",
-//               "KOVA shipping containers",
-//               {
-//                 span: "narrow",
-//                 caption: "Shipping containers",
-//               },
-//             ),
-//           ],
-//         },
-//       ],
-//     },
+    /* ── 05 Brand Identity ───────────────────────────────────────── */
+    {
+      id: "brand",
+      label: "Brand Identity",
+      heading: "A mark that moves.",
+      body: ["A geometric K with a directional arrow."],
+      groups: [
+        {
+          id: "primary-mark",
+          label: "Primary mark",
+          body: ["Angular forms, with an arrow that pushes forward."],
+          images: [
+            kova(
+              "brand/primary-mark/01-primary-mark.jpg",
+              "KOVA primary mark",
+              {
+                span: "full",
+                ratio: "16/9",
+                fit: "contain",
+                caption: "Primary mark",
+              },
+            ),
+          ],
+        },
+        {
+          id: "logo",
+          label: "Logo variations",
+          images: [
+            kova("brand/logo/01-horizontal.jpg", "KOVA horizontal logo", {
+              span: "half",
+              fit: "contain",
+              caption: "Horizontal",
+            }),
+            kova("brand/logo/02-stacked.jpg", "KOVA stacked logo", {
+              span: "half",
+              fit: "contain",
+              caption: "Stacked",
+            }),
+            kova("brand/logo/03-icon.jpg", "KOVA icon", {
+              span: "half",
+              fit: "contain",
+              caption: "Icon",
+            }),
+            kova("brand/logo/04-reversed.jpg", "KOVA logo reversed on dark", {
+              span: "half",
+              fit: "cover",
+              caption: "Reversed",
+            }),
+          ],
+        },
+        {
+          id: "colour",
+          label: "Colour",
+          swatches: [
+            {
+              name: "Deep Teal",
+              hex: "#084F57",
+              role: "Primary",
+              usage: "Logo, headers, livery.",
+            },
+            {
+              name: "Signal Orange",
+              hex: "#FF5C05",
+              role: "Accent",
+              usage: "Direction and action.",
+            },
+            {
+              name: "Logistics Slate",
+              hex: "#243038",
+              role: "Text · structure",
+              usage: "Text and dark fields.",
+            },
+            {
+              name: "Mist",
+              hex: "#D4DEDE",
+              role: "Surfaces",
+              usage: "Panels and dividers.",
+            },
+            {
+              name: "Warm Ivory",
+              hex: "#F5F2E8",
+              role: "Backgrounds",
+              usage: "Main background.",
+            },
+          ],
+          // ✎ Each swatch's `usage` is the line shown on its tile. The bar
+          //   below is sized by `share` (names must match the swatches).
+          colourUsage: [
+            { swatch: "Deep Teal", share: 34 },
+            { swatch: "Warm Ivory", share: 28 },
+            { swatch: "Mist", share: 16 },
+            { swatch: "Logistics Slate", share: 14 },
+            { swatch: "Signal Orange", share: 8 },
+          ],
+          colourPairings: [
+            {
+              foreground: "Warm Ivory",
+              background: "Deep Teal",
+              note: "Headlines on teal.",
+            },
+            {
+              foreground: "Deep Teal",
+              background: "Mist",
+              note: "Panels and tables.",
+            },
+            {
+              foreground: "Warm Ivory",
+              background: "Logistics Slate",
+              note: "Dark fields.",
+            },
+            {
+              foreground: "Logistics Slate",
+              background: "Mist",
+              note: "Text on panels.",
+            },
+            {
+              foreground: "Signal Orange",
+              background: "Logistics Slate",
+              note: "Large type and icons only.",
+            },
+            {
+              foreground: "Warm Ivory",
+              background: "Signal Orange",
+              note: "Shapes only.",
+            },
+          ],
+        },
+        {
+          id: "typography",
+          label: "Typography",
+          body: ["Satoshi. Clear, confident, contemporary."],
+          // ✎ Satoshi is confirmed by the copy above. Sizes, weights and
+          //   samples are proposals: edit freely and the page follows.
+          typefaces: [
+            {
+              name: "Satoshi",
+              role: "Primary · all communications",
+              stack: '"Satoshi", ui-sans-serif, system-ui, sans-serif',
+              stylesheet:
+                "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap",
+              weights: [
+                { label: "Regular", value: 400 },
+                { label: "Medium", value: 500 },
+                { label: "Bold", value: 700 },
+              ],
+              note: "Clear and confident.",
+            },
+          ],
+          typeStyles: [
+            {
+              label: "Display",
+              typeface: "Satoshi",
+              size: 64,
+              weight: 700,
+              lineHeight: 1,
+              tracking: -0.02,
+              sample: "Moving freight forward.",
+              usage: "Campaign and hero statements",
+            },
+            {
+              label: "Heading",
+              typeface: "Satoshi",
+              size: 40,
+              weight: 700,
+              lineHeight: 1.1,
+              tracking: -0.015,
+              sample: "One network. Air, sea and road.",
+              usage: "Section headlines",
+            },
+            {
+              label: "Subheading",
+              typeface: "Satoshi",
+              size: 24,
+              weight: 500,
+              lineHeight: 1.25,
+              sample: "Tracked from dock to door.",
+              usage: "Lead-ins and card titles",
+            },
+            {
+              label: "Body",
+              typeface: "Satoshi",
+              size: 16,
+              weight: 400,
+              lineHeight: 1.6,
+              sample: "One disciplined system of movement and connection.",
+              usage: "Documents and interface copy",
+            },
+            {
+              label: "Figures",
+              typeface: "Satoshi",
+              size: 32,
+              weight: 700,
+              lineHeight: 1.1,
+              tracking: -0.01,
+              sample: "4,820 kg · 12 pallets",
+              usage: "Shipment data and dashboards",
+            },
+            {
+              label: "Label",
+              typeface: "Satoshi",
+              size: 12,
+              weight: 500,
+              lineHeight: 1.2,
+              tracking: 0.1,
+              uppercase: true,
+              sample: "Air freight · Sea freight · Road",
+              usage: "Metadata and tags",
+            },
+          ],
+        },
+        {
+          id: "applications",
+          label: "Applications",
+          body: ["Stationery, icons, vehicles and containers."],
+          images: [
+            kova("brand/applications/01-stationery.jpg", "KOVA stationery", {
+              span: "full",
+              caption: "Stationery",
+            }),
+            kova(
+              "brand/applications/02-business-cards.jpg",
+              "KOVA business cards",
+              {
+                span: "half",
+                caption: "Business cards",
+              },
+            ),
+            kova(
+              "brand/applications/03-digital-icons.jpg",
+              "KOVA digital iconography",
+              {
+                span: "half",
+                caption: "Digital iconography",
+              },
+            ),
+            kova(
+              "brand/applications/04-freight-vehicles.jpg",
+              "KOVA freight vehicles",
+              {
+                span: "wide",
+                caption: "Freight vehicles",
+              },
+            ),
+            kova(
+              "brand/applications/05-shipping-containers.jpg",
+              "KOVA shipping containers",
+              {
+                span: "narrow",
+                caption: "Shipping containers",
+              },
+            ),
+          ],
+        },
+      ],
+    },
 
-//     /* ── 06 Platform Design ──────────────────────────────────────── */
-//     {
-//       id: "platform",
-//       label: "Platform Design",
-//       heading: "One platform. Every mode.",
-//       body: ["The identity, carried into the product."],
-//       groups: [
-//         {
-//           id: "wireframes",
-//           label: "Wireframes",
-//           images: [
-//             kova("platform/wireframes/01-overview.jpg", "Wireframe overview", {
-//               span: "full",
-//               caption: "Wireframe overview",
-//             }),
-//             kova("platform/wireframes/02-customer.jpg", "Customer wireframes", {
-//               span: "half",
-//               caption: "Customer",
-//             }),
-//             kova(
-//               "platform/wireframes/03-operations.jpg",
-//               "Operations wireframes",
-//               {
-//                 span: "half",
-//                 caption: "Operations",
-//               },
-//             ),
-//           ],
-//         },
-//         {
-//           id: "shipment-flow",
-//           label: "Shipment flow",
-//           body: ["Four stages, from booking to delivery."],
-//           points: [
-//             "Booking: mode, route and cargo submitted.",
-//             "Quote: route confirmed, price issued.",
-//             "Transit: live status on the dashboard.",
-//             "Delivery: proof of delivery available.",
-//           ],
-//           images: [
-//             kova(
-//               "platform/shipment-flow/01-shipment-flow.jpg",
-//               "Shipment flow",
-//               {
-//                 span: "full",
-//                 caption: "Booking to delivery",
-//               },
-//             ),
-//           ],
-//         },
-//         {
-//           id: "dashboards",
-//           label: "Dashboard designs",
-//           images: [
-//             kova(
-//               "platform/dashboards/01-customer.jpg",
-//               "Customer dashboard design",
-//               {
-//                 span: "full",
-//                 caption: "Customer dashboard",
-//               },
-//             ),
-//             kova(
-//               "platform/dashboards/02-operations.jpg",
-//               "Operations console design",
-//               {
-//                 span: "half",
-//                 caption: "Operations console",
-//               },
-//             ),
-//             kova("platform/dashboards/03-fleet.jpg", "Fleet tracking design", {
-//               span: "half",
-//               caption: "Fleet tracking",
-//             }),
-//           ],
-//         },
-//         {
-//           id: "marketing-page",
-//           label: "Marketing page",
-//           images: [
-//             kova(
-//               "platform/marketing-page/01-landing.jpg",
-//               "KOVA landing page design",
-//               {
-//                 span: "full",
-//                 caption: "Landing page",
-//               },
-//             ),
-//             kova(
-//               "platform/marketing-page/02-sections.jpg",
-//               "Marketing page sections",
-//               {
-//                 span: "half",
-//                 caption: "Page sections",
-//               },
-//             ),
-//             kova(
-//               "platform/marketing-page/03-mobile.jpg",
-//               "Marketing page on mobile",
-//               {
-//                 span: "half",
-//                 ratio: "4/3",
-//                 caption: "Mobile",
-//               },
-//             ),
-//           ],
-//         },
-//       ],
-//     },
-//   ],
+    /* ── 06 Platform Design ──────────────────────────────────────── */
+    {
+      id: "platform",
+      label: "Platform Design",
+      heading: "One platform. Every mode.",
+      body: ["The identity, carried into the product."],
+      groups: [
+        {
+          id: "wireframes",
+          label: "Wireframes",
+          images: [
+            kova("platform/wireframes/01-overview.jpg", "Wireframe overview", {
+              span: "full",
+              caption: "Wireframe overview",
+            }),
+            kova("platform/wireframes/02-customer.jpg", "Customer wireframes", {
+              span: "half",
+              caption: "Customer",
+            }),
+            kova(
+              "platform/wireframes/03-operations.jpg",
+              "Operations wireframes",
+              {
+                span: "half",
+                caption: "Operations",
+              },
+            ),
+          ],
+        },
+        {
+          id: "shipment-flow",
+          label: "Shipment flow",
+          body: ["Four stages, from booking to delivery."],
+          points: [
+            "Booking: mode, route and cargo submitted.",
+            "Quote: route confirmed, price issued.",
+            "Transit: live status on the dashboard.",
+            "Delivery: proof of delivery available.",
+          ],
+          images: [
+            kova(
+              "platform/shipment-flow/01-shipment-flow.jpg",
+              "Shipment flow",
+              {
+                span: "full",
+                caption: "Booking to delivery",
+              },
+            ),
+          ],
+        },
+        {
+          id: "dashboards",
+          label: "Dashboard designs",
+          images: [
+            kova(
+              "platform/dashboards/01-customer.jpg",
+              "Customer dashboard design",
+              {
+                span: "full",
+                caption: "Customer dashboard",
+              },
+            ),
+            kova(
+              "platform/dashboards/02-operations.jpg",
+              "Operations console design",
+              {
+                span: "half",
+                caption: "Operations console",
+              },
+            ),
+            kova("platform/dashboards/03-fleet.jpg", "Fleet tracking design", {
+              span: "half",
+              caption: "Fleet tracking",
+            }),
+          ],
+        },
+        {
+          id: "marketing-page",
+          label: "Marketing page",
+          images: [
+            kova(
+              "platform/marketing-page/01-landing.jpg",
+              "KOVA landing page design",
+              {
+                span: "full",
+                caption: "Landing page",
+              },
+            ),
+            kova(
+              "platform/marketing-page/02-sections.jpg",
+              "Marketing page sections",
+              {
+                span: "half",
+                caption: "Page sections",
+              },
+            ),
+            kova(
+              "platform/marketing-page/03-mobile.jpg",
+              "Marketing page on mobile",
+              {
+                span: "half",
+                ratio: "4/3",
+                caption: "Mobile",
+              },
+            ),
+          ],
+        },
+      ],
+    },
+  ],
 
-//   links: [],
-// };
+  links: [],
+};
 
 /* SIAT 2019 — photography and film only. Three chapters: Overview ·
    Photography · Film. The photo grid has no captions; landscape frames use
@@ -1534,6 +1462,9 @@ const earsc = workImages("earsc-10th-edition");
  *
  *   panels/NN-name-a.jpg   main picture of a panel (type is set over it)
  *   panels/NN-name-b.jpg   second picture (overlaps the main one)
+ *   panels/NN-name-c.jpg   third, fourth, fifth… (-c -d -e): the "wall" of
+ *                          extra pictures under the first two, set by each
+ *                          image's `span` / `ratio` in `extraImages`
  *   portraits/*.jpg        bio portraits
  *   photography/*.jpg      the gallery grid (existing)
  * ------------------------------------------------------------------------ */
@@ -1583,6 +1514,38 @@ const panelStatesmen: ProjectPanel = {
     "Statesmen of Kenya — second picture",
     { ratio: "4/5" },
   ),
+  extraImages: [
+    africaRe(
+      "panels/02-statesmen-of-kenya-c.jpg",
+      "Statesmen of Kenya — Daniel arap Moi",
+      {
+        span: "wide",
+        ratio: "3/2",
+        caption:
+          "Daniel Toroitich arap Moi (1924–2020) served as Kenyatta’s Vice-President, then as Kenya’s second president from 1978 to 2002.",
+      },
+    ),
+    africaRe(
+      "panels/02-statesmen-of-kenya-d.jpg",
+      "Statesmen of Kenya — Mwai Kibaki",
+      {
+        span: "narrow",
+        ratio: "4/5",
+        caption:
+          "Mwai Kibaki (1931–2022): Vice-President to Moi, Minister for Finance, and Kenya’s third president.",
+      },
+    ),
+    africaRe(
+      "panels/02-statesmen-of-kenya-e.jpg",
+      "Statesmen of Kenya — Jomo Kenyatta and Malcolm MacDonald",
+      {
+        span: "full",
+        ratio: "21/9",
+        caption:
+          "Governor-General Malcolm MacDonald left State House as Kenya became a republic, then returned as Britain’s High Commissioner.",
+      },
+    ),
+  ],
 };
 
 const panelDoubleO: ProjectPanel = {
@@ -1628,6 +1591,13 @@ const panelMboya: ProjectPanel = {
     "The Tragic Assassination of a Character — second picture",
     { ratio: "4/5" },
   ),
+  extraImages: [
+    africaRe(
+      "panels/04-the-tragic-assassination-c.jpg",
+      "The Tragic Assassination of a Character — third picture",
+      { span: "full", ratio: "3/2" },
+    ),
+  ],
 };
 
 const panelDiplomacy: ProjectPanel = {
@@ -1651,6 +1621,23 @@ const panelDiplomacy: ProjectPanel = {
     "Leading by Example — second picture",
     { ratio: "4/5" },
   ),
+  extraImages: [
+    africaRe(
+      "panels/05-leading-by-example-c.jpg",
+      "Leading by Example — third picture",
+      { span: "half", ratio: "4/3" },
+    ),
+    africaRe(
+      "panels/05-leading-by-example-d.jpg",
+      "Leading by Example — fourth picture",
+      {
+        span: "half",
+        ratio: "4/3",
+        caption:
+          "1977 — Mobutu Sese Seko welcomes Idi Amin to Zaire.",
+      },
+    ),
+  ],
 };
 
 const panelMandela: ProjectPanel = {
@@ -1695,6 +1682,18 @@ const panelGaddafi: ProjectPanel = {
     "Best Laid Plans — second picture",
     { ratio: "3/2" },
   ),
+  extraImages: [
+    africaRe(
+      "panels/07-best-laid-plans-c.jpg",
+      "Best Laid Plans — third picture",
+      { span: "half", ratio: "4/3" },
+    ),
+    africaRe(
+      "panels/07-best-laid-plans-d.jpg",
+      "Best Laid Plans — fourth picture",
+      { span: "half", ratio: "4/3" },
+    ),
+  ],
 };
 
 const panelImmigration: ProjectPanel = {
@@ -1740,6 +1739,23 @@ const panelFamine: ProjectPanel = {
     "Surviving in Silence — second picture",
     { ratio: "3/2" },
   ),
+  extraImages: [
+    africaRe(
+      "panels/09-do-they-know-its-christmas-c.jpg",
+      "Do They Know It’s Christmas? — third picture",
+      { span: "full", ratio: "3/2" },
+    ),
+    africaRe(
+      "panels/09-do-they-know-its-christmas-d.jpg",
+      "Surviving in Silence — fourth picture",
+      { span: "half", ratio: "4/3" },
+    ),
+    africaRe(
+      "panels/09-do-they-know-its-christmas-e.jpg",
+      "Surviving in Silence — fifth picture",
+      { span: "half", ratio: "4/3" },
+    ),
+  ],
 };
 
 const panelCrocodile: ProjectPanel = {
@@ -1762,6 +1778,18 @@ const panelCrocodile: ProjectPanel = {
     "…to the Curse of Black Gold for a Tribe — second picture",
     { ratio: "3/2" },
   ),
+  extraImages: [
+    africaRe(
+      "panels/10-crocodile-treats-c.jpg",
+      "…to the Curse of Black Gold for a Tribe — third picture",
+      { span: "half", ratio: "3/2" },
+    ),
+    africaRe(
+      "panels/10-crocodile-treats-d.jpg",
+      "…to the Curse of Black Gold for a Tribe — fourth picture",
+      { span: "half", ratio: "3/2" },
+    ),
+  ],
 };
 
 const panelNoahsArk: ProjectPanel = {
@@ -1784,6 +1812,18 @@ const panelNoahsArk: ProjectPanel = {
     "…and the Struggle of Drought for a National Park — second picture",
     { ratio: "4/5" },
   ),
+  extraImages: [
+    africaRe(
+      "panels/11-noahs-ark-in-nairobi-c.jpg",
+      "Noah’s Ark in Nairobi — third picture",
+      { span: "half", ratio: "4/3" },
+    ),
+    africaRe(
+      "panels/11-noahs-ark-in-nairobi-d.jpg",
+      "…and the Struggle of Drought for a National Park — fourth picture",
+      { span: "half", ratio: "4/3" },
+    ),
+  ],
 };
 
 const panelPoaching: ProjectPanel = {
@@ -1805,6 +1845,18 @@ const panelPoaching: ProjectPanel = {
     "The Poaching Menace — second picture",
     { ratio: "3/2" },
   ),
+  extraImages: [
+    africaRe(
+      "panels/12-the-poaching-menace-c.jpg",
+      "The Poaching Menace — third picture",
+      { span: "half", ratio: "3/2" },
+    ),
+    africaRe(
+      "panels/12-the-poaching-menace-d.jpg",
+      "The Poaching Menace — fourth picture",
+      { span: "half", ratio: "3/2" },
+    ),
+  ],
 };
 
 const panelCutAbove: ProjectPanel = {
@@ -1849,6 +1901,18 @@ const panelMarathon: ProjectPanel = {
     "Marathon Marvels — second picture",
     { ratio: "3/2" },
   ),
+  extraImages: [
+    africaRe(
+      "panels/14-marathon-marvels-c.jpg",
+      "Marathon Marvels — third picture",
+      { span: "half", ratio: "4/5" },
+    ),
+    africaRe(
+      "panels/14-marathon-marvels-d.jpg",
+      "Marathon Marvels — fourth picture",
+      { span: "half", ratio: "4/5" },
+    ),
+  ],
 };
 
 /* ── The project ───────────────────────────────────────────────────────── */
@@ -2241,7 +2305,7 @@ export const africaReProject: Project = {
 export const projects: Project[] = [
   flipflopiProject,
   gruthProject,
-  // kovaLogisticsProject,
+  kovaLogisticsProject,
   siatProject,
   africaReProject,
   // earscProject,

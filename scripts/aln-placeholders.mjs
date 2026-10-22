@@ -85,6 +85,8 @@ function placement({ rel, span }) {
     return `Panel ${m[1]} · main picture (a line of type is set over it)`;
   if ((m = rel.match(/^panels\/(\d+)-.*-b\.jpg$/)))
     return `Panel ${m[1]} · second picture (overlaps the main one)`;
+  if ((m = rel.match(/^panels\/(\d+)-.*-([c-z])\.jpg$/)))
+    return `Panel ${m[1]} · extra picture ${m[2]} (wall under the first two · ${SPAN_WIDTH[span] ?? "grid tile"})`;
   if (rel.startsWith("portraits/")) return "Bio portrait (pins beside the story)";
   if (rel.startsWith("photography/"))
     return `Gallery grid · ${SPAN_WIDTH[span] ?? "grid tile"}`;

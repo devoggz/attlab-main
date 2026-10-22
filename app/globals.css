@@ -1807,6 +1807,60 @@ button:hover > span > .att-think-word {
     background-size: 100% 100%;
   }
 }
+
+/* The wall — the extra pictures of a panel, under the first two.
+   One hairline rule, a mono label with the signal square, then the grid.
+   Each picture is numbered (03, 04, …) so the wall reads as a sequence. */
+.aln-wall-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--att-sp-sm);
+  margin-bottom: clamp(0.9rem, 2vw, 1.4rem);
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--att-line);
+  font-family: var(--att-font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--att-black) 60%, transparent);
+}
+.aln-wall-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.aln-wall-label::before {
+  content: "";
+  width: 0.55em;
+  height: 0.55em;
+  background: var(--att-signal);
+}
+.aln-wall-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--att-black);
+}
+.aln-wall-cap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75em;
+  margin-top: 0.65rem;
+  max-width: 44em;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+  color: color-mix(in srgb, var(--att-black) 60%, transparent);
+}
+.aln-fig {
+  flex: none;
+  font-family: var(--att-font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: var(--att-black);
+}
 /* ALN:END */
 
 /* =========================================================

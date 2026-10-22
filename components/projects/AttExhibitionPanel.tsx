@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils/cn";
-import type { PlateRatio, ProjectPanel } from "@/types/project";
+import type { PlateRatio, PlateSpan, ProjectPanel } from "@/types/project";
 
 /* Class names written out in full so Tailwind can see them. */
 const RATIO: Record<PlateRatio, string> = {
@@ -16,6 +16,22 @@ const RATIO: Record<PlateRatio, string> = {
 
 const frame = "relative block w-full overflow-hidden rounded-sm";
 
+/* The wall of extra pictures sits on a 12-column row, like the gallery.
+   Phones stack everything (a "narrow" print is pinned to the right); from
+   `sm` up each picture takes its span. */
+const WALL_SPAN: Record<PlateSpan, string> = {
+  full: "col-span-12",
+  wide: "col-span-12 sm:col-span-8",
+  half: "col-span-12 sm:col-span-6",
+  narrow: "col-span-8 col-start-5 sm:col-span-4 sm:col-start-auto",
+};
+const WALL_SIZES: Record<PlateSpan, string> = {
+  full: "(min-width:1024px) 52vw, 92vw",
+  wide: "(min-width:1024px) 35vw, (min-width:640px) 60vw, 92vw",
+  half: "(min-width:1024px) 26vw, (min-width:640px) 46vw, 92vw",
+  narrow: "(min-width:1024px) 17vw, (min-width:640px) 30vw, 62vw",
+};
+
 /**
  * One exhibition panel, set like the wall it came from.
  *
@@ -30,6 +46,10 @@ const frame = "relative block w-full overflow-hidden rounded-sm";
  */
 export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
   const { image, pairedImage } = panel;
+  const extras = panel.extraImages ?? [];
+  // The main and second pictures are 01 and 02; the wall carries on from 03.
+  const firstExtra = 1 + (image ? 1 : 0) + (pairedImage ? 1 : 0);
+  const pad = (n: number) => String(n).padStart(2, "0");
   const pictureRight =
     (panel.align ?? (Number(panel.number) % 2 === 1 ? "right" : "left")) ===
     "right";
@@ -194,6 +214,71 @@ export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
                   </figcaption>
                 )}
               </figure>
+            )}
+
+            {/* The rest of the wall — only panels with more than two pictures. */}
+            {extras.length > 0 && (
+              <div
+                className="aln-wall mt-[clamp(2.25rem,6vw,4.5rem)]"
+                role="group"
+                aria-label={`More pictures from ${panel.title}`}
+              >
+                <div data-fx="text" className="aln-wall-head">
+                  <span className="aln-wall-label">On the same wall</span>
+                  <span className="aln-wall-count" aria-hidden="true">
+                    +{pad(extras.length)}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-12 items-start gap-x-3 gap-y-[clamp(1rem,2.4vw,1.75rem)] sm:gap-x-4">
+                  {extras.map((extra, i) => {
+                    const span = extra.span ?? "half";
+                    return (
+                      <figure
+                        key={extra.src}
+                        data-fx="text"
+                        className={cn(
+                          "att-plate att-work-card min-w-0",
+                          WALL_SPAN[span],
+                        )}
+                      >
+                        <div
+                          className={cn(
+                            frame,
+                            "att-work-media",
+                            RATIO[extra.ratio ?? "4/3"],
+                          )}
+                        >
+                          <div className="absolute inset-0">
+                            <Image
+                              src={extra.src}
+                              alt={extra.alt}
+                              fill
+                              sizes={WALL_SIZES[span]}
+                              quality={85}
+                              draggable={false}
+                              className={
+                                extra.fit === "contain"
+                                  ? "object-contain p-[6%]"
+                                  : "object-cover"
+                              }
+                              style={
+                                extra.position
+                                  ? { objectPosition: extra.position }
+                                  : undefined
+                              }
+                            />
+                          </div>
+                        </div>
+                        <figcaption className="aln-wall-cap">
+                          <span className="aln-fig">{pad(firstExtra + i)}</span>
+                          {extra.caption && <span>{extra.caption}</span>}
+                        </figcaption>
+                      </figure>
+                    );
+                  })}
+                </div>
+              </div>
             )}
           </div>
         )}
