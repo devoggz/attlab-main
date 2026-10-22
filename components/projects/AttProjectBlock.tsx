@@ -6,6 +6,8 @@ import { AttBioSpread } from "@/components/projects/AttBioSpread";
 import { AttExhibitionPanel } from "@/components/projects/AttExhibitionPanel";
 import { AttTypeBand } from "@/components/projects/AttTypeBand";
 import { AttDiscoveryBoard } from "@/components/projects/AttDiscoveryBoard";
+import { AttRequestFlow } from "@/components/projects/AttRequestFlow";
+import { AttLiveSiteButton } from "@/components/projects/AttLiveSiteButton";
 import type {
   ProjectBlock,
   ProjectChapter,
@@ -53,6 +55,7 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
     panels,
     marquee,
     discovery,
+    flow,
   } = block;
 
   /* Two-column layout: intro on the left, facts stacked on the right. */
@@ -224,6 +227,8 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
         </div>
       )}
 
+      {flow === "request" && <AttRequestFlow />}
+
       {discovery && <AttDiscoveryBoard discovery={discovery} />}
 
       {swatches && swatches.length > 0 && (
@@ -244,14 +249,18 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
 
       {link?.href && (
         <div data-fx="text">
-          <a
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={outlineButton}
-          >
-            {link.label} ↗
-          </a>
+          {link.tone === "gruth" ? (
+            <AttLiveSiteButton href={link.href} label={link.label} />
+          ) : (
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={outlineButton}
+            >
+              {link.label} ↗
+            </a>
+          )}
         </div>
       )}
     </>
@@ -322,6 +331,7 @@ export function isTextOnlyChapter(chapter: ProjectChapter): boolean {
     !chapter.panels?.length &&
     !chapter.marquee?.length &&
     !chapter.discovery &&
+    !chapter.flow &&
     !chapter.link
   );
 }
@@ -343,6 +353,7 @@ function hasRestContent(chapter: ProjectChapter): boolean {
       chapter.panels?.length ||
       chapter.marquee?.length ||
       chapter.discovery ||
+      chapter.flow ||
       chapter.link,
   );
 }

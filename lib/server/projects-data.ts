@@ -822,16 +822,8 @@ export const gruthProject: Project = {
             "Field verification: inspector records evidence.",
             "Reporting: client reviews the report.",
           ],
-          images: [
-            gruth(
-              "platform/request-flows/01-request-flow.jpg",
-              "Verification request flow",
-              {
-                span: "full",
-                caption: "Request to report",
-              },
-            ),
-          ],
+          // The flow is drawn in code (AttRequestFlow), not an image.
+          flow: "request",
         },
         {
           id: "dashboards",
@@ -904,18 +896,11 @@ export const gruthProject: Project = {
           label: "Live build",
           heading: "Designed, built, live.",
           body: ["The identity and product, working as one service."],
-          images: [
-            gruth(
-              "platform/live-preview/01-live-site.jpg",
-              "GRUTH live website",
-              {
-                span: "full",
-                caption: "Live product",
-              },
-            ),
-          ],
-          // ✎ Add the live site URL to show the "Visit live site" button.
-          link: { label: "Visit live site", href: "" },
+          link: {
+            label: "Visit live site",
+            href: "http://gruth.co.ke",
+            tone: "gruth",
+          },
         },
       ],
     },

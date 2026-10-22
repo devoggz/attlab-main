@@ -135,7 +135,12 @@ export type ProjectGalleries = {
 
 export type GalleryId = keyof ProjectGalleries;
 
-export type ProjectLink = { label: string; href: string };
+export type ProjectLink = {
+  label: string;
+  href: string;
+  /** "gruth" draws the link as GRUTH's branded live-site button. */
+  tone?: "gruth";
+};
 
 /* ── Immersive exhibition blocks (Africa Re-examined) ─────────────────── */
 
@@ -356,6 +361,8 @@ export type ProjectBlock = {
   marquee?: string[];
   /** Discovery board — insights, concerns, research footprint and categories. */
   discovery?: ProjectDiscovery;
+  /** GRUTH request flow, drawn as live product UI instead of an image. */
+  flow?: "request";
   /** A call-to-action link, e.g. the live site. Hidden until it has an href. */
   link?: ProjectLink;
 };
