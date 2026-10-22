@@ -209,6 +209,62 @@ export type ProjectOpener = {
   body?: string[];
 };
 
+/* ── Discovery board (AttDiscoveryBoard) ─────────────────────────────────── */
+
+/** A key insight card. `figure` is an optional number that counts up. */
+export type DiscoveryInsight = {
+  title: string;
+  text: string;
+  /** A voice behind the insight, set as a quote at the foot of the card. */
+  quote?: string;
+  /** Who said it, e.g. "Diaspora investor". */
+  source?: string;
+  figure?: { value: number; unit?: string; label: string };
+};
+
+/** One client concern. `value` is a percentage, 0–100. */
+export type DiscoveryConcern = {
+  label: string;
+  value: number;
+};
+
+/** A research method / source, e.g. { label: "Client interviews", note: "12" }. */
+export type DiscoverySource = {
+  label: string;
+  note?: string;
+};
+
+/** One tile in the categories bento. Tags win over `text` when both are set. */
+export type DiscoveryCategory = {
+  title: string;
+  text?: string;
+  tags?: string[];
+  optional?: boolean;
+};
+
+/** The whole Discovery section, drawn from data — see AttDiscoveryBoard. */
+export type ProjectDiscovery = {
+  intro?: string;
+  bigPicture?: {
+    kicker?: string;
+    /** Softer first line. */
+    lead: string;
+    /** Strong second line, ends with the signal mark. */
+    emphasis: string;
+    note?: string;
+  };
+  insights?: DiscoveryInsight[];
+  concerns?: DiscoveryConcern[];
+  locations?: string[];
+  sources?: DiscoverySource[];
+  categories?: {
+    heading?: string;
+    body?: string;
+    items: DiscoveryCategory[];
+  };
+  closing?: { title: string; line: string };
+};
+
 /**
  * A project's story, written as chapters. Each chapter becomes an entry in
  * the case-study sidebar; chapters with `groups` expand to show those groups
@@ -261,6 +317,8 @@ export type ProjectBlock = {
   panels?: ProjectPanel[];
   /** A slow scrolling band of large words. */
   marquee?: string[];
+  /** Discovery board — insights, concerns, research footprint and categories. */
+  discovery?: ProjectDiscovery;
   /** A call-to-action link, e.g. the live site. Hidden until it has an href. */
   link?: ProjectLink;
 };
