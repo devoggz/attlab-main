@@ -292,30 +292,116 @@ export const gruthProject: Project = {
     {
       id: "discovery",
       label: "Discovery",
-      heading: "Not more information. Reliable evidence.",
-      body: [
-        "People need a credible way to know what's happening without being there.",
-      ],
-      insights: [
-        "Visibility builds confidence. Show the actual state.",
-        "Evidence needs context. Location, time, observation.",
-        "Trust must work across distance. Clients abroad, teams in Kenya.",
-        "Verification goes beyond construction. Property, business, events, pricing.",
-      ],
-      images: [
-        gruth("discovery/01-research.jpg", "Research and discovery workshop", {
-          span: "full",
-          // caption: "Discovery process",
-        }),
-        gruth("discovery/02-insights.jpg", "Key insights", {
-          span: "half",
-          // caption: "Key insights",
-        }),
-        gruth("discovery/03-categories.jpg", "Seven verification categories", {
-          span: "half",
-          // caption: "Beyond construction",
-        }),
-      ],
+      heading: "What we learned.",
+      body: ["Real needs. Clear patterns. A bigger picture."],
+      discovery: {
+        intro:
+          "We spoke with diaspora clients, local inspectors, contractors and community members across Kenya to understand what really matters. The research revealed consistent concerns, practical needs and opportunities to do more than just “report” — to build trust through verified, independent evidence.",
+        bigPicture: {
+          kicker: "The big picture",
+          lead: "People don’t just want updates.",
+          emphasis: "They want evidence.",
+          note: "The need isn’t for more information. It’s for independent, time-stamped, verifiable proof that builds confidence and reduces risk.",
+        },
+        insights: [
+          {
+            title: "Trust is fragile",
+            text: "Diaspora clients rely on updates from people with a vested interest. Without independent verification, there’s always doubt.",
+            quote: "“Photos can be old. Updates can be staged. You never really know.”",
+            source: "— Diaspora client, UK",
+          },
+          {
+            title: "Location and context matter",
+            text: "Time, GPS location and real context turn photos into credible evidence. It’s not just what you see — it’s where and when it happened.",
+            quote:
+              "“I need to see the location, the date and the actual progress, not just a photo.”",
+            source: "— Diaspora client, US",
+          },
+          {
+            title: "A wider range of needs",
+            text: "Verification isn’t just for construction. People also need it for property, investments, family events, business and market pricing.",
+            quote:
+              "“It’s not only about buildings. I also need to verify land, events and even market prices.”",
+            source: "— Diaspora client, Australia",
+          },
+          {
+            title: "Speed builds confidence",
+            text: "Timely reports create momentum and reduce anxiety. The ideal turnaround is 48 hours.",
+            quote: "“The sooner I get the report, the easier it is to make decisions.”",
+            source: "— Diaspora client, UK",
+            figure: { value: 48, unit: "hrs", label: "Ideal turnaround" },
+          },
+        ],
+        concerns: [
+          { label: "Delays / Fraud", value: 68 },
+          { label: "Poor quality / Wrong materials", value: 52 },
+          { label: "Lack of transparency", value: 43 },
+          { label: "Inaccurate updates", value: 31 },
+          { label: "Overcharging", value: 18 },
+        ],
+        locations: [
+          "Eldoret",
+          "Nakuru",
+          "Kisumu",
+          "Kiambu",
+          "Nairobi",
+          "Machakos",
+          "Mombasa",
+        ],
+        sources: [
+          { label: "Client interviews", note: "Diaspora" },
+          { label: "Site visits", note: "Local inspectors" },
+          { label: "Community feedback", note: "Beneficiaries" },
+          { label: "Market research", note: "Contractors & suppliers" },
+        ],
+        categories: {
+          heading: "More than construction.",
+          body: "Our research showed that trust is needed across many areas of life and investment. We designed GRUTH to cover the key categories that matter most.",
+          items: [
+            {
+              title: "Construction Verification",
+              tags: [
+                "Stage visits",
+                "Materials",
+                "Quantities",
+                "Grades",
+                "Plan check",
+                "GPS reports",
+                "Timestamped photos + video",
+              ],
+            },
+            {
+              title: "Land & Property",
+              text: "Land status, ownership, boundary checks, property condition.",
+            },
+            {
+              title: "Family Events",
+              text: "Same-day photo and video coverage for important moments.",
+            },
+            {
+              title: "Business Investment",
+              text: "Due diligence, site visits and market assessment.",
+            },
+            {
+              title: "Material Pricing Audit",
+              text: "Market price checks and overcharge flags.",
+            },
+            {
+              title: "IP Camera",
+              text: "Live or scheduled monitoring for added security.",
+              optional: true,
+            },
+            {
+              title: "Family & Events",
+              text: "Weddings, graduations, ceremonies and special events.",
+            },
+          ],
+        },
+        closing: {
+          title: "GRUTH",
+          line: "Independent verification for decisions made at a distance.",
+        },
+      },
     },
 
     /* ── 04 Strategy ─────────────────────────────────────────────── */
