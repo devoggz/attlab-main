@@ -193,15 +193,11 @@ export default async function Home() {
                 data-scrub-text
                 className="att-heading max-w-160 text-(length:--att-fs-2)! leading-[1.3]! font-medium! tracking-tight! text-(--att-black)!"
               >
-                We are a visual and production studio with two connected
-                practices:{" "}
-                <span className="font-bold">
-                  visual communication and digital systems.
-                </span>{" "}
-                We shape brands, produce the campaigns, content and film that
-                carry them, and build the websites, products and workflows
-                behind the business. One team, one point of view, from first
-                impression to daily operations.
+                We make brands seen and businesses run better. A visual and
+                production studio with the systems to match, we shape
+                identities, produce the campaigns, content and film that carry
+                them, and build the websites, products and workflows behind it
+                all. Visual communication and digital systems, made as one.
               </p>
               <div className="mt-(--att-sp-lg) border-t border-(--att-line) pt-(--att-sp-md)">
                 <AttButton href="/about" arrow>
