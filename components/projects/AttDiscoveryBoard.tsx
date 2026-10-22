@@ -859,16 +859,30 @@ function Listening({
    Every category gets a photograph and a brand disc. The first leads, laid
    across the full width; the other six sit three to a row.                */
 
+/** Column spans for the category grid. The lead card runs full width; the rest
+    sit in threes when they divide evenly, otherwise in pairs (an odd one out
+    spans the row), so the last row is never left with a gap. */
+function categorySpan(i: number, total: number) {
+  if (i === 0) return "sm:col-span-2 md:col-span-12";
+  const rest = total - 1;
+  if (rest % 3 === 0) return "md:col-span-4";
+  const orphan = rest % 2 === 1 && i === total - 1;
+  return orphan ? "sm:col-span-2 md:col-span-12" : "md:col-span-6";
+}
+
 function CategoryCard({
   item,
   index,
+  span,
 }: {
   item: DiscoveryCategory;
   index: number;
+  span: string;
 }) {
   const hero = index === 0;
+  const wide = span.includes("md:col-span-6");
   return (
-    <li className={cn("min-h-0", hero ? "sm:col-span-2 md:col-span-12" : "md:col-span-4")}>
+    <li className={cn("min-h-0", span)}>
       <div
         className={cn(
           "att-surface-card group flex size-full flex-col overflow-hidden rounded-sm",
@@ -882,7 +896,9 @@ function CategoryCard({
             sizes={
               hero
                 ? "(min-width: 768px) 45vw, 100vw"
-                : "(min-width: 768px) 24vw, 50vw"
+                : wide
+                  ? "(min-width: 768px) 36vw, 50vw"
+                  : "(min-width: 768px) 24vw, 50vw"
             }
             className={cn(
               "aspect-4/3 w-full",
@@ -901,20 +917,18 @@ function CategoryCard({
 
         <div
           className={cn(
-            "flex flex-col gap-2 px-4 pt-8 pb-5 md:px-5",
+            "flex flex-col gap-2 px-4 pb-5 md:px-5",
+            item.icon ? "pt-8" : "pt-5",
             hero && "justify-center md:col-span-2 md:p-8",
           )}
         >
-          <div className="flex items-center justify-between gap-3">
-            <p className="att-index">
-              <span className="text-(--att-signal)">{pad(index + 1)}</span>
-            </p>
-            {item.optional && (
+          {item.optional && (
+            <div className="flex items-center justify-end">
               <span className="att-mono rounded-full border border-(--att-line) px-2.5 py-1 text-[0.6rem]! tracking-[0.08em] uppercase">
                 Optional
               </span>
-            )}
-          </div>
+            </div>
+          )}
           <p
             className={cn(
               "att-heading leading-tight! font-medium! text-(--att-black)",
@@ -1063,7 +1077,12 @@ export function AttDiscoveryBoard({
               className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-12 md:gap-3"
             >
               {categories.items.map((item, i) => (
-                <CategoryCard key={`${item.title}-${i}`} item={item} index={i} />
+                <CategoryCard
+                  key={`${item.title}-${i}`}
+                  item={item}
+                  index={i}
+                  span={categorySpan(i, categories.items.length)}
+                />
               ))}
             </ul>
             <Caption text="Categories" n={n++} />

@@ -57,6 +57,21 @@ export function AttProjectLayout({
 }) {
   const [activeId, setActiveId] = useState(sections[0]?.id ?? "");
   const frame = useRef<number | null>(null);
+  const chapterNav = useRef<HTMLElement>(null);
+  const subNav = useRef<HTMLElement>(null);
+
+  /* Mobile: slide the active pill to the middle of its row. */
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    for (const nav of [chapterNav.current, subNav.current]) {
+      const el = nav?.querySelector<HTMLElement>('[aria-current="true"]');
+      if (!nav || !el || nav.clientWidth === 0) continue;
+      nav.scrollTo({
+        left: el.offsetLeft - (nav.clientWidth - el.offsetWidth) / 2,
+        behavior: reduce ? "auto" : "smooth",
+      });
+    }
+  }, [activeId]);
 
   /* Document-ordered list of every anchor: chapter, then its sub-sections. */
   const anchors = useCallback(
@@ -124,12 +139,13 @@ export function AttProjectLayout({
 
   return (
     <>
-      {/* Mobile bar: chapters, then the active chapter's sub-sections */}
-      <div className="sticky top-[calc(3.5rem+1px)] z-30 att-glass md:hidden">
+      {/* Mobile bar (rounded, minimal): chapter pills, then the active chapter's sub-sections */}
+      <div className="sticky top-[calc(3.5rem+1px)] z-30 att-glass rounded-b-[1.25rem] md:hidden">
         <AttContainer>
           <nav
+            ref={chapterNav}
             aria-label="Project sections"
-            className="flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="relative flex gap-1.5 overflow-x-auto py-2.5 [-webkit-mask-image:linear-gradient(to_right,#000_calc(100%-1.5rem),transparent)] [mask-image:linear-gradient(to_right,#000_calc(100%-1.5rem),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {sections.map((section) => {
               const on = activeChapter.id === section.id;
@@ -140,13 +156,21 @@ export function AttProjectLayout({
                   onClick={() => scrollTo(section.id)}
                   aria-current={on ? "true" : undefined}
                   className={cn(
-                    "att-mono shrink-0 border px-3 py-1.5 text-xs uppercase tracking-wide transition-colors duration-300",
+                    "att-mono inline-flex shrink-0 items-center rounded-full px-3.5 py-2 text-xs tracking-wide transition-[background-color,color] duration-300 outline-offset-2 focus-visible:outline-2 focus-visible:outline-(--att-signal)",
                     EASE,
                     on
-                      ? "border-(--att-black) bg-(--att-black) text-(--att-paper)"
-                      : "border-(--att-line) text-(--att-black)/70",
+                      ? "bg-(--att-black) text-(--att-paper)"
+                      : "text-(--att-black)/60 active:bg-(--att-black)/5",
                   )}
                 >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "block h-[0.35rem] shrink-0 bg-(--att-signal) transition-[width,margin,opacity] duration-500",
+                      EASE,
+                      on ? "mr-2 w-[0.35rem] opacity-100" : "mr-0 w-0 opacity-0",
+                    )}
+                  />
                   {section.label}
                 </button>
               );
@@ -155,8 +179,9 @@ export function AttProjectLayout({
 
           {activeChapter.children && activeChapter.children.length > 0 && (
             <nav
+              ref={subNav}
               aria-label={`${activeChapter.label} sections`}
-              className="flex gap-4 overflow-x-auto border-t border-(--att-line) py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="relative flex gap-1 overflow-x-auto pb-3 [-webkit-mask-image:linear-gradient(to_right,#000_calc(100%-1.5rem),transparent)] [mask-image:linear-gradient(to_right,#000_calc(100%-1.5rem),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {activeChapter.children.map((child) => {
                 const on = activeId === child.id;
@@ -167,9 +192,11 @@ export function AttProjectLayout({
                     onClick={() => scrollTo(child.id)}
                     aria-current={on ? "true" : undefined}
                     className={cn(
-                      "att-label shrink-0 whitespace-nowrap transition-colors duration-300",
+                      "att-label shrink-0 rounded-full px-3 py-1.5 whitespace-nowrap transition-[background-color,color] duration-300 outline-offset-2 focus-visible:outline-2 focus-visible:outline-(--att-signal)",
                       EASE,
-                      on ? "text-(--att-signal)!" : "text-(--att-black)/60!",
+                      on
+                        ? "bg-(--att-signal)/10 text-(--att-signal)!"
+                        : "text-(--att-black)/55!",
                     )}
                   >
                     {child.label}
@@ -226,15 +253,13 @@ export function AttProjectLayout({
                         aria-current={on ? "true" : undefined}
                         className="group relative flex w-full items-baseline gap-3 py-2 pl-6 pr-2 text-left outline-offset-2 focus-visible:outline-2 focus-visible:outline-(--att-signal)"
                       >
-                        {/* Square dot: hollow grey, filled signal when active */}
+                        {/* Square marker: invisible until active, then the red square on the line */}
                         <span
                           aria-hidden="true"
                           className={cn(
-                            "att-side-dot absolute left-[0.1rem] top-[0.89rem] z-10 size-[0.6rem] border transition-[background-color,border-color,transform] duration-500",
+                            "att-side-dot absolute left-[0.1rem] top-[0.89rem] z-10 size-[0.6rem] bg-(--att-signal) transition-[opacity,transform] duration-500",
                             EASE,
-                            on
-                              ? "scale-110 border-(--att-signal) bg-(--att-signal)"
-                              : "border-(--att-black)/35 bg-(--att-paper) group-hover:border-(--att-black)/70",
+                            on ? "scale-110 opacity-100" : "scale-50 opacity-0",
                           )}
                         />
                         <span
