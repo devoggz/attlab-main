@@ -193,10 +193,15 @@ export default async function Home() {
                 data-scrub-text
                 className="att-heading max-w-160 text-(length:--att-fs-2)! leading-[1.3]! font-medium! tracking-tight! text-(--att-black)!"
               >
-                We are a visual communication studio working at the intersection
-                of strategy, design, and technology. We help you turn ideas into
-                clear communication, build brands with a distinct point of view,
-                and create experiences that connect with the people who matter.
+                We are a visual and production studio with two connected
+                practices:{" "}
+                <span className="font-bold">
+                  visual communication and digital systems.
+                </span>{" "}
+                We shape brands, produce the campaigns, content and film that
+                carry them, and build the websites, products and workflows
+                behind the business. One team, one point of view, from first
+                impression to daily operations.
               </p>
               <div className="mt-(--att-sp-lg) border-t border-(--att-line) pt-(--att-sp-md)">
                 <AttButton href="/about" arrow>
