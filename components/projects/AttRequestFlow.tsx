@@ -5,10 +5,11 @@ import { Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 
 /* ── GRUTH · Request to evidence ──────────────────────────────────────────
-   The verification request flow, drawn in code instead of a picture: four
-   stages, each with a small piece of the real product UI. Same greens as the
-   Discovery board, same quiet motion — plays once on scroll, and shows its
-   final state with reduced motion or before hydration.                    */
+   The verification request flow, drawn in code: four stages, each with a
+   quiet piece of the real product UI. Minimal by intent: sentence-case type,
+   soft surfaces instead of outlines, wide cards, one gold accent. Plays once
+   on scroll; with reduced motion (or before hydration) it shows its final
+   state.                                                                  */
 
 const BRAND = {
   forest: "#1B2812",
@@ -23,11 +24,12 @@ const PANEL = {
   color: BRAND.cream,
   "--att-black": BRAND.cream,
   "--att-ink": "#D8D4C8",
-  "--att-line": "rgb(244 242 234 / 0.16)",
+  "--att-line": "rgb(244 242 234 / 0.12)",
   "--att-signal": BRAND.gold,
 } as CSSProperties;
 
 const EASE = "ease-(--att-ease-out-quint)";
+const SURFACE = "rgb(244 242 234 / 0.05)";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** True once `ref` is on screen. Starts true so nothing is hidden without JS. */
@@ -68,11 +70,7 @@ function useShown<T extends Element>(threshold = 0.25) {
   return [ref, shown] as const;
 }
 
-type Stage = {
-  title: string;
-  role: string;
-  line: string;
-};
+type Stage = { title: string; role: string; line: string };
 
 const STAGES: Stage[] = [
   {
@@ -93,11 +91,13 @@ const STAGES: Stage[] = [
   {
     title: "Reporting",
     role: "Client",
-    line: "Ratings, evidence and recommendations, in the dashboard.",
+    line: "Ratings, evidence and recommendations in the dashboard.",
   },
 ];
 
 /* ── Mock UI building blocks ─────────────────────────────────────────── */
+
+const caption = "text-[0.72rem] leading-none text-(--att-black)/50";
 
 function Window({
   title,
@@ -111,35 +111,41 @@ function Window({
   return (
     <div
       aria-hidden="true"
-      className="flex h-full flex-col overflow-hidden rounded-[3px] border border-(--att-line) bg-[rgb(244_242_234/0.035)]"
+      className="flex h-full flex-col gap-4 rounded-[14px] p-4"
+      style={{ backgroundColor: SURFACE }}
     >
-      <div className="flex items-center justify-between border-b border-(--att-line) px-3.5 py-2.5">
-        <span className="att-mono text-[0.6rem] tracking-[0.14em] text-(--att-black)/55 uppercase">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[0.8rem] leading-none font-medium text-(--att-black)/90">
           {title}
         </span>
         <span
-          className="att-mono text-[0.6rem] tracking-[0.14em] uppercase"
+          className="flex items-center gap-1.5 text-[0.72rem] leading-none"
           style={{ color: BRAND.sage }}
         >
+          <span
+            className="size-1 rounded-full"
+            style={{ backgroundColor: BRAND.sage }}
+          />
           {status}
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-3 p-3.5">{children}</div>
+      <div className="flex flex-1 flex-col gap-4">{children}</div>
     </div>
   );
 }
 
 function Field({ label, value }: { label: string; value: string }) {
   return (
-    <div>
-      <p className="att-mono mb-1.5 text-[0.58rem] tracking-[0.14em] text-(--att-black)/45 uppercase">
-        {label}
-      </p>
-      <div className="flex items-center justify-between rounded-[3px] border border-(--att-line) px-3 py-2">
-        <span className="text-[0.78rem] leading-none text-(--att-black)/90">
+    <div className="flex flex-col gap-2">
+      <p className={caption}>{label}</p>
+      <div
+        className="flex items-center justify-between rounded-[10px] px-3 py-2.5"
+        style={{ backgroundColor: "rgb(244 242 234 / 0.06)" }}
+      >
+        <span className="text-[0.8rem] leading-none text-(--att-black)/95">
           {value}
         </span>
-        <ChevronDown className="size-3.5 text-(--att-black)/40" />
+        <ChevronDown className="size-3.5 shrink-0 text-(--att-black)/40" />
       </div>
     </div>
   );
@@ -176,39 +182,34 @@ function Bar({
 
 function RequestScreen() {
   return (
-    <Window title="New request" status="Step 1 / 4">
-      <Field label="Service" value="Construction Verification" />
+    <Window title="New request" status="Step 1 of 4">
+      <Field label="Service" value="Construction verification" />
       <Field label="County" value="Nairobi" />
-      <div>
-        <p className="att-mono mb-1.5 text-[0.58rem] tracking-[0.14em] text-(--att-black)/45 uppercase">
-          Turnaround
-        </p>
+      <div className="flex flex-col gap-2">
+        <p className={caption}>Turnaround</p>
         <div className="grid grid-cols-2 gap-1.5">
           <span
-            className="rounded-[3px] border px-3 py-2 text-center text-[0.72rem] leading-none"
-            style={{
-              borderColor: BRAND.gold,
-              color: BRAND.gold,
-              backgroundColor: "rgb(196 154 54 / 0.1)",
-            }}
+            className="rounded-[10px] px-3 py-2.5 text-center text-[0.76rem] leading-none font-medium"
+            style={{ backgroundColor: BRAND.gold, color: BRAND.forest }}
           >
-            48 hrs
+            48 hours
           </span>
-          <span className="rounded-[3px] border border-(--att-line) px-3 py-2 text-center text-[0.72rem] leading-none text-(--att-black)/55">
+          <span
+            className="rounded-[10px] px-3 py-2.5 text-center text-[0.76rem] leading-none text-(--att-black)/60"
+            style={{ backgroundColor: "rgb(244 242 234 / 0.06)" }}
+          >
             Standard
           </span>
         </div>
       </div>
-      <div className="mt-auto flex items-end justify-between border-t border-(--att-line) pt-3">
-        <span className="att-mono text-[0.58rem] tracking-[0.14em] text-(--att-black)/45 uppercase">
-          Total
-        </span>
-        <span className="att-mono text-[0.95rem] leading-none text-(--att-black)">
+      <div className="mt-auto flex items-baseline justify-between">
+        <span className={caption}>Total</span>
+        <span className="att-mono text-[1rem] leading-none text-(--att-black)">
           KES 19,500
         </span>
       </div>
       <span
-        className="rounded-full py-2.5 text-center text-[0.72rem] leading-none font-medium"
+        className="rounded-full py-3 text-center text-[0.78rem] leading-none font-medium"
         style={{ backgroundColor: BRAND.cream, color: BRAND.forest }}
       >
         Submit request
@@ -225,27 +226,25 @@ function CoordinationScreen({ shown }: { shown: boolean }) {
     { label: "Visit scheduled", done: false },
   ];
   return (
-    <Window title="REQ · 0482" status="In progress">
-      <div className="rounded-[3px] border border-(--att-line) px-3 py-2.5">
-        <p className="text-[0.78rem] leading-none text-(--att-black)/90">
-          Construction · Nairobi
+    <Window title="Request 0482" status="In progress">
+      <div>
+        <p className="text-[0.95rem] leading-none font-medium text-(--att-black)">
+          Construction, Nairobi
         </p>
-        <p className="att-mono mt-1.5 text-[0.58rem] tracking-[0.14em] text-(--att-black)/45 uppercase">
-          Urgent · 48 hrs
-        </p>
+        <p className={cn(caption, "mt-2")}>Urgent · 48 hours</p>
       </div>
-      <ul className="flex flex-col">
+      <ul className="flex flex-col gap-1">
         {rows.map((r, i) => (
           <li
             key={r.label}
             className={cn(
-              "flex items-center gap-3 py-2.5 transition-opacity duration-700",
-              i > 0 && "border-t border-(--att-line)",
+              "flex items-center gap-3 rounded-[10px] px-3 py-2.5 transition-opacity duration-700",
               EASE,
             )}
             style={{
               opacity: shown ? 1 : 0,
               transitionDelay: `${500 + i * 160}ms`,
+              backgroundColor: r.done ? "transparent" : "rgb(244 242 234 / 0.06)",
             }}
           >
             <span
@@ -273,8 +272,8 @@ function CoordinationScreen({ shown }: { shown: boolean }) {
             </span>
             <span
               className={cn(
-                "text-[0.76rem] leading-none",
-                r.done ? "text-(--att-black)/70" : "text-(--att-black)",
+                "text-[0.8rem] leading-none",
+                r.done ? "text-(--att-black)/60" : "text-(--att-black)",
               )}
             >
               {r.label}
@@ -290,31 +289,31 @@ function FieldScreen({ shown }: { shown: boolean }) {
   return (
     <Window title="Site visit" status="Recording">
       <div
-        className="relative aspect-[16/10] overflow-hidden rounded-[3px] border border-(--att-line)"
+        className="relative aspect-[16/11] overflow-hidden rounded-[10px]"
         style={{
           background: `radial-gradient(120% 90% at 30% 20%, ${BRAND.moss} 0%, #22331A 55%, #16200F 100%)`,
         }}
       >
-        {/* viewfinder grid */}
         <div
-          className="absolute inset-0 opacity-30"
+          className="absolute inset-0 opacity-25"
           style={{
             backgroundImage:
               "linear-gradient(rgb(244 242 234 / 0.25) 1px, transparent 1px), linear-gradient(90deg, rgb(244 242 234 / 0.25) 1px, transparent 1px)",
             backgroundSize: "33.333% 33.333%",
           }}
         />
-        {/* corner brackets */}
-        {["left-2 top-2 border-l border-t", "right-2 top-2 border-r border-t", "left-2 bottom-2 border-l border-b", "right-2 bottom-2 border-r border-b"].map(
-          (c) => (
-            <span
-              key={c}
-              className={cn("absolute size-3", c)}
-              style={{ borderColor: BRAND.cream }}
-            />
-          ),
-        )}
-        {/* datum */}
+        {[
+          "left-2.5 top-2.5 border-l border-t",
+          "right-2.5 top-2.5 border-r border-t",
+          "left-2.5 bottom-2.5 border-l border-b",
+          "right-2.5 bottom-2.5 border-r border-b",
+        ].map((c) => (
+          <span
+            key={c}
+            className={cn("absolute size-3", c)}
+            style={{ borderColor: BRAND.cream }}
+          />
+        ))}
         <span
           className="absolute top-1/2 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{ backgroundColor: BRAND.gold }}
@@ -323,33 +322,32 @@ function FieldScreen({ shown }: { shown: boolean }) {
           className="absolute top-1/2 left-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border motion-safe:animate-ping"
           style={{ borderColor: BRAND.gold, opacity: 0.5 }}
         />
-        <span className="att-mono absolute bottom-2 left-6 text-[0.55rem] tracking-[0.1em] text-(--att-black)/85">
-          1.2921° S · 36.8219° E
+        <span className="att-mono absolute bottom-3 left-7 text-[0.58rem] text-(--att-black)/85">
+          1.2921° S, 36.8219° E
         </span>
-        <span className="att-mono absolute top-2 right-6 text-[0.55rem] tracking-[0.1em] text-(--att-black)/85">
+        <span className="att-mono absolute top-3 right-7 text-[0.58rem] text-(--att-black)/85">
           14:32 EAT
         </span>
       </div>
       <div className="flex gap-1.5">
-        {["Photo × 12", "Video × 2"].map((t) => (
+        {["12 photos", "2 videos"].map((t) => (
           <span
             key={t}
-            className="att-mono rounded-full border border-(--att-line) px-2.5 py-1 whitespace-nowrap text-[0.58rem] tracking-[0.1em] text-(--att-black)/75 uppercase"
+            className="rounded-full px-3 py-1.5 text-[0.72rem] leading-none whitespace-nowrap text-(--att-black)/75"
+            style={{ backgroundColor: "rgb(244 242 234 / 0.06)" }}
           >
             {t}
           </span>
         ))}
       </div>
-      <div className="mt-auto border-t border-(--att-line) pt-3">
-        <div className="mb-2 flex items-center justify-between">
-          <span className="att-mono text-[0.58rem] tracking-[0.14em] text-(--att-black)/45 uppercase">
-            Upload
-          </span>
+      <div className="mt-auto flex flex-col gap-2.5">
+        <div className="flex items-center justify-between">
+          <span className={caption}>Upload</span>
           <span
-            className="att-mono text-[0.58rem] tracking-[0.14em] uppercase"
+            className="text-[0.72rem] leading-none"
             style={{ color: BRAND.sage }}
           >
-            14 / 14
+            14 of 14
           </span>
         </div>
         <Bar value={100} shown={shown} delay={700} />
@@ -366,12 +364,12 @@ function ReportScreen({ shown }: { shown: boolean }) {
   return (
     <Window title="Report" status="Delivered">
       {ratings.map((r, i) => (
-        <div key={r.label}>
-          <div className="mb-2 flex items-baseline justify-between">
-            <span className="text-[0.76rem] leading-none text-(--att-black)/85">
+        <div key={r.label} className="flex flex-col gap-2.5">
+          <div className="flex items-baseline justify-between">
+            <span className="text-[0.8rem] leading-none text-(--att-black)/85">
               {r.label}
             </span>
-            <span className="att-mono text-[0.72rem] leading-none text-(--att-black)">
+            <span className="att-mono text-[0.78rem] leading-none text-(--att-black)">
               {r.score}
               <span className="text-(--att-black)/40"> / 5</span>
             </span>
@@ -379,10 +377,8 @@ function ReportScreen({ shown }: { shown: boolean }) {
           <Bar value={r.value} shown={shown} delay={600 + i * 200} />
         </div>
       ))}
-      <div className="border-t border-(--att-line) pt-3">
-        <p className="att-mono mb-2.5 text-[0.58rem] tracking-[0.14em] text-(--att-black)/45 uppercase">
-          Recommendations
-        </p>
+      <div className="flex flex-col gap-3">
+        <p className={caption}>Recommendations</p>
         <div className="flex flex-col gap-2">
           <span className="h-1.5 w-full rounded-full bg-(--att-line)" />
           <span className="h-1.5 w-[82%] rounded-full bg-(--att-line)" />
@@ -390,11 +386,11 @@ function ReportScreen({ shown }: { shown: boolean }) {
         </div>
       </div>
       <div
-        className="mt-auto flex items-center justify-between rounded-[3px] px-3 py-2.5"
-        style={{ backgroundColor: "rgb(196 154 54 / 0.12)" }}
+        className="mt-auto flex items-center justify-between rounded-[10px] px-3 py-3"
+        style={{ backgroundColor: "rgb(196 154 54 / 0.14)" }}
       >
         <span
-          className="att-mono text-[0.58rem] tracking-[0.14em] uppercase"
+          className="text-[0.78rem] leading-none font-medium"
           style={{ color: BRAND.gold }}
         >
           Verified evidence
@@ -421,12 +417,11 @@ export function AttRequestFlow({ className }: { className?: string }) {
       role="group"
       aria-label="Verification request flow: request, coordination, field verification, reporting"
       className={cn(
-        "relative isolate overflow-hidden rounded-sm p-[clamp(1.5rem,4vw,3rem)]",
+        "relative isolate overflow-hidden rounded-sm p-[clamp(0.875rem,2vw,1.5rem)] pt-[clamp(1.5rem,3vw,2.25rem)]",
         className,
       )}
       style={PANEL}
     >
-      {/* soft light from the top-left, like the Discovery panels */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-1/3 -left-1/4 -z-10 h-[90%] w-[70%] rounded-full opacity-40 blur-3xl"
@@ -435,23 +430,24 @@ export function AttRequestFlow({ className }: { className?: string }) {
         }}
       />
 
-      <div className="mb-[clamp(1.75rem,3.5vw,2.75rem)] flex items-end justify-between gap-6">
-        <p className="att-eyebrow">Request → Report</p>
-        <p className="att-mono hidden text-[0.62rem] tracking-[0.14em] text-(--att-black)/45 uppercase sm:block">
-          4 stages · 3 roles
+      <div className="mb-[clamp(1.5rem,3vw,2.5rem)] flex items-baseline justify-between gap-6 px-[clamp(0.25rem,1vw,0.75rem)]">
+        <p className="text-[0.9rem] leading-none font-medium text-(--att-black)/90">
+          Request to report
+        </p>
+        <p className="hidden text-[0.8rem] leading-none text-(--att-black)/45 sm:block">
+          Four stages, three roles
         </p>
       </div>
 
-      <ol className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="grid gap-x-3 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         {STAGES.map((s, i) => {
           const last = i === STAGES.length - 1;
           return (
             <li key={s.title} className="flex min-w-0 flex-col">
-              {/* rail */}
-              <div className="mb-5 flex items-center gap-3">
+              <div className="mb-5 flex items-center gap-3 px-[clamp(0.25rem,1vw,0.75rem)]">
                 <span
                   className={cn(
-                    "size-2.5 shrink-0 rounded-full transition-colors duration-700",
+                    "size-2 shrink-0 rounded-full transition-colors duration-700",
                     EASE,
                   )}
                   style={{
@@ -477,25 +473,24 @@ export function AttRequestFlow({ className }: { className?: string }) {
                 )}
               </div>
 
-              <div className="mb-4 flex items-baseline justify-between gap-3">
-                <span className="att-index" style={{ color: BRAND.gold }}>
-                  {pad(i + 1)}
-                </span>
-                <span className="att-mono text-[0.6rem] tracking-[0.14em] text-(--att-black)/45 uppercase">
-                  {s.role}
-                </span>
+              <div className="px-[clamp(0.25rem,1vw,0.75rem)]">
+                <p className="mb-3 flex items-baseline gap-2 text-[0.78rem] leading-none">
+                  <span className="att-mono" style={{ color: BRAND.gold }}>
+                    {pad(i + 1)}
+                  </span>
+                  <span className="text-(--att-black)/45">{s.role}</span>
+                </p>
+                <h4 className="att-heading text-[clamp(1.25rem,1rem+0.7vw,1.6rem)]! leading-[1.08]! font-medium! tracking-[-0.02em]! text-(--att-black)">
+                  {s.title}
+                </h4>
+                <p className="att-body mt-2.5 mb-6 max-w-[28ch] text-[0.86rem]! leading-snug! text-(--att-black)/55! sm:min-h-[4.1em]">
+                  {s.line}
+                </p>
               </div>
-
-              <h4 className="att-heading text-(length:--att-fs-1)! leading-[1.1]! text-(--att-black)">
-                {s.title}
-              </h4>
-              <p className="att-body mt-2 mb-5 max-w-[26ch] lg:min-h-[4.1em] text-[0.85rem]! leading-snug! text-(--att-black)/60!">
-                {s.line}
-              </p>
 
               <div
                 className={cn(
-                  "min-h-[19rem] flex-1 transition-[opacity,transform] duration-1000",
+                  "min-h-[20rem] flex-1 transition-[opacity,transform] duration-1000",
                   EASE,
                 )}
                 style={{
