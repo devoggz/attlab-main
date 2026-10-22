@@ -193,11 +193,20 @@ export default async function Home() {
                 data-scrub-text
                 className="att-heading max-w-160 text-(length:--att-fs-2)! leading-[1.3]! font-medium! tracking-tight! text-(--att-black)!"
               >
-                We make brands seen and businesses run better. A visual and
-                production studio with the systems to match, we shape
-                identities, produce the campaigns, content and film that carry
-                them, and build the websites, products and workflows behind it
-                all. Visual communication and digital systems, made as one.
+                Every business has a surface and a structure. The surface is
+                what people see:{" "}
+                <span className="font-bold">
+                  the brand, the campaign, the film.
+                </span>{" "}
+                The structure is what holds it up:{" "}
+                <span className="font-bold">
+                  the product, the platform, the process.
+                </span>{" "}
+                We design both, so they never contradict each other.
+                <span className="font-bold">
+                  One studio, one point of view, from first impression to daily
+                  operation.
+                </span>
               </p>
               <div className="mt-(--att-sp-lg) border-t border-(--att-line) pt-(--att-sp-md)">
                 <AttButton href="/about" arrow>
