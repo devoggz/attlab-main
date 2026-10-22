@@ -1317,16 +1317,6 @@ export const kovaLogisticsProject: Project = {
   links: [],
 };
 
-/* SIAT 2019 — photography and film only. Three chapters: Overview ·
-   Photography · Film. The photo grid has no captions; landscape frames use
-   `half` / `wide` / `full` (3:2), portrait frames use `narrow` (4:5), and every
-   row adds up to a full line.
-
-   IMAGES: every path below already has a placeholder in
-   /public/images/work/siat-2019/<same path>. Overwrite each file with the real
-   photograph (same name), or add/remove entries to change the count.
-   FILM: add an `embedUrl` (Vimeo / YouTube) or a self-hosted `src` to make
-   the film playable. */
 export const siatProject: Project = {
   id: "proj-010",
   slug: "siat-2019",
@@ -1476,7 +1466,7 @@ const panelParliamentaryPuppetry: ProjectPanel = {
   kicker: "Leadership",
   title: "Parliamentary Puppetry",
   subtitle: "The Big Man Behind the Scenes",
-  pull: "Longest-serving. Iron-fisted.",
+  // pull: "Longest-serving. Iron-fisted.",
   body: [
     "Daniel arap Moi, the formidable figure at the helm of Kenya’s leadership, was widely seen as the quintessential “Big Man”: authority exercised with an iron fist and little regard for the deliberations of parliament.",
     "Kenya’s longest-serving president to date, Moi carved his name into the nation’s history and left an indelible mark on its political landscape.",
@@ -1498,7 +1488,7 @@ const panelStatesmen: ProjectPanel = {
   kicker: "Independence",
   title: "Statesmen of Kenya",
   subtitle: "A Tale of Continuity and Change",
-  pull: "Independence, 1963 — and the leaders who followed.",
+  // pull: "Independence, 1963 — and the leaders who followed.",
   body: [
     "Look back over the leaders Kenya has had since independence in 1963 and a handful of figures emerge.",
     "Mzee Jomo Kenyatta (1894–1978), the revered first president, left an indelible mark on the nation’s history. Daniel Toroitich arap Moi (1924–2020) served as his Vice-President, then as the second president from 1978 to 2002. Mwai Kibaki (1931–2022) held several crucial roles — Vice-President to Moi, Minister for Finance — before becoming the third president.",
@@ -1553,7 +1543,7 @@ const panelDoubleO: ProjectPanel = {
   kicker: "Opposition",
   title: "The Opposition",
   subtitle: "in the Shadow of ‘Double O’",
-  pull: "The nation bid farewell to its indomitable opposition leader.",
+  // pull: "The nation bid farewell to its indomitable opposition leader.",
   body: [
     "On 20 January 1994, Kenya mourned a great son, a stalwart nationalist and a visionary leader: Jaramogi Oginga Odinga, known in African political circles as ‘Double O’.",
     "He had served as Kenya’s first Vice-President under Jomo Kenyatta, and went on to lead the opposition. His legacy still shapes the political landscape. He is the father of Raila Odinga, who in turn became one of Kenya’s defining opposition figures.",
@@ -1575,7 +1565,7 @@ const panelMboya: ProjectPanel = {
   kicker: "Pan-Africanism",
   title: "The Tragic Assassination",
   subtitle: "of a Character",
-  pull: "Mo Amin was there in his last moments.",
+  // pull: "Mo Amin was there in his last moments.",
   body: [
     "Tom Mboya, born in 1930, played a crucial role in Kenya’s fight for independence. A self-made man with Pan-Africanist ideals, he was devoted to the emancipation of Africans, both on the continent and in the diaspora.",
     "Among his best-known initiatives was Airlift Africa, which in the run-up to independence sent some of Kenya’s most promising young people to universities across the United States.",
@@ -1605,7 +1595,7 @@ const panelDiplomacy: ProjectPanel = {
   kicker: "Diplomacy",
   title: "Leading by Example,",
   subtitle: "To Be on the Same Page",
-  pull: "Diplomacy, one handshake at a time.",
+  // pull: "Diplomacy, one handshake at a time.",
   body: [
     "At the All Africa Trade Fair in Kenya in 1972, leaders gathered in an atmosphere of diplomatic engagement: President Jomo Kenyatta, Emperor Haile Selassie I of Ethiopia, Uganda’s Idi Amin Dada and Mauritania’s Moktar Ould Daddah.",
     "In 1977, Zaire’s President Mobutu Sese Seko warmly welcomed Idi Amin, who had offered his troops to help in the conflict in Zaire’s Shaba Province.",
@@ -1633,8 +1623,7 @@ const panelDiplomacy: ProjectPanel = {
       {
         span: "half",
         ratio: "4/3",
-        caption:
-          "1977 — Mobutu Sese Seko welcomes Idi Amin to Zaire.",
+        caption: "1977 — Mobutu Sese Seko welcomes Idi Amin to Zaire.",
       },
     ),
   ],
@@ -1645,7 +1634,7 @@ const panelMandela: ProjectPanel = {
   kicker: "Freedom",
   title: "A Diehard Dreamer",
   subtitle: "Championing Freedom and Democracy",
-  pull: "Prepared to sacrifice his life for a free society.",
+  // pull: "Prepared to sacrifice his life for a free society.",
   body: [
     "Nelson Mandela, revered in South Africa, is widely regarded as one of the greatest leaders in history. His place among the great statesmen rests on an unwavering dedication to equality.",
     "He gave himself tirelessly to the pursuit of equality for all in his country, and declared his commitment to a “democratic and free society” — an ideal for which he said he was prepared to sacrifice his life.",
@@ -1667,7 +1656,7 @@ const panelGaddafi: ProjectPanel = {
   kicker: "Unity",
   title: "Best Laid Plans",
   subtitle: "From Unity to Disarray",
-  pull: "A dream of one Africa. A nation left fractured.",
+  // pull: "A dream of one Africa. A nation left fractured.",
   body: [
     "Colonel Muammar Gaddafi, Libya’s formidable head of state, harboured an ambitious vision of uniting the African continent, and invested generously in projects across it.",
     "Then came his overthrow and death. Libya was plunged into chaos and civil strife, and the country is still grappling with the consequences of a fractured state.",
@@ -1701,7 +1690,7 @@ const panelImmigration: ProjectPanel = {
   kicker: "Migration",
   title: "The Inconvenient Immigration",
   subtitle: "Exported Prosperity and Imported Controversy",
-  pull: "Their toil built prosperity. Their presence stirred controversy.",
+  // pull: "Their toil built prosperity. Their presence stirred controversy.",
   body: [
     "The forced expulsion of Asian communities from East Africa in the politically charged 1970s, and the movement of Africans within the continent and beyond — as desperate refugees and as hopeful migrants — have sparked enduring debate.",
     "Despite the undeniable socio-economic benefits of their toil and resilience, migration remains a source of controversy that continues to shape the intricate tapestry of Africa’s modern history.",
@@ -1723,7 +1712,7 @@ const panelFamine: ProjectPanel = {
   kicker: "Famine & aid",
   title: "Do They Know It’s Christmas?",
   subtitle: "Surviving in Silence",
-  pull: "The images that became Live Aid.",
+  // pull: "The images that became Live Aid.",
   body: [
     "Bob Geldof, lead singer of the Boomtown Rats, was so moved by the images Mohamed Amin captured of the Ethiopian famine in 1984 that he resolved to act.",
     "He rallied fellow musicians to record “Do They Know It’s Christmas?” and organised Live Aid, the largest concert in history, raising substantial funds for famine relief. Geldof also faced criticism in some quarters for focusing solely on poverty in Africa.",
@@ -1763,7 +1752,7 @@ const panelCrocodile: ProjectPanel = {
   kicker: "Resources",
   title: "From Delectable Crocodile Treats…",
   subtitle: "…to the Curse of Black Gold for a Tribe",
-  pull: "A rare breakfast. A fading tribe.",
+  // pull: "A rare breakfast. A fading tribe.",
   body: [
     "The discovery of “black gold” has been a curse to African countries, bringing widespread corruption and the misallocation of resources.",
     "Crocodile breakfasts are a rare delicacy, and a young El Molo boy trots home triumphantly with his surprise treat for the family. Sadly, the El Molo have all but disappeared from the shores of Lake Turkana, leaving behind a fading legacy.",
@@ -1797,7 +1786,7 @@ const panelNoahsArk: ProjectPanel = {
   kicker: "Climate",
   title: "Noah’s Ark in Nairobi…",
   subtitle: "…and the Struggle of Drought for a National Park",
-  pull: "Drought, a few metres from the city’s edge.",
+  // pull: "Drought, a few metres from the city’s edge.",
   body: [
     "The relentless, recurring cycle of drought has become an alarming problem, and climate change is taking a devastating toll.",
     "Its reach extends even to the world-famous Nairobi National Park, which sits just a few metres from the edge of the bustling city.",
@@ -1830,7 +1819,7 @@ const panelPoaching: ProjectPanel = {
   number: "12",
   kicker: "Wildlife",
   title: "The Poaching Menace",
-  pull: "Soaring prices. A remorseless massacre.",
+  // pull: "Soaring prices. A remorseless massacre.",
   body: [
     "Poaching has taken a catastrophic toll on the magnificent wildlife of the African continent: countless millions of animals lost.",
     "The decline began in the late 18th and 19th centuries, when big-game hunting took hold. It worsened with the soaring demand and exorbitant prices for elephant ivory and rhino horn, culminating in a remorseless massacre of these majestic creatures.",
@@ -1864,7 +1853,7 @@ const panelCutAbove: ProjectPanel = {
   kicker: "Tradition",
   title: "A Cut Above the Rest",
   subtitle: "The Pristine Path to Matrimony",
-  pull: "A grave issue the continent is striving to combat.",
+  // pull: "A grave issue the continent is striving to combat.",
   body: [
     "Female genital mutilation (FGM) is a grave issue that the continent is actively striving to combat.",
     "Here, a recently married Samburu girl, in exquisite attire, is attended by family as she prepares to leave for her husband’s home. Tradition favours the full moon and certain auspicious days for marriage, when the bride undergoes the painful procedure of clitoridectomy. As she sets out, elders spit on her and sprinkle her with milk, a gesture believed to bring blessings.",
@@ -1886,7 +1875,7 @@ const panelMarathon: ProjectPanel = {
   kicker: "Sport",
   title: "Marathon Marvels",
   subtitle: "Put their Best Foot Forward",
-  pull: "Three Kenyan legends. The greatest marathoner of all time.",
+  // pull: "Three Kenyan legends. The greatest marathoner of all time.",
   body: [
     "Kenya has won worldwide recognition for its exceptional long-distance runners. Here, three athletes from its rich history face off against the greatest marathon runner of all time.",
     "In 1970, Charles Asati won the 400 m final at the Commonwealth Games in Edinburgh. Three years later, Sabina Chebichi captivated the crowds running barefoot in her iconic green petticoat. And Kipchoge Keino, cheered on by devoted supporters, won the 1,500 m final at the same 1970 Games, also in Scotland.",
@@ -1992,7 +1981,7 @@ export const africaReProject: Project = {
             ratio: "4/5",
             position: "50% 20%",
           }),
-          pull: "No one has caught Africa’s pain and passion more incisively.",
+          // pull: "No one has caught Africa’s pain and passion more incisively.",
           lead: "The most famous photojournalist in the world, Mo Amin made the news as often as he covered it.",
           body: [
             "He trained his unwavering lens on every aspect of African life — never shying from the tragedy, never failing to revel in the success. His coverage of the 1984 Ethiopian famine proved so compelling that it stirred a global conscience and sparked the greatest act of giving of the 20th century.",
@@ -2036,7 +2025,7 @@ export const africaReProject: Project = {
               position: "50% 20%",
             },
           ),
-          pull: "Illustrations that have become synonymous with East and Central Africa.",
+          // pull: "Illustrations that have become synonymous with East and Central Africa.",
           lead: "Godfrey Mwampembwa — Gado — is the political cartoonist whose work has become synonymous with East and Central Africa.",
           body: [
             "Born in Dar es Salaam, Tanzania, on 6 August 1969, Gado is the editorial cartoonist for The EastAfrican Standard in Nairobi. His work has also appeared in the Daily Nation (Kenya), Le Monde and Courrier International (France), Deutsche Welle (Germany) and The Guardian of London, among others.",
