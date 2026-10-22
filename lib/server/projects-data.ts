@@ -397,7 +397,7 @@ export const gruthProject: Project = {
           items: [
             {
               title: "Construction Verification",
-              icon: "building",
+              // icon: "building",
               image: gruth(
                 "discovery/categories/01-construction.jpg",
                 "A building under construction, checked stage by stage",
@@ -414,7 +414,7 @@ export const gruthProject: Project = {
             },
             {
               title: "Land & Property",
-              icon: "land",
+              // icon: "land",
               image: gruth(
                 "discovery/categories/02-land.jpg",
                 "Land and property being verified",
@@ -424,7 +424,7 @@ export const gruthProject: Project = {
 
             {
               title: "Business Investment",
-              icon: "trend",
+              // icon: "trend",
               image: gruth(
                 "discovery/categories/04-business.jpg",
                 "Business due diligence and site assessment",
@@ -433,7 +433,7 @@ export const gruthProject: Project = {
             },
             {
               title: "Material Pricing Audit",
-              icon: "coins",
+              // icon: "coins",
               image: gruth(
                 "discovery/categories/05-materials.jpg",
                 "Building materials, priced and checked",
@@ -452,7 +452,7 @@ export const gruthProject: Project = {
             // },
             {
               title: "Family & Events",
-              icon: "calendar",
+              // icon: "calendar",
               image: gruth(
                 "discovery/categories/07-events.jpg",
                 "A wedding or ceremony set for celebration",

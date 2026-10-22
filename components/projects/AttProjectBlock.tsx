@@ -8,10 +8,7 @@ import { AttTypeBand } from "@/components/projects/AttTypeBand";
 import { AttDiscoveryBoard } from "@/components/projects/AttDiscoveryBoard";
 import { AttRequestFlow } from "@/components/projects/AttRequestFlow";
 import { AttLiveSiteButton } from "@/components/projects/AttLiveSiteButton";
-import type {
-  ProjectBlock,
-  ProjectChapter,
-} from "@/types/project";
+import type { ProjectBlock, ProjectChapter } from "@/types/project";
 import { cn } from "@/lib/utils/cn";
 
 const outlineButton =
@@ -76,9 +73,7 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
     introLength <= 560;
 
   const intro = (heading || (body && body.length > 0)) && (
-    <div
-      className={cn(pinned ? undefined : "max-w-136", "md:hidden")}
-    >
+    <div className={cn(pinned ? undefined : "max-w-136", "md:hidden")}>
       {heading && (
         <p
           data-fx="text"
@@ -118,7 +113,9 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
     <>
       {opener && <AttChapterOpener opener={opener} />}
 
-      {bios?.map((bio) => <AttBioSpread key={bio.id} bio={bio} />)}
+      {bios?.map((bio) => (
+        <AttBioSpread key={bio.id} bio={bio} />
+      ))}
 
       {panels?.map((panel) => (
         <AttExhibitionPanel key={panel.number} panel={panel} />
@@ -208,7 +205,10 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
       )}
 
       {tools && tools.length > 0 && (
-        <div data-fx="stagger" className="grid gap-(--att-sp-md) sm:grid-cols-2">
+        <div
+          data-fx="stagger"
+          className="grid gap-(--att-sp-md) sm:grid-cols-2"
+        >
           {tools.map((group) => (
             <div key={group.label}>
               <p className="att-eyebrow mb-(--att-sp-sm)">{group.label}</p>
@@ -340,21 +340,21 @@ export function isTextOnlyChapter(chapter: ProjectChapter): boolean {
 function hasRestContent(chapter: ProjectChapter): boolean {
   return Boolean(
     chapter.images?.length ||
-      chapter.videos?.length ||
-      chapter.quote ||
-      chapter.insights?.length ||
-      chapter.points?.length ||
-      chapter.metrics?.length ||
-      chapter.tools?.length ||
-      chapter.swatches?.length ||
-      chapter.typefaces?.length ||
-      chapter.opener ||
-      chapter.bios?.length ||
-      chapter.panels?.length ||
-      chapter.marquee?.length ||
-      chapter.discovery ||
-      chapter.flow ||
-      chapter.link,
+    chapter.videos?.length ||
+    chapter.quote ||
+    chapter.insights?.length ||
+    chapter.points?.length ||
+    chapter.metrics?.length ||
+    chapter.tools?.length ||
+    chapter.swatches?.length ||
+    chapter.typefaces?.length ||
+    chapter.opener ||
+    chapter.bios?.length ||
+    chapter.panels?.length ||
+    chapter.marquee?.length ||
+    chapter.discovery ||
+    chapter.flow ||
+    chapter.link,
   );
 }
 
@@ -446,7 +446,7 @@ function ChapterStatement({ chapter }: { chapter: ProjectChapter }) {
       {chapter.heading && (
         <h3
           data-fx="text"
-          className="att-heading max-w-[14em] text-(--att-black) tracking-[-0.025em]"
+          className="att-heading max-w-[14em] text-(--att-black) tracking-tight"
           style={{ fontSize: "var(--head)", lineHeight: 1.1 }}
         >
           {chapter.heading}
