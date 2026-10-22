@@ -61,7 +61,6 @@ export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
 
   return (
     <article className="aln relative isolate w-full max-w-full overflow-x-clip py-(--att-sp-md)">
-
       <div className="grid grid-cols-1 items-start gap-(--att-sp-lg) lg:grid-cols-12 lg:gap-x-[1.75%]">
         {/* Text */}
         <div
@@ -71,7 +70,6 @@ export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
             pictureRight ? "lg:order-1" : "lg:order-2",
           )}
         >
-
           <h4 data-fx="text" className="aln-title">
             {panel.title}
             {panel.subtitle ? (
@@ -117,57 +115,57 @@ export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
             )}
           >
             <div className="relative">
-            <figure data-fx="text" className="att-plate att-work-card">
-              <div
-                className={cn(
-                  frame,
-                  "att-work-media",
-                  RATIO[image.ratio ?? "4/5"],
-                )}
-              >
-                <div className="absolute inset-0">
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    sizes="(min-width:1024px) 52vw, 92vw"
-                    quality={85}
-                    draggable={false}
-                    className={
-                      image.fit === "contain"
-                        ? "object-contain p-[6%]"
-                        : "object-cover"
-                    }
-                    style={
-                      image.position
-                        ? { objectPosition: image.position }
-                        : undefined
-                    }
-                  />
+              <figure data-fx="text" className="att-plate att-work-card">
+                <div
+                  className={cn(
+                    frame,
+                    "att-work-media",
+                    RATIO[image.ratio ?? "4/5"],
+                  )}
+                >
+                  <div className="absolute inset-0">
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      sizes="(min-width:1024px) 52vw, 92vw"
+                      quality={85}
+                      draggable={false}
+                      className={
+                        image.fit === "contain"
+                          ? "object-contain p-[6%]"
+                          : "object-cover"
+                      }
+                      style={
+                        image.position
+                          ? { objectPosition: image.position }
+                          : undefined
+                      }
+                    />
+                  </div>
+
+                  {panel.pull && (
+                    <div
+                      aria-hidden="true"
+                      className="aln-scrim pointer-events-none absolute inset-0"
+                    />
+                  )}
                 </div>
-
-                {panel.pull && (
-                  <div
-                    aria-hidden="true"
-                    className="aln-scrim pointer-events-none absolute inset-0"
-                  />
+                {image.caption && (
+                  <figcaption className="mt-3 text-[0.9rem] leading-snug">
+                    {image.caption}
+                  </figcaption>
                 )}
-              </div>
-              {image.caption && (
-                <figcaption className="mt-3 text-[0.9rem] leading-snug">
-                  {image.caption}
-                </figcaption>
-              )}
-            </figure>
+              </figure>
 
-            {panel.pull && (
-              <div
-                data-fx="text"
-                className="aln-pull-over pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col gap-2 p-[clamp(1rem,2.4vw,2rem)] opacity-65"
-              >
-                <p className="aln-pull">{panel.pull}</p>
-              </div>
-            )}
+              {/* {panel.pull && (
+                <div
+                  data-fx="text"
+                  className="aln-pull-over pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col gap-2 p-[clamp(1rem,2.4vw,2rem)] opacity-65"
+                >
+                  <p className="aln-pull">{panel.pull}</p>
+                </div>
+              )} */}
             </div>
 
             {pairedImage && (
@@ -225,9 +223,9 @@ export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
               >
                 <div data-fx="text" className="aln-wall-head">
                   <span className="aln-wall-label">On the same wall</span>
-                  <span className="aln-wall-count" aria-hidden="true">
+                  {/* <span className="aln-wall-count" aria-hidden="true">
                     +{pad(extras.length)}
-                  </span>
+                  </span> */}
                 </div>
 
                 <div className="grid grid-cols-12 items-start gap-x-3 gap-y-[clamp(1rem,2.4vw,1.75rem)] sm:gap-x-4">
@@ -271,7 +269,7 @@ export function AttExhibitionPanel({ panel }: { panel: ProjectPanel }) {
                           </div>
                         </div>
                         <figcaption className="aln-wall-cap">
-                          <span className="aln-fig">{pad(firstExtra + i)}</span>
+                          {/* <span className="aln-fig">{pad(firstExtra + i)}</span> */}
                           {extra.caption && <span>{extra.caption}</span>}
                         </figcaption>
                       </figure>
