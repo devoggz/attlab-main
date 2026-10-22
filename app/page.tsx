@@ -94,7 +94,7 @@ export default async function Home() {
           >
             <h1
               data-hero="headline"
-              className="att-statement mx-auto w-full max-w-6xl! text-[clamp(2.5rem,11.5vw,8.5rem)]! leading-none! tracking-[-0.03em]! text-(--hero-fg)!"
+              className="att-statement mx-auto w-full max-w-5xl! text-[clamp(2.5rem,11.5vw,8.5rem)]! leading-none! tracking-[-0.03em]! text-(--hero-fg)!"
             >
               {HEADLINE_LINES.map((line, li) => (
                 <span key={li} className="block">
