@@ -297,6 +297,33 @@ export const gruthProject: Project = {
       discovery: {
         intro:
           "We spoke with diaspora clients, local inspectors, contractors and community members across Kenya to understand what really matters. The research revealed consistent concerns, practical needs and opportunities to do more than just “report” — to build trust through verified, independent evidence.",
+        hero: {
+          image: gruth(
+            "discovery/01-research.jpg",
+            "Two men reviewing a plan together on a site in Kenya",
+            { position: "50% 40%" },
+          ),
+          overlay: ["Real people.", "Real places.", "Real evidence."],
+        },
+        stats: [
+          {
+            value: 12,
+            label: "Research sessions",
+            note: "interviews + workshops",
+          },
+          {
+            value: 7,
+            label: "Locations",
+            note: "across Kenya",
+            detail:
+              "Nairobi, Kiambu, Mombasa, Nakuru, Kisumu, Machakos, Eldoret",
+          },
+          {
+            value: 48,
+            label: "Participants",
+            note: "diaspora clients, local teams, contractors, beneficiaries",
+          },
+        ],
         bigPicture: {
           kicker: "The big picture",
           lead: "People don’t just want updates.",
@@ -306,12 +333,14 @@ export const gruthProject: Project = {
         insights: [
           {
             title: "Trust is fragile",
+            icon: "eye",
             text: "Diaspora clients rely on updates from people with a vested interest. Without independent verification, there’s always doubt.",
             quote: "“Photos can be old. Updates can be staged. You never really know.”",
             source: "— Diaspora client, UK",
           },
           {
             title: "Location and context matter",
+            icon: "pin",
             text: "Time, GPS location and real context turn photos into credible evidence. It’s not just what you see — it’s where and when it happened.",
             quote:
               "“I need to see the location, the date and the actual progress, not just a photo.”",
@@ -319,6 +348,7 @@ export const gruthProject: Project = {
           },
           {
             title: "A wider range of needs",
+            icon: "shield",
             text: "Verification isn’t just for construction. People also need it for property, investments, family events, business and market pricing.",
             quote:
               "“It’s not only about buildings. I also need to verify land, events and even market prices.”",
@@ -326,6 +356,7 @@ export const gruthProject: Project = {
           },
           {
             title: "Speed builds confidence",
+            icon: "users",
             text: "Timely reports create momentum and reduce anxiety. The ideal turnaround is 48 hours.",
             quote: "“The sooner I get the report, the easier it is to make decisions.”",
             source: "— Diaspora client, UK",
@@ -349,10 +380,14 @@ export const gruthProject: Project = {
           "Mombasa",
         ],
         sources: [
-          { label: "Client interviews", note: "Diaspora" },
-          { label: "Site visits", note: "Local inspectors" },
-          { label: "Community feedback", note: "Beneficiaries" },
-          { label: "Market research", note: "Contractors & suppliers" },
+          { label: "Client interviews",
+            icon: "handshake", note: "Diaspora" },
+          { label: "Site visits",
+            icon: "hardhat", note: "Local inspectors" },
+          { label: "Community feedback",
+            icon: "users", note: "Beneficiaries" },
+          { label: "Market research",
+            icon: "store", note: "Contractors & suppliers" },
         ],
         categories: {
           heading: "More than construction.",
@@ -360,6 +395,8 @@ export const gruthProject: Project = {
           items: [
             {
               title: "Construction Verification",
+              icon: "building",
+              image: gruth("discovery/categories/01-construction.jpg", "A building under construction, checked stage by stage"),
               tags: [
                 "Stage visits",
                 "Materials",
@@ -372,27 +409,39 @@ export const gruthProject: Project = {
             },
             {
               title: "Land & Property",
+              icon: "land",
+              image: gruth("discovery/categories/02-land.jpg", "Land and property being verified"),
               text: "Land status, ownership, boundary checks, property condition.",
             },
             {
               title: "Family Events",
+              icon: "users",
+              image: gruth("discovery/categories/03-family.jpg", "A family together at a milestone moment"),
               text: "Same-day photo and video coverage for important moments.",
             },
             {
               title: "Business Investment",
+              icon: "trend",
+              image: gruth("discovery/categories/04-business.jpg", "Business due diligence and site assessment"),
               text: "Due diligence, site visits and market assessment.",
             },
             {
               title: "Material Pricing Audit",
+              icon: "coins",
+              image: gruth("discovery/categories/05-materials.jpg", "Building materials, priced and checked"),
               text: "Market price checks and overcharge flags.",
             },
             {
               title: "IP Camera",
+              icon: "camera",
+              image: gruth("discovery/categories/06-camera.jpg", "An IP camera for live site monitoring"),
               text: "Live or scheduled monitoring for added security.",
               optional: true,
             },
             {
               title: "Family & Events",
+              icon: "calendar",
+              image: gruth("discovery/categories/07-events.jpg", "A wedding or ceremony set for celebration"),
               text: "Weddings, graduations, ceremonies and special events.",
             },
           ],

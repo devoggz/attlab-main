@@ -209,59 +209,96 @@ export type ProjectOpener = {
   body?: string[];
 };
 
-/* ── Discovery board (AttDiscoveryBoard) ─────────────────────────────────── */
+/* ── Discovery board (research, insights, categories) ─────────────────── */
 
-/** A key insight card. `figure` is an optional number that counts up. */
+/** Line icons available to the Discovery board (drawn with lucide-react). */
+export type DiscoveryIcon =
+  | "eye"
+  | "pin"
+  | "shield"
+  | "users"
+  | "handshake"
+  | "hardhat"
+  | "store"
+  | "building"
+  | "land"
+  | "trend"
+  | "coins"
+  | "camera"
+  | "calendar";
+
+/** A headline number that counts up, e.g. 12 · Research sessions. */
+export type DiscoveryStat = {
+  value: number;
+  label: string;
+  /** Small line beside the number, e.g. "interviews + workshops". */
+  note?: string;
+  /** Finer print under it, e.g. the place names. */
+  detail?: string;
+};
+
+/** One research insight: a title, the finding, and the voice behind it. */
 export type DiscoveryInsight = {
   title: string;
   text: string;
-  /** A voice behind the insight, set as a quote at the foot of the card. */
+  icon?: DiscoveryIcon;
+  /** A line from an interview, set with its source. */
   quote?: string;
-  /** Who said it, e.g. "Diaspora investor". */
+  /** e.g. "— Diaspora client, UK". */
   source?: string;
+  /** A number that counts up on the card, e.g. 48 · hrs · Ideal turnaround. */
   figure?: { value: number; unit?: string; label: string };
 };
 
-/** One client concern. `value` is a percentage, 0–100. */
-export type DiscoveryConcern = {
-  label: string;
-  value: number;
-};
+/** One client concern. `value` is a percentage (0–100). */
+export type DiscoveryConcern = { label: string; value: number };
 
-/** A research method / source, e.g. { label: "Client interviews", note: "12" }. */
+/** One research method. `note` is the small line under it. */
 export type DiscoverySource = {
   label: string;
   note?: string;
+  icon?: DiscoveryIcon;
 };
 
-/** One tile in the categories bento. Tags win over `text` when both are set. */
+/**
+ * One verification category. Use `tags` instead of `text` for a long list.
+ * If the photograph is missing, the card falls back to a brand-green tile.
+ */
 export type DiscoveryCategory = {
   title: string;
   text?: string;
   tags?: string[];
   optional?: boolean;
+  icon?: DiscoveryIcon;
+  image?: ProjectImage;
 };
 
-/** The whole Discovery section, drawn from data — see AttDiscoveryBoard. */
+/**
+ * The Discovery chapter, drawn from data: the research in numbers, the big
+ * picture, insights, concerns (ring + bars), a map of where we listened and
+ * the verification categories. Every part is optional.
+ */
 export type ProjectDiscovery = {
+  /** Opening paragraph. The first sentence is full strength. */
   intro?: string;
+  /** The field photograph, with lines set over it. */
+  hero?: { image: ProjectImage; overlay?: string[] };
+  /** Headline numbers beside the photograph. */
+  stats?: DiscoveryStat[];
   bigPicture?: {
     kicker?: string;
-    /** Softer first line. */
+    /** First line. */
     lead: string;
-    /** Strong second line, ends with the signal mark. */
+    /** Second line, in the accent colour. */
     emphasis: string;
     note?: string;
   };
   insights?: DiscoveryInsight[];
   concerns?: DiscoveryConcern[];
+  /** Place names. Known places are pinned on the map of Kenya. */
   locations?: string[];
   sources?: DiscoverySource[];
-  categories?: {
-    heading?: string;
-    body?: string;
-    items: DiscoveryCategory[];
-  };
+  categories?: { heading?: string; body?: string; items: DiscoveryCategory[] };
   closing?: { title: string; line: string };
 };
 
