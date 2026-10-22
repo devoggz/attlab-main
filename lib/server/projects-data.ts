@@ -421,15 +421,7 @@ export const gruthProject: Project = {
               ),
               text: "Land status, ownership, boundary checks, property condition.",
             },
-            {
-              title: "Family Events",
-              icon: "users",
-              image: gruth(
-                "discovery/categories/03-family.jpg",
-                "A family together at a milestone moment",
-              ),
-              text: "Same-day photo and video coverage for important moments.",
-            },
+
             {
               title: "Business Investment",
               icon: "trend",
