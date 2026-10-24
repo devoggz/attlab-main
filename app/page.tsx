@@ -18,7 +18,9 @@ const HOME_COUNT = 4;
 
 const HOME_ORDER = [
   "gruth-verification-platform",
-  "siat-2019",
+  "aln-brand-identity",
+  // "siat-2019",
+
   "the-flipflopi-project",
   "africa-re-examined-through-lens-and-pen",
 ];
