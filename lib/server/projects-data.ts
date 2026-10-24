@@ -2426,11 +2426,951 @@ export const africaReProject: Project = {
 };
 /* ALN:END */
 
+/* ALNBRAND:BEGIN — ALN Brand Identity (brand guidelines, 2021) ────────────
+   Chapter-based case study, same shape as GRUTH and KOVA.
+   Sidebar: Overview · The Challenge · Discovery · Strategy · Brand Identity ·
+   Visual System · Applications · Digital. Chapters with `groups` expand into
+   sub-items.
+
+   NOT the same project as "Africa Re-examined" (the ALN exhibition film /
+   photography case study above). That one owns the ALN:BEGIN / ALN:END block.
+
+   IMAGES: every path below has a placeholder in
+   /public/images/work/aln-brand-identity/<same path>. Each line ends with
+   `// PDF p.N`, the page of aln-guidelines.pdf to export for that slot.
+   Overwrite the placeholder with the real image (same name and folder).
+   Frame shape per image: `span` (full / wide / half / narrow), optional
+   `ratio`. PDF pages are 16:9; set `ratio: "16/9"` on a slot to show a whole
+   page uncropped.
+
+   ✎ = confirm or edit. Colour hex values, Pantone references, typefaces,
+   minimum size and grid figures come straight from the guidelines. Colour
+   names for the five extended swatches, the usage shares and the Effra
+   stand-in font are proposals. */
+const alnBrand = workImages("aln-brand-identity");
+
+export const alnBrandProject: Project = {
+  id: "proj-012",
+  slug: "aln-brand-identity",
+  projectNumber: "ATT / 047", // ✎ your numbering
+  client: "ALN",
+  year: 2021, // ✎ confirm: the guidelines are "Version 1 – 2021"
+  category: "Branding",
+  title: "ALN Brand Identity",
+  meta: ["Identity", "Guidelines", "2021"],
+  brief: "One identity for an alliance of law firms across Africa.",
+  about:
+    "ALN is an alliance of full-service corporate law firms in 15 African countries, with a regional office in Dubai. This is the brand system that holds them together: a network mark, a super-graphic, a three-level hierarchy, and one set of colour and type. See how one identity flexes from ALN to country to firm.",
+  approach: "One network, drawn as one brand.",
+  problem: "Fifteen firms, one name. The brand had to connect them.",
+  solution:
+    "A network mark, a super-graphic system and a three-level hierarchy.",
+  production: [
+    "Brand guidelines", // ✎ confirm your scope
+    "Identity system",
+    "Brand applications",
+    "Digital identity",
+  ],
+  specifications: [
+    { label: "INDUSTRY", value: "LEGAL SERVICES" },
+    { label: "FOOTPRINT", value: "15 AFRICAN COUNTRIES + DUBAI" },
+    {
+      label: "DELIVERABLES",
+      value: "IDENTITY / STATIONERY / PUBLICATIONS / DIGITAL",
+    },
+    { label: "YEAR", value: "2021" }, // ✎
+  ],
+  gallery: [],
+  featured: true,
+  cover: alnBrand(
+    "cover.jpg",
+    "ALN brand guidelines cover with the network mark",
+  ), // PDF p.1
+
+  chapters: [
+    /* ── 01 Overview ─────────────────────────────────────────────── */
+    {
+      id: "overview",
+      label: "Overview",
+      heading: "One alliance. Fifteen countries.",
+      body: ["A single identity for law firms across Africa and Dubai."],
+      metrics: [
+        { label: "African countries", value: "15" },
+        { label: "Brand drivers", value: "6" },
+        { label: "Brand colours", value: "13" },
+      ],
+      facts: [
+        { label: "INDUSTRY", value: "Legal services" },
+        { label: "REGION", value: "Africa · Dubai" },
+        { label: "YEAR", value: "2021" }, // ✎
+      ],
+      images: [
+        alnBrand("overview/01-overview.jpg", "ALN identity overview", {
+          span: "full",
+          caption: "The identity at a glance",
+        }), // PDF p.6
+        alnBrand(
+          "overview/02-super-graphic.jpg",
+          "ALN container super-graphic",
+          {
+            span: "half",
+            caption: "The super-graphic",
+          },
+        ), // PDF p.41
+        alnBrand(
+          "overview/03-applications.jpg",
+          "ALN department advertising in print",
+          {
+            span: "half",
+            caption: "Across the alliance",
+          },
+        ), // PDF p.58
+      ],
+    },
+
+    /* ── 02 The Challenge ────────────────────────────────────────── */
+    {
+      id: "challenge",
+      label: "The Challenge",
+      heading: "Fifteen firms. One name.",
+      body: [
+        "ALN is a network of law firms in 15 African countries, with an office in Dubai. Each firm serves its own market, in its own language. The brand had to join them up and stay recognisable on every surface, from a business card to a billboard, while still giving each country and firm its place.",
+      ],
+    },
+
+    /* ── 03 Discovery ────────────────────────────────────────────── */
+    {
+      id: "discovery",
+      label: "Discovery",
+      heading: "Built on six drivers.",
+      body: ["Every touchpoint relates back to one or more."],
+      images: [
+        alnBrand("discovery/01-drivers.jpg", "ALN six brand drivers", {
+          span: "full",
+          caption: "Six brand drivers",
+        }), // PDF p.4
+        alnBrand(
+          "discovery/02-visual-direction.jpg",
+          "Visual direction: imagery, graphic device and type",
+          {
+            span: "half",
+            caption: "Visual direction",
+          },
+        ), // PDF p.5
+        alnBrand("discovery/03-alliance.jpg", "About ALN with brand photography", {
+          span: "half",
+          caption: "The alliance",
+        }), // PDF p.3
+      ],
+      marquee: [
+        "Connected",
+        "Knowledgeable",
+        "African",
+        "Professionally proud",
+        "People focused",
+        "Transparent",
+      ],
+    },
+
+    /* ── 04 Strategy ─────────────────────────────────────────────── */
+    {
+      id: "strategy",
+      label: "Strategy",
+      heading: "A network, made visible.",
+      body: ["The icon becomes the brand’s main graphic device."],
+      groups: [
+        {
+          id: "approach",
+          label: "Approach",
+          body: ["One identity that flexes from ALN to country to firm."],
+          quote: "One region. One vision. One ALN.",
+          images: [
+            alnBrand(
+              "strategy/approach/01-approach.jpg",
+              "One region, one vision, one ALN campaign poster",
+              {
+                span: "full",
+                caption: "One region. One vision. One ALN.",
+              },
+            ), // PDF p.56
+          ],
+        },
+        {
+          id: "design-principles",
+          label: "Design principles",
+          points: [
+            "Connection. A map drawn as a network of lines and nodes.",
+            "Balance. Two core colours, a wide secondary palette.",
+            "Hierarchy. ALN first, then country, then firm.",
+            "Consistency. One grid, one type system, one super-graphic.",
+          ],
+          images: [
+            alnBrand(
+              "strategy/design-principles/01-principles.jpg",
+              "The network icon extended into lines and nodes",
+              {
+                span: "full",
+                caption: "Our connection",
+              },
+            ), // PDF p.40
+          ],
+        },
+      ],
+    },
+
+    /* ── 05 Brand Identity ───────────────────────────────────────── */
+    {
+      id: "brand",
+      label: "Brand Identity",
+      heading: "A mark that connects.",
+      body: ["ALN in grey. The network map in red."],
+      groups: [
+        {
+          id: "primary-mark",
+          label: "Primary mark",
+          body: ["A wordmark and a map built from lines and nodes."],
+          images: [
+            alnBrand(
+              "brand/primary-mark/01-primary-mark.jpg",
+              "ALN primary mark",
+              {
+                span: "full",
+                ratio: "16/9",
+                fit: "contain",
+                caption: "Primary mark",
+              },
+            ), // PDF p.68
+          ],
+        },
+        {
+          id: "logo",
+          label: "Logo",
+          body: ["Colour, reversed, protected, legible."],
+          images: [
+            alnBrand("brand/logo/01-colour.jpg", "ALN logo in colour", {
+              span: "half",
+              fit: "contain",
+              caption: "Colour",
+            }), // PDF p.6
+            alnBrand("brand/logo/02-reversed.jpg", "ALN logo reversed on grey", {
+              span: "half",
+              fit: "cover",
+              caption: "Reversed",
+            }), // PDF p.7
+            alnBrand(
+              "brand/logo/03-exclusion-zone.jpg",
+              "ALN logo exclusion zone",
+              {
+                span: "half",
+                fit: "contain",
+                caption: "Exclusion zone",
+              },
+            ), // PDF p.8
+            alnBrand(
+              "brand/logo/04-minimum-size.jpg",
+              "ALN logo minimum size, 24 px or 8.5 mm",
+              {
+                span: "half",
+                fit: "contain",
+                caption: "Minimum size · 24 px / 8.5 mm",
+              },
+            ), // PDF p.9
+            alnBrand("brand/logo/05-misuse.jpg", "ALN logo misuse examples", {
+              span: "full",
+              fit: "contain",
+              caption: "What not to do",
+            }), // PDF p.10
+          ],
+        },
+        {
+          id: "hierarchy",
+          label: "Hierarchy",
+          body: ["Three levels, one identity."],
+          points: [
+            "Level 1. ALN alone.",
+            "Level 2. ALN with the country.",
+            "Level 3. ALN, country and firm name.",
+          ],
+          images: [
+            alnBrand("brand/hierarchy/01-levels.jpg", "ALN identity hierarchy", {
+              span: "full",
+              fit: "contain",
+              caption: "Three levels",
+            }), // PDF p.16
+            alnBrand(
+              "brand/hierarchy/02-level-2.jpg",
+              "Level 2: ALN with the country",
+              {
+                span: "half",
+                fit: "contain",
+                caption: "Level 2 · Country",
+              },
+            ), // PDF p.14
+            alnBrand(
+              "brand/hierarchy/03-level-3.jpg",
+              "Level 3: ALN, country and firm name",
+              {
+                span: "half",
+                fit: "contain",
+                caption: "Level 3 · Firm",
+              },
+            ), // PDF p.15
+          ],
+        },
+        {
+          id: "colour",
+          label: "Colour",
+          body: ["Crimson and grey, kept simple."],
+          // ✎ Hex and Pantone values are from the guidelines. The bar below
+          //   is sized by `share` (names must match the swatches); the shares
+          //   are proposals.
+          swatches: [
+            {
+              name: "Crimson",
+              hex: "#9D2235",
+              role: "Primary · Pantone 201 CP",
+              usage: "The map, the lines, the dot.",
+            },
+            {
+              name: "Cool Grey 11",
+              hex: "#53565A",
+              role: "Primary · Pantone Cool Grey 11 CP",
+              usage: "The wordmark and text.",
+            },
+            {
+              name: "Cool Grey 9",
+              hex: "#75787B",
+              role: "Secondary · Pantone Cool Grey 9",
+              usage: "Supporting type and rules.",
+            },
+            {
+              name: "Grey 413",
+              hex: "#BABBB1",
+              role: "Secondary · Pantone 413",
+              usage: "Panels and soft grounds.",
+            },
+          ],
+          colourUsage: [
+            { swatch: "Cool Grey 11", share: 38 },
+            { swatch: "Crimson", share: 30 },
+            { swatch: "Cool Grey 9", share: 20 },
+            { swatch: "Grey 413", share: 12 },
+          ],
+          colourPairings: [
+            {
+              foreground: "Cool Grey 11",
+              background: "Grey 413",
+              note: "Text on panels.",
+            },
+            {
+              foreground: "Crimson",
+              background: "Grey 413",
+              note: "Accents on grey.",
+            },
+            {
+              foreground: "Grey 413",
+              background: "Cool Grey 11",
+              note: "Reversed text.",
+            },
+            {
+              foreground: "Grey 413",
+              background: "Crimson",
+              note: "Text on red.",
+            },
+            {
+              foreground: "Crimson",
+              background: "Cool Grey 11",
+              note: "Avoid for text.",
+            },
+          ],
+        },
+        {
+          id: "communications-palette",
+          label: "Communications palette",
+          body: [
+            "Confident, not trendy. Each practice area takes its own colour.",
+          ],
+          // ✎ The nine hex values and Pantone references are from the
+          //   guidelines. The guidelines list Teal's RGB as 60 / 115 / 119,
+          //   which does not match their own HTML value #007377: check
+          //   which one you want. Names for Olive, Forest, Rosewood, Umber
+          //   and Sand are proposals.
+          swatches: [
+            {
+              name: "Aubergine",
+              hex: "#3C1053",
+              role: "Practice area · Pantone 2627 C",
+              usage: "Banking, Finance & Insolvency.",
+            },
+            {
+              name: "Teal",
+              hex: "#007377",
+              role: "Practice area · Pantone 322 C",
+              usage: "Commercial.",
+            },
+            {
+              name: "Sage",
+              hex: "#5D7975",
+              role: "Practice area · Pantone 5487 C",
+              usage: "Competition.",
+            },
+            {
+              name: "Olive",
+              hex: "#6D712E",
+              role: "Communications · Pantone 5757 C",
+              usage: "Extended palette.",
+            },
+            {
+              name: "Forest",
+              hex: "#3D441E",
+              role: "Communications · Pantone 5747 C",
+              usage: "Extended palette.",
+            },
+            {
+              name: "Amber",
+              hex: "#CD7925",
+              role: "Practice area · Pantone 7565 C",
+              usage: "Capital Markets.",
+            },
+            {
+              name: "Rosewood",
+              hex: "#6B4C4C",
+              role: "Communications · Pantone 7616 CP",
+              usage: "Extended palette.",
+            },
+            {
+              name: "Umber",
+              hex: "#7A6855",
+              role: "Communications · Pantone 7531 C",
+              usage: "Extended palette.",
+            },
+            {
+              name: "Sand",
+              hex: "#C5B9AC",
+              role: "Communications · Pantone 7528 C",
+              usage: "Extended palette.",
+            },
+          ],
+          images: [
+            alnBrand(
+              "brand/communications-palette/01-practice-areas.jpg",
+              "ALN practice area logos in their own colours",
+              {
+                span: "full",
+                caption: "Practice-area colours",
+              },
+            ), // PDF p.21
+          ],
+        },
+        {
+          id: "typography",
+          label: "Typography",
+          body: ["Effra for headlines and print. Ebrima for digital."],
+          // ✎ Effra and Ebrima are the guideline fonts. Effra is licensed, so
+          //   Figtree loads here as a look-alike for the specimen. Self-host
+          //   the real Effra files and drop the stylesheet to go live.
+          typefaces: [
+            {
+              name: "Effra",
+              role: "Corporate · all collateral",
+              stack:
+                '"Effra", "Figtree", ui-sans-serif, system-ui, sans-serif',
+              stylesheet:
+                "https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;700;800&display=swap",
+              weights: [
+                { label: "Light", value: 300 },
+                { label: "Regular", value: 400 },
+                { label: "Bold", value: 700 },
+                { label: "Heavy", value: 800 },
+              ],
+              note: "Bold for headlines. Light or Regular for body.",
+            },
+            {
+              name: "Ebrima",
+              role: "Digital · Microsoft applications",
+              stack:
+                '"Ebrima", "Noto Sans", ui-sans-serif, system-ui, sans-serif',
+              stylesheet:
+                "https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap",
+              weights: [
+                { label: "Regular", value: 400 },
+                { label: "Bold", value: 700 },
+              ],
+              note: "Close to Effra. Built into Windows.",
+            },
+          ],
+          typeStyles: [
+            {
+              label: "Display",
+              typeface: "Effra",
+              size: 64,
+              weight: 700,
+              lineHeight: 1,
+              tracking: -0.02,
+              sample: "One region. One vision.",
+              usage: "Campaign statements",
+            },
+            {
+              label: "Heading",
+              typeface: "Effra",
+              size: 40,
+              weight: 700,
+              lineHeight: 1.1,
+              tracking: -0.015,
+              sample: "Advice that crosses borders.",
+              usage: "Cover and section titles",
+            },
+            {
+              label: "Subheading",
+              typeface: "Effra",
+              size: 24,
+              weight: 400,
+              lineHeight: 1.25,
+              sample: "Local knowledge. Regional reach.",
+              usage: "Subtitles and lead-ins",
+            },
+            {
+              label: "Pull quote",
+              typeface: "Effra",
+              size: 28,
+              weight: 300,
+              lineHeight: 1.25,
+              sample: "Deep local knowledge, across borders.",
+              usage: "Quotes in reports",
+            },
+            {
+              label: "Body",
+              typeface: "Effra",
+              size: 16,
+              weight: 300,
+              lineHeight: 1.6,
+              sample:
+                "Business-focused legal, advisory and transactional services.",
+              usage: "Reports and brochures",
+            },
+            {
+              label: "Digital body",
+              typeface: "Ebrima",
+              size: 16,
+              weight: 400,
+              lineHeight: 1.2,
+              sample: "Set in Ebrima Regular, with tight leading.",
+              usage: "Word, PowerPoint and email",
+            },
+            {
+              label: "Label",
+              typeface: "Effra",
+              size: 12,
+              weight: 700,
+              lineHeight: 1.2,
+              tracking: 0.1,
+              uppercase: true,
+              sample: "Kenya · Nigeria · Zambia",
+              usage: "Country lines and tags",
+            },
+          ],
+          images: [
+            alnBrand(
+              "brand/typography/01-effra.jpg",
+              "Effra corporate typeface specimen",
+              {
+                span: "half",
+                caption: "Effra",
+              },
+            ), // PDF p.11
+            alnBrand(
+              "brand/typography/02-ebrima.jpg",
+              "Ebrima digital typeface specimen",
+              {
+                span: "half",
+                caption: "Ebrima",
+              },
+            ), // PDF p.12
+          ],
+        },
+      ],
+    },
+
+    /* ── 06 Visual System ────────────────────────────────────────── */
+    {
+      id: "system",
+      label: "Visual System",
+      heading: "One icon. Many graphics.",
+      body: ["The map, enlarged into a super-graphic."],
+      groups: [
+        {
+          id: "super-graphic",
+          label: "Super-graphic",
+          body: ["Two forms: the container and the line."],
+          images: [
+            alnBrand(
+              "system/super-graphic/01-container.jpg",
+              "Container super-graphic composition",
+              {
+                span: "half",
+                caption: "Container",
+              },
+            ), // PDF p.41
+            alnBrand(
+              "system/super-graphic/02-line.jpg",
+              "Line super-graphic composition",
+              {
+                span: "half",
+                caption: "Line",
+              },
+            ), // PDF p.42
+            alnBrand(
+              "system/super-graphic/03-at-scale.jpg",
+              "The line super-graphic at full scale with the ALN logo",
+              {
+                span: "full",
+                caption: "At scale",
+              },
+            ), // PDF p.63
+          ],
+        },
+        {
+          id: "grid",
+          label: "Grid",
+          body: [
+            "Eleven columns. Text at least five columns wide. Two squares hold the logo.",
+          ],
+          images: [
+            alnBrand("system/grid/01-grid.jpg", "ALN document grid", {
+              span: "full",
+              caption: "Identity, headline and date on one grid",
+            }), // PDF p.43
+            alnBrand("system/grid/02-cover.jpg", "ALN cover composition", {
+              span: "half",
+              caption: "Cover",
+            }), // PDF p.44
+            alnBrand("system/grid/03-spreads.jpg", "ALN brochure grid and spreads", {
+              span: "half",
+              caption: "Brochure spreads",
+            }), // PDF p.52
+          ],
+        },
+      ],
+    },
+
+    /* ── 07 Applications ─────────────────────────────────────────── */
+    {
+      id: "applications",
+      label: "Applications",
+      heading: "One system. Every surface.",
+      body: ["From business card to uniform."],
+      groups: [
+        {
+          id: "stationery",
+          label: "Stationery",
+          body: ["Cards, letterhead, envelopes and notepads."],
+          images: [
+            alnBrand(
+              "applications/stationery/01-business-cards.jpg",
+              "ALN business cards",
+              {
+                span: "full",
+                caption: "Business cards",
+              },
+            ), // PDF p.23
+            alnBrand(
+              "applications/stationery/02-letterhead.jpg",
+              "ALN letterhead and continuation sheet",
+              {
+                span: "half",
+                caption: "Letterhead",
+              },
+            ), // PDF p.24
+            alnBrand(
+              "applications/stationery/03-envelopes.jpg",
+              "ALN envelopes",
+              {
+                span: "half",
+                caption: "Envelopes",
+              },
+            ), // PDF p.27
+            alnBrand(
+              "applications/stationery/04-a4-notepad.jpg",
+              "ALN A4 notepad",
+              {
+                span: "wide",
+                caption: "A4 notepad",
+              },
+            ), // PDF p.28
+            alnBrand(
+              "applications/stationery/05-a6-notepad.jpg",
+              "ALN A6 notepad",
+              {
+                span: "narrow",
+                caption: "A6 notepad",
+              },
+            ), // PDF p.29
+            alnBrand("applications/stationery/06-memo.jpg", "ALN memorandum", {
+              span: "half",
+              caption: "Memo",
+            }), // PDF p.26
+            alnBrand(
+              "applications/stationery/07-email-signature.jpg",
+              "ALN email signature",
+              {
+                span: "half",
+                caption: "Email signature",
+              },
+            ), // PDF p.30
+            alnBrand(
+              "applications/stationery/08-powerpoint.jpg",
+              "ALN PowerPoint template",
+              {
+                span: "full",
+                caption: "PowerPoint",
+              },
+            ), // PDF p.25
+          ],
+        },
+        {
+          id: "publications",
+          label: "Publications",
+          body: ["Reports, guides and brochures."],
+          images: [
+            alnBrand(
+              "applications/publications/01-external.jpg",
+              "ALN external publications",
+              {
+                span: "full",
+                caption: "External publications",
+              },
+            ), // PDF p.37
+            alnBrand(
+              "applications/publications/02-annual-report.jpg",
+              "ALN annual report and marketing covers",
+              {
+                span: "half",
+                caption: "Annual report",
+              },
+            ), // PDF p.46
+            alnBrand(
+              "applications/publications/03-reports.jpg",
+              "ALN report covers",
+              {
+                span: "half",
+                caption: "Reports",
+              },
+            ), // PDF p.47
+            alnBrand(
+              "applications/publications/04-practice-areas.jpg",
+              "ALN practice area covers in practice colours",
+              {
+                span: "half",
+                caption: "Practice areas",
+              },
+            ), // PDF p.49
+            alnBrand(
+              "applications/publications/05-investment-guides.jpg",
+              "ALN investment guide covers",
+              {
+                span: "half",
+                caption: "Investment guides",
+              },
+            ), // PDF p.50
+            alnBrand(
+              "applications/publications/06-text-styles.jpg",
+              "ALN content text styles",
+              {
+                span: "full",
+                caption: "Content text styles",
+              },
+            ), // PDF p.51
+          ],
+        },
+        {
+          id: "environment",
+          label: "Environment",
+          body: ["Signage, ID cards and uniforms."],
+          images: [
+            alnBrand("applications/environment/01-signage.jpg", "ALN signage", {
+              span: "wide",
+              caption: "Signage",
+            }), // PDF p.32
+            alnBrand(
+              "applications/environment/02-id-card.jpg",
+              "ALN identity card",
+              {
+                span: "narrow",
+                caption: "ID card",
+              },
+            ), // PDF p.31
+            alnBrand(
+              "applications/environment/03-uniforms.jpg",
+              "ALN uniforms across roles",
+              {
+                span: "full",
+                caption: "Uniforms",
+              },
+            ), // PDF p.34
+            alnBrand(
+              "applications/environment/04-security.jpg",
+              "ALN security uniform",
+              {
+                span: "half",
+                caption: "Security",
+              },
+            ), // PDF p.33
+            alnBrand(
+              "applications/environment/05-front-of-house.jpg",
+              "ALN front-of-house uniform",
+              {
+                span: "half",
+                caption: "Front of house",
+              },
+            ), // PDF p.35
+          ],
+        },
+        {
+          id: "advertising",
+          label: "Advertising",
+          body: [
+            "Corporate in red and grey. Departments in their own colour.",
+          ],
+          images: [
+            alnBrand(
+              "applications/advertising/01-corporate.jpg",
+              "ALN corporate-level advertising",
+              {
+                span: "full",
+                caption: "Corporate level",
+              },
+            ), // PDF p.57
+            alnBrand(
+              "applications/advertising/02-department-print.jpg",
+              "ALN department advertising in print",
+              {
+                span: "half",
+                caption: "Department level · print",
+              },
+            ), // PDF p.55
+            alnBrand(
+              "applications/advertising/03-department-posters.jpg",
+              "ALN department posters in practice colours",
+              {
+                span: "half",
+                caption: "Department level · posters",
+              },
+            ), // PDF p.58
+            alnBrand(
+              "applications/advertising/04-options.jpg",
+              "Three ways to build a department advert",
+              {
+                span: "full",
+                caption: "Three ways to build an advert",
+              },
+            ), // PDF p.59
+            alnBrand(
+              "applications/advertising/05-container.jpg",
+              "Department advert with the container super-graphic",
+              {
+                span: "half",
+                caption: "Container",
+              },
+            ), // PDF p.60
+            alnBrand(
+              "applications/advertising/06-map.jpg",
+              "Department advert with the map super-graphic",
+              {
+                span: "half",
+                caption: "Map",
+              },
+            ), // PDF p.61
+          ],
+        },
+      ],
+    },
+
+    /* ── 08 Digital ──────────────────────────────────────────────── */
+    {
+      id: "digital",
+      label: "Digital",
+      heading: "The brand, in motion.",
+      body: ["Social headers, emailers and an animated logo."],
+      groups: [
+        {
+          id: "social",
+          label: "Social",
+          body: ["One header image across every platform."],
+          images: [
+            alnBrand(
+              "digital/social/01-cover-images.jpg",
+              "ALN social media cover images",
+              {
+                span: "full",
+                caption: "Social cover images",
+              },
+            ), // PDF p.64
+          ],
+        },
+        {
+          id: "emailer",
+          label: "Emailer",
+          body: ["Each department newsletter takes its own colour."],
+          images: [
+            alnBrand(
+              "digital/emailer/01-emailer.jpg",
+              "ALN digital emailer",
+              {
+                span: "full",
+                caption: "Digital emailer",
+              },
+            ), // PDF p.65
+          ],
+        },
+        {
+          id: "animated-logo",
+          label: "Animated logo",
+          body: ["Built to loop on social and in presentations."],
+          points: [
+            "Dot. A simple dot with a ripple.",
+            "Map. The dot shrinks and the map grows along its lines.",
+            "Name. The map resolves and ALN swipes in.",
+          ],
+          images: [
+            alnBrand(
+              "digital/animated-logo/01-storyboard.jpg",
+              "ALN animated logo storyboard in ten frames",
+              {
+                span: "full",
+                caption: "Ten frames",
+              },
+            ), // PDF p.66
+          ],
+        },
+        {
+          id: "transitions",
+          label: "Transitions",
+          body: ["Blended shapes, using the same logic as print."],
+          images: [
+            alnBrand(
+              "digital/transitions/01-transitions.jpg",
+              "ALN digital transitions using the super-graphic",
+              {
+                span: "full",
+                caption: "Super-graphic transitions",
+              },
+            ), // PDF p.67
+          ],
+        },
+      ],
+    },
+  ],
+
+  links: [],
+};
+/* ALNBRAND:END */
+
 export const projects: Project[] = [
   flipflopiProject,
   gruthProject,
   kovaLogisticsProject,
   siatProject,
   africaReProject,
+  alnBrandProject,
   // earscProject,
 ];
