@@ -6,6 +6,8 @@ import { AttBioSpread } from "@/components/projects/AttBioSpread";
 import { AttExhibitionPanel } from "@/components/projects/AttExhibitionPanel";
 import { AttTypeBand } from "@/components/projects/AttTypeBand";
 import { AttDiscoveryBoard } from "@/components/projects/AttDiscoveryBoard";
+import { AttStrategyBoard } from "@/components/projects/AttStrategyBoard";
+import { AttCharacterBoard } from "@/components/projects/AttCharacterBoard";
 import { AttRequestFlow } from "@/components/projects/AttRequestFlow";
 import { AttLiveSiteButton } from "@/components/projects/AttLiveSiteButton";
 import type { ProjectBlock, ProjectChapter } from "@/types/project";
@@ -52,6 +54,8 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
     panels,
     marquee,
     discovery,
+    strategy,
+    character,
     flow,
   } = block;
 
@@ -231,6 +235,10 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
 
       {discovery && <AttDiscoveryBoard discovery={discovery} />}
 
+      {strategy && <AttStrategyBoard board={strategy} />}
+
+      {character && <AttCharacterBoard board={character} />}
+
       {swatches && swatches.length > 0 && (
         <AttColourBento
           swatches={swatches}
@@ -331,6 +339,8 @@ export function isTextOnlyChapter(chapter: ProjectChapter): boolean {
     !chapter.panels?.length &&
     !chapter.marquee?.length &&
     !chapter.discovery &&
+    !chapter.strategy &&
+    !chapter.character &&
     !chapter.flow &&
     !chapter.link
   );
@@ -353,6 +363,8 @@ function hasRestContent(chapter: ProjectChapter): boolean {
     chapter.panels?.length ||
     chapter.marquee?.length ||
     chapter.discovery ||
+    chapter.strategy ||
+    chapter.character ||
     chapter.flow ||
     chapter.link,
   );

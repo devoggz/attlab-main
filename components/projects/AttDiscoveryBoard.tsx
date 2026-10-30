@@ -35,7 +35,7 @@ import type {
    site's own tokens (--att-black, --att-line …) so everything inside it
    keeps using the same classes as the rest of the page.                   */
 
-const BRAND = {
+export const BRAND = {
   forest: "#1B2812",
   moss: "#3F5A24",
   gold: "#C49A36",
@@ -43,7 +43,7 @@ const BRAND = {
   cream: "#F4F2EA",
 } as const;
 
-const DARK_PANEL = {
+export const DARK_PANEL = {
   backgroundColor: BRAND.forest,
   color: BRAND.cream,
   "--att-black": BRAND.cream,
@@ -52,7 +52,7 @@ const DARK_PANEL = {
   "--att-signal": BRAND.gold,
 } as CSSProperties;
 
-const ICONS: Record<DiscoveryIcon, LucideIcon> = {
+export const ICONS: Record<DiscoveryIcon, LucideIcon> = {
   eye: Eye,
   pin: MapPin,
   shield: ShieldCheck,
@@ -74,19 +74,19 @@ const ICONS: Record<DiscoveryIcon, LucideIcon> = {
    plays once when it scrolls into view. With reduced motion, or before the
    page hydrates, everything simply shows its final state.                 */
 
-const EASE = "ease-(--att-ease-out-quint)";
-const EXPO = "var(--att-ease-out-expo)";
-const APPLE = "ease-[cubic-bezier(0.28,0.11,0.32,1)]";
+export const EASE = "ease-(--att-ease-out-quint)";
+export const EXPO = "var(--att-ease-out-expo)";
+export const APPLE = "ease-[cubic-bezier(0.28,0.11,0.32,1)]";
 
 const prefersReduced = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const pad = (n: number) => String(n).padStart(2, "0");
+export const pad = (n: number) => String(n).padStart(2, "0");
 
 /** True once `ref` has scrolled into view. Starts true so nothing is hidden
     without JavaScript; hides, then reveals, only when motion is allowed. */
-function useReveal<T extends Element>(threshold = 0.3) {
+export function useReveal<T extends Element>(threshold = 0.3) {
   const ref = useRef<T>(null);
   const [shown, setShown] = useState(true);
 
@@ -120,7 +120,7 @@ function useReveal<T extends Element>(threshold = 0.3) {
 }
 
 /** Counts from its current value to `target` (ease-out quint) once `run`. */
-function useCount(target: number, run: boolean, delay = 0, duration = 1500) {
+export function useCount(target: number, run: boolean, delay = 0, duration = 1500) {
   const [n, setN] = useState(target);
   const cur = useRef(target);
 
@@ -162,7 +162,7 @@ function useCount(target: number, run: boolean, delay = 0, duration = 1500) {
   return n;
 }
 
-function Count({
+export function Count({
   to,
   run,
   delay,
@@ -191,7 +191,7 @@ function Count({
 }
 
 /** Soft fade-up with a small per-item delay. Instant when hiding. */
-const rise = (shown: boolean, i = 0, ms = 900): CSSProperties =>
+export const rise = (shown: boolean, i = 0, ms = 900): CSSProperties =>
   shown
     ? {
         opacity: 1,
@@ -204,7 +204,7 @@ const rise = (shown: boolean, i = 0, ms = 900): CSSProperties =>
         transition: "none",
       };
 
-function splitLead(text: string) {
+export function splitLead(text: string) {
   const t = text.trim();
   const cut = t.search(/[.!?](\s|$)/);
   return cut >= 0
@@ -223,7 +223,7 @@ function Caption({ text, n }: { text: string; n: number }) {
 }
 
 /** Round disc with a line icon — the brand's way of marking a point. */
-function Disc({
+export function Disc({
   icon,
   size = 40,
   className,
@@ -681,12 +681,12 @@ function Concerns({ items }: { items: DiscoveryConcern[] }) {
    then drops a pin on each place. Positions are projected from latitude and
    longitude, so the dots are where the places really are.                */
 
-const MAP = { w: 475.2, h: 589.6 };
-const KENYA_PATH =
+export const MAP = { w: 475.2, h: 589.6 };
+export const KENYA_PATH =
   "M398.9 427.8L397.0 428.3L398.0 425.3L403.7 421.5L406.0 422.4L406.4 423.2L406.3 424.0L405.3 424.8L398.9 427.8ZM30.2 367.7L30.0 358.8L31.3 336.3L31.1 316.5L32.2 306.6L37.1 300.3L39.4 295.7L41.0 289.3L43.6 284.1L49.4 279.9L50.4 277.6L56.6 270.5L60.3 261.4L63.0 258.3L66.5 255.5L69.0 254.0L73.0 252.5L76.2 251.6L76.7 250.9L77.0 249.4L75.9 243.8L77.3 241.9L79.5 238.2L81.9 234.7L84.1 232.4L85.4 230.1L86.0 226.2L86.1 223.4L86.0 218.8L85.3 208.4L82.7 199.6L81.1 189.9L82.3 186.7L80.2 180.9L79.2 180.6L77.6 179.4L75.4 174.0L73.8 169.1L72.8 167.8L65.8 163.5L62.4 153.4L58.5 151.1L56.4 141.0L56.0 138.1L58.2 128.1L58.0 125.8L55.6 123.6L49.1 121.5L43.8 117.3L44.5 115.9L44.9 114.4L42.1 113.4L34.0 96.1L44.4 85.8L55.0 75.3L68.5 62.1L80.9 49.9L91.6 39.4L101.2 30.0L100.9 31.8L101.0 34.2L102.2 35.6L104.1 36.6L106.9 35.6L109.2 34.1L111.6 33.8L125.9 37.7L128.4 41.1L128.2 44.8L128.8 47.4L127.7 50.1L126.5 58.2L126.9 65.6L131.2 71.1L135.0 75.4L138.1 81.4L140.3 83.3L143.5 84.2L153.3 84.5L168.0 84.9L182.0 85.2L183.3 85.4L186.3 86.2L199.2 94.4L211.1 101.8L221.1 108.3L230.9 114.6L240.3 120.8L247.7 125.9L254.9 127.4L266.7 128.1L274.8 128.4L282.3 130.5L293.5 132.5L301.9 133.6L306.9 134.7L320.9 135.9L323.2 135.2L329.4 129.6L336.3 120.4L339.0 115.3L347.9 110.3L363.6 103.3L374.7 98.4L387.0 93.4L392.6 97.7L400.3 104.6L403.7 108.0L406.5 109.5L410.7 110.5L415.8 110.6L418.6 110.4L424.3 109.5L437.6 108.7L445.2 108.8L438.8 117.9L431.1 128.9L417.0 149.1L406.2 159.8L398.1 167.8L397.4 169.2L397.4 178.2L397.5 200.1L397.6 243.9L397.8 287.8L398.0 331.6L398.1 353.5L398.1 360.9L405.2 370.1L412.2 379.1L421.4 391.0L426.3 397.4L427.2 399.5L426.9 403.8L419.3 412.7L413.1 416.7L404.8 418.7L402.3 418.3L399.0 417.0L397.7 419.2L396.7 422.5L394.9 421.8L393.5 420.8L394.3 426.7L395.2 429.7L393.9 433.6L389.8 437.1L389.5 440.0L380.7 447.7L368.2 448.5L361.7 452.3L358.8 455.4L356.5 462.2L357.3 472.6L353.9 480.6L353.2 484.6L346.8 489.8L343.9 494.6L341.8 499.5L340.0 501.6L337.8 512.5L334.8 519.1L334.0 521.3L333.2 523.2L330.9 527.1L329.4 529.8L328.3 531.5L320.7 548.5L314.8 556.1L310.2 555.2L307.1 558.2L306.7 559.6L305.1 558.8L301.2 556.0L293.2 550.3L285.2 544.5L277.3 538.8L269.3 533.0L261.3 527.3L253.3 521.5L245.3 515.8L237.3 510.0L232.7 506.7L230.6 504.7L229.0 500.7L228.2 499.7L226.0 498.5L223.5 498.2L222.8 497.4L222.9 495.5L223.7 492.8L226.7 487.5L227.0 484.4L226.4 480.9L225.5 475.2L224.7 474.0L219.4 471.0L208.3 464.8L197.2 458.6L186.1 452.4L175.1 446.3L164.0 440.1L152.9 433.9L141.8 427.7L130.7 421.5L119.6 415.3L108.5 409.1L97.5 402.9L86.4 396.7L75.3 390.6L64.2 384.4L53.1 378.2L42.0 372.0L37.9 369.7L34.1 367.7L30.2 367.7Z";
 
 /* x, y in map units; label offset and side per place. */
-const PLACES: Record<
+export const PLACES: Record<
   string,
   { x: number; y: number; dx: number; dy: number; end?: boolean; leader?: boolean }
 > = {

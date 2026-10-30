@@ -307,6 +307,101 @@ export type ProjectDiscovery = {
   closing?: { title: string; line: string };
 };
 
+/* ── Strategy & Character boards (GRUTH) ──────────────────────────────────
+   The Strategy and Character chapters, drawn as live UI instead of exported
+   images. Each board is one `kind`; a chapter or group sets `strategy` or
+   `character` and the matching component draws it.                       */
+
+export type StrategyBoard =
+  /** Old way of knowing struck through, new one arriving beside it. */
+  | {
+      kind: "shift";
+      /** Column headings, e.g. "Assumption" → "Evidence". */
+      from: string;
+      to: string;
+      pairs: { from: string; to: string }[];
+    }
+  /** Stacked layers with evidence travelling up; optional brand reveal tile. */
+  | {
+      kind: "layers";
+      /** Top to bottom. Mark the middle one `accent`. */
+      layers: {
+        label: string;
+        note: string;
+        accent?: boolean;
+        chips?: { label: string; icon?: DiscoveryIcon }[];
+      }[];
+      /** Label on the connectors, e.g. "Evidence". */
+      flow?: string;
+      reveal?: { title: string; line?: string };
+    }
+  /** A typographic statement, then Kenya with its observation points. */
+  | {
+      kind: "purpose";
+      statement: { lead: string; emphasis: string; coordinates?: string };
+      map: {
+        label: string;
+        /** Place names known to the Discovery map. */
+        places: string[];
+        report: string;
+        meta?: string;
+      };
+    }
+  /** Numbered steps joined by a line. */
+  | {
+      kind: "steps";
+      steps: { title: string; text: string; icon?: DiscoveryIcon }[];
+    }
+  /** Client · GRUTH layer · reality, with evidence running back. */
+  | {
+      kind: "bridge";
+      from: { label: string; note?: string };
+      layer: { label: string; note?: string; items: string[] };
+      to: { label: string; note?: string };
+    }
+  /** Cards for the people GRUTH serves. */
+  | {
+      kind: "personas";
+      items: { title: string; text: string; icon?: DiscoveryIcon }[];
+    };
+
+export type CharacterBoard =
+  /** The promise, set large over rings spreading from the Datum. */
+  | {
+      kind: "promise";
+      line: string;
+      /** Last words, in the accent colour. */
+      emphasis: string;
+      footer?: { title: string; line: string };
+    }
+  /** Four principles with big numbers. `strike` shows what is set aside. */
+  | {
+      kind: "principles";
+      items: {
+        lead: string;
+        /** Small word between, e.g. "over", "+", "in". */
+        join?: string;
+        tail?: string;
+        strike?: boolean;
+        text: string;
+        icon?: DiscoveryIcon;
+      }[];
+    }
+  /** Each trait on a line between what it is not and what it is. */
+  | {
+      kind: "spectrum";
+      label?: string;
+      /** `value` 0–100: how far toward the trait the point sits. */
+      traits: { trait: string; not: string; value: number }[];
+    }
+  /** Not / Say pairs, the campaign line and three applications. */
+  | {
+      kind: "voice";
+      pairs: { not: string; say: string }[];
+      campaign?: string;
+      applications?: { website: string; social: string; report: string };
+    };
+
 /**
  * A project's story, written as chapters. Each chapter becomes an entry in
  * the case-study sidebar; chapters with `groups` expand to show those groups
@@ -361,6 +456,10 @@ export type ProjectBlock = {
   marquee?: string[];
   /** Discovery board — insights, concerns, research footprint and categories. */
   discovery?: ProjectDiscovery;
+  /** Strategy diagrams, drawn as live UI instead of images. */
+  strategy?: StrategyBoard;
+  /** Character boards (promise, values, personality, voice), drawn as live UI. */
+  character?: CharacterBoard;
   /** GRUTH request flow, drawn as live product UI instead of an image. */
   flow?: "request";
   /** A call-to-action link, e.g. the live site. Hidden until it has an href. */

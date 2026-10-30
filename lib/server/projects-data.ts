@@ -482,6 +482,7 @@ export const gruthProject: Project = {
       },
     },
     /* ── 04 Strategy · slides 04–10 ───────────────────────────────── */
+    /* Drawn as live boards (AttStrategyBoard) — no exported images.   */
     {
       id: "strategy",
       label: "Strategy",
@@ -491,9 +492,24 @@ export const gruthProject: Project = {
         "Brand, service and platform share one aim: make truth easier to establish.",
       ],
       quote: "Trust is stronger with evidence.",
-      images: [
-        gruth("strategy/approach/01-approach.png", "Strategy: from obligation to evidence", { span: "full" }),
-      ],
+      strategy: {
+        kind: "shift",
+        from: "Assumption",
+        to: "Evidence",
+        pairs: [
+          {
+            from: "Updates from the people delivering",
+            to: "An independent account",
+          },
+          {
+            from: "Selected photos and phone calls",
+            to: "Geotagged, timestamped evidence",
+          },
+          { from: "Assurance", to: "Observation" },
+          { from: "Uncertainty left unsaid", to: "Uncertainty stated" },
+          { from: "Trusting the update", to: "Examining the evidence" },
+        ],
+      },
       groups: [
         {
           id: "opportunity",
@@ -503,10 +519,34 @@ export const gruthProject: Project = {
             "An independent layer between the person funding a project and the people delivering it.",
             "Not another update. An independent account of what is there.",
           ],
-          images: [
-            gruth("strategy/opportunity/01-inspector-evidence.jpg", "An inspector documenting a construction detail with evidence markers", { span: "wide" }),
-            gruth("strategy/opportunity/02-introducing-gruth.jpg", "The GRUTH wordmark and Datum symbol on deep green", { span: "narrow" }),
-          ],
+          strategy: {
+            kind: "layers",
+            flow: "Evidence",
+            layers: [
+              {
+                label: "The person funding",
+                note: "Decides from a distance",
+              },
+              {
+                label: "GRUTH",
+                note: "An independent layer",
+                accent: true,
+                chips: [
+                  { label: "Location", icon: "pin" },
+                  { label: "Timestamp", icon: "calendar" },
+                  { label: "Observation", icon: "eye" },
+                ],
+              },
+              {
+                label: "The people delivering",
+                note: "Build and report on the work",
+              },
+            ],
+            reveal: {
+              title: "GRUTH",
+              line: "Independent verification for decisions made at a distance.",
+            },
+          },
         },
         {
           id: "purpose",
@@ -516,21 +556,58 @@ export const gruthProject: Project = {
             "Independent, locally gathered evidence, wherever the client lives.",
             "The vision: a future where distance is no longer a blind spot.",
           ],
-          images: [
-            gruth("strategy/purpose/01-purpose.jpg", "A field inspector documenting a site, with a coordinate graphic", { span: "half" }),
-            gruth("strategy/purpose/02-vision-map.jpg", "Map of Kenya with observation points feeding one report", { span: "half" }),
-          ],
+          strategy: {
+            kind: "purpose",
+            statement: {
+              lead: "Distance is no longer",
+              emphasis: "a blind spot.",
+              coordinates: "Nairobi · 1.2921° S, 36.8219° E",
+            },
+            map: {
+              label: "Observation points",
+              places: [
+                "Eldoret",
+                "Nakuru",
+                "Kisumu",
+                "Kiambu",
+                "Nairobi",
+                "Machakos",
+                "Mombasa",
+              ],
+              report: "One report, from every point.",
+              meta: "Geotagged · Timestamped",
+            },
+          },
         },
         {
           id: "mission",
           label: "Mission",
           heading: "We turn observations into evidence.",
-          points: [
-            "Understand. Establish what needs to be verified.",
-            "Assign. Arrange an appropriate local inspector.",
-            "Observe. Document the conditions and the evidence.",
-            "Report. Present findings the client can act on.",
-          ],
+          strategy: {
+            kind: "steps",
+            steps: [
+              {
+                title: "Understand",
+                text: "Establish what needs to be verified.",
+                icon: "pin",
+              },
+              {
+                title: "Assign",
+                text: "Arrange an appropriate local inspector.",
+                icon: "handshake",
+              },
+              {
+                title: "Observe",
+                text: "Document the conditions and the evidence.",
+                icon: "eye",
+              },
+              {
+                title: "Report",
+                text: "Present findings the client can act on.",
+                icon: "shield",
+              },
+            ],
+          },
         },
         {
           id: "positioning",
@@ -541,31 +618,51 @@ export const gruthProject: Project = {
           ],
           quote:
             "We do not ask people to trust the update. We help them examine the evidence.",
-          images: [
-            gruth("strategy/positioning/01-positioning.jpg", "Diaspora client, GRUTH verification layer, on-the-ground reality", { span: "full" }),
-          ],
+          strategy: {
+            kind: "bridge",
+            from: { label: "Diaspora client", note: "Remote decision-making" },
+            layer: {
+              label: "GRUTH verification layer",
+              items: ["Field observation", "Evidence capture", "Reporting"],
+            },
+            to: { label: "On-the-ground reality", note: "Sites, land and events" },
+          },
         },
         {
           id: "audience",
           label: "Audience",
           heading: "People who care about what happens back home.",
-          points: [
-            "The diaspora homeowner. Building a family home remotely.",
-            "The property buyer. Needs on-the-ground checks of land and property.",
-            "The remote investor. Needs to know the reality matches the proposal.",
-            "The family abroad. Wants trusted documentation of what they cannot attend.",
-          ],
-          images: [
-            gruth("strategy/audience/01-homeowner.jpg", "A diaspora homeowner reviewing build progress", { span: "half" }),
-            gruth("strategy/audience/02-buyer.jpg", "A property buyer checking land", { span: "half" }),
-            gruth("strategy/audience/03-investor.jpg", "A remote investor reviewing a business site", { span: "half" }),
-            gruth("strategy/audience/04-family.jpg", "A family abroad following an event at home", { span: "half" }),
-          ],
+          strategy: {
+            kind: "personas",
+            items: [
+              {
+                title: "The diaspora homeowner",
+                text: "Building a family home remotely.",
+                icon: "building",
+              },
+              {
+                title: "The property buyer",
+                text: "Needs on-the-ground checks of land and property.",
+                icon: "land",
+              },
+              {
+                title: "The remote investor",
+                text: "Needs to know the reality matches the proposal.",
+                icon: "trend",
+              },
+              {
+                title: "The family abroad",
+                text: "Wants trusted documentation of what they cannot attend.",
+                icon: "calendar",
+              },
+            ],
+          },
         },
       ],
     },
 
     /* ── 05 Character · slides 11–14 ──────────────────────────────── */
+    /* Drawn as live boards (AttCharacterBoard) — no exported images.  */
     {
       id: "character",
       label: "Character",
@@ -580,23 +677,55 @@ export const gruthProject: Project = {
             "An independent view of the ground, documented clearly enough to act on.",
             "The promise is not that every project goes to plan. It is a clearer view of the matters we are asked to verify.",
           ],
-          images: [
-            gruth("character/promise/01-promise.jpg", "An inspector at work, with the brand promise set large", { span: "full" }),
-          ],
+          character: {
+            kind: "promise",
+            line: "When you can’t be there,",
+            emphasis: "we are.",
+            footer: {
+              title: "GRUTH",
+              line: "Independent verification for decisions made at a distance.",
+            },
+          },
         },
         {
           id: "values",
           label: "Values",
           heading: "Four principles. One standard of truth.",
-          points: [
-            "Evidence over assumption. Findings rest on observation, not assurance.",
-            "Independence over influence. Verification serves the client, not the party verified.",
-            "Local presence, global access. Ground-level knowledge, available anywhere.",
-            "Accountability in every detail. Findings recorded, traceable, uncertainty stated.",
-          ],
-          images: [
-            gruth("character/values/01-values.jpg", "The four GRUTH values", { span: "full", ratio: "21/9" }),
-          ],
+          character: {
+            kind: "principles",
+            items: [
+              {
+                lead: "Evidence",
+                join: "over",
+                tail: "assumption",
+                strike: true,
+                text: "Findings rest on observation, not assurance.",
+                icon: "eye",
+              },
+              {
+                lead: "Independence",
+                join: "over",
+                tail: "influence",
+                strike: true,
+                text: "Verification serves the client, not the party verified.",
+                icon: "shield",
+              },
+              {
+                lead: "Local presence",
+                join: "+",
+                tail: "global access",
+                text: "Ground-level knowledge, available anywhere.",
+                icon: "pin",
+              },
+              {
+                lead: "Accountability",
+                join: "in",
+                tail: "every detail",
+                text: "Findings recorded, traceable, uncertainty stated.",
+                icon: "handshake",
+              },
+            ],
+          },
         },
         {
           id: "personality",
@@ -605,9 +734,18 @@ export const gruthProject: Project = {
           body: [
             "Competence without coldness. Reassurance without sentiment. It does not need to look intimidating to look credible.",
           ],
-          images: [
-            gruth("character/personality/01-personality.jpg", "GRUTH brand personality spectrum", { span: "full" }),
-          ],
+          character: {
+            kind: "spectrum",
+            label: "Where the brand sits",
+            // ✎ value = how far toward the trait (0–100); the "not" word is the other end.
+            traits: [
+              { trait: "Grounded", not: "generic", value: 88 },
+              { trait: "Precise", not: "complicated", value: 90 },
+              { trait: "Dependable", not: "sentimental", value: 84 },
+              { trait: "Human", not: "cold", value: 72 },
+              { trait: "Uncompromising", not: "intimidating", value: 80 },
+            ],
+          },
         },
         {
           id: "voice",
@@ -617,16 +755,37 @@ export const gruthProject: Project = {
             "No exaggerated promises. No fear-based marketing.",
             "Campaign line: Stop sending money on faith alone.",
           ],
-          points: [
-            "Not “Everything is under control.” Say “Here is what we verified.”",
-            "Not “Your project is progressing well.” Say “Here is the work observed during the site visit.”",
-            "Not “We guarantee your investment is safe.” Say “We independently document the conditions within the agreed scope.”",
-            "Not “Trust us with your money.” Say “Review the evidence before making your next decision.”",
-            "Not “Don't let people scam you.” Say “Make informed decisions with independent verification.”",
-          ],
-          images: [
-            gruth("character/voice/01-messaging.jpg", "GRUTH messaging on a website hero, a social post and a report cover", { span: "full" }),
-          ],
+          character: {
+            kind: "voice",
+            pairs: [
+              {
+                not: "Everything is under control.",
+                say: "Here is what we verified.",
+              },
+              {
+                not: "Your project is progressing well.",
+                say: "Here is the work observed during the site visit.",
+              },
+              {
+                not: "We guarantee your investment is safe.",
+                say: "We independently document the conditions within the agreed scope.",
+              },
+              {
+                not: "Trust us with your money.",
+                say: "Review the evidence before making your next decision.",
+              },
+              {
+                not: "Don’t let people scam you.",
+                say: "Make informed decisions with independent verification.",
+              },
+            ],
+            campaign: "Stop sending money on faith alone.",
+            applications: {
+              website: "Review the evidence before making your next decision.",
+              social: "Make informed decisions with independent verification.",
+              report: "Here is what we verified.",
+            },
+          },
         },
       ],
     },
