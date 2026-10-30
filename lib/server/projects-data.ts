@@ -488,21 +488,21 @@ export const gruthProject: Project = {
       label: "Strategy",
       heading: "From assumption to evidence.",
       body: [
-        "One experience, from brand promise to verification report.",
-        "Brand, service and platform share one aim: make truth easier to establish.",
+        "Brand, service and platform share one aim: to make the truth easier to establish.",
+        "The same idea runs from the first promise to the final report.",
       ],
-      quote: "Trust is stronger with evidence.",
+      quote: "Trust is stronger when it rests on evidence.",
       strategy: {
         kind: "shift",
         from: "Assumption",
         to: "Evidence",
         pairs: [
           {
-            from: "Updates from the people delivering",
+            from: "Updates from those delivering",
             to: "An independent account",
           },
           {
-            from: "Selected photos and phone calls",
+            from: "Selected photos and calls",
             to: "Geotagged, timestamped evidence",
           },
           { from: "Assurance", to: "Observation" },
@@ -517,7 +517,7 @@ export const gruthProject: Project = {
           heading: "What if trust came with evidence?",
           body: [
             "An independent layer between the person funding a project and the people delivering it.",
-            "Not another update. An independent account of what is there.",
+            "Not another update, but an independent account of what is actually there.",
           ],
           strategy: {
             kind: "layers",
@@ -539,7 +539,7 @@ export const gruthProject: Project = {
               },
               {
                 label: "The people delivering",
-                note: "Build and report on the work",
+                note: "Builds and reports on the work",
               },
             ],
             reveal: {
@@ -553,8 +553,8 @@ export const gruthProject: Project = {
           label: "Purpose",
           heading: "Make the truth on the ground accessible from anywhere.",
           body: [
-            "Independent, locally gathered evidence, wherever the client lives.",
-            "The vision: a future where distance is no longer a blind spot.",
+            "Independent evidence, gathered locally and available wherever the client lives.",
+            "Our vision: a future in which no decision has to be made blind.",
           ],
           strategy: {
             kind: "purpose",
@@ -593,12 +593,12 @@ export const gruthProject: Project = {
               },
               {
                 title: "Assign",
-                text: "Arrange an appropriate local inspector.",
+                text: "Match a vetted local inspector to the site.",
                 icon: "handshake",
               },
               {
                 title: "Observe",
-                text: "Document the conditions and the evidence.",
+                text: "Record conditions on site, with place and time.",
                 icon: "eye",
               },
               {
@@ -637,23 +637,27 @@ export const gruthProject: Project = {
             items: [
               {
                 title: "The diaspora homeowner",
-                text: "Building a family home remotely.",
+                text: "Building a family home from abroad.",
                 icon: "building",
+                image: gruth("strategy/audience/01-homeowner.jpg", "A family home under construction"),
               },
               {
                 title: "The property buyer",
-                text: "Needs on-the-ground checks of land and property.",
+                text: "Needs on-the-ground checks before paying for land or property.",
                 icon: "land",
+                image: gruth("strategy/audience/02-buyer.jpg", "Residential plots of land seen from above"),
               },
               {
                 title: "The remote investor",
                 text: "Needs to know the reality matches the proposal.",
                 icon: "trend",
+                image: gruth("strategy/audience/03-investor.jpg", "A business owner reviewing investment documents"),
               },
               {
                 title: "The family abroad",
                 text: "Wants trusted documentation of what they cannot attend.",
                 icon: "calendar",
+                image: gruth("strategy/audience/04-family.jpg", "A family on a video call"),
               },
             ],
           },
@@ -675,7 +679,7 @@ export const gruthProject: Project = {
           heading: "When you can't be there, we are.",
           body: [
             "An independent view of the ground, documented clearly enough to act on.",
-            "The promise is not that every project goes to plan. It is a clearer view of the matters we are asked to verify.",
+            "We do not promise that every project goes to plan. We promise a clear view of what we are asked to verify.",
           ],
           character: {
             kind: "promise",
@@ -753,7 +757,6 @@ export const gruthProject: Project = {
           heading: "Say what we know. Show how we know it.",
           body: [
             "No exaggerated promises. No fear-based marketing.",
-            "Campaign line: Stop sending money on faith alone.",
           ],
           character: {
             kind: "voice",
@@ -1068,10 +1071,129 @@ export const gruthProject: Project = {
           heading: "Evidence should be easy to examine.",
           body: [
             "Scope, evidence, findings and limits in one report. Direct observation is kept apart from interpretation.",
+            "It reaches the client dashboard the moment the inspector submits it.",
           ],
-          images: [
-            gruth("platform/report/01-report.jpg", "A GRUTH verification report on a laptop and in print", { span: "full", caption: "Verification report" }),
-          ],
+          // Drawn in code (AttReportBoard), not an image. Illustrative data.
+          report: {
+            tag: "Sample report",
+            reference: "GR-0482",
+            meta: [
+              { label: "Service", value: "Construction verification" },
+              { label: "County", value: "Nairobi" },
+              { label: "Turnaround", value: "48 hours" },
+              { label: "Inspector", value: "Vetted, local" },
+            ],
+            summary:
+              "Ground-floor slab inspected against the approved plan. The work matches the stage billed. Two items need the contractor’s attention before the next payment.",
+            scope: ["Stage visit", "Materials", "Quantities", "Grades", "Plan check"],
+            evidence: [
+              {
+                image: gruth(
+                  "platform/report/evidence/01-reinforcement.jpg",
+                  "Steel reinforcement laid for a concrete slab",
+                  { ratio: "4/3" },
+                ),
+                caption: "Slab reinforcement",
+                gps: "1.2921° S, 36.8219° E",
+                time: "14:32 EAT",
+              },
+              {
+                image: gruth(
+                  "platform/report/evidence/02-materials.jpg",
+                  "Cement bags stored on a construction site",
+                  { ratio: "4/3" },
+                ),
+                caption: "Cement storage",
+                gps: "1.2922° S, 36.8221° E",
+                time: "14:41 EAT",
+              },
+              {
+                image: gruth(
+                  "platform/report/evidence/03-structure.jpg",
+                  "A building frame rising on site",
+                  { ratio: "4/3" },
+                ),
+                caption: "Column starters",
+                gps: "1.2920° S, 36.8218° E",
+                time: "14:55 EAT",
+              },
+            ],
+            evidenceNote: "12 photos · 2 videos in the dashboard",
+            findings: [
+              {
+                kind: "observed",
+                text: "Reinforcement is laid at the specified spacing across the slab.",
+              },
+              {
+                kind: "observed",
+                text: "Cement is stored off the ground and under cover.",
+              },
+              {
+                kind: "observed",
+                text: "Two column starters sit out of line with the plan.",
+              },
+              {
+                kind: "interpreted",
+                text: "The visible work is consistent with the stage billed.",
+              },
+            ],
+            ratings: [
+              { label: "Work quality", value: 4.5 },
+              { label: "Safety compliance", value: 4 },
+            ],
+            recommendations: [
+              "Have the contractor correct the two column starters before the next pour.",
+              "Ask for delivery notes showing the steel grades used.",
+              "Book the next stage visit before the roof slab.",
+            ],
+            limits:
+              "Verified within the agreed scope only. Structural design and load calculations were not assessed.",
+            notes: [
+              {
+                section: "scope",
+                title: "Scope",
+                text: "What was asked, and what was not. Agreed before the visit.",
+              },
+              {
+                section: "evidence",
+                title: "Evidence",
+                text: "Every photo carries the place and the time it was taken.",
+              },
+              {
+                section: "findings",
+                title: "Findings",
+                text: "What the inspector saw is labelled apart from what it suggests.",
+              },
+              {
+                section: "ratings",
+                title: "Ratings",
+                text: "Quality and safety on the same scale, with clear next steps.",
+              },
+              {
+                section: "limits",
+                title: "Limits",
+                text: "What the report cannot tell you is stated, not left unsaid.",
+              },
+            ],
+            journey: ["Request", "Coordination", "Field verification", "Reporting"],
+            arrival: [
+              {
+                title: "In your dashboard",
+                text: "Each report is kept with its photos, video and ratings, by project.",
+                icon: "file",
+              },
+              {
+                title: "Alerted at once",
+                text: "A push notification and an email, the moment it is submitted.",
+                icon: "bell",
+              },
+              {
+                title: "Then, ongoing",
+                text: "A budget tracker, county material prices and a message line for the same project.",
+                icon: "message",
+              },
+            ],
+          },
         },
         {
           id: "dashboards",

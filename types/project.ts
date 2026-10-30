@@ -230,7 +230,10 @@ export type DiscoveryIcon =
   | "trend"
   | "coins"
   | "camera"
-  | "calendar";
+  | "calendar"
+  | "bell"
+  | "file"
+  | "message";
 
 /** A headline number that counts up, e.g. 12 · Research sessions. */
 export type DiscoveryStat = {
@@ -362,7 +365,13 @@ export type StrategyBoard =
   /** Cards for the people GRUTH serves. */
   | {
       kind: "personas";
-      items: { title: string; text: string; icon?: DiscoveryIcon }[];
+      items: {
+        title: string;
+        text: string;
+        icon?: DiscoveryIcon;
+        /** Photograph across the top of the card. Falls back to a brand tile. */
+        image?: ProjectImage;
+      }[];
     };
 
 export type CharacterBoard =
@@ -401,6 +410,52 @@ export type CharacterBoard =
       campaign?: string;
       applications?: { website: string; social: string; report: string };
     };
+
+/* ── Report board (GRUTH) ─────────────────────────────────────────────────
+   One verification report, drawn as the page the client actually receives,
+   with a rail that explains how to read it, then what happens after it
+   arrives. Illustrative data; every part is editable here.               */
+
+export type ReportSectionId =
+  | "scope"
+  | "evidence"
+  | "findings"
+  | "ratings"
+  | "limits";
+
+export type ReportBoard = {
+  /** Small tag above the report, e.g. "Sample report". */
+  tag?: string;
+  /** e.g. "GR-0482". */
+  reference: string;
+  /** Four label / value pairs under the masthead. */
+  meta: { label: string; value: string }[];
+  /** The formal summary. */
+  summary: string;
+  /** What was checked: short chips. */
+  scope: string[];
+  /** Three photographs, each with the location and time it was taken. */
+  evidence: {
+    image: ProjectImage;
+    caption: string;
+    gps: string;
+    time: string;
+  }[];
+  /** Under the photographs, e.g. "12 photos · 2 videos in the dashboard". */
+  evidenceNote?: string;
+  /** Direct observation is kept apart from interpretation. */
+  findings: { kind: "observed" | "interpreted"; text: string }[];
+  /** `value` 0–5. */
+  ratings: { label: string; value: number }[];
+  recommendations: string[];
+  limits: string;
+  /** The rail beside the report: one note per section, in this order. */
+  notes: { section: ReportSectionId; title: string; text: string }[];
+  /** The four journey stages shown above the report; the last is "here". */
+  journey: string[];
+  /** What happens once the report is delivered. */
+  arrival: { title: string; text: string; icon?: DiscoveryIcon }[];
+};
 
 /**
  * A project's story, written as chapters. Each chapter becomes an entry in
@@ -462,6 +517,8 @@ export type ProjectBlock = {
   character?: CharacterBoard;
   /** GRUTH request flow, drawn as live product UI instead of an image. */
   flow?: "request";
+  /** GRUTH verification report, drawn as the real page plus a reading rail. */
+  report?: ReportBoard;
   /** A call-to-action link, e.g. the live site. Hidden until it has an href. */
   link?: ProjectLink;
 };

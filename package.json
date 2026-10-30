@@ -12,7 +12,8 @@
     "films:fix": "node scripts/ensure-film-links.mjs",
     "aln:placeholders": "node scripts/aln-placeholders.mjs",
     "aln-brand:placeholders": "node scripts/aln-brand-placeholders.mjs",
-    "gruth:placeholders": "node scripts/gruth-placeholders.mjs"
+    "gruth:placeholders": "node scripts/gruth-placeholders.mjs",
+    "gruth:photos": "node scripts/gruth-photos.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -1,0 +1,62 @@
+{
+  "challenge/03-the-evidence.jpg": {
+    "id": 8369219,
+    "sha": "00d2a6ecf732384a39a7d8d63602d0231a781b9c",
+    "title": "A man in a grey suit reading documents",
+    "page": "https://www.pexels.com/photo/8369219/"
+  },
+  "discovery/categories/05-materials.jpg": {
+    "id": 12278566,
+    "sha": "f0703a26a1f737606f29bc656d7acce50a0d7870",
+    "title": "Wood stored on a construction site",
+    "page": "https://www.pexels.com/photo/12278566/"
+  },
+  "discovery/categories/07-events.jpg": {
+    "id": 32223290,
+    "sha": "65395ea56aa2fc33fef11e7aa279fbdb5e5b821c",
+    "title": "Traditional African wedding in Kano, Nigeria",
+    "page": "https://www.pexels.com/photo/32223290/"
+  },
+  "strategy/audience/01-homeowner.jpg": {
+    "id": 4692281,
+    "sha": "d1fb66fb3d74aa566e526cdbd50edfb473774b63",
+    "title": "A brick house under construction",
+    "page": "https://www.pexels.com/photo/4692281/"
+  },
+  "strategy/audience/02-buyer.jpg": {
+    "id": 3030296,
+    "sha": "bdfb596f07de0a03750c87758a6b411637310724",
+    "title": "Aerial view of plots of farm land",
+    "page": "https://www.pexels.com/photo/3030296/"
+  },
+  "strategy/audience/03-investor.jpg": {
+    "id": 5648196,
+    "sha": "e3cfcdd9de9027d1dcfa557aad783c34a21fe90e",
+    "title": "Businessman reading documents near an old building",
+    "page": "https://www.pexels.com/photo/5648196/"
+  },
+  "strategy/audience/04-family.jpg": {
+    "id": 7705708,
+    "sha": "5c1e3e4d4524d9163270d18b943e7e8749a1796f",
+    "title": "A family having a video call",
+    "page": "https://www.pexels.com/photo/7705708/"
+  },
+  "platform/report/evidence/01-reinforcement.jpg": {
+    "id": 26107204,
+    "sha": "b3d1eca5287a666ddcd9c2647d14bd39459912c7",
+    "title": "A builder standing next to a hole filled with concrete",
+    "page": "https://www.pexels.com/photo/26107204/"
+  },
+  "platform/report/evidence/02-materials.jpg": {
+    "id": 29519165,
+    "sha": "da751368a93f3d00b3ca845333256bcfa54a5e1e",
+    "title": "Stack of cement bags in warehouse setting",
+    "page": "https://www.pexels.com/photo/29519165/"
+  },
+  "platform/report/evidence/03-structure.jpg": {
+    "id": 10202865,
+    "sha": "3171d8d20a6a0f3c30bb4b3536871e8d1db42200",
+    "title": "Construction workers on the building site",
+    "page": "https://www.pexels.com/photo/10202865/"
+  }
+}

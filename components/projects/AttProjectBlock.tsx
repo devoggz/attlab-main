@@ -9,6 +9,7 @@ import { AttDiscoveryBoard } from "@/components/projects/AttDiscoveryBoard";
 import { AttStrategyBoard } from "@/components/projects/AttStrategyBoard";
 import { AttCharacterBoard } from "@/components/projects/AttCharacterBoard";
 import { AttRequestFlow } from "@/components/projects/AttRequestFlow";
+import { AttReportBoard } from "@/components/projects/AttReportBoard";
 import { AttLiveSiteButton } from "@/components/projects/AttLiveSiteButton";
 import type { ProjectBlock, ProjectChapter } from "@/types/project";
 import { cn } from "@/lib/utils/cn";
@@ -57,6 +58,7 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
     strategy,
     character,
     flow,
+    report,
   } = block;
 
   /* Two-column layout: intro on the left, facts stacked on the right. */
@@ -233,6 +235,8 @@ function Block({ block, level }: { block: ProjectBlock; level: Level }) {
 
       {flow === "request" && <AttRequestFlow />}
 
+      {report && <AttReportBoard report={report} />}
+
       {discovery && <AttDiscoveryBoard discovery={discovery} />}
 
       {strategy && <AttStrategyBoard board={strategy} />}
@@ -342,6 +346,7 @@ export function isTextOnlyChapter(chapter: ProjectChapter): boolean {
     !chapter.strategy &&
     !chapter.character &&
     !chapter.flow &&
+    !chapter.report &&
     !chapter.link
   );
 }
@@ -366,6 +371,7 @@ function hasRestContent(chapter: ProjectChapter): boolean {
     chapter.strategy ||
     chapter.character ||
     chapter.flow ||
+    chapter.report ||
     chapter.link,
   );
 }

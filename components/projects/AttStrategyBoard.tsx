@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Fragment, useState } from "react";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
@@ -570,7 +571,7 @@ function Steps({ data }: { data: Of<"steps"> }) {
               <div className="att-surface-card flex h-full flex-col gap-[clamp(1.5rem,3vw,2.5rem)] rounded-sm p-[clamp(1.25rem,2vw,1.75rem)]">
                 <div className="flex items-start justify-between gap-4">
                   <Disc icon={s.icon} size={40} />
-                  <span className="att-index block text-(--att-signal)">
+                  <span className="att-index block text-(--att-black)/45">
                     {pad(i + 1)}
                   </span>
                 </div>
@@ -709,37 +710,76 @@ function Bridge({ data }: { data: Of<"bridge"> }) {
   );
 }
 
-/* ── 06 Audience: four people ─────────────────────────────────────────── */
+/* ── 06 Audience: four people ───────────────────────────────────────────
+   One photograph, one name, one line. Every card shares the same frame (4:3)
+   and the same text block, so the row reads as a set.                    */
+
+function Persona({
+  item,
+  n,
+}: {
+  item: Of<"personas">["items"][number];
+  n: number;
+}) {
+  const [failed, setFailed] = useState(false);
+  const photo = item.image && !failed;
+
+  return (
+    <li className="att-surface-card flex flex-col overflow-hidden rounded-sm">
+      <div
+        className="att-work-media relative aspect-[4/3] overflow-hidden"
+        style={{ backgroundColor: BRAND.forest }}
+      >
+        {photo && item.image && (
+          <Image
+            src={item.image.src}
+            alt={item.image.alt}
+            fill
+            sizes="(min-width:1024px) 22vw, (min-width:640px) 46vw, 92vw"
+            className="object-cover"
+            style={
+              item.image.position
+                ? { objectPosition: item.image.position }
+                : undefined
+            }
+            onError={() => setFailed(true)}
+          />
+        )}
+        {!photo && (
+          <span className="absolute inset-0 grid place-items-center">
+            <Disc icon={item.icon} size={52} />
+          </span>
+        )}
+        <span
+          className="att-index absolute top-3 left-3 grid h-6 min-w-6 place-items-center rounded-full px-2"
+          style={{ backgroundColor: BRAND.forest, color: BRAND.gold }}
+        >
+          {pad(n)}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col gap-[0.618em] p-[clamp(1.25rem,2vw,1.75rem)]">
+        <p className="att-heading text-(length:--att-fs-1)! leading-snug! font-medium! text-(--att-black)">
+          {item.title}
+        </p>
+        <p
+          className="att-body text-[0.9rem]! text-(--att-black)/60!"
+          style={{ lineHeight: 1.618 }}
+        >
+          {item.text}
+        </p>
+      </div>
+    </li>
+  );
+}
 
 function Personas({ data }: { data: Of<"personas"> }) {
   return (
     <ol
       data-fx="stagger"
-      className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4"
+      className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
     >
       {data.items.map((p, i) => (
-        <li
-          key={p.title}
-          className="att-surface-card flex flex-col gap-[clamp(1.5rem,3vw,2.5rem)] rounded-sm p-[clamp(1.25rem,2vw,1.75rem)]"
-        >
-          <div className="flex items-start justify-between gap-4">
-            <Disc icon={p.icon} size={44} />
-            <span className="att-index block text-(--att-signal)">
-              {pad(i + 1)}
-            </span>
-          </div>
-          <div>
-            <p className="att-heading text-(length:--att-fs-1)! leading-snug! font-medium! text-(--att-black)">
-              {p.title}
-            </p>
-            <p
-              className="att-body mt-[0.618em] text-[0.9rem]! text-(--att-black)/60!"
-              style={{ lineHeight: 1.618 }}
-            >
-              {p.text}
-            </p>
-          </div>
-        </li>
+        <Persona key={p.title} item={p} n={i + 1} />
       ))}
     </ol>
   );

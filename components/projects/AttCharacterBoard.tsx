@@ -183,7 +183,7 @@ function Principle({
             style={enter(shown, 250, 900, 8)}
           >
             {item.join && (
-              <span className={cn(MONO, "text-(--att-signal)")}>{item.join}</span>
+              <span className={cn(MONO, "text-(--att-black)/55!")}>{item.join}</span>
             )}
             <span className="relative inline-block">
               <span
@@ -324,7 +324,9 @@ function VoiceRow({ pair }: { pair: Of<"voice">["pairs"][number] }) {
       className="grid gap-x-8 gap-y-2 border-t border-(--att-line) py-4 first:border-t-0 md:grid-cols-2 md:py-5"
     >
       <div className="flex items-baseline gap-3">
-        <span className={cn(MONO, "w-8 shrink-0 text-(--att-black)/45!")}>
+        <span
+          className={cn(MONO, "w-8 shrink-0 text-(--att-black)/45! md:hidden")}
+        >
           Not
         </span>
         <p
@@ -346,7 +348,11 @@ function VoiceRow({ pair }: { pair: Of<"voice">["pairs"][number] }) {
         className="flex items-baseline gap-3"
         style={enter(shown, 500, 1000, 8)}
       >
-        <span className={cn(MONO, "w-8 shrink-0 text-(--att-signal)")}>Say</span>
+        <span
+          className={cn(MONO, "w-8 shrink-0 text-(--att-black) md:hidden")}
+        >
+          Say
+        </span>
         <p className="att-body text-[0.95rem]! leading-snug! text-(--att-black)!">
           {pair.say}
         </p>
@@ -503,11 +509,20 @@ function Applications({
 function Voice({ data }: { data: Of<"voice"> }) {
   return (
     <div className="flex flex-col gap-(--att-sp-lg)">
-      <ol className="border-y border-(--att-line)">
-        {data.pairs.map((pair) => (
-          <VoiceRow key={pair.not} pair={pair} />
-        ))}
-      </ol>
+      <div>
+        <div
+          aria-hidden="true"
+          className="hidden grid-cols-2 gap-x-8 border-t border-(--att-line) py-3 md:grid"
+        >
+          <p className={cn(MONO, "text-(--att-black)/45!")}>We don’t say</p>
+          <p className={cn(MONO, "text-(--att-black)!")}>We say</p>
+        </div>
+        <ol className="border-y border-(--att-line)">
+          {data.pairs.map((pair) => (
+            <VoiceRow key={pair.not} pair={pair} />
+          ))}
+        </ol>
+      </div>
       {data.campaign && <Campaign line={data.campaign} />}
       {data.applications && <Applications data={data.applications} />}
     </div>

@@ -3,15 +3,18 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
+  Bell,
   Building2,
   CalendarHeart,
   Cctv,
   Coins,
   Eye,
+  FileText,
   Handshake,
   HardHat,
   MapPin,
   MapPinned,
+  MessageSquare,
   ShieldCheck,
   Store,
   TrendingUp,
@@ -66,6 +69,9 @@ export const ICONS: Record<DiscoveryIcon, LucideIcon> = {
   coins: Coins,
   camera: Cctv,
   calendar: CalendarHeart,
+  bell: Bell,
+  file: FileText,
+  message: MessageSquare,
 };
 
 /* ── Motion ───────────────────────────────────────────────────────────────
