@@ -227,6 +227,19 @@ const gruthSpecs = [
   { label: "SURFACES", value: "CLIENT / INSPECTOR / ADMIN" },
 ];
 
+/* GRUTH:BEGIN
+   GRUTH case study. The chapters follow the brand presentation:
+     The Story        Overview · Challenge · Discovery · Strategy · Character
+     The Identity     Identity
+     The Applications Product Design · Applications
+     The System       System
+     The Promise      Promise
+
+   IMAGES: every picture is a gruth("path", "alt", { … }) call. The placeholder
+   script reads them from this block, so keep that shape:
+     pnpm gruth:placeholders           draw any missing placeholder
+     pnpm gruth:placeholders --list    print the shot list only
+   To go live, save the real image at the same path and filename. */
 export const gruthProject: Project = {
   id: "proj-008",
   slug: "gruth-verification-platform",
@@ -244,6 +257,7 @@ export const gruthProject: Project = {
   problem: "Updates are not evidence.",
   solution: "One brand and product that make the truth easier to establish.",
   production: [
+    "Brand strategy",
     "Brand identity",
     "Product strategy and wireframes",
     "UX/UI design",
@@ -255,36 +269,36 @@ export const gruthProject: Project = {
   cover: gruth("cover.jpg", "GRUTH client dashboard on desktop and mobile"),
 
   chapters: [
-    /* ── 01 Overview ─────────────────────────────────────────────── */
+    /* ── 01 Overview · slide 01 ───────────────────────────────────── */
     {
       id: "overview",
       label: "Overview",
-      heading: "When you can't be there, we are.",
-      body: ["Independent verification, delivered as evidence."],
-      // quote: "Know what's true. Before you commit.",
+      heading: "Know what's true. Before you commit.",
+      body: ["Independent verification across Kenya."],
       images: [
         gruth("overview/01-overview.png", "GRUTH platform overview", {
           span: "full",
-          // caption: "Verification platform",
         }),
-        // gruth("overview/02-journey.png", "From request to report", {
-        //   span: "half",
-        //   // caption: "Request to report",
-        // }),
-        // gruth("overview/03-devices.png", "GRUTH across desktop and mobile", {
-        //   span: "half",
-        //   // caption: "Connected experience",
-        // }),
       ],
     },
 
-    /* ── 02 Challenge ────────────────────────────────────────────── */
+    /* ── 02 Challenge · slides 02–03 ──────────────────────────────── */
     {
       id: "challenge",
       label: "Challenge",
-      heading: "Trust has a visibility problem.",
+      heading: "You're expected to trust what you cannot see.",
       body: [
-        "For clients investing from abroad, the only view of a site is what the people involved choose to report. Progress updates, photos and assurances all come from the party with something at stake, and none of it proves what is actually on the ground. Decisions worth a great deal of money end up resting on trust alone. The challenge was to close that distance: to give clients a credible, independent way to know what is really happening, without having to be there.",
+        "Money travels easily. Certainty does not. Updates come from the people delivering the work, so they show selected moments, not the full picture.",
+      ],
+      points: [
+        "Incomplete evidence. Photos and phone calls show selected moments.",
+        "Limited accountability. No independent view of what was delivered.",
+        "Expensive uncertainty. Late discoveries mean wasted money and delay.",
+      ],
+      images: [
+        gruth("challenge/01-the-gap.jpg", "A client abroad, a site in Kenya, and the gap between them", { span: "full", ratio: "21/9" }),
+        gruth("challenge/02-on-the-ground.jpg", "Construction materials on a site in Kenya", { span: "half" }),
+        gruth("challenge/03-the-evidence.jpg", "A client reviewing project documents", { span: "half" }),
       ],
     },
 
@@ -467,8 +481,7 @@ export const gruthProject: Project = {
         },
       },
     },
-
-    /* ── 04 Strategy ─────────────────────────────────────────────── */
+    /* ── 04 Strategy · slides 04–10 ───────────────────────────────── */
     {
       id: "strategy",
       label: "Strategy",
@@ -479,24 +492,165 @@ export const gruthProject: Project = {
       ],
       quote: "Trust is stronger with evidence.",
       images: [
-        gruth(
-          "strategy/approach/01-approach.png",
-          "Strategy: from obligation to evidence",
-          {
-            span: "full",
-            // caption: "Assumption to evidence",
-          },
-        ),
+        gruth("strategy/approach/01-approach.png", "Strategy: from obligation to evidence", { span: "full" }),
+      ],
+      groups: [
+        {
+          id: "opportunity",
+          label: "Opportunity",
+          heading: "What if trust came with evidence?",
+          body: [
+            "An independent layer between the person funding a project and the people delivering it.",
+            "Not another update. An independent account of what is there.",
+          ],
+          images: [
+            gruth("strategy/opportunity/01-inspector-evidence.jpg", "An inspector documenting a construction detail with evidence markers", { span: "wide" }),
+            gruth("strategy/opportunity/02-introducing-gruth.jpg", "The GRUTH wordmark and Datum symbol on deep green", { span: "narrow" }),
+          ],
+        },
+        {
+          id: "purpose",
+          label: "Purpose",
+          heading: "Make the truth on the ground accessible from anywhere.",
+          body: [
+            "Independent, locally gathered evidence, wherever the client lives.",
+            "The vision: a future where distance is no longer a blind spot.",
+          ],
+          images: [
+            gruth("strategy/purpose/01-purpose.jpg", "A field inspector documenting a site, with a coordinate graphic", { span: "half" }),
+            gruth("strategy/purpose/02-vision-map.jpg", "Map of Kenya with observation points feeding one report", { span: "half" }),
+          ],
+        },
+        {
+          id: "mission",
+          label: "Mission",
+          heading: "We turn observations into evidence.",
+          points: [
+            "Understand. Establish what needs to be verified.",
+            "Assign. Arrange an appropriate local inspector.",
+            "Observe. Document the conditions and the evidence.",
+            "Report. Present findings the client can act on.",
+          ],
+        },
+        {
+          id: "positioning",
+          label: "Positioning",
+          heading: "Independent Diaspora Trust Infrastructure.",
+          body: [
+            "GRUTH sits between remote decision-making and on-the-ground reality.",
+          ],
+          quote:
+            "We do not ask people to trust the update. We help them examine the evidence.",
+          images: [
+            gruth("strategy/positioning/01-positioning.jpg", "Diaspora client, GRUTH verification layer, on-the-ground reality", { span: "full" }),
+          ],
+        },
+        {
+          id: "audience",
+          label: "Audience",
+          heading: "People who care about what happens back home.",
+          points: [
+            "The diaspora homeowner. Building a family home remotely.",
+            "The property buyer. Needs on-the-ground checks of land and property.",
+            "The remote investor. Needs to know the reality matches the proposal.",
+            "The family abroad. Wants trusted documentation of what they cannot attend.",
+          ],
+          images: [
+            gruth("strategy/audience/01-homeowner.jpg", "A diaspora homeowner reviewing build progress", { span: "half" }),
+            gruth("strategy/audience/02-buyer.jpg", "A property buyer checking land", { span: "half" }),
+            gruth("strategy/audience/03-investor.jpg", "A remote investor reviewing a business site", { span: "half" }),
+            gruth("strategy/audience/04-family.jpg", "A family abroad following an event at home", { span: "half" }),
+          ],
+        },
       ],
     },
 
-    /* ── 05 Identity ─────────────────────────────────────────────── */
+    /* ── 05 Character · slides 11–14 ──────────────────────────────── */
+    {
+      id: "character",
+      label: "Character",
+      heading: "Professional enough to trust. Human enough to care.",
+      body: ["Direct, measured and evidence-led."],
+      groups: [
+        {
+          id: "promise",
+          label: "Promise",
+          heading: "When you can't be there, we are.",
+          body: [
+            "An independent view of the ground, documented clearly enough to act on.",
+            "The promise is not that every project goes to plan. It is a clearer view of the matters we are asked to verify.",
+          ],
+          images: [
+            gruth("character/promise/01-promise.jpg", "An inspector at work, with the brand promise set large", { span: "full" }),
+          ],
+        },
+        {
+          id: "values",
+          label: "Values",
+          heading: "Four principles. One standard of truth.",
+          points: [
+            "Evidence over assumption. Findings rest on observation, not assurance.",
+            "Independence over influence. Verification serves the client, not the party verified.",
+            "Local presence, global access. Ground-level knowledge, available anywhere.",
+            "Accountability in every detail. Findings recorded, traceable, uncertainty stated.",
+          ],
+          images: [
+            gruth("character/values/01-values.jpg", "The four GRUTH values", { span: "full", ratio: "21/9" }),
+          ],
+        },
+        {
+          id: "personality",
+          label: "Personality",
+          heading: "Grounded. Precise. Dependable. Human. Uncompromising.",
+          body: [
+            "Competence without coldness. Reassurance without sentiment. It does not need to look intimidating to look credible.",
+          ],
+          images: [
+            gruth("character/personality/01-personality.jpg", "GRUTH brand personality spectrum", { span: "full" }),
+          ],
+        },
+        {
+          id: "voice",
+          label: "Voice",
+          heading: "Say what we know. Show how we know it.",
+          body: [
+            "No exaggerated promises. No fear-based marketing.",
+            "Campaign line: Stop sending money on faith alone.",
+          ],
+          points: [
+            "Not “Everything is under control.” Say “Here is what we verified.”",
+            "Not “Your project is progressing well.” Say “Here is the work observed during the site visit.”",
+            "Not “We guarantee your investment is safe.” Say “We independently document the conditions within the agreed scope.”",
+            "Not “Trust us with your money.” Say “Review the evidence before making your next decision.”",
+            "Not “Don't let people scam you.” Say “Make informed decisions with independent verification.”",
+          ],
+          images: [
+            gruth("character/voice/01-messaging.jpg", "GRUTH messaging on a website hero, a social post and a report cover", { span: "full" }),
+          ],
+        },
+      ],
+    },
+
+    /* ── 06 Identity · slides 15–22 ───────────────────────────────── */
     {
       id: "brand",
       label: "Identity",
-      heading: "A mark grounded in truth.",
-      body: ["Precise geometry, considered type, a restrained palette."],
+      heading: "A point of reference for what is real.",
+      body: [
+        "A datum anchors position and measures relationships. For GRUTH, it is the moment an uncertain situation becomes anchored to something observable.",
+      ],
       groups: [
+        {
+          id: "concept",
+          label: "Concept",
+          heading: "The Datum.",
+          body: [
+            "One reference point. Fine lines connect it to what is observed.",
+          ],
+          images: [
+            gruth("brand/concept/01-datum-concept.jpg", "A single reference point on a coordinate grid, connected to three points", { span: "full" }),
+          ],
+        },
         {
           id: "primary-mark",
           label: "Primary mark",
@@ -505,138 +659,111 @@ export const gruthProject: Project = {
             "Eye for observation. Coordinate for location. Converging dots for evidence.",
           ],
           images: [
-            gruth(
-              "brand/primary-mark/01-primary-mark.jpg",
-              "GRUTH primary mark",
-              {
-                span: "full",
-                ratio: "16/9",
-                fit: "cover",
-                // caption: "Primary mark",
-              },
-            ),
+            gruth("brand/primary-mark/01-primary-mark.jpg", "GRUTH primary mark", { span: "full", ratio: "16/9", fit: "cover" }),
+            gruth("brand/primary-mark/02-observation.jpg", "The observing eye", { span: "narrow", ratio: "1/1", caption: "Observation" }),
+            gruth("brand/primary-mark/03-location.jpg", "The coordinate reference", { span: "narrow", ratio: "1/1", caption: "Location" }),
+            gruth("brand/primary-mark/04-evidence.jpg", "Three converging dots", { span: "narrow", ratio: "1/1", caption: "Converging evidence" }),
           ],
         },
         {
           id: "logo",
           label: "Logo",
+          heading: "Recognised wherever verification happens.",
           body: ["One flexible identity across screens, documents and print."],
           images: [
-            gruth("brand/logo/01-horizontal.png", "GRUTH horizontal logo", {
-              span: "half",
-              fit: "contain",
-              // caption: "Horizontal",
-            }),
-            gruth("brand/logo/02-stacked.png", "GRUTH stacked logo", {
-              span: "half",
-              fit: "contain",
-              // caption: "Stacked",
-            }),
-            gruth("brand/logo/03-icon.png", "GRUTH icon and favicon", {
-              span: "half",
-              fit: "contain",
-              // caption: "Icon",
-            }),
-            gruth("brand/logo/04-reversed.png", "GRUTH logo reversed on dark", {
-              span: "half",
-              fit: "cover",
-              // caption: "Reversed",
-            }),
+            gruth("brand/logo/01-horizontal.png", "GRUTH horizontal logo", { span: "half", fit: "contain" }),
+            gruth("brand/logo/02-stacked.png", "GRUTH stacked logo", { span: "half", fit: "contain" }),
+            gruth("brand/logo/03-icon.png", "GRUTH icon and favicon", { span: "half", fit: "contain" }),
+            gruth("brand/logo/04-reversed.png", "GRUTH logo reversed on dark", { span: "half", fit: "cover" }),
+            gruth("brand/logo/05-monochrome.png", "GRUTH single-colour logo", { span: "half", fit: "contain" }),
+            gruth("brand/logo/06-clear-space.png", "GRUTH clear space and minimum size", { span: "half", fit: "contain" }),
           ],
         },
         {
           id: "colour",
           label: "Colour",
+          heading: "A palette drawn from the ground.",
           body: [
-            "Forest for authority. Gold for emphasis. Earth tones for grounding.",
+            "Deep green and warm neutral lead. Gold and brighter greens support.",
           ],
-          // ✎ Forest + Gold are the confirmed brand values. Moss, Sage, Stone,
-          //   Clay and Ink are stand-ins — overwrite the hex values and the
-          //   page updates. Add / remove tiles freely (3–8 lay out cleanly).
+          // ✎ Hex values come from the brand presentation (slide 18). Overwrite
+          //   a value and the page updates. Names must match the usage and
+          //   pairing lists below.
           swatches: [
             {
-              name: "Forest",
-              hex: "#1B2812",
-              role: "Primary · brand ground",
-              usage: "Brand ground. Headers and logo.",
+              name: "Ground Green",
+              hex: "#202D12",
+              role: "Primary · core brand",
+              usage: "Stability and authority. Logo and dark fields.",
             },
             {
-              name: "Moss",
-              hex: "#3F5A24",
-              role: "Growth",
-              usage: "Secondary surfaces.",
+              name: "Graphite",
+              hex: "#333333",
+              role: "Text · technical",
+              usage: "Typography and technical detail.",
             },
             {
-              name: "Gold",
-              hex: "#C49A36",
-              role: "Accent · the datum",
-              usage: "The datum. Key actions.",
+              name: "Earth Neutral",
+              hex: "#DED6C4",
+              role: "Foundation",
+              usage: "Backgrounds, editorial layouts and reports.",
             },
             {
-              name: "Sage",
-              hex: "#A8B89A",
+              name: "Muted Gold",
+              hex: "#B89848",
+              role: "Accent · reference",
+              usage: "Emphasis and key reference details.",
+            },
+            {
+              name: "Field Green",
+              hex: "#7A9A50",
               role: "Support",
-              usage: "Tags and soft emphasis.",
+              usage: "Secondary graphics and highlights.",
             },
             {
-              name: "Stone",
-              hex: "#D8D4C8",
-              role: "Neutral",
-              usage: "Reports and documents.",
-            },
-            {
-              name: "Clay",
-              hex: "#A5573B",
-              role: "Earth · alert",
-              usage: "Alerts. Sparingly.",
-            },
-            {
-              name: "Ink",
-              hex: "#0D120A",
-              role: "Text · dark field",
-              usage: "Text and dark interfaces.",
+              name: "Signal Yellow",
+              hex: "#BFB304",
+              role: "Signal",
+              usage: "Selective emphasis. Sparingly.",
             },
           ],
-          // ✎ Each swatch's `usage` is the line shown on its tile. The bar
-          //   below is sized by `share` (names must match the swatches).
           colourUsage: [
-            { swatch: "Forest", share: 38 },
-            { swatch: "Stone", share: 24 },
-            { swatch: "Ink", share: 16 },
-            { swatch: "Moss", share: 10 },
-            { swatch: "Sage", share: 7 },
-            { swatch: "Gold", share: 4 },
-            { swatch: "Clay", share: 1 },
+            { swatch: "Ground Green", share: 38 },
+            { swatch: "Earth Neutral", share: 28 },
+            { swatch: "Graphite", share: 14 },
+            { swatch: "Field Green", share: 8 },
+            { swatch: "Muted Gold", share: 8 },
+            { swatch: "Signal Yellow", share: 4 },
           ],
           colourPairings: [
             {
-              foreground: "Stone",
-              background: "Forest",
+              foreground: "Earth Neutral",
+              background: "Ground Green",
               note: "Text on the brand ground.",
             },
             {
-              foreground: "Gold",
-              background: "Forest",
-              note: "Emphasis on Forest.",
+              foreground: "Muted Gold",
+              background: "Ground Green",
+              note: "Emphasis on green.",
             },
             {
-              foreground: "Gold",
-              background: "Ink",
-              note: "Highlights on dark.",
+              foreground: "Signal Yellow",
+              background: "Ground Green",
+              note: "Selective signals.",
             },
             {
-              foreground: "Forest",
-              background: "Sage",
-              note: "Tags and panels.",
-            },
-            {
-              foreground: "Ink",
-              background: "Stone",
+              foreground: "Ground Green",
+              background: "Earth Neutral",
               note: "Reports and reading.",
             },
             {
-              foreground: "Gold",
-              background: "Stone",
+              foreground: "Graphite",
+              background: "Earth Neutral",
+              note: "Technical detail.",
+            },
+            {
+              foreground: "Muted Gold",
+              background: "Earth Neutral",
               note: "Too soft for text.",
             },
           ],
@@ -644,73 +771,49 @@ export const gruthProject: Project = {
         {
           id: "typography",
           label: "Typography",
-          body: ["Clear hierarchy. Confident headlines, readable detail."],
-          // ✎ Geist + Erode are taken from your GRUTH site notes: confirm them.
-          //   Everything here is live. Edit a size, weight or sample and the
-          //   page follows. `stylesheet` loads the font from its host; for
-          //   production, self-host the files and drop it.
+          heading: "Clear at a glance. Detailed when it matters.",
+          body: ["Satoshi throughout. Bold headlines, readable detail."],
+          // ✎ Satoshi comes from the brand presentation (slide 19). Everything
+          //   here is live: edit a size, weight or sample and the page
+          //   follows. For production, self-host the font and drop `stylesheet`.
           typefaces: [
             {
-              name: "Geist",
-              role: "Primary · headlines, interface, reports",
-              stack: '"Geist", ui-sans-serif, system-ui, sans-serif',
+              name: "Satoshi",
+              role: "Primary · all communications",
+              stack: '"Satoshi", ui-sans-serif, system-ui, sans-serif',
               stylesheet:
-                "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap",
+                "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap",
               weights: [
                 { label: "Regular", value: 400 },
                 { label: "Medium", value: 500 },
-                { label: "Semibold", value: 600 },
                 { label: "Bold", value: 700 },
               ],
-              note: "Clear and neutral.",
-            },
-            {
-              name: "Erode",
-              role: "Secondary · pull quotes and emphasis",
-              stack: '"Erode", ui-serif, Georgia, serif',
-              stylesheet:
-                "https://api.fontshare.com/v2/css?f[]=erode@400,500,600&display=swap",
-              weights: [
-                { label: "Regular", value: 400 },
-                { label: "Medium", value: 500 },
-                { label: "Semibold", value: 600 },
-              ],
-              note: "Warm serif for emphasis.",
+              note: "Confident and accessible.",
             },
           ],
           typeStyles: [
             {
-              label: "Display",
-              typeface: "Geist",
+              label: "Headline",
+              typeface: "Satoshi",
               size: 56,
-              weight: 600,
+              weight: 700,
               lineHeight: 1.05,
               tracking: -0.02,
               sample: "Know what's true.",
               usage: "Hero statements",
             },
             {
-              label: "Heading",
-              typeface: "Geist",
-              size: 36,
-              weight: 600,
-              lineHeight: 1.1,
-              tracking: -0.015,
-              sample: "When you can't be there, we are.",
-              usage: "Section headlines",
-            },
-            {
               label: "Subheading",
-              typeface: "Geist",
-              size: 22,
+              typeface: "Satoshi",
+              size: 24,
               weight: 500,
               lineHeight: 1.25,
               sample: "Independent verification, on the ground.",
-              usage: "Lead-ins and card titles",
+              usage: "Structure and lead-ins",
             },
             {
               label: "Body",
-              typeface: "Geist",
+              typeface: "Satoshi",
               size: 16,
               weight: 400,
               lineHeight: 1.6,
@@ -718,70 +821,55 @@ export const gruthProject: Project = {
               usage: "Reports and interface copy",
             },
             {
-              label: "Quote",
-              typeface: "Erode",
-              size: 28,
-              weight: 500,
-              lineHeight: 1.3,
-              sample: "Trust is stronger when it is supported by evidence.",
-              usage: "Pull quotes",
-            },
-            {
-              label: "Label",
-              typeface: "Geist",
+              label: "Metadata",
+              typeface: "Satoshi",
               size: 12,
               weight: 500,
               lineHeight: 1.2,
               tracking: 0.12,
               uppercase: true,
-              sample: "Site visit · Evidence report",
-              usage: "Metadata and tags",
+              sample: "Location · Timestamp · Observation",
+              usage: "Coordinates, references, timestamps",
             },
           ],
         },
         {
-          id: "applications",
-          label: "Applications",
-          body: ["Consistent wherever verification happens."],
+          id: "graphic-language",
+          label: "Graphic language",
+          heading: "Every visual element has a purpose.",
+          body: [
+            "Coordinate lines, converging points, numbered markers, metadata labels and reference frames. They guide the reader. They never perform.",
+          ],
           images: [
-            gruth("brand/applications/01-stationery.jpg", "GRUTH stationery", {
-              span: "full",
-              // caption: "Stationery",
-            }),
-            gruth("brand/applications/02-social.jpg", "GRUTH social media", {
-              span: "half",
-              // caption: "Social",
-            }),
-            gruth(
-              "brand/applications/07-notebooks.jpg",
-              "GRUTH inspector identity",
-              {
-                span: "half",
-                // caption: "Inspector identity",
-              },
-            ),
-            gruth(
-              "brand/applications/04-merchandise.jpg",
-              "GRUTH merchandise",
-              {
-                span: "wide",
-                // caption: "Merchandise",
-              },
-            ),
-            gruth(
-              "brand/applications/05-digital.jpg",
-              "GRUTH digital applications",
-              // {
-              //   span: "narrow",
-              //   caption: "Digital",
-              // },
-            ),
+            gruth("brand/graphic-language/01-toolkit.jpg", "GRUTH graphic toolkit: grids, markers, frames and connectors", { span: "full" }),
+          ],
+        },
+        {
+          id: "photography",
+          label: "Photography",
+          heading: "Show the reality, not the performance.",
+          body: [
+            "Documentary, not staged. Real sites, real inspectors, real detail. Marketing treatments never misrepresent findings.",
+          ],
+          images: [
+            gruth("brand/photography/01-art-direction.jpg", "GRUTH photography art-direction board", { span: "full" }),
+          ],
+        },
+        {
+          id: "iconography",
+          label: "Iconography",
+          heading: "Functional, consistent, easy to understand.",
+          body: [
+            "Six line icons: construction, land, pricing, investment, family events, reports.",
+          ],
+          images: [
+            gruth("brand/iconography/01-icons.jpg", "GRUTH icon family and service cards", { span: "full" }),
           ],
         },
       ],
     },
 
-    /* ── 06 Product Design ───────────────────────────────────────── */
+    /* ── 07 Product Design · slides 23–27 ─────────────────────────── */
     {
       id: "product-design",
       label: "Product Design",
@@ -789,31 +877,21 @@ export const gruthProject: Project = {
       body: ["Client, inspector and admin on one service journey."],
       groups: [
         {
-          id: "wireframes",
-          label: "Wireframes",
-          body: ["Structure and task flows before visual design."],
+          id: "marketing-page",
+          label: "Website",
+          heading: "The brand becomes a working experience.",
+          body: [
+            "Explains the service. Guides visitors to request verification.",
+          ],
           images: [
-            gruth("platform/wireframes/01-client.png", "Wireframe overview", {
-              span: "full",
-              caption: "Overview",
-            }),
-            gruth("platform/wireframes/03-admin.png", "Client wireframes", {
-              span: "half",
-              caption: "Client",
-            }),
-            gruth(
-              "platform/wireframes/02-inspector.png",
-              "Inspector wireframes",
-              {
-                span: "half",
-                caption: "Inspector",
-              },
-            ),
+            gruth("platform/marketing-page/01-landing.png", "GRUTH landing page design", { span: "full", caption: "Landing page" }),
+            gruth("platform/marketing-page/02-sections.png", "Marketing page sections", { span: "half", caption: "Page sections" }),
+            gruth("platform/marketing-page/03-mobile.png", "Marketing page on mobile", { span: "half", ratio: "4/3", caption: "Mobile experience" }),
           ],
         },
         {
           id: "request-flows",
-          label: "User flows",
+          label: "Client journey",
           heading: "Request to evidence.",
           body: ["Four stages, from request to report."],
           points: [
@@ -826,6 +904,17 @@ export const gruthProject: Project = {
           flow: "request",
         },
         {
+          id: "report",
+          label: "Report",
+          heading: "Evidence should be easy to examine.",
+          body: [
+            "Scope, evidence, findings and limits in one report. Direct observation is kept apart from interpretation.",
+          ],
+          images: [
+            gruth("platform/report/01-report.jpg", "A GRUTH verification report on a laptop and in print", { span: "full", caption: "Verification report" }),
+          ],
+        },
+        {
           id: "dashboards",
           label: "Dashboards",
           body: [
@@ -835,62 +924,143 @@ export const gruthProject: Project = {
             "Admin: oversee requests and the service.",
           ],
           images: [
-            gruth(
-              "platform/dashboards/01-client.png",
-              "Client dashboard design",
-              {
-                span: "full",
-                caption: "Client dashboard",
-              },
-            ),
-            gruth(
-              "platform/dashboards/02-inspector.png",
-              "Inspector portal design",
-              {
-                span: "half",
-                caption: "Inspector portal",
-              },
-            ),
-            gruth("platform/dashboards/03-admin.png", "Admin console design", {
-              span: "half",
-              caption: "Admin console",
-            }),
+            gruth("platform/dashboards/01-client.png", "Client dashboard design", { span: "full", caption: "Client dashboard" }),
+            gruth("platform/dashboards/02-inspector.png", "Inspector portal design", { span: "half", caption: "Inspector portal" }),
+            gruth("platform/dashboards/03-admin.png", "Admin console design", { span: "half", caption: "Admin console" }),
           ],
         },
         {
-          id: "marketing-page",
-          label: "Website",
-          body: [
-            "Explains the service. Guides visitors to request verification.",
-          ],
+          id: "wireframes",
+          label: "Wireframes",
+          body: ["Structure and task flows before visual design."],
           images: [
-            gruth(
-              "platform/marketing-page/01-landing.png",
-              "GRUTH landing page design",
-              {
-                span: "full",
-                caption: "Landing page",
-              },
-            ),
-            gruth(
-              "platform/marketing-page/02-sections.png",
-              "Marketing page sections",
-              {
-                span: "half",
-                caption: "Page sections",
-              },
-            ),
-            gruth(
-              "platform/marketing-page/03-mobile.png",
-              "Marketing page on mobile",
-              {
-                span: "half",
-                ratio: "4/3",
-                caption: "Mobile experience",
-              },
-            ),
+            gruth("platform/wireframes/01-client.png", "Wireframe overview", { span: "full", caption: "Overview" }),
+            gruth("platform/wireframes/03-admin.png", "Client wireframes", { span: "half", caption: "Client" }),
+            gruth("platform/wireframes/02-inspector.png", "Inspector wireframes", { span: "half", caption: "Inspector" }),
           ],
         },
+      ],
+    },
+
+    /* ── 08 Applications · slides 28–32 ───────────────────────────── */
+    {
+      id: "applications",
+      label: "Applications",
+      heading: "Consistent wherever verification happens.",
+      body: ["One identity across field, stationery, communications and motion."],
+      groups: [
+        {
+          id: "field",
+          label: "Field",
+          heading: "The same identity, wherever the work happens.",
+          body: [
+            "Uniforms, inspector ID, notebooks and evidence capture. Legible, durable, clearly identified.",
+          ],
+          images: [
+            gruth("brand/applications/07-notebooks.jpg", "GRUTH inspector identity", { span: "half" }),
+            gruth("brand/applications/09-field-kit.jpg", "GRUTH field vest, ID card, folder and evidence-capture screen", { span: "half" }),
+          ],
+        },
+        {
+          id: "stationery",
+          label: "Stationery",
+          heading: "Trust in the details.",
+          body: [
+            "Proposals, briefs, invoices and cards share the standards of the reports.",
+          ],
+          images: [
+            gruth("brand/applications/01-stationery.jpg", "GRUTH stationery", { span: "full" }),
+          ],
+        },
+        {
+          id: "communications",
+          label: "Communications",
+          heading: "Make verification visible.",
+          points: [
+            "Know Before You Commit. The questions to ask before funding.",
+            "Evidence, Not Updates. What meaningful verification looks like.",
+            "When You Can't Be There. Human stories of visibility and accountability.",
+          ],
+          images: [
+            gruth("brand/applications/02-social.jpg", "GRUTH social media posts", { span: "full" }),
+          ],
+        },
+        {
+          id: "motion",
+          label: "Motion",
+          heading: "From a point of uncertainty to a clearer picture.",
+          body: [
+            "A point appears. Coordinates set a reference. Observations converge. The wordmark resolves.",
+          ],
+          images: [
+            gruth("brand/motion/01-storyboard.jpg", "Four-frame GRUTH motion storyboard", { span: "full", ratio: "21/9" }),
+          ],
+        },
+        {
+          id: "in-use",
+          label: "In use",
+          heading: "Different formats. The same logic.",
+          body: ["Stationery, field, digital product and campaigns on one set of rules."],
+          images: [
+            gruth("brand/applications/10-system-grid.jpg", "GRUTH applications across stationery, field, product and social", { span: "full" }),
+            gruth("brand/applications/04-merchandise.jpg", "GRUTH merchandise", { span: "wide" }),
+            gruth("brand/applications/05-digital.jpg", "GRUTH digital applications", { span: "narrow" }),
+          ],
+        },
+      ],
+    },
+
+    /* ── 09 System · slides 33–34 ─────────────────────────────────── */
+    {
+      id: "system",
+      label: "System",
+      heading: "A discipline, not a favour.",
+      body: [
+        "The identity makes the quality of the work easier to recognise. It does not substitute for it.",
+      ],
+      groups: [
+        {
+          id: "differentiation",
+          label: "Differentiation",
+          heading: "Verification should feel like a discipline.",
+          points: [
+            "Informal updates become structured findings.",
+            "Unclear scope becomes a defined verification brief.",
+            "Unorganised photographs become contextualised evidence.",
+            "Reassurance becomes observations supported by records.",
+            "A one-off transaction becomes a consistent experience.",
+          ],
+          images: [
+            gruth("system/differentiation/01-before-after.jpg", "Scattered messages beside a structured GRUTH report", { span: "full" }),
+          ],
+        },
+        {
+          id: "future",
+          label: "Future",
+          heading: "A better way to see what is happening on the ground.",
+          points: [
+            "Recurring project monitoring. Scheduled verification and documented milestones.",
+            "Structured market intelligence. Local pricing and material comparisons.",
+            "Evidence histories. Organised records of past observations and changes.",
+            "Expanded verification services. More trusted local capabilities.",
+          ],
+          images: [
+            gruth("system/future/01-future-state.jpg", "Concept: projects, evidence timeline and market prices in one interface", { span: "full", caption: "Future concept · not yet live" }),
+          ],
+        },
+      ],
+    },
+
+    /* ── 10 Promise · slide 35 ────────────────────────────────────── */
+    {
+      id: "promise",
+      label: "Promise",
+      heading: "Know what's true. Before you commit.",
+      body: ["When you can't be there, we are."],
+      images: [
+        gruth("promise/01-closing.jpg", "GRUTH wordmark and Datum symbol on deep green with a coordinate grid", { span: "full" }),
+      ],
+      groups: [
         {
           id: "live-preview",
           label: "Live build",
@@ -898,7 +1068,7 @@ export const gruthProject: Project = {
           body: ["The identity and product, working as one service."],
           link: {
             label: "Visit live site",
-            href: "http://gruth.co.ke",
+            href: "https://www.gruth.co.ke",
             tone: "gruth",
           },
         },
@@ -910,6 +1080,7 @@ export const gruthProject: Project = {
     // { label: "Visit GRUTH", href: "https://your-gruth-url" },
   ],
 };
+/* GRUTH:END */
 
 // const kova = workImages("kova-logistics");
 const siat = workImages("siat-2019");
