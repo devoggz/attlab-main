@@ -195,7 +195,16 @@ export default async function Home() {
                 data-scrub-text
                 className="att-heading max-w-160 text-(length:--att-fs-2)! leading-[1.3]! font-medium! tracking-tight! text-(--att-black)!"
               >
-                Every business has a surface and a structure. The surface is
+                We are a visual and production studio with two connected
+                practices:{" "}
+                <span className="font-bold">
+                  visual communication and digital systems.
+                </span>{" "}
+                We shape brands, produce the campaigns, content and film that
+                carry them, and build the websites, products and workflows
+                behind the business. One team, one point of view, from first
+                impression to daily operations.
+                {/* Every business has a surface and a structure. The surface is
                 what people see:{" "}
                 <span className="font-bold">
                   the brand, the campaign, the film.
@@ -208,7 +217,7 @@ export default async function Home() {
                 <span className="font-bold">
                   One studio, one point of view, from first impression to daily
                   operation.
-                </span>
+                </span> */}
               </p>
               <div className="mt-(--att-sp-lg) border-t border-(--att-line) pt-(--att-sp-md)">
                 <AttButton href="/about" arrow>
