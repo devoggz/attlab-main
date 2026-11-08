@@ -38,7 +38,7 @@ const firstSentence = (text: string) => text.split(/(?<=[.!?])\s/)[0];
 
 const HEADLINE_LINES = [["Make", "it", "seen"]];
 const SUBCOPY =
-  "We turn ideas into brands, digital experiences and systems that move businesses forward.";
+  "Brand identity, advertising, photography, and digital systems, made in Nairobi for businesses across Africa.";
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
