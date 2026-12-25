@@ -2,7 +2,6 @@
  * Shared HTTP helpers for route handlers. Response shapes match the
  * former Go API exactly: { success, data, ...extras } / { success:false, error }.
  */
-import { requireSession, type AuthContext } from "./auth";
 import { HttpError, type FieldError } from "./errors";
 import { withStore } from "./store";
 
@@ -52,26 +51,6 @@ export function dataRoute<P = Record<string, never>>(
   handler: (req: Request, params: P) => Promise<Response> | Response
 ) {
   return route<P>((req, params) => runWithStore(req, (r) => handler(r, params)));
-}
-
-/** Same as dataRoute(), but requires a CLIENT session and passes the client. */
-export function clientRoute<P = Record<string, never>>(
-  handler: (req: Request, params: P, auth: Extract<AuthContext, { role: "CLIENT" }>) => Promise<Response> | Response
-) {
-  return route<P>(async (req, params) => {
-    const auth = requireSession(req, "CLIENT") as Extract<AuthContext, { role: "CLIENT" }>;
-    return runWithStore(req, (r) => handler(r, params, auth));
-  });
-}
-
-/** Same as dataRoute(), but requires a STAFF or ADMIN session. */
-export function staffRoute<P = Record<string, never>>(
-  handler: (req: Request, params: P, auth: Extract<AuthContext, { role: "STAFF" | "ADMIN" }>) => Promise<Response> | Response
-) {
-  return route<P>(async (req, params) => {
-    const auth = requireSession(req, "STAFF") as Extract<AuthContext, { role: "STAFF" | "ADMIN" }>;
-    return runWithStore(req, (r) => handler(r, params, auth));
-  });
 }
 
 export async function readJson<T>(req: Request, code = "INVALID_BODY", message = "Could not read the request body."): Promise<T> {

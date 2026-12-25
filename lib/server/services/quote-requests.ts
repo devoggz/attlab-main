@@ -26,6 +26,3 @@ export function submitQuoteRequest(fields: QuoteRequestFields, documents: Docume
   db.quoteRequests.push(qr);
   return qr;
 }
-
-export const getQuoteRequest = (id: string) => db.quoteRequests.find((r) => r.id === id) ?? null;
-export const listQuoteRequests = () => db.quoteRequests;

@@ -9,8 +9,8 @@ export function authSecret(): string {
   const secret = process.env.AUTH_SECRET;
   if (secret && secret.length >= 32) return secret;
   if (process.env.NODE_ENV !== "production") return secret || devSecret;
-  console.error("[auth] AUTH_SECRET is missing or shorter than 32 characters.");
-  throw new HttpError(503, "AUTH_UNAVAILABLE", "Sign-in is not available right now.");
+  console.error("[cv] AUTH_SECRET is missing or shorter than 32 characters.");
+  throw new HttpError(503, "CV_UNAVAILABLE", "The CV is not available right now.");
 }
 
 export const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");

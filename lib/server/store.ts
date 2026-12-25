@@ -1,5 +1,5 @@
 /**
- * Data store for clients, quote requests, quotes, orders and activity.
+ * Data store for quote requests and the people who sent them.
  *
  * With DATABASE_URL set, everything is kept in Postgres as one JSON document.
  * Each request loads it, and a request that changes data holds a row lock
@@ -14,26 +14,17 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { randomUUID } from "node:crypto";
 import { Pool } from "pg";
 import type { Client } from "@/types/auth";
-import type { Quote } from "@/types/quote";
-import type { Order } from "@/types/order";
-import type { ActivityEntry } from "@/types/admin";
 import { HttpError } from "./errors";
 import { clients, quoteRequests, type StoredQuoteRequest } from "./seed";
 
 type Store = {
   clients: Client[];
   quoteRequests: StoredQuoteRequest[];
-  quotes: Quote[];
-  orders: Order[];
-  activity: ActivityEntry[];
 };
 
 const empty = (): Store => ({
   clients: [],
   quoteRequests: [],
-  quotes: [],
-  orders: [],
-  activity: [],
 });
 
 // Pinned to globalThis to survive Next.js dev hot-reloads.
@@ -55,9 +46,6 @@ function active(): Store {
 export const db: Store = {
   get clients() { return active().clients; },
   get quoteRequests() { return active().quoteRequests; },
-  get quotes() { return active().quotes; },
-  get orders() { return active().orders; },
-  get activity() { return active().activity; },
 };
 
 function ready(pool: Pool): Promise<unknown> {
@@ -115,7 +103,7 @@ export async function withStore<T>(write: boolean, work: () => T | Promise<T>): 
   }
 }
 
-/** Unguessable id, e.g. quote_3f2b… */
+/** Unguessable id, e.g. qr_3f2b… */
 export function newId(prefix: string): string {
   return `${prefix}_${randomUUID()}`;
 }

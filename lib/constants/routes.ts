@@ -7,7 +7,4 @@ export const ROUTES = {
   about: "/about",
   contact: "/contact",
   requestQuote: "/request-a-quote",
-  login: "/login",
-  portal: "/portal",
-  admin: "/admin",
 } as const;

@@ -100,12 +100,6 @@ export function AttMenu() {
           </nav>
 
           <div className="mt-(--att-sp-md) flex items-center justify-between gap-4 border-t border-(--att-line) pt-(--att-sp-md)">
-            {/* <Link
-              href="/login"
-              className="att-label transition-colors hover:text-(--att-signal)"
-            >
-              Login
-            </Link> */}
             <AttButton href="/request-a-quote" arrow>
               Start a project
             </AttButton>
