@@ -38,7 +38,7 @@ const firstSentence = (text: string) => text.split(/(?<=[.!?])\s/)[0];
 
 const HEADLINE_LINES = [["Make", "it", "seen"]];
 const SUBCOPY =
-  "Brand identity, advertising, photography, and digital systems, made in Nairobi for businesses across Africa.";
+  "Making ideas visible. Making experiences matter. Making things real.";
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
@@ -195,20 +195,16 @@ export default async function Home() {
                 data-scrub-text
                 className="att-heading max-w-160 text-(length:--att-fs-2)! leading-[1.3]! font-medium! tracking-tight! text-(--att-black)!"
               >
-                We are a visual and production studio with two connected
-                practices:{" "}
-                <span className="font-bold">
-                  visual communication and digital systems.
-                </span>
+                We are an independent creative studio working across visual
+                communication and digital experiences.
               </p>
               <p
                 data-scrub-text
                 className="att-body mt-(--att-sp-md) max-w-160 text-(length:--att-fs-1)! text-(--att-black)!"
               >
-                We shape brands, produce the campaigns, content and film that
-                carry them, and build the websites, products and workflows
-                behind the business. One team, one point of view, from first
-                impression to daily operations.
+                We build brands, shape ideas into campaigns, produce visual
+                content, and develop digital solutions that connect creativity
+                with the way businesses work.
               </p>
               <div className="mt-(--att-sp-lg) border-t border-(--att-line) pt-(--att-sp-md)">
                 <AttButton href="/about" arrow>
