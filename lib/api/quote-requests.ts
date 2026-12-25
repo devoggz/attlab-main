@@ -74,16 +74,3 @@ export async function submitQuoteRequest(
 
   return json.data as QuoteRequest;
 }
-
-/** GET /api/quote-requests/:id — used by the confirmation experience. */
-export async function getQuoteRequest(id: string): Promise<QuoteRequest | null> {
-  const res = await fetch(`${API_BASE_URL}/api/quote-requests/${id}`, {
-    cache: "no-store",
-  });
-  if (res.status === 404) return null;
-  const json = await res.json();
-  if (!res.ok) {
-    throw new ApiError(res.status, json?.error?.code ?? "UNKNOWN_ERROR", json?.error?.message ?? "Could not load the request.");
-  }
-  return json.data as QuoteRequest;
-}

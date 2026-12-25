@@ -4,8 +4,6 @@
  * demo data lives.
  */
 import type { Client } from "@/types/auth";
-import type { StaffUser } from "@/types/staff";
-import type { Product, PricingRule, DeliveryZone } from "@/types/admin";
 import type { ServiceDivision } from "@/types/common";
 import type { QuoteRequest } from "@/types/quote-request";
 
@@ -66,129 +64,6 @@ export const clients: Client[] = [
     "email": "sample@email.com",
     "phone": "254711223344",
     "createdAt": "2026-09-07T07:13:42.644991Z"
-  }
-];
-
-export const staff: StaffUser[] = [
-  {
-    "id": "staff-admin-1",
-    "name": "ATTLAB Admin",
-    "email": "admin@attlab.studio",
-    "role": "ADMIN"
-  },
-  {
-    "id": "staff-1",
-    "name": "ATTLAB Studio",
-    "email": "studio@attlab.studio",
-    "role": "STAFF"
-  }
-];
-
-export const products: Product[] = [
-  {
-    "id": "prod-business-cards",
-    "name": "Business Cards (per box of 100)",
-    "category": "STATIONERY",
-    "unitCost": 350,
-    "unit": "per box of 100"
-  },
-  {
-    "id": "prod-letterhead",
-    "name": "Letterhead (per sheet)",
-    "category": "STATIONERY",
-    "unitCost": 18,
-    "unit": "per sheet"
-  },
-  {
-    "id": "prod-annual-report",
-    "name": "Annual Report (per copy, A4, 32pp)",
-    "category": "PUBLICATION",
-    "unitCost": 420,
-    "unit": "per copy"
-  },
-  {
-    "id": "prod-poster-a2",
-    "name": "Poster A2",
-    "category": "CAMPAIGN",
-    "unitCost": 260,
-    "unit": "per piece"
-  },
-  {
-    "id": "prod-pullup-banner",
-    "name": "Pull-up Banner (850x2000mm)",
-    "category": "CAMPAIGN",
-    "unitCost": 4800,
-    "unit": "per piece"
-  },
-  {
-    "id": "prod-event-photography-day",
-    "name": "Event Photography (per day)",
-    "category": "PHOTOGRAPHY",
-    "unitCost": 25000,
-    "unit": "per day"
-  },
-  {
-    "id": "prod-short-film",
-    "name": "Short Documentary Film (per finished minute)",
-    "category": "FILM",
-    "unitCost": 15000,
-    "unit": "per finished minute"
-  }
-];
-
-export const pricingRules: PricingRule[] = [
-  {
-    "id": "rule-stationery",
-    "category": "STATIONERY",
-    "markupPercent": 0.35,
-    "rushMultiplier": 1.25
-  },
-  {
-    "id": "rule-publication",
-    "category": "PUBLICATION",
-    "markupPercent": 0.4,
-    "rushMultiplier": 1.3
-  },
-  {
-    "id": "rule-campaign",
-    "category": "CAMPAIGN",
-    "markupPercent": 0.3,
-    "rushMultiplier": 1.2
-  },
-  {
-    "id": "rule-photography",
-    "category": "PHOTOGRAPHY",
-    "markupPercent": 0.25,
-    "rushMultiplier": 1.15
-  },
-  {
-    "id": "rule-film",
-    "category": "FILM",
-    "markupPercent": 0.35,
-    "rushMultiplier": 1.2
-  }
-];
-
-export const deliveryZones: DeliveryZone[] = [
-  {
-    "id": "zone-nairobi",
-    "name": "Nairobi",
-    "cost": 1500
-  },
-  {
-    "id": "zone-major-towns",
-    "name": "Major towns (Mombasa, Kisumu, Nakuru, Eldoret)",
-    "cost": 3500
-  },
-  {
-    "id": "zone-countrywide",
-    "name": "Countrywide",
-    "cost": 6000
-  },
-  {
-    "id": "zone-pickup",
-    "name": "Studio pickup",
-    "cost": 0
   }
 ];
 
