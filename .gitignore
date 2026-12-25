@@ -21,3 +21,8 @@ npm-debug.log*
 
 # full-size originals kept out of the public site
 _originals/
+
+# TypeScript cache and backups
+*.tsbuildinfo
+*.bak
+!.env.example

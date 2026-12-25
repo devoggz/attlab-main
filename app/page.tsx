@@ -199,25 +199,16 @@ export default async function Home() {
                 practices:{" "}
                 <span className="font-bold">
                   visual communication and digital systems.
-                </span>{" "}
+                </span>
+              </p>
+              <p
+                data-scrub-text
+                className="att-body mt-(--att-sp-md) max-w-160 text-(length:--att-fs-1)! text-(--att-black)!"
+              >
                 We shape brands, produce the campaigns, content and film that
                 carry them, and build the websites, products and workflows
                 behind the business. One team, one point of view, from first
                 impression to daily operations.
-                {/* Every business has a surface and a structure. The surface is
-                what people see:{" "}
-                <span className="font-bold">
-                  the brand, the campaign, the film.
-                </span>{" "}
-                The structure is what holds it up:{" "}
-                <span className="font-bold">
-                  the product, the platform, the process.
-                </span>{" "}
-                We design both, so they never contradict each other.
-                <span className="font-bold">
-                  One studio, one point of view, from first impression to daily
-                  operation.
-                </span> */}
               </p>
               <div className="mt-(--att-sp-lg) border-t border-(--att-line) pt-(--att-sp-md)">
                 <AttButton href="/about" arrow>

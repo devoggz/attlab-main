@@ -20,19 +20,18 @@ website into a full brief → quote → production → delivery platform.
 ## Getting started
 
 ```bash
-npm install            # or: pnpm install
-cp .env.example .env.local   # set AUTH_SECRET
-npm run dev            # http://localhost:3000  (UI + API together)
+pnpm install
+cp .env.example .env.local   # then fill in the values
+pnpm dev                     # http://localhost:3000  (UI + API together)
 ```
 
-## Documentation
+## Environment variables
 
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — system architecture and boundaries
-- [`docs/API.md`](docs/API.md) — API reference (routes unchanged; now served by Next.js)
-- [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) — local dev workflow
-- [`docs/DATABASE-MIGRATION.md`](docs/DATABASE-MIGRATION.md) — PostgreSQL migration plan (prepared, not activated)
-- [`docs/MILESTONES.md`](docs/MILESTONES.md) — build roadmap
-- [`docs/FILE-MANIFEST.md`](docs/FILE-MANIFEST.md) — permanent map of the codebase
+| Name | Needed | Purpose |
+| --- | --- | --- |
+| `AUTH_SECRET` | Production | Long random string that signs session tokens. |
+| `CV_PASSWORD` | For `/cv` | Password for the CV page. |
+| `NEXT_PUBLIC_API_BASE_URL` | Optional | Only if the API is served from another origin. |
 
 ## Status
 

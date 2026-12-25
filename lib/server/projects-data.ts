@@ -31,6 +31,55 @@ const PLACEHOLDER_FILM_URL = "https://youtu.be/uZ0NfZug9ns"; // ✎
 const flipflopi = workImages("the-flipflopi-project");
 const gruth = workImages("gruth-verification-platform");
 
+/**
+ * GRUTH pictures that are still placeholders, so they are left off the page.
+ * When the real image is saved over a file, delete its line here.
+ */
+const GRUTH_HIDDEN = new Set(
+  [
+    "challenge/01-the-gap.jpg",
+    "challenge/02-on-the-ground.jpg",
+    "brand/concept/01-datum-concept.jpg",
+    "brand/primary-mark/02-observation.jpg",
+    "brand/primary-mark/03-location.jpg",
+    "brand/primary-mark/04-evidence.jpg",
+    "brand/logo/05-monochrome.png",
+    "brand/logo/06-clear-space.png",
+    "brand/graphic-language/01-toolkit.jpg",
+    "brand/photography/01-art-direction.jpg",
+    "brand/iconography/01-icons.jpg",
+    "brand/applications/09-field-kit.jpg",
+    "brand/motion/01-storyboard.jpg",
+    "brand/applications/10-system-grid.jpg",
+    "system/differentiation/01-before-after.jpg",
+    "system/future/01-future-state.jpg",
+    "promise/01-closing.jpg",
+  ].map((file) => gruth(file, "").src),
+);
+
+const isHidden = (value: unknown) =>
+  typeof value === "object" &&
+  value !== null &&
+  "src" in value &&
+  GRUTH_HIDDEN.has((value as ProjectImage).src);
+
+/** A copy of `value` without the hidden pictures, at any depth. */
+function withoutHidden<T>(value: T): T {
+  if (Array.isArray(value)) {
+    const kept = value.filter((item) => !isHidden(item)).map(withoutHidden);
+    // A half-width picture that has lost its partner takes the whole row.
+    if (kept.length === 1 && kept.length < value.length && kept[0]?.span === "half")
+      return [{ ...kept[0], span: "full" }] as T;
+    return kept as T;
+  }
+  if (typeof value !== "object" || value === null) return value;
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(([, item]) => !isHidden(item))
+      .map(([key, item]) => [key, withoutHidden(item)]),
+  ) as T;
+}
+
 export const flipflopiProject: Project = {
   id: "proj-007",
   slug: "the-flipflopi-project",
@@ -3828,7 +3877,7 @@ export const alnBrandProject: Project = {
 
 export const projects: Project[] = [
   flipflopiProject,
-  gruthProject,
+  withoutHidden(gruthProject),
   // kovaLogisticsProject,
   siatProject,
   africaReProject,
