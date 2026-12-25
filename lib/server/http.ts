@@ -4,6 +4,7 @@
  */
 import { requireSession, type AuthContext } from "./auth";
 import { HttpError, type FieldError } from "./errors";
+import { withStore } from "./store";
 
 export { HttpError };
 export type { FieldError };
@@ -34,23 +35,42 @@ export function route<P = Record<string, never>>(
   };
 }
 
-/** Same as route(), but requires a CLIENT session and passes the client. */
+/**
+ * Runs a handler with the stored data loaded. Anything but GET saves changes.
+ * The body is read first, so a slow upload never holds the database lock.
+ */
+async function runWithStore(req: Request, work: (req: Request) => Promise<Response> | Response) {
+  const write = req.method !== "GET";
+  const buffered = write
+    ? new Request(req.url, { method: req.method, headers: req.headers, body: await req.arrayBuffer() })
+    : req;
+  return withStore(write, () => work(buffered));
+}
+
+/** Same as route(), for public handlers that read or write stored data. */
+export function dataRoute<P = Record<string, never>>(
+  handler: (req: Request, params: P) => Promise<Response> | Response
+) {
+  return route<P>((req, params) => runWithStore(req, (r) => handler(r, params)));
+}
+
+/** Same as dataRoute(), but requires a CLIENT session and passes the client. */
 export function clientRoute<P = Record<string, never>>(
   handler: (req: Request, params: P, auth: Extract<AuthContext, { role: "CLIENT" }>) => Promise<Response> | Response
 ) {
   return route<P>(async (req, params) => {
-    const auth = requireSession(req, "CLIENT");
-    return handler(req, params, auth as Extract<AuthContext, { role: "CLIENT" }>);
+    const auth = requireSession(req, "CLIENT") as Extract<AuthContext, { role: "CLIENT" }>;
+    return runWithStore(req, (r) => handler(r, params, auth));
   });
 }
 
-/** Same as route(), but requires a STAFF or ADMIN session. */
+/** Same as dataRoute(), but requires a STAFF or ADMIN session. */
 export function staffRoute<P = Record<string, never>>(
   handler: (req: Request, params: P, auth: Extract<AuthContext, { role: "STAFF" | "ADMIN" }>) => Promise<Response> | Response
 ) {
   return route<P>(async (req, params) => {
-    const auth = requireSession(req, "STAFF");
-    return handler(req, params, auth as Extract<AuthContext, { role: "STAFF" | "ADMIN" }>);
+    const auth = requireSession(req, "STAFF") as Extract<AuthContext, { role: "STAFF" | "ADMIN" }>;
+    return runWithStore(req, (r) => handler(r, params, auth));
   });
 }
 

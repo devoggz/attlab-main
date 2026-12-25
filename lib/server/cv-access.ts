@@ -3,39 +3,27 @@
  * signed, httpOnly cookie; the /cv page only renders the CV when that
  * cookie verifies, so the content never ships to a locked visitor.
  *
- * Password: set CV_PASSWORD in your host's env vars to change it. When it
- * is not set, the built-in default (stored only as a SHA-256 hash, never in
- * plain text) applies. Cookies are signed with AUTH_SECRET + the password
- * hash, so changing the password signs everyone out.
+ * Password: CV_PASSWORD in your host's env vars. There is no default: the CV
+ * stays locked until it is set. Cookies are signed with AUTH_SECRET + the
+ * password, so changing either signs everyone out.
  */
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac } from "node:crypto";
 import { cookies } from "next/headers";
+import { authSecret, safeEqual, sha256 } from "./secrets";
 
 export const CV_COOKIE = "att_cv_access";
 export const CV_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
-const DEFAULT_HASH =
-  "0b6f64f947c35c38d573b59674783eb541976dae05bde8c7443fa75b864d96bf";
-const DEV_SECRET = "attlab-preview-secret-change-me";
-
-const sha = (s: string) => createHash("sha256").update(s).digest("hex");
-
-const expectedHash = () =>
-  process.env.CV_PASSWORD ? sha(process.env.CV_PASSWORD) : DEFAULT_HASH;
+const password = () => process.env.CV_PASSWORD || null;
 
 const sign = (body: string) =>
-  createHmac("sha256", (process.env.AUTH_SECRET || DEV_SECRET) + expectedHash())
+  createHmac("sha256", authSecret() + sha256(password() ?? ""))
     .update(`cv.${body}`)
     .digest("base64url");
 
-const safeEqual = (a: string, b: string) => {
-  const x = Buffer.from(a);
-  const y = Buffer.from(b);
-  return x.length === y.length && timingSafeEqual(x, y);
-};
-
 export function checkCvPassword(input: string): boolean {
-  return safeEqual(sha(input), expectedHash());
+  const expected = password();
+  return expected !== null && safeEqual(input, expected);
 }
 
 export function issueCvToken(): string {
@@ -44,7 +32,7 @@ export function issueCvToken(): string {
 }
 
 function verifyCvToken(token: string | undefined): boolean {
-  if (!token) return false;
+  if (!token || !password()) return false;
   const [body, sig] = token.split(".");
   if (!body || !sig || !safeEqual(sig, sign(body))) return false;
   return Number(body) > Date.now();

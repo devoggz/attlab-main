@@ -4,7 +4,6 @@
  * demo data lives.
  */
 import type { Client } from "@/types/auth";
-import type { StaffUser } from "@/types/staff";
 import type { Product, PricingRule, DeliveryZone } from "@/types/admin";
 import type { ServiceDivision } from "@/types/common";
 import type { QuoteRequest } from "@/types/quote-request";
@@ -66,21 +65,6 @@ export const clients: Client[] = [
     "email": "sample@email.com",
     "phone": "254711223344",
     "createdAt": "2026-09-07T07:13:42.644991Z"
-  }
-];
-
-export const staff: StaffUser[] = [
-  {
-    "id": "staff-admin-1",
-    "name": "ATTLAB Admin",
-    "email": "admin@attlab.studio",
-    "role": "ADMIN"
-  },
-  {
-    "id": "staff-1",
-    "name": "ATTLAB Studio",
-    "email": "studio@attlab.studio",
-    "role": "STAFF"
   }
 ];
 

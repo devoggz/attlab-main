@@ -30,12 +30,12 @@ async function staffRequest<T>(
   return json.data as T;
 }
 
-/** POST /api/auth/login — same endpoint as client login; returns a staff identity if the email matches a seeded staff account. */
-export async function adminLogin(email: string): Promise<StaffSession> {
+/** POST /api/auth/login — staff only. */
+export async function adminLogin(email: string, password: string): Promise<StaffSession> {
   const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email }),
+    body: JSON.stringify({ email, password }),
   });
   const json = await res.json().catch(() => null);
 

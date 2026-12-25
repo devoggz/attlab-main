@@ -29,9 +29,14 @@ pnpm dev                     # http://localhost:3000  (UI + API together)
 
 | Name | Needed | Purpose |
 | --- | --- | --- |
-| `AUTH_SECRET` | Production | Long random string that signs session tokens. |
+| `DATABASE_URL` | Production | Postgres connection string for quote requests, quotes and orders. The table is created automatically. |
+| `AUTH_SECRET` | Production | Random string of 32+ characters that signs sessions (`openssl rand -hex 32`). |
+| `ADMIN_EMAIL` | For `/admin` | Email for the admin account. |
+| `ADMIN_PASSWORD` | For `/admin` | At least 12 characters. |
 | `CV_PASSWORD` | For `/cv` | Password for the CV page. |
 | `NEXT_PUBLIC_API_BASE_URL` | Optional | Only if the API is served from another origin. |
+
+The client portal is switched off until sign-in can verify email ownership.
 
 ## Status
 

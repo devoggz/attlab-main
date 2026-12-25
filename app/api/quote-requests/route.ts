@@ -1,4 +1,4 @@
-import { route, ok, HttpError } from "@/lib/server/http";
+import { dataRoute, ok, HttpError } from "@/lib/server/http";
 import { submitQuoteRequest } from "@/lib/server/services/quote-requests";
 import { validateQuoteRequest, ALLOWED_EXTENSIONS, MAX_FILE_BYTES, type QuoteRequestFields } from "@/lib/server/validation";
 import type { DocumentRef } from "@/types/quote-request";
@@ -8,7 +8,7 @@ const TEXT_FIELDS = [
   "description", "quantity", "dimensions", "deadline", "location", "requirements",
 ] as const;
 
-export const POST = route(async (req) => {
+export const POST = dataRoute(async (req) => {
   let form: FormData;
   try {
     form = await req.formData();

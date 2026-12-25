@@ -1,72 +1,45 @@
 /**
- * Mock auth, ported from the former Go backend. Same behaviour: email-only
- * login, no password. Differences from the Go version:
+ * Staff sign-in. One admin account, set with ADMIN_EMAIL and ADMIN_PASSWORD.
  *
- *  - Tokens are STATELESS (HMAC-signed, 7-day expiry) instead of an
- *    in-process session map, because serverless instances don't share memory.
- *  - Logout cannot revoke a token (the client simply discards it).
- *
- * This is a placeholder for a real provider (Auth.js / Clerk / Supabase).
- * Do NOT put real data behind it.
+ *  - Tokens are stateless (HMAC-signed, 12-hour expiry). Changing the
+ *    password or AUTH_SECRET signs everyone out.
+ *  - The client portal is switched off until it can verify that a visitor
+ *    owns the email address they type (for example with emailed sign-in links).
  */
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac } from "node:crypto";
 import type { Client } from "@/types/auth";
 import type { StaffUser } from "@/types/staff";
 import { HttpError } from "./errors";
-import { db } from "./store";
-import { staff as staffUsers } from "./seed";
+import { authSecret, safeEqual } from "./secrets";
 
-const TTL_MS = 7 * 24 * 60 * 60 * 1000;
-const DEV_SECRET = "attlab-preview-secret-change-me";
+const TTL_MS = 12 * 60 * 60 * 1000;
+const MIN_PASSWORD_LENGTH = 12;
 
-function secret(): string {
-  const s = process.env.AUTH_SECRET;
-  if (!s && process.env.NODE_ENV === "production") {
-    console.warn("[auth] AUTH_SECRET is not set — using an insecure default. Set it in your host's env vars.");
-  }
-  return s || DEV_SECRET;
+function admin(): { user: StaffUser; password: string } | null {
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !password || password.length < MIN_PASSWORD_LENGTH) return null;
+  return { user: { id: "staff-admin-1", name: "ATTLAB Admin", email, role: "ADMIN" }, password };
 }
 
-type Payload = { role: "CLIENT" | "STAFF" | "ADMIN"; clientId?: string; staffId?: string; exp: number };
+const sign = (body: string, password: string) =>
+  createHmac("sha256", authSecret() + password).update(body).digest("base64url");
 
-const b64 = (s: string) => Buffer.from(s).toString("base64url");
-const sign = (body: string) => createHmac("sha256", secret()).update(body).digest("base64url");
+export type LoginResult = { token: string; role: "ADMIN"; staff: StaffUser };
 
-function issue(p: Omit<Payload, "exp">): string {
-  const body = b64(JSON.stringify({ ...p, exp: Date.now() + TTL_MS } satisfies Payload));
-  return `${body}.${sign(body)}`;
-}
-
-function verify(token: string): Payload | null {
-  const [body, sig] = token.split(".");
-  if (!body || !sig) return null;
-  const expected = sign(body);
-  const a = Buffer.from(sig);
-  const b = Buffer.from(expected);
-  if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
-  try {
-    const payload = JSON.parse(Buffer.from(body, "base64url").toString()) as Payload;
-    return payload.exp > Date.now() ? payload : null;
-  } catch {
-    return null;
+export function login(email: string, password: string): LoginResult {
+  const account = admin();
+  if (!account) {
+    console.error("[auth] Set ADMIN_EMAIL and an ADMIN_PASSWORD of at least 12 characters.");
+    throw new HttpError(503, "AUTH_UNAVAILABLE", "Sign-in is not available right now.");
   }
-}
-
-export type LoginResult =
-  | { token: string; role: "CLIENT"; client: Client }
-  | { token: string; role: "STAFF" | "ADMIN"; staff: StaffUser };
-
-export function login(email: string): LoginResult {
-  const needle = email.trim().toLowerCase();
-
-  const staff = staffUsers.find((s) => s.email.toLowerCase() === needle);
-  if (staff) return { token: issue({ role: staff.role, staffId: staff.id }), role: staff.role, staff };
-
-  const client = db.clients.find((c) => c.email.toLowerCase() === needle);
-  if (!client) {
-    throw new HttpError(404, "CLIENT_NOT_FOUND", "No account found for that email. Submit a quote request first.");
+  const emailOk = safeEqual(email.trim().toLowerCase(), account.user.email);
+  const passwordOk = safeEqual(password, account.password);
+  if (!emailOk || !passwordOk) {
+    throw new HttpError(401, "INVALID_CREDENTIALS", "Wrong email or password.");
   }
-  return { token: issue({ role: "CLIENT", clientId: client.id }), role: "CLIENT", client };
+  const body = Buffer.from(JSON.stringify({ exp: Date.now() + TTL_MS })).toString("base64url");
+  return { token: `${body}.${sign(body, account.password)}`, role: "ADMIN", staff: account.user };
 }
 
 export type AuthContext =
@@ -74,24 +47,19 @@ export type AuthContext =
   | { role: "STAFF" | "ADMIN"; staff: StaffUser };
 
 const unauthorized = () => new HttpError(401, "UNAUTHORIZED", "Sign in to continue.");
-const forbidden = () => new HttpError(403, "FORBIDDEN", "You don't have access to this.");
 
-/** "CLIENT" requires a client session; "STAFF" accepts STAFF or ADMIN. */
 export function requireSession(req: Request, kind: "CLIENT" | "STAFF"): AuthContext {
-  const header = req.headers.get("authorization") ?? "";
-  const token = header.startsWith("Bearer ") ? header.slice(7) : "";
-  const payload = token ? verify(token) : null;
-  if (!payload) throw unauthorized();
-
   if (kind === "CLIENT") {
-    if (payload.role !== "CLIENT") throw forbidden();
-    const client = db.clients.find((c) => c.id === payload.clientId);
-    if (!client) throw unauthorized();
-    return { role: "CLIENT", client };
+    throw new HttpError(403, "PORTAL_DISABLED", "The client portal is not available yet.");
   }
 
-  if (payload.role !== "STAFF" && payload.role !== "ADMIN") throw forbidden();
-  const staff = staffUsers.find((s) => s.id === payload.staffId);
-  if (!staff) throw unauthorized();
-  return { role: staff.role, staff };
+  const header = req.headers.get("authorization") ?? "";
+  const [body, sig] = header.startsWith("Bearer ") ? header.slice(7).split(".") : [];
+  const account = admin();
+  if (!account || !body || !sig || !safeEqual(sig, sign(body, account.password))) {
+    throw unauthorized();
+  }
+  const { exp } = JSON.parse(Buffer.from(body, "base64url").toString()) as { exp: number };
+  if (!(exp > Date.now())) throw unauthorized();
+  return { role: account.user.role, staff: account.user };
 }
